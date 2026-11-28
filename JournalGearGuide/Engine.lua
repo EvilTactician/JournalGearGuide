@@ -262,7 +262,7 @@ function G.Fits(prof, t, rowKey)
 	elseif rowKey == "MH" then
 		if kind == "2h" then return inv == 17 end
 		if kind == "tg" then return inv == 13 or inv == 17 or inv == 21 end
-		if inv == 17 then return kind == "caster" or kind == "hunter" end
+		if inv == 17 then return (kind == "caster" and not prof.onehand) or kind == "hunter" end
 		if inv ~= 13 and inv ~= 21 then return false end
 		return not prof.mh or prof.mh[sub] == true
 	elseif rowKey == "OH" then

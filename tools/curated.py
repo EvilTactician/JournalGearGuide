@@ -103,6 +103,58 @@ WARRIOR_TANK = [
     "Brutality Blade", "Deathbringer",
     "Chromatically Tempered Sword", "The Hungering Cold", "Blastershot Launcher", "Nerubian Slavemaker",
 ]
+# Paladin: Icy Veins' Classic lists, phase by phase (pre-raid to Naxxramas). Librams are worth their effect:
+# Divinity +28 and Light +43 spell power to Flash of Light, Truth +110 Devotion Aura armor, Hope -20 seal mana.
+PALADIN_HEAL = [
+    # pre-raid
+    "Insightful Hood", "Soulstealer Mantle", "Robes of the Exalted", "Padre's Trousers", "Faith Healer's Boots",
+    "Crown of the Ogre King", "Bracers of Prosperity", "Fordring's Seal", "Band of Rumination", "Royal Seal of Alexis",
+    ("Second Wind", 20), "Briarwood Reed", ("Draconic Infused Emblem", 20), "Mindtap Talisman", "Rejuvenating Gem",
+    "Hide of the Wild", "Observer's Shield", "Tome of the Lost", "The Hammer of Grace", "Thaurissan's Royal Scepter",
+    ("Libram of Divinity", 12),
+    # raids
+    "Lawbringer Helm", "Lawbringer Spaulders", "Lawbringer Chestguard", "Lawbringer Bracers", "Lawbringer Gauntlets",
+    "Lawbringer Belt", "Lawbringer Legplates", "Lawbringer Boots", "Judgement Crown", "Judgement Spaulders",
+    "Judgement Breastplate", "Judgement Bindings", "Judgement Gauntlets", "Judgement Belt", "Judgement Legplates",
+    "Judgement Sabatons", "Redemption Headpiece", "Redemption Spaulders", "Redemption Tunic", "Redemption Wristguards",
+    "Redemption Handguards", "Redemption Girdle", "Redemption Legguards", "Redemption Boots", "Ring of Redemption",
+    "Jin'do's Evil Eye", "Soul Corrupter's Necklace", "Necklace of Purity", "Necklace of Necropsy", "Cloak of Clarity",
+    "Robes of the Guardian Saint", "Leggings of Immersion", "Boots of Epiphany", "Cauterizing Band",
+    "Pure Elementium Band", "Signet Ring of the Bronze Dragonflight", "Neltharion's Tear",
+    "Aurastone Hammer", "Lok'amir il Romathis", "Zulian Scepter of Rites", "Scepter of the False Prophet",
+    "Hammer of the Twisting Nether", "Fire Runed Grimoire", "Jin'do's Bag of Whammies", "Sartura's Might",
+    "Royal Scepter of Vek'lor", "Shield of Condemnation", ("Libram of Light", 20),
+]
+PALADIN_TANK = [
+    # pre-raid
+    "Gyth's Skull", "Medallion of Grand Marshal Morris", "Stockade Pauldrons", "Stoneskin Gargoyle Cape",
+    "Deathbone Chestplate", "Runed Golem Shackles", "Deathbone Gauntlets",
+    "Deathbone Girdle", "Deathbone Legguards", "Deathbone Sabatons", "Naglering", ("Force of Will", 35),
+    "Demon's Blood", "Arbiter's Blade", "Mind Carver", "Draconian Deflector", ("Libram of Truth", 5),
+    # raids
+    "Judgement Crown", "Medallion of Steadfast Might", "Master Dragonslayer's Medallion", "Mark of C'Thun",
+    "Pauldrons of the Unrelenting", "Cryptfiend Silk Cloak", "Avenger's Breastplate", "Judgement Bindings",
+    "Gauntlets of Steadfast Determination", "Royal Qiraji Belt", "Bloodsoaked Legplates",
+    "Boots of the Unwavering Will", "Seal of the Gurubashi Berserker", "Ring of Emperor Vek'lor",
+    "Signet Ring of the Bronze Dragonflight", "Onyxia Blood Talisman", ("Styleen's Impeding Scarab", 30),
+    "Azuresong Mageblade", "Lok'amir il Romathis", "Sharpened Silithid Femur", "Drillborer Disk",
+    "Elementium Reinforced Bulwark", "Blessed Qiraji Bulwark",
+]
+PALADIN_RET = [
+    # pre-raid
+    "Mask of the Unforgiven", "Mark of Fordring", "Truestrike Shoulders", "Cape of the Black Baron",
+    "Savage Gladiator Chain", "Wristguards of Stability", "Devilsaur Gauntlets", "Brigam Girdle", "Devilsaur Leggings",
+    "Battlechaser's Greaves", "Blackstone Ring", "Painweaver Band", ("Hand of Justice", 40), "Blackhand's Breadth",
+    "Arcanite Reaper", ("Libram of Hope", 10),
+    # raids
+    "Lionheart Helm", "Avenger's Crown", "Onyxia Tooth Pendant", "Drake Talon Pauldrons", "Avenger's Pauldrons",
+    "Cloak of Draconic Might", "Shroud of Dominion", "Avenger's Breastplate", "Plated Abomination Ribcage",
+    "Hive Defiler Wristguards", "Wristguards of Vengeance", "Flameguard Gauntlets", "Gauntlets of Annihilation",
+    "Onslaught Girdle", "Girdle of the Mentor", "Legguards of the Fallen Crusader", "Avenger's Legguards",
+    "Chromatic Boots", "Avenger's Greaves", "Band of Accuria", "Circle of Applied Force", "Master Dragonslayer's Ring",
+    "Band of Unnatural Forces", "Drake Fang Talisman", ("Kiss of the Spider", 45), ("Slayer's Crest", 40),
+    ("Badge of the Swarmguard", 45), "Bonereaver's Edge", "Herald of Woe", "Dark Edge of Insanity", "Might of Menethil",
+]
 MAGE_COMMON = [
     # pre-raid
     "Crimson Felt Hat", "Spellweaver's Turban", "Diana's Pearl Necklace", "Boreal Mantle", "Felcloth Shoulders",
@@ -134,6 +186,9 @@ CURATED = {
     "WARRIOR_FURY": WARRIOR_DPS,
     "WARRIOR_FURY_TG": WARRIOR_DPS,
     "WARRIOR_PROT": WARRIOR_TANK,
+    "PALADIN_HOLY": PALADIN_HEAL,
+    "PALADIN_PROT": PALADIN_TANK,
+    "PALADIN_RET": PALADIN_RET,
     "MAGE_ARCANE": MAGE_COMMON,
     "MAGE_FIRE": MAGE_COMMON,
     "MAGE_FROST": MAGE_COMMON,
@@ -268,8 +323,25 @@ WARRIOR_GLYPHS = {
                      "minor": ["Glyph of Bloodrage", "Glyph of Command", "Glyph of Thunder Clap"]},
 }
 WARRIOR_GLYPHS["WARRIOR_FURY_TG"] = WARRIOR_GLYPHS["WARRIOR_FURY"]
+# Wrath's picks open with Wrath (Seal of Wisdom, Divine Plea, Seal of Vengeance, Beacon of Light, Hammer of the
+# Righteous, Divine Storm); before that the glyphs after them stand in (Spiritual Attunement for Protection).
+PALADIN_GLYPHS = {
+    "PALADIN_HOLY": {"major": ["Glyph of Holy Light", "Glyph of Seal of Wisdom", ("Glyph of Beacon of Light", "Beacon of Light"),
+                               "Glyph of Divinity", "Glyph of Flash of Light", "Glyph of Seal of Light"],
+                     "minor": ["Glyph of Lay on Hands", "Glyph of Blessing of Wisdom", "Glyph of Blessing of Kings",
+                               "Glyph of Sense Undead"]},
+    "PALADIN_PROT": {"major": ["Glyph of Seal of Vengeance", "Glyph of Divine Plea",
+                               ("Glyph of Hammer of the Righteous", "Hammer of the Righteous"),
+                               ("Glyph of Avenger's Shield", "Avenger's Shield"), "Glyph of Righteous Defense",
+                               "Glyph of Consecration", "Glyph of Spiritual Attunement"],
+                     "minor": ["Glyph of Sense Undead", "Glyph of Blessing of Kings", "Glyph of Lay on Hands"]},
+    "PALADIN_RET": {"major": ["Glyph of Seal of Vengeance", "Glyph of Judgement", ("Glyph of Divine Storm", "Divine Storm"),
+                              "Glyph of Exorcism", "Glyph of Consecration", "Glyph of Seal of Command"],
+                    "minor": ["Glyph of Sense Undead", "Glyph of Blessing of Might", "Glyph of Lay on Hands"]},
+}
 GLYPHS = {
     **WARRIOR_GLYPHS,
+    **PALADIN_GLYPHS,
     # Wrath's picks need Inscription past 300 (Arcane Blast, Molten Armor, Fireball, Frostfire, Frostbolt, Living
     # Bomb); before that Arcane Missiles, Scorch, Eternal Water, Mana Gem and Evocation stand in.
     "MAGE_ARCANE": {
@@ -452,6 +524,16 @@ CONSUMABLES = {
     "WARRIOR_ARMS": WARRIOR_DPS_CONSUMABLES,
     "WARRIOR_FURY": WARRIOR_DPS_CONSUMABLES,
     "WARRIOR_FURY_TG": WARRIOR_DPS_CONSUMABLES,
+    "PALADIN_HOLY": ["Flask of Distilled Wisdom", [("Brilliant Mana Oil", "Put it on your weapon."), ("Lesser Mana Oil", "Put it on your weapon.")], ["Mageblood Elixir", "Elixir of Greater Intellect"],
+                     "Nightfin Soup", "Major Mana Potion", ("Demonic Rune", "Costs some health.")],
+    "PALADIN_PROT": ["Flask of the Titans", "Elixir of Superior Defense", "Greater Arcane Elixir",
+                     [("Brilliant Wizard Oil", "Put it on your weapon."), ("Wizard Oil", "Put it on your weapon.")],
+                     ["Dirge's Kickin' Chimaerok Chops", "Spiced Chili Crab"], "Greater Stoneshield Potion",
+                     "Major Healing Potion", "Major Mana Potion"],
+    "PALADIN_RET": ["Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
+                    [("Elemental Sharpening Stone", "Put it on your weapon."),
+                     ("Dense Sharpening Stone", "Put it on your weapon; a mace takes a Dense Weightstone instead.")],
+                    "Grilled Squid", "Major Mana Potion"],
     "WARRIOR_PROT": ["Flask of the Titans", "Elixir of Superior Defense",
                      ["Dirge's Kickin' Chimaerok Chops", "Spiced Chili Crab"], "Greater Stoneshield Potion",
                      "Major Healing Potion", "Mighty Rage Potion"],

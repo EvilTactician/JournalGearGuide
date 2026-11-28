@@ -158,7 +158,7 @@ def fits(prof, it, slot):
             return inv == 17
         if kind == "tg":
             return inv in (13, 17, 21)
-        ok = inv in (13, 21) or (inv == 17 and kind in ("caster", "hunter"))
+        ok = inv in (13, 21) or (inv == 17 and kind in ("caster", "hunter") and not prof.get("onehand"))
         return ok and (prof.get("mh") is None or sub in prof["mh"] or inv == 17)
     if slot == "OH":
         if kind == "tg":
@@ -454,6 +454,7 @@ P.append("--            dps / odps / rdps: per point of main hand / off hand / r
 P.append("--   weapons: \"dw\" two one-handers, \"tg\" a two-hander or one-hander in each hand (Titan's Grip), \"2h\" a")
 P.append("--            two-hander, \"caster\" a one-hander and held item or shield, or a staff, \"tank\" a one-hander and")
 P.append("--            shield, \"hunter\" melee stat stick and a bow, gun or crossbow.")
+P.append("--   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.")
 P.append("--   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.")
 P.append("--   ranged:  \"ranged\" bows, guns, crossbows and thrown; \"wand\"; \"relic\" (libram, idol or totem).")
 P.append("--   speed:   per hand, { speed, worth per second away from it, \"slow\" or \"fast\" }: a weapon quicker (\"fast\":")
@@ -467,6 +468,8 @@ for k, p in PROFILES.items():
     for hand in ("mh", "oh"):
         if p.get(hand):
             extra += ", %s = { %s }" % (hand, ", ".join("[%d] = true" % x for x in sorted(p[hand])))
+    if p.get("onehand"):
+        extra += ", onehand = true"
     if p.get("speed"):
         extra += ", speed = { %s }" % ", ".join("%s = { %s, %s, %s }" % (h, v[0], v[1], lstr(v[2])) for h, v in sorted(p["speed"].items()))
     P.append("\t%s = { class = %s, name = %s, role = %s, weapons = %s, ranged = %s%s," % (

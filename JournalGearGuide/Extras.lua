@@ -616,6 +616,53 @@ G.glyphs = {
 			{ 43395, 58095, 75, 0, 15, "", "Glyph of Battle" },
 		},
 	},
+	PALADIN_HOLY = {
+		major = {
+			{ 41106, 54937, 105, 0, 15, "", "Glyph of Holy Light" },
+			{ 41109, 54940, 385, 13, 38, "", "Glyph of Seal of Wisdom" },
+			{ 45741, 63218, 425, 13, 60, "Beacon of Light", "Glyph of Beacon of Light" },
+			{ 41108, 54939, 135, 0, 15, "", "Glyph of Divinity" },
+			{ 41105, 54936, 300, 0, 20, "", "Glyph of Flash of Light" },
+			{ 41110, 54943, 385, 13, 30, "", "Glyph of Seal of Light" },
+		},
+		minor = {
+			{ 43367, 57955, 75, 0, 15, "", "Glyph of Lay on Hands" },
+			{ 43366, 57979, 75, 0, 15, "", "Glyph of Blessing of Wisdom" },
+			{ 43365, 57937, 100, 0, 20, "", "Glyph of Blessing of Kings" },
+			{ 43368, 57947, 100, 0, 20, "", "Glyph of Sense Undead" },
+		},
+	},
+	PALADIN_PROT = {
+		major = {
+			{ 43869, 56416, 385, 13, 50, "", "Glyph of Seal of Vengeance" },
+			{ 45745, 63223, 425, 13, 71, "", "Glyph of Divine Plea" },
+			{ 45742, 63219, 425, 13, 60, "Hammer of the Righteous", "Glyph of Hammer of the Righteous" },
+			{ 41101, 54930, 385, 13, 50, "Avenger's Shield", "Glyph of Avenger's Shield" },
+			{ 41100, 54929, 155, 0, 15, "", "Glyph of Righteous Defense" },
+			{ 41099, 54928, 205, 0, 20, "", "Glyph of Consecration" },
+			{ 41096, 54924, 80, 0, 18, "", "Glyph of Spiritual Attunement" },
+		},
+		minor = {
+			{ 43368, 57947, 100, 0, 20, "", "Glyph of Sense Undead" },
+			{ 43365, 57937, 100, 0, 20, "", "Glyph of Blessing of Kings" },
+			{ 43367, 57955, 75, 0, 15, "", "Glyph of Lay on Hands" },
+		},
+	},
+	PALADIN_RET = {
+		major = {
+			{ 43869, 56416, 385, 13, 50, "", "Glyph of Seal of Vengeance" },
+			{ 41092, 54922, 120, 0, 15, "", "Glyph of Judgement" },
+			{ 45743, 63220, 425, 13, 60, "Divine Storm", "Glyph of Divine Storm" },
+			{ 41103, 54934, 265, 0, 20, "", "Glyph of Exorcism" },
+			{ 41099, 54928, 205, 0, 20, "", "Glyph of Consecration" },
+			{ 41094, 54925, 335, 8, 20, "", "Glyph of Seal of Command" },
+		},
+		minor = {
+			{ 43368, 57947, 100, 0, 20, "", "Glyph of Sense Undead" },
+			{ 43340, 57958, 75, 0, 15, "", "Glyph of Blessing of Might" },
+			{ 43367, 57955, 75, 0, 15, "", "Glyph of Lay on Hands" },
+		},
+	},
 	MAGE_ARCANE = {
 		major = {
 			{ 44955, 62210, 315, 8, 64, "", "Glyph of Arcane Blast" },
@@ -952,6 +999,36 @@ G.consumables = {
 		{ 13928, "" }, -- Grilled Squid
 		{ 13442, "" }, -- Mighty Rage Potion
 	},
+	PALADIN_HOLY = {
+		{ 13511, "" }, -- Flask of Distilled Wisdom
+		{ 20007, "" }, -- Mageblood Elixir
+		{ 9179, "", true }, -- Elixir of Greater Intellect
+		{ 20748, "Put it on your weapon." }, -- Brilliant Mana Oil
+		{ 20747, "Put it on your weapon.", true }, -- Lesser Mana Oil
+		{ 13931, "" }, -- Nightfin Soup
+		{ 13444, "" }, -- Major Mana Potion
+		{ 12662, "Costs some health." }, -- Demonic Rune
+	},
+	PALADIN_PROT = {
+		{ 13510, "" }, -- Flask of the Titans
+		{ 13445, "" }, -- Elixir of Superior Defense
+		{ 13454, "" }, -- Greater Arcane Elixir
+		{ 20749, "Put it on your weapon." }, -- Brilliant Wizard Oil
+		{ 20750, "Put it on your weapon.", true }, -- Wizard Oil
+		{ 21023, "" }, -- Dirge's Kickin' Chimaerok Chops
+		{ 12216, "", true }, -- Spiced Chili Crab
+		{ 13455, "" }, -- Greater Stoneshield Potion
+		{ 13446, "" }, -- Major Healing Potion
+		{ 13444, "" }, -- Major Mana Potion
+	},
+	PALADIN_RET = {
+		{ 13452, "" }, -- Elixir of the Mongoose
+		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
+		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
+		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
+		{ 13928, "" }, -- Grilled Squid
+		{ 13444, "" }, -- Major Mana Potion
+	},
 	WARRIOR_PROT = {
 		{ 13510, "" }, -- Flask of the Titans
 		{ 13445, "" }, -- Elixir of Superior Defense
@@ -1171,6 +1248,21 @@ G.talentBuilds = {
 		{ { 1, 1, 3 }, { 1, 2, 5 }, { 2, 1, 2 }, { 3, 3, 2 }, { 3, 4, 3 } },
 		{ { 1, 1, 3 } },
 		{ { 1, 2, 5 }, { 1, 3, 3 }, { 2, 2, 3 }, { 2, 3, 5 }, { 3, 1, 1 }, { 3, 2, 2 }, { 3, 3, 2 }, { 3, 4, 5 }, { 5, 1, 2 }, { 5, 2, 1 }, { 5, 3, 2 }, { 6, 3, 5 }, { 7, 1, 2 }, { 7, 2, 1 }, { 8, 2, 3 }, { 9, 1, 1 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 3 }, { 10, 3, 2 }, { 11, 2, 1 } },
+	} },
+	["PALADIN:1"] = { class = "PALADIN", name = "Gear Guide: Holy", ranks = {
+		{ { 1, 2, 5 }, { 2, 1, 3 }, { 2, 2, 5 }, { 3, 1, 1 }, { 3, 2, 5 }, { 3, 3, 2 }, { 4, 4, 2 }, { 5, 2, 1 }, { 5, 3, 3 }, { 6, 3, 5 }, { 7, 1, 3 }, { 7, 2, 1 }, { 8, 3, 5 }, { 9, 1, 1 }, { 9, 3, 5 }, { 10, 2, 2 }, { 10, 3, 2 }, { 11, 2, 1 } },
+		{ { 1, 2, 5 }, { 2, 2, 2 }, { 2, 3, 3 }, { 3, 1, 1 }, { 3, 2, 3 }, { 3, 3, 1 }, { 4, 1, 2 } },
+		{ { 1, 3, 2 } },
+	} },
+	["PALADIN:2"] = { class = "PALADIN", name = "Gear Guide: Protection", ranks = {
+		{  },
+		{ { 1, 3, 5 }, { 2, 3, 5 }, { 3, 1, 1 }, { 3, 2, 3 }, { 3, 3, 5 }, { 4, 1, 2 }, { 4, 3, 3 }, { 5, 2, 1 }, { 6, 1, 2 }, { 6, 3, 3 }, { 7, 1, 2 }, { 7, 2, 1 }, { 7, 3, 3 }, { 8, 1, 3 }, { 8, 3, 3 }, { 9, 1, 3 }, { 9, 2, 1 }, { 9, 3, 2 }, { 10, 2, 3 }, { 11, 2, 1 } },
+		{ { 1, 2, 5 }, { 2, 1, 2 }, { 2, 2, 3 }, { 3, 2, 5 }, { 3, 3, 1 }, { 4, 4, 3 } },
+	} },
+	["PALADIN:3"] = { class = "PALADIN", name = "Gear Guide: Retribution", ranks = {
+		{ { 1, 3, 3 } },
+		{ { 1, 2, 4 }, { 1, 3, 5 }, { 2, 1, 3 }, { 2, 2, 2 }, { 3, 1, 1 }, { 4, 1, 2 } },
+		{ { 1, 3, 5 }, { 2, 1, 2 }, { 2, 2, 2 }, { 2, 3, 2 }, { 3, 2, 5 }, { 3, 3, 1 }, { 3, 4, 2 }, { 4, 3, 3 }, { 4, 4, 3 }, { 5, 1, 3 }, { 5, 3, 1 }, { 6, 2, 3 }, { 7, 1, 2 }, { 7, 2, 1 }, { 7, 3, 3 }, { 8, 2, 3 }, { 8, 3, 2 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 3 }, { 11, 2, 1 } },
 	} },
 	["MAGE_ARCANE"] = { class = "MAGE", name = "Gear Guide: Arcane", ranks = {
 		{ { 1, 1, 2 }, { 1, 2, 3 }, { 1, 3, 3 }, { 2, 3, 5 }, { 3, 2, 3 }, { 3, 3, 3 }, { 3, 4, 1 }, { 4, 3, 2 }, { 4, 4, 3 }, { 5, 2, 1 }, { 5, 4, 5 }, { 6, 2, 3 }, { 6, 3, 2 }, { 7, 1, 3 }, { 7, 2, 1 }, { 8, 2, 2 }, { 8, 3, 5 }, { 9, 3, 5 }, { 10, 2, 3 }, { 10, 3, 2 } },

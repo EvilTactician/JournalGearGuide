@@ -324,6 +324,196 @@ G.curated = {
 		{ 17072 }, -- Blastershot Launcher
 		{ 22812 }, -- Nerubian Slavemaker
 	},
+	PALADIN_HOLY = {
+		{ 18490 }, -- Insightful Hood
+		{ 13374 }, -- Soulstealer Mantle
+		{ 13346 }, -- Robes of the Exalted
+		{ 18386 }, -- Padre's Trousers
+		{ 22247 }, -- Faith Healer's Boots
+		{ 18526 }, -- Crown of the Ogre King
+		{ 18525 }, -- Bracers of Prosperity
+		{ 16058 }, -- Fordring's Seal
+		{ 18103 }, -- Band of Rumination
+		{ 18022 }, -- Royal Seal of Alexis
+		{ 11819, 20 }, -- Second Wind
+		{ 12930 }, -- Briarwood Reed
+		{ 22268, 20 }, -- Draconic Infused Emblem
+		{ 18371 }, -- Mindtap Talisman
+		{ 19395 }, -- Rejuvenating Gem
+		{ 18510 }, -- Hide of the Wild
+		{ 18485 }, -- Observer's Shield
+		{ 22253 }, -- Tome of the Lost
+		{ 11923 }, -- The Hammer of Grace
+		{ 11928 }, -- Thaurissan's Royal Scepter
+		{ 23201, 12 }, -- Libram of Divinity
+		{ 16854 }, -- Lawbringer Helm
+		{ 16856 }, -- Lawbringer Spaulders
+		{ 16853 }, -- Lawbringer Chestguard
+		{ 16857 }, -- Lawbringer Bracers
+		{ 16860 }, -- Lawbringer Gauntlets
+		{ 16858 }, -- Lawbringer Belt
+		{ 16855 }, -- Lawbringer Legplates
+		{ 16859 }, -- Lawbringer Boots
+		{ 16955 }, -- Judgement Crown
+		{ 16953 }, -- Judgement Spaulders
+		{ 16958 }, -- Judgement Breastplate
+		{ 16951 }, -- Judgement Bindings
+		{ 16956 }, -- Judgement Gauntlets
+		{ 16952 }, -- Judgement Belt
+		{ 16954 }, -- Judgement Legplates
+		{ 16957 }, -- Judgement Sabatons
+		{ 22428 }, -- Redemption Headpiece
+		{ 22429 }, -- Redemption Spaulders
+		{ 22425 }, -- Redemption Tunic
+		{ 22424 }, -- Redemption Wristguards
+		{ 22426 }, -- Redemption Handguards
+		{ 22431 }, -- Redemption Girdle
+		{ 22427 }, -- Redemption Legguards
+		{ 22430 }, -- Redemption Boots
+		{ 23066 }, -- Ring of Redemption
+		{ 19885 }, -- Jin'do's Evil Eye
+		{ 19876 }, -- Soul Corrupter's Necklace
+		{ 21678 }, -- Necklace of Purity
+		{ 23036 }, -- Necklace of Necropsy
+		{ 21583 }, -- Cloak of Clarity
+		{ 21663 }, -- Robes of the Guardian Saint
+		{ 21698 }, -- Leggings of Immersion
+		{ 21600 }, -- Boots of Epiphany
+		{ 19140 }, -- Cauterizing Band
+		{ 19382 }, -- Pure Elementium Band
+		{ 21196 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21197 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21198 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21199 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21200 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21201 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21202 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21203 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21204 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21205 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21206 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21207 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21208 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21209 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21210 }, -- Signet Ring of the Bronze Dragonflight
+		{ 19379 }, -- Neltharion's Tear
+		{ 17105 }, -- Aurastone Hammer
+		{ 19360 }, -- Lok'amir il Romathis
+		{ 22713 }, -- Zulian Scepter of Rites
+		{ 21839 }, -- Scepter of the False Prophet
+		{ 23056 }, -- Hammer of the Twisting Nether
+		{ 19142 }, -- Fire Runed Grimoire
+		{ 19891 }, -- Jin'do's Bag of Whammies
+		{ 21666 }, -- Sartura's Might
+		{ 21597 }, -- Royal Scepter of Vek'lor
+		{ 22819 }, -- Shield of Condemnation
+		{ 23006, 20 }, -- Libram of Light
+	},
+	PALADIN_PROT = {
+		{ 12952 }, -- Gyth's Skull
+		{ 13091 }, -- Medallion of Grand Marshal Morris
+		{ 14552 }, -- Stockade Pauldrons
+		{ 13397 }, -- Stoneskin Gargoyle Cape
+		{ 14624 }, -- Deathbone Chestplate
+		{ 12550 }, -- Runed Golem Shackles
+		{ 14622 }, -- Deathbone Gauntlets
+		{ 14620 }, -- Deathbone Girdle
+		{ 14623 }, -- Deathbone Legguards
+		{ 14621 }, -- Deathbone Sabatons
+		{ 11669 }, -- Naglering
+		{ 11810, 35 }, -- Force of Will
+		{ 10779 }, -- Demon's Blood
+		{ 11784 }, -- Arbiter's Blade
+		{ 18396 }, -- Mind Carver
+		{ 12602 }, -- Draconian Deflector
+		{ 22400, 5 }, -- Libram of Truth
+		{ 16955 }, -- Judgement Crown
+		{ 17065 }, -- Medallion of Steadfast Might
+		{ 19383 }, -- Master Dragonslayer's Medallion
+		{ 22732 }, -- Mark of C'Thun
+		{ 21639 }, -- Pauldrons of the Unrelenting
+		{ 22938 }, -- Cryptfiend Silk Cloak
+		{ 21389 }, -- Avenger's Breastplate
+		{ 16951 }, -- Judgement Bindings
+		{ 21674 }, -- Gauntlets of Steadfast Determination
+		{ 21598 }, -- Royal Qiraji Belt
+		{ 19855 }, -- Bloodsoaked Legplates
+		{ 21706 }, -- Boots of the Unwavering Will
+		{ 22722 }, -- Seal of the Gurubashi Berserker
+		{ 21601 }, -- Ring of Emperor Vek'lor
+		{ 21196 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21197 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21198 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21199 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21200 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21201 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21202 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21203 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21204 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21205 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21206 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21207 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21208 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21209 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21210 }, -- Signet Ring of the Bronze Dragonflight
+		{ 18406 }, -- Onyxia Blood Talisman
+		{ 19431, 30 }, -- Styleen's Impeding Scarab
+		{ 17103 }, -- Azuresong Mageblade
+		{ 19360 }, -- Lok'amir il Romathis
+		{ 21622 }, -- Sharpened Silithid Femur
+		{ 17066 }, -- Drillborer Disk
+		{ 19349 }, -- Elementium Reinforced Bulwark
+		{ 21269 }, -- Blessed Qiraji Bulwark
+	},
+	PALADIN_RET = {
+		{ 13404 }, -- Mask of the Unforgiven
+		{ 15411 }, -- Mark of Fordring
+		{ 12927 }, -- Truestrike Shoulders
+		{ 13340 }, -- Cape of the Black Baron
+		{ 11726 }, -- Savage Gladiator Chain
+		{ 19146 }, -- Wristguards of Stability
+		{ 15063 }, -- Devilsaur Gauntlets
+		{ 13142 }, -- Brigam Girdle
+		{ 15062 }, -- Devilsaur Leggings
+		{ 12555 }, -- Battlechaser's Greaves
+		{ 17713 }, -- Blackstone Ring
+		{ 13098 }, -- Painweaver Band
+		{ 11815, 40 }, -- Hand of Justice
+		{ 13965 }, -- Blackhand's Breadth
+		{ 12784 }, -- Arcanite Reaper
+		{ 22401, 10 }, -- Libram of Hope
+		{ 12640 }, -- Lionheart Helm
+		{ 21387 }, -- Avenger's Crown
+		{ 18404 }, -- Onyxia Tooth Pendant
+		{ 19394 }, -- Drake Talon Pauldrons
+		{ 21391 }, -- Avenger's Pauldrons
+		{ 19436 }, -- Cloak of Draconic Might
+		{ 23045 }, -- Shroud of Dominion
+		{ 21389 }, -- Avenger's Breastplate
+		{ 23000 }, -- Plated Abomination Ribcage
+		{ 21618 }, -- Hive Defiler Wristguards
+		{ 22936 }, -- Wristguards of Vengeance
+		{ 19143 }, -- Flameguard Gauntlets
+		{ 21581 }, -- Gauntlets of Annihilation
+		{ 19137 }, -- Onslaught Girdle
+		{ 23219 }, -- Girdle of the Mentor
+		{ 19402 }, -- Legguards of the Fallen Crusader
+		{ 21390 }, -- Avenger's Legguards
+		{ 19387 }, -- Chromatic Boots
+		{ 21388 }, -- Avenger's Greaves
+		{ 17063 }, -- Band of Accuria
+		{ 19432 }, -- Circle of Applied Force
+		{ 19384 }, -- Master Dragonslayer's Ring
+		{ 23038 }, -- Band of Unnatural Forces
+		{ 19406 }, -- Drake Fang Talisman
+		{ 22954, 45 }, -- Kiss of the Spider
+		{ 23041, 40 }, -- Slayer's Crest
+		{ 21670, 45 }, -- Badge of the Swarmguard
+		{ 17076 }, -- Bonereaver's Edge
+		{ 19357 }, -- Herald of Woe
+		{ 21134 }, -- Dark Edge of Insanity
+		{ 22798 }, -- Might of Menethil
+	},
 	MAGE_ARCANE = {
 		{ 18727 }, -- Crimson Felt Hat
 		{ 22267 }, -- Spellweaver's Turban

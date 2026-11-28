@@ -6,6 +6,7 @@
 --   weapons: "dw" two one-handers, "tg" a two-hander or one-hander in each hand (Titan's Grip), "2h" a
 --            two-hander, "caster" a one-hander and held item or shield, or a staff, "tank" a one-hander and
 --            shield, "hunter" melee stat stick and a bow, gun or crossbow.
+--   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.
 --   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.
 --   ranged:  "ranged" bows, guns, crossbows and thrown; "wand"; "relic" (libram, idol or totem).
 --   speed:   per hand, { speed, worth per second away from it, "slow" or "fast" }: a weapon quicker ("fast":
@@ -26,7 +27,7 @@ G.profiles = {
 		weights = { agi = 1, ap = 1, arp = 0.3, crit = 1.3, dps = 10, exp = 1, haste = 0.8, hit = 1.6, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, odps = 5, rdps = 0.3, sta = 0.1, str = 2, wskill = 0.5 } },
 	WARRIOR_PROT = { class = "WARRIOR", name = "Protection", role = "Tank", weapons = "tank", ranged = "ranged",
 		weights = { agi = 0.6, ap = 0.1, armor = 0.06, block = 0.5, bv = 0.3, def = 1.2, dodge = 1, dps = 2, exp = 0.4, hit = 0.3, mhit = 0.3, parry = 0.9, rdps = 0.1, sta = 1, str = 0.4 } },
-	PALADIN_HOLY = { class = "PALADIN", name = "Holy", role = "Healer", weapons = "caster", ranged = "relic",
+	PALADIN_HOLY = { class = "PALADIN", name = "Holy", role = "Healer", weapons = "caster", ranged = "relic", onehand = true,
 		weights = { crit = 0.4, haste = 0.4, heal = 1, int = 0.9, mp5 = 1.5, scrit = 0.4, shaste = 0.4, sp = 1, spi = 0.15, sta = 0.05 } },
 	PALADIN_PROT = { class = "PALADIN", name = "Protection", role = "Tank", weapons = "tank", ranged = "relic",
 		weights = { agi = 0.4, armor = 0.06, block = 0.5, bv = 0.3, def = 1.2, dmg = 0.4, dodge = 1, dps = 2, exp = 0.4, hit = 0.3, int = 0.1, mhit = 0.3, parry = 0.9, sp = 0.4, sta = 1, str = 0.3 } },

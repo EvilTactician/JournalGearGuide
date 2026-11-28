@@ -38,7 +38,7 @@ PROFILES = {
                             ranged="ranged", w=w(MELEE, str=2.0, agi=1.0, dps=10, odps=5, rdps=0.3)),
     "WARRIOR_PROT": dict(cls="WARRIOR", name="Protection", role="Tank", weapons="tank", ranged="ranged",
                          w=w(TANK, str=0.4, agi=0.6, ap=0.1, dps=2, rdps=0.1)),
-    "PALADIN_HOLY": dict(cls="PALADIN", name="Holy", role="Healer", weapons="caster", ranged="relic",
+    "PALADIN_HOLY": dict(cls="PALADIN", name="Holy", role="Healer", weapons="caster", onehand=True, ranged="relic",
                          w=w(HEALER, int=0.9, spi=0.15)),
     "PALADIN_PROT": dict(cls="PALADIN", name="Protection", role="Tank", weapons="tank", ranged="relic",
                          w=w(TANK, sp=0.4, dmg=0.4, str=0.3, agi=0.4, int=0.1, dps=2)),

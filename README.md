@@ -1,16 +1,16 @@
-# Journal: Gear Guide 0.6.0
+# Journal: Gear Guide 0.6.1
 
 > [!WARNING]
-> **Early alpha (version 0.6.0-alpha).** Journal: Gear Guide is in active development and isn't ready for a
+> **Early alpha (version 0.6.1-alpha).** Journal: Gear Guide is in active development and isn't ready for a
 > live realm or a proper playthrough yet. Expect missing pieces, rough edges and lists that change between
-> versions. Only **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage** and **Warrior** have hand-picked lists so far; every other class runs on
+> versions. Only **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior** and **Paladin** have hand-picked lists so far; every other class runs on
 > stat weights alone. The full version (1.0) is coming soon.
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-0.6.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-0.6.1-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -60,7 +60,7 @@ what you're wearing, it says **Best in Slot until The Burning Crusade**.
   have the profession at the skill it needs, and only when it's clearly better than what you can get
   otherwise: it's often costly and hard to make.
 
-Glyphs and consumables are hand-picked, so for now they're there for **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage** and **Warrior**.
+Glyphs and consumables are hand-picked, so for now they're there for **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior** and **Paladin**.
 
 - **Talent builds (with DragonUI):** a book icon at the end of the title saves a level 80 talent build for
   your spec to DragonUI's talent builds, named "Gear Guide: …" so you can tell where it came from. There you
@@ -166,6 +166,11 @@ off-hand row stays even when the only upgrade left is a two-hander; with the two
 takes a two-hander or a one-hander (each step says which). Titan's Grip costs 10% damage with a two-hander
 on, so two-handers count for that much less. Without the talent, the Fury list is two one-handers.
 
+**Paladins:** Holy heals with a one-hander and a shield or held off-hand, never a two-hander; Protection
+tanks with a one-hander and a shield; Retribution uses two-handers. Each has its own librams, counted for
+what they do (Libram of Divinity and Libram of Light for Flash of Light, Libram of Truth for Devotion
+Aura's armor, Libram of Hope for cheaper seals).
+
 **Feral weapons:** in Cat and Bear Form a weapon's damage doesn't count, but the realm turns any weapon's
 damage past 54.8 per second into feral attack power (14 for each point above it). Only two-handers get
 there, so a feral druid's list shows two-handed weapons only, with no off-hand.
@@ -222,8 +227,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 - **Hand-picked items** in `Curated.lua` win their raid or dungeon step over the stat-weighted pick. In
   this alpha they cover **Rogue** (swords and maces, and daggers), **Priest** (Holy and Discipline, and
   Shadow), **Druid** (Balance, Feral cat, Feral bear and Restoration), **Warlock** (Affliction and
-  Demonology, and Destruction), **Mage** (Arcane, Fire and Frost) and **Warrior** (Arms; Fury, with and
-  without Titan's Grip; Protection).
+  Demonology, and Destruction), **Mage** (Arcane, Fire and Frost), **Warrior** (Arms; Fury, with and
+  without Titan's Grip; Protection) and **Paladin** (Holy, Protection and Retribution).
 
 ## Versions
 
@@ -240,7 +245,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 0.4.1 to 0.4.4-alpha | Mage: a list each for Arcane, Fire and Frost, with hand-picked items, glyphs and consumables; talent builds for all three, and two books for Fire (Torment the Weak and Frostfire Bolt). With no talent points spent, the title names the list it shows, in grey. Renamed from JournalGearBIS to JournalGearGuide (the Gear Guide tab); green upgrade arrows on item icons. |
 | 0.5.0-alpha | Mage finished, as Journal: Gear Guide. |
 | 0.5.1 to 0.5.3-alpha | Warrior: hand-picked lists, glyphs and consumables for Arms, Fury and Protection, a Fury (Titan's Grip) list, the tank defense cap, and talent builds for all three. Upgrade arrows judge a one-hander and an off-hand as a pair against a two-hander, and follow your spec's Pawn scale; a craft whose recipe drops in a raid is that raid's step. |
-| **0.6.0-alpha** (now) | Warrior finished. |
+| 0.6.0-alpha | Warrior finished. |
+| **0.6.1-alpha** (now) | Paladin: hand-picked lists, librams, glyphs and consumables for Holy, Protection and Retribution, Holy without two-handers, and talent builds for all three. |
 | 0.7.0-alpha and on | One more class's hand-picked lists in each version. |
 | **1.0.0** | The full Classic version: every class's lists worked out. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King. |
