@@ -10,7 +10,7 @@
 --   enchantNames[enchant] = "what it gives"
 --   glyphs[profile] = { major = { { item, glyph spell, Inscription skill, stage, level, "talent", "name" } },
 --                       minor = { ... } }, best first
---   consumables[profile] = { { item, "note" } }
+--   consumables[profile] = { { item, "note", later option, cheaper choice for item } }
 --   elixirs[item] = 1 battle elixir, 2 guardian elixir, 3 both (a flask): one of each at a time
 --   professionConsumables[profession] = { { item, skill needed to use it, "what it's for" } }
 
@@ -1055,28 +1055,28 @@ G.consumables = {
 	},
 	HUNTER_BM = {
 		{ 13452, "" }, -- Elixir of the Mongoose
-		{ 18042, "Arrows, for a bow or crossbow." }, -- Thorium Headed Arrow
-		{ 11285, "Arrows, for a bow or crossbow.", true }, -- Jagged Arrow
-		{ 15997, "Bullets, for a gun." }, -- Thorium Shells
-		{ 11284, "Bullets, for a gun.", true }, -- Accurate Slugs
+		{ 18042, "Arrows, for a bow or crossbow. The quest trades 200 Thorium Shells for 200." }, -- Thorium Headed Arrow
+		{ 11285, "Arrows, for a bow or crossbow.", false, 18042 }, -- Jagged Arrow
+		{ 15997, "Bullets, for a gun. Made by engineers, or bought at the auction house." }, -- Thorium Shells
+		{ 11284, "Bullets, for a gun.", false, 15997 }, -- Accurate Slugs
 		{ 13928, "" }, -- Grilled Squid
 		{ 13444, "" }, -- Major Mana Potion
 	},
 	HUNTER_MM = {
 		{ 13452, "" }, -- Elixir of the Mongoose
-		{ 18042, "Arrows, for a bow or crossbow." }, -- Thorium Headed Arrow
-		{ 11285, "Arrows, for a bow or crossbow.", true }, -- Jagged Arrow
-		{ 15997, "Bullets, for a gun." }, -- Thorium Shells
-		{ 11284, "Bullets, for a gun.", true }, -- Accurate Slugs
+		{ 18042, "Arrows, for a bow or crossbow. The quest trades 200 Thorium Shells for 200." }, -- Thorium Headed Arrow
+		{ 11285, "Arrows, for a bow or crossbow.", false, 18042 }, -- Jagged Arrow
+		{ 15997, "Bullets, for a gun. Made by engineers, or bought at the auction house." }, -- Thorium Shells
+		{ 11284, "Bullets, for a gun.", false, 15997 }, -- Accurate Slugs
 		{ 13928, "" }, -- Grilled Squid
 		{ 13444, "" }, -- Major Mana Potion
 	},
 	HUNTER_SV = {
 		{ 13452, "" }, -- Elixir of the Mongoose
-		{ 18042, "Arrows, for a bow or crossbow." }, -- Thorium Headed Arrow
-		{ 11285, "Arrows, for a bow or crossbow.", true }, -- Jagged Arrow
-		{ 15997, "Bullets, for a gun." }, -- Thorium Shells
-		{ 11284, "Bullets, for a gun.", true }, -- Accurate Slugs
+		{ 18042, "Arrows, for a bow or crossbow. The quest trades 200 Thorium Shells for 200." }, -- Thorium Headed Arrow
+		{ 11285, "Arrows, for a bow or crossbow.", false, 18042 }, -- Jagged Arrow
+		{ 15997, "Bullets, for a gun. Made by engineers, or bought at the auction house." }, -- Thorium Shells
+		{ 11284, "Bullets, for a gun.", false, 15997 }, -- Accurate Slugs
 		{ 13928, "" }, -- Grilled Squid
 		{ 13444, "" }, -- Major Mana Potion
 	},

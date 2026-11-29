@@ -544,14 +544,25 @@ WARRIOR_DPS_CONSUMABLES = ["Elixir of the Mongoose", ("Winterfall Firewater", "D
                            "Grilled Squid", "Mighty Rage Potion"]
 # An entry in a list of alternatives is shown as its first that's open at your stage, so nobody at
 # Molten Core is told to bring what only Zul'Gurub's Zandalar sell (Mageblood Elixir, the brilliant oils).
+class Cheaper(tuple):
+    """Two entries shown side by side: the best one, which takes effort, and the cheaper one to use instead, each a
+    name or (name, note): the tooltips say which is which, like the elixirs'."""
+    def __new__(cls, best, cheaper):
+        return super().__new__(cls, (best, cheaper))
+
+
 def consumable_options(entry):
-    """[(name, note)] for an entry: a name, (name, note), or a list of those, best first."""
-    return [(e, "") if isinstance(e, str) else tuple(e) for e in (entry if isinstance(entry, list) else [entry])]
+    """[(name, note)] for an entry: a name, (name, note), a list of those (best first: the first open one shows) or
+    a Cheaper pair (both show)."""
+    return [(e, "") if isinstance(e, str) else tuple(e)
+            for e in (entry if isinstance(entry, (list, Cheaper)) else [entry])]
 
 
 HUNTER_CONSUMABLES = [
-    [("Thorium Headed Arrow", "Arrows, for a bow or crossbow."), ("Jagged Arrow", "Arrows, for a bow or crossbow.")],
-    [("Thorium Shells", "Bullets, for a gun."), ("Accurate Slugs", "Bullets, for a gun.")],
+    Cheaper(("Thorium Headed Arrow", "Arrows, for a bow or crossbow. The quest trades 200 Thorium Shells for 200."),
+            ("Jagged Arrow", "Arrows, for a bow or crossbow.")),
+    Cheaper(("Thorium Shells", "Bullets, for a gun. Made by engineers, or bought at the auction house."),
+            ("Accurate Slugs", "Bullets, for a gun.")),
     "Elixir of the Mongoose", "Grilled Squid", "Major Mana Potion",
 ]
 CONSUMABLES = {

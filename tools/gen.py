@@ -515,7 +515,7 @@ print("done", file=sys.stderr)
 
 # ---------------------------------------------------------------- Extras.lua: enchants, glyphs, consumables
 from crafts import Crafts, CLASSIC_CAP
-from curated import GLYPHS, CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES, consumable_options
+from curated import GLYPHS, CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES, consumable_options, Cheaper
 crafts = early_crafts
 ENCH, ench_str, _ = dbc_load(os.path.join(BUILD, "dbc", "SpellItemEnchantment.dbc"))
 GLYPH_PROPS = dbc_load(os.path.join(BUILD, "dbc", "GlyphProperties.dbc"))[0]
@@ -625,7 +625,7 @@ X.append("--   extraItems[id] = { name, quality, required level, sources } (sour
 X.append("--   enchantNames[enchant] = \"what it gives\"")
 X.append("--   glyphs[profile] = { major = { { item, glyph spell, Inscription skill, stage, level, \"talent\", \"name\" } },")
 X.append("--                       minor = { ... } }, best first")
-X.append("--   consumables[profile] = { { item, \"note\" } }")
+X.append("--   consumables[profile] = { { item, \"note\", later option, cheaper choice for item } }")
 X.append("--   elixirs[item] = 1 battle elixir, 2 guardian elixir, 3 both (a flask): one of each at a time")
 X.append("--   professionConsumables[profession] = { { item, skill needed to use it, \"what it's for\" } }")
 X.append("")
@@ -711,10 +711,15 @@ for prof, lst in CONSUMABLES.items():
             opts.append((ids[0], note, name))
         if opts:
             rows.append((0 if _groups.get(items[opts[0][0]].get("spellid_1") or 0) else 1, n, opts))
-    # { id, note, alternative: the entry's later options, shown when the ones before them aren't open yet }
-    for _, _, opts in sorted(rows, key=lambda r: r[0]):
+    # { id, note, alternative: the entry's later options, shown when the ones before them aren't open yet,
+    #   the item it's the cheaper choice for (a Cheaper pair: both shown) }
+    for _, n, opts in sorted(rows, key=lambda r: r[0]):
+        pair = isinstance(lst[n], Cheaper) and len(opts) == 2
         for k, (i, note, name) in enumerate(opts):
-            X.append("\t\t{ %d, %s%s }, -- %s" % (i, lstr(note), ", true" if k else "", name))
+            if pair and k:
+                X.append("\t\t{ %d, %s, false, %d }, -- %s" % (i, lstr(note), opts[0][0], name))
+            else:
+                X.append("\t\t{ %d, %s%s }, -- %s" % (i, lstr(note), ", true" if k else "", name))
     X.append("\t},")
 X.append("}")
 

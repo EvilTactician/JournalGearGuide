@@ -443,6 +443,24 @@ local function build(panel)
 						.. ", not with it. They don't stack.", 1, 0.6, 0.2, true)
 				end
 			end
+			-- a best-and-cheaper pair (the hunter's ammo): both shown, each saying which it is
+			local function nameOf(id)
+				for _, o in ipairs(self.list or {}) do
+					if o.id == id then return (GetItemInfo(id)) or o.name or "?" end
+				end
+				return (GetItemInfo(id)) or "?"
+			end
+			if c.cheaperOf then
+				GameTooltip:AddLine("The cheaper choice: use it when you can't get " .. nameOf(c.cheaperOf) .. ".",
+					1, 0.6, 0.2, true)
+			else
+				for _, o in ipairs(self.list or {}) do
+					if o.cheaperOf == c.id then
+						GameTooltip:AddLine("The best choice, but it takes effort. " .. nameOf(o.id) .. " is the cheaper choice.",
+							0.25, 1, 0.25, true)
+					end
+				end
+			end
 			if c.count > 0 then GameTooltip:AddLine("You have " .. c.count .. ".", 0.25, 1, 0.25) end
 			if #c.sources > 0 then
 				GameTooltip:AddLine(" ")

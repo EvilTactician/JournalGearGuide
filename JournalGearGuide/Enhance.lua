@@ -380,7 +380,7 @@ function G.ConsumablesFor()
 					return (a.tier or 0) < (b.tier or 0)
 				end)
 				table.insert(out, { id = t[1], note = t[2] ~= "" and t[2] or nil, sources = srcs, name = x and x[1],
-					count = GetItemCount and GetItemCount(t[1]) or 0 })
+					count = GetItemCount and GetItemCount(t[1]) or 0, cheaperOf = t[4] })
 			end
 		end
 	end
