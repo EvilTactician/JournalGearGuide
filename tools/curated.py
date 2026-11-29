@@ -105,6 +105,61 @@ WARRIOR_TANK = [
     "Chromatically Tempered Sword", "The Hungering Cold", "Blastershot Launcher", "Nerubian Slavemaker",
     ("Quel'Serrar", 145), ("Thunderfury, Blessed Blade of the Windseeker", 180),  # with procs: armor; threat
 ]
+# Shaman: Icy Veins' Classic lists, phase by phase (pre-raid to Naxxramas). Totems are worth their effect: Rage
+# +30 spell power to the shocks, Sustaining +53 and Life +80 to Lesser Healing Wave, Flowing Water a little mana
+# back from it. (Totem of the Storm drops only from trash and grab-bags.)
+SHAMAN_ELE = [
+    # pre-raid
+    "Robe of Volatile Power", "Tome of the Lost", "Briarwood Reed", "Staff of Dominance", ("Totem of Rage", 8),
+    # raids
+    "Earthfury Helmet", "Earthfury Epaulets", "Earthfury Vestments", "Earthfury Bracers", "Earthfury Gauntlets",
+    "Earthfury Belt", "Earthfury Legguards", "Earthfury Boots", "Helmet of Ten Storms", "Epaulets of Ten Storms",
+    "Bracers of Ten Storms", "Gauntlets of Ten Storms", "Belt of Ten Storms", "Legplates of Ten Storms",
+    "Greaves of Ten Storms", "Stormcaller's Diadem", "Stormcaller's Pauldrons", "Stormcaller's Hauberk",
+    "Stormcaller's Leggings", "Stormcaller's Footguards", "Mish'undare, Circlet of the Mind Flayer",
+    "Pauldrons of Elemental Fury", "Choker of the Fire Lord", "Gem of Trapped Innocents", "Amulet of Vek'nilash",
+    "Sapphiron Drape", "Cloak of the Necropolis", "Rockfury Bracers",
+    "Dark Storm Gauntlets", "Gloves of the Hypnotic Flame", "Mana Igniting Cord", "Eyestalk Waist Cord",
+    "Leggings of Polarity", "Verdant Footpads", "Boots of Epiphany",
+    "Ring of Spell Power", "Band of Forced Concentration", "Ring of the Fallen God", "Band of the Inevitable",
+    ("Talisman of Ephemeral Power", 40), ("Zandalarian Hero Charm", 40), "Neltharion's Tear",
+    ("The Restrained Essence of Sapphiron", 40), "Jin'do's Hexxer",
+    "Claw of Chromaggus", "Lok'amir il Romathis", "Jin'do's Bag of Whammies", "Sapphiron's Left Eye",
+    "Royal Scepter of Vek'lor", "Staff of the Shadow Flame", "Staff of the Qiraji Prophets",
+]
+SHAMAN_HEAL = [
+    # pre-raid
+    "Robes of the Exalted", "Padre's Trousers", "Royal Seal of Eldre'Thalas", "Briarwood Reed", "Mindtap Talisman",
+    "Hide of the Wild", "Tome of the Lost", ("Totem of Sustaining", 15),
+    # raids
+    "Earthfury Helmet", "Earthfury Epaulets", "Earthfury Vestments", "Earthfury Bracers", "Earthfury Gauntlets",
+    "Earthfury Belt", "Earthfury Legguards", "Earthfury Boots", "Helmet of Ten Storms", "Epaulets of Ten Storms",
+    "Breastplate of Ten Storms", "Bracers of Ten Storms", "Gauntlets of Ten Storms", "Belt of Ten Storms",
+    "Legplates of Ten Storms", "Greaves of Ten Storms", "Earthshatter Headpiece", "Earthshatter Spaulders",
+    "Earthshatter Tunic", "Earthshatter Wristguards", "Earthshatter Handguards", "Earthshatter Girdle",
+    "Earthshatter Legguards", "Earthshatter Boots", "Ring of the Earthshatterer", "Jin'do's Evil Eye",
+    "Necklace of Purity", "Necklace of Necropsy", "Cloak of Clarity", "Robes of the Guardian Saint",
+    "Leggings of Immersion", "Cauterizing Band", "Pure Elementium Band", ("Rejuvenating Gem", 30),
+    "Shard of the Scale", "Eye of the Dead", "Hammer of the Twisting Nether", "Aurastone Hammer",
+    "Lok'amir il Romathis", "Zulian Scepter of Rites", "Scepter of the False Prophet", "Malistar's Defender",
+    "Shield of Condemnation", ("Totem of Life", 22), ("Totem of Flowing Water", 10),
+]
+SHAMAN_ENH_ALL = [
+    # pre-raid
+    "Mask of the Unforgiven", "Mark of Fordring", "Truestrike Shoulders", "Cape of the Black Baron",
+    "Savage Gladiator Chain", "Devilsaur Gauntlets", "Devilsaur Leggings", "Bloodmail Boots", "Blackstone Ring",
+    "Tarnished Elven Ring", ("Hand of Justice", 40), ("Blackhand's Breadth", 40), "Arcanite Reaper", "Spinal Reaper",
+    ("Totem of Rage", 10),
+    # raids
+    "Onyxia Tooth Pendant", "Stormrage's Talisman of Seething", "Cloak of Draconic Might", "Cloak of the Fallen God",
+    "Ghoul Skin Tunic", "Gloves of Enforcement", "Leggings of Apocalypse", "Boots of the Shadow Flame",
+    "Master Dragonslayer's Ring", "Circle of Applied Force", "Band of Unnatural Forces", "Drake Fang Talisman",
+    ("Kiss of the Spider", 45), ("Slayer's Crest", 40), ("Badge of the Swarmguard", 45),
+    "Drake Talon Cleaver", "Dark Edge of Insanity", "Might of Menethil",
+    # one-handers, for Dual Wield
+    "Deathbringer", "Crul'shorukh, Edge of Chaos", "Doom's Edge", "Claw of the Black Drake", "Silithid Claw",
+    "Hatchet of Sundered Bone", "Misplaced Servo Arm",
+]
 # Hunter: Icy Veins' Classic list, phase by phase (pre-raid to Naxxramas); one gear base for the three specs.
 HUNTER_ALL = [
     # pre-raid
@@ -214,6 +269,10 @@ CURATED = {
     "WARRIOR_FURY": WARRIOR_DPS,
     "WARRIOR_FURY_TG": WARRIOR_DPS,
     "WARRIOR_PROT": WARRIOR_TANK,
+    "SHAMAN_ELE": SHAMAN_ELE,
+    "SHAMAN_ENH": SHAMAN_ENH_ALL,
+    "SHAMAN_ENH_DW": SHAMAN_ENH_ALL,
+    "SHAMAN_RESTO": SHAMAN_HEAL,
     "HUNTER_BM": HUNTER_ALL,
     "HUNTER_MM": HUNTER_ALL,
     "HUNTER_SV": HUNTER_ALL,
@@ -357,6 +416,25 @@ WARRIOR_GLYPHS["WARRIOR_FURY_TG"] = WARRIOR_GLYPHS["WARRIOR_FURY"]
 # Wrath's picks open with Wrath (Seal of Wisdom, Divine Plea, Seal of Vengeance, Beacon of Light, Hammer of the
 # Righteous, Divine Storm); before that the glyphs after them stand in (Spiritual Attunement for Protection).
 # Wrath's picks open with Wrath; the Classic-era glyphs after them stand in until then.
+SHAMAN_ENH_GLYPHS = {"major": [("Glyph of Feral Spirit", "Feral Spirit"), ("Glyph of Stormstrike", "Stormstrike"),
+                               "Glyph of Windfury Weapon", "Glyph of Flametongue Weapon", "Glyph of Lightning Shield",
+                               ("Glyph of Lava Lash", "Lava Lash")],
+                     "minor": ["Glyph of Ghost Wolf", "Glyph of Water Walking", "Glyph of Renewed Life"]}
+SHAMAN_GLYPHS = {
+    "SHAMAN_ELE": {"major": ["Glyph of Lava", "Glyph of Lightning Bolt", "Glyph of Flame Shock",
+                             ("Glyph of Totem of Wrath", "Totem of Wrath"), "Glyph of Flametongue Weapon",
+                             "Glyph of Lightning Shield", "Glyph of Shocking"],
+                   "minor": [("Glyph of Thunder", "Thunderstorm"), "Glyph of Water Walking", "Glyph of Renewed Life",
+                             "Glyph of Ghost Wolf"]},
+    "SHAMAN_ENH": SHAMAN_ENH_GLYPHS,
+    "SHAMAN_ENH_DW": SHAMAN_ENH_GLYPHS,
+    "SHAMAN_RESTO": {"major": ["Glyph of Earthliving Weapon", ("Glyph of Earth Shield", "Earth Shield"),
+                               ("Glyph of Riptide", "Riptide"), "Glyph of Chain Heal", "Glyph of Lesser Healing Wave",
+                               "Glyph of Healing Wave", "Glyph of Healing Stream Totem",
+                               ("Glyph of Mana Tide Totem", "Mana Tide Totem")],
+                     "minor": ["Glyph of Water Walking", "Glyph of Renewed Life", "Glyph of Water Breathing",
+                               "Glyph of Ghost Wolf"]},
+}
 HUNTER_GLYPHS = {
     "HUNTER_BM": {"major": [("Glyph of Bestial Wrath", "Bestial Wrath"), "Glyph of Steady Shot", "Glyph of Serpent Sting",
                             "Glyph of Hunter's Mark", "Glyph of Aspect of the Viper", "Glyph of Rapid Fire",
@@ -389,6 +467,7 @@ GLYPHS = {
     **WARRIOR_GLYPHS,
     **PALADIN_GLYPHS,
     **HUNTER_GLYPHS,
+    **SHAMAN_GLYPHS,
     # Wrath's picks need Inscription past 300 (Arcane Blast, Molten Armor, Fireball, Frostfire, Frostbolt, Living
     # Bomb); before that Arcane Missiles, Scorch, Eternal Water, Mana Gem and Evocation stand in.
     "MAGE_ARCANE": {
@@ -565,6 +644,10 @@ HUNTER_CONSUMABLES = [
             ("Accurate Slugs", "Bullets, for a gun.")),
     "Elixir of the Mongoose", "Grilled Squid", "Major Mana Potion",
 ]
+SHAMAN_ENH_CONSUMABLES = [
+    "Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
+    "Grilled Squid", "Major Mana Potion",
+]
 CONSUMABLES = {
     "ROGUE_SWORDS": [("Instant Poison VI", "Put it on your main hand."), ("Deadly Poison V", "Put it on your off hand, the faster weapon.")]
     + ROGUE_CONSUMABLES,
@@ -589,6 +672,14 @@ CONSUMABLES = {
     "WARRIOR_ARMS": WARRIOR_DPS_CONSUMABLES,
     "WARRIOR_FURY": WARRIOR_DPS_CONSUMABLES,
     "WARRIOR_FURY_TG": WARRIOR_DPS_CONSUMABLES,
+    "SHAMAN_ELE": ["Flask of Supreme Power", "Greater Arcane Elixir",
+                   [("Brilliant Wizard Oil", "Put it on your weapon."), ("Wizard Oil", "Put it on your weapon.")],
+                   "Runn Tum Tuber Surprise", "Major Mana Potion", ("Demonic Rune", "Costs some health.")],
+    "SHAMAN_ENH": SHAMAN_ENH_CONSUMABLES,
+    "SHAMAN_ENH_DW": SHAMAN_ENH_CONSUMABLES,
+    "SHAMAN_RESTO": ["Flask of Distilled Wisdom", [("Brilliant Mana Oil", "Put it on your weapon."), ("Lesser Mana Oil", "Put it on your weapon.")],
+                     ["Mageblood Elixir", "Elixir of Greater Intellect"], "Nightfin Soup", "Major Mana Potion",
+                     ("Demonic Rune", "Costs some health.")],
     "HUNTER_BM": HUNTER_CONSUMABLES,
     "HUNTER_MM": HUNTER_CONSUMABLES,
     "HUNTER_SV": HUNTER_CONSUMABLES,

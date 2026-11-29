@@ -1,16 +1,16 @@
-# Journal: Gear Guide 0.8.0
+# Journal: Gear Guide 0.8.1
 
 > [!WARNING]
-> **Early alpha (version 0.8.0-alpha).** Journal: Gear Guide is in active development and isn't ready for a
+> **Early alpha (version 0.8.1-alpha).** Journal: Gear Guide is in active development and isn't ready for a
 > live realm or a proper playthrough yet. Expect missing pieces, rough edges and lists that change between
-> versions. Only **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior**, **Paladin** and **Hunter** have hand-picked lists so far; every other class runs on
+> versions. Only **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior**, **Paladin**, **Hunter** and **Shaman** have hand-picked lists so far; every other class runs on
 > stat weights alone. The full version (1.0) is coming soon.
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-0.8.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-0.8.1-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -60,7 +60,7 @@ what you're wearing, it says **Best in Slot until The Burning Crusade**.
   have the profession at the skill it needs, and only when it's clearly better than what you can get
   otherwise: it's often costly and hard to make.
 
-Glyphs and consumables are hand-picked, so for now they're there for **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior**, **Paladin** and **Hunter**.
+Glyphs and consumables are hand-picked, so for now they're there for **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior**, **Paladin**, **Hunter** and **Shaman**.
 
 - **Talent builds (with DragonUI):** a book icon at the end of the title saves a level 80 talent build for
   your spec to DragonUI's talent builds, named "Gear Guide: …" so you can tell where it came from. There you
@@ -176,6 +176,10 @@ own glyphs and talent build. The ranged weapon slightly prefers a slow one, sinc
 hit for a whole swing; the melee weapon is there for its stats. Ammo is with the consumables: the best arrows
 and bullets, which take effort, next to the cheaper ones from ammo vendors, each tooltip saying which it is.
 
+**Shamans:** Enhancement wields a two-hander until it has the Dual Wield talent, then a one-hander in each hand,
+slow ones (Stormstrike counts a dagger's attack power at 1.7 speed, and Windfury and Lava Lash hit for a whole
+swing), so a dagger loses up to a fifth of its value. Each spec has its own totems, counted for what they do.
+
 **Feral weapons:** in Cat and Bear Form a weapon's damage doesn't count, but the realm turns any weapon's
 damage past 54.8 per second into feral attack power (14 for each point above it). Only two-handers get
 there, so a feral druid's list shows two-handed weapons only, with no off-hand.
@@ -233,8 +237,9 @@ different stage for a raid on your realm, the tab uses the realm's.
   this alpha they cover **Rogue** (swords and maces, and daggers), **Priest** (Holy and Discipline, and
   Shadow), **Druid** (Balance, Feral cat, Feral bear and Restoration), **Warlock** (Affliction and
   Demonology, and Destruction), **Mage** (Arcane, Fire and Frost), **Warrior** (Arms; Fury, with and
-  without Titan's Grip; Protection), **Paladin** (Holy, Protection and Retribution) and **Hunter**
-  (Beast Mastery, Marksmanship and Survival).
+  without Titan's Grip; Protection), **Paladin** (Holy, Protection and Retribution), **Hunter**
+  (Beast Mastery, Marksmanship and Survival) and **Shaman** (Elemental; Enhancement, with and without Dual Wield;
+  Restoration).
 
 ## Versions
 
@@ -255,7 +260,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 0.6.1 to 0.6.4-alpha | Paladin: hand-picked lists, librams, glyphs and consumables for Holy, Protection and Retribution, Holy without two-handers, and talent builds for all three. Loot from chests a script spawns (the Gordok Tribute, the Four Horsemen Chest) and from Lord Hel'nurath; Quel'Serrar and Thunderfury from their quest chains, counted as Hard, with an easier raid step before them. Fury slightly prefers slow weapons in both hands. |
 | 0.7.0-alpha | Paladin finished. |
 | 0.7.1 to 0.7.2-alpha | Hunter: hand-picked lists, glyphs and consumables (with ammo) for Beast Mastery, Marksmanship and Survival, a slight slow ranged weapon preference, Rhok'delar and Lok'delar from their quest chain, and talent builds for all three. |
-| **0.8.0-alpha** (now) | Hunter finished. |
+| 0.8.0-alpha | Hunter finished. |
+| **0.8.1-alpha** (now) | Shaman: hand-picked lists, totems, glyphs and consumables for Elemental, Enhancement and Restoration, Enhancement dual wielding with the Dual Wield talent, and talent builds for all three. Atiesh only for the class its quest is for. |
 | 0.9.0-alpha and on | One more class's hand-picked lists in each version. |
 | **1.0.0** | The full Classic version: every class's lists worked out. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King. |

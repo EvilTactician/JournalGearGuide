@@ -121,8 +121,10 @@ end
 -- The tree a class's list uses before any talent points are spent.
 G.DEFAULT_TREE = { ROGUE = 2 }
 
--- Feral druids tank or fight in Cat Form from the same tree: Natural Reaction is a bear's talent only.
-G.ROLE_TALENT = { DRUID_CAT = { "Natural Reaction", "DRUID_BEAR" }, WARRIOR_FURY = { "Titan's Grip", "WARRIOR_FURY_TG" } }
+-- A talent that changes the list within a tree: a feral druid tanks with Natural Reaction, Fury with Titan's Grip
+-- wields two-handers, Enhancement with Dual Wield wields a one-hander in each hand.
+G.ROLE_TALENT = { DRUID_CAT = { "Natural Reaction", "DRUID_BEAR" }, WARRIOR_FURY = { "Titan's Grip", "WARRIOR_FURY_TG" },
+	SHAMAN_ENH = { "Dual Wield", "SHAMAN_ENH_DW" } }
 
 -- The profile for a talent group (1 or 2): the tree with the most points.
 function G.TalentProfile(group)
@@ -518,7 +520,7 @@ local function speedFactor(pref, speed)
 	if not pref or not speed or speed <= 0 then return 1 end
 	local off = pref[3] == "slow" and (pref[1] - speed) or (speed - pref[1])
 	if off <= 0 then return 1 end
-	return 1 - math.min(0.1, off * pref[2])
+	return 1 - math.min(pref[4] or 0.1, off * pref[2])
 end
 
 -- A caster's weapon (intellect, spell power, spirit, no fighting stats): never a melee or tank pick, however

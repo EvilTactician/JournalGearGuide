@@ -9,8 +9,9 @@
 --   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.
 --   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.
 --   ranged:  "ranged" bows, guns, crossbows and thrown; "wand"; "relic" (libram, idol or totem).
---   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, "slow" or "fast" }: a weapon quicker ("fast":
---            slower) than that loses that much of its value per second, up to a tenth. Not hand-picked items.
+--   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, "slow" or "fast"[, most] }: a weapon
+--            quicker ("fast": slower) than that loses that much of its value per second, up to a tenth unless
+--            given. Not hand-picked items.
 
 local G = JournalGearGuide
 
@@ -47,6 +48,8 @@ G.profiles = {
 		weights = { crit = 0.8, dmg = 1, fire = 0.3, frost = 0.3, haste = 0.6, hit = 1.2, int = 0.4, mp5 = 0.6, nature = 1, scrit = 0.8, shaste = 0.6, shit = 1.2, sp = 1, spen = 0.1, sta = 0.1 } },
 	SHAMAN_ENH = { class = "SHAMAN", name = "Enhancement", role = "Melee damage", weapons = "2h", ranged = "relic",
 		weights = { agi = 1.3, ap = 1, arp = 0.3, crit = 1.3, dps = 12, exp = 1, haste = 0.8, hit = 1.6, int = 0.2, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, sta = 0.1, str = 2, wskill = 0.5 } },
+	SHAMAN_ENH_DW = { class = "SHAMAN", name = "Enhancement (Dual Wield)", role = "Melee damage", weapons = "dw", ranged = "relic", speed = { mh = { 2.6, 0.2, "slow", 0.2 }, oh = { 2.6, 0.2, "slow", 0.2 } },
+		weights = { agi = 1.3, ap = 1, arp = 0.3, crit = 1.3, dps = 10, exp = 1, haste = 0.8, hit = 1.6, int = 0.2, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, odps = 5, sta = 0.1, str = 2, wskill = 0.5 } },
 	SHAMAN_RESTO = { class = "SHAMAN", name = "Restoration", role = "Healer", weapons = "caster", ranged = "relic",
 		weights = { crit = 0.4, haste = 0.4, heal = 1, int = 0.7, mp5 = 1.6, scrit = 0.4, shaste = 0.4, sp = 1, spi = 0.2, sta = 0.05 } },
 	MAGE_ARCANE = { class = "MAGE", name = "Arcane", role = "Spell damage", weapons = "caster", ranged = "wand",

@@ -448,6 +448,9 @@ def needs_world_epic(q, depth=0):
 # Bindings of the Windseeker from Garr and Baron Geddon). Each is that raid's step.
 # ... and the hunter's Rhok'delar chain (the Ancient Petrified Leaf from Molten Core's cache, the sinew from Onyxia).
 RAID_CHAINS = {7509: 249, 7787: 409, 7635: 249, 7636: 409}
+# Quests the database leaves open to every class whose script lets one class only: Atiesh's four last quests
+# (priest, druid, mage, warlock).
+QUEST_CLASSES = {9257: 16, 9269: 1024, 9270: 128, 9271: 256}
 # Rewards a script hands out when the quest's items are turned in, not the quest itself: Rhok'delar for the
 # enchanted sinew (and the stave), Lok'delar for the stave.
 SCRIPTED_REWARDS = {7635: [18713], 7636: [18715]}
@@ -492,7 +495,7 @@ for q in quests.values():
             chains[side] = (start, quests[start].get("LogTitle") or "", givers, 1 if trainer else 0, steps)
         need = max(quest_min_level(q), min(quest_min_level(quests[chains["A"][0]]), quest_min_level(quests[chains["H"][0]])))
         # the classes that can do it: the quest's own, or its chain's first quest's (a class quest chain)
-        classes = a.get("AllowableClasses", 0) or 0
+        classes = a.get("AllowableClasses", 0) or QUEST_CLASSES.get(q["ID"], 0)
         for side in ("A", "H"):
             classes = classes or (qaddon.get(chains[side][0], {}).get("AllowableClasses", 0) or 0)
         # a quest that needs something skinned: only for skinners

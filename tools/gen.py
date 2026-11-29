@@ -459,8 +459,9 @@ P.append("--            shield, \"hunter\" melee stat stick and a bow, gun or cr
 P.append("--   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.")
 P.append("--   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.")
 P.append("--   ranged:  \"ranged\" bows, guns, crossbows and thrown; \"wand\"; \"relic\" (libram, idol or totem).")
-P.append("--   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, \"slow\" or \"fast\" }: a weapon quicker (\"fast\":")
-P.append("--            slower) than that loses that much of its value per second, up to a tenth. Not hand-picked items.")
+P.append("--   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, \"slow\" or \"fast\"[, most] }: a weapon")
+P.append("--            quicker (\"fast\": slower) than that loses that much of its value per second, up to a tenth unless")
+P.append("--            given. Not hand-picked items.")
 P.append("")
 P.append("local G = JournalGearGuide")
 P.append("")
@@ -473,7 +474,8 @@ for k, p in PROFILES.items():
     if p.get("onehand"):
         extra += ", onehand = true"
     if p.get("speed"):
-        extra += ", speed = { %s }" % ", ".join("%s = { %s, %s, %s }" % (h, v[0], v[1], lstr(v[2])) for h, v in sorted(p["speed"].items()))
+        extra += ", speed = { %s }" % ", ".join("%s = { %s }" % (h, ", ".join([str(v[0]), str(v[1]), lstr(v[2])] + [str(x) for x in v[3:]]))
+                                                for h, v in sorted(p["speed"].items()))
     P.append("\t%s = { class = %s, name = %s, role = %s, weapons = %s, ranged = %s%s," % (
         k, lstr(p["cls"]), lstr(p["name"]), lstr(p["role"]), lstr(p["weapons"]), lstr(p["ranged"]), extra))
     P.append("\t\tweights = %s }," % ltable(p["w"]))
