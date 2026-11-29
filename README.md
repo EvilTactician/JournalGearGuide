@@ -1,7 +1,7 @@
-# Journal: Gear Guide 0.6.4
+# Journal: Gear Guide 0.7.0
 
 > [!WARNING]
-> **Early alpha (version 0.6.4-alpha).** Journal: Gear Guide is in active development and isn't ready for a
+> **Early alpha (version 0.7.0-alpha).** Journal: Gear Guide is in active development and isn't ready for a
 > live realm or a proper playthrough yet. Expect missing pieces, rough edges and lists that change between
 > versions. Only **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior** and **Paladin** have hand-picked lists so far; every other class runs on
 > stat weights alone. The full version (1.0) is coming soon.
@@ -10,7 +10,7 @@
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-0.6.4-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-0.7.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -246,8 +246,9 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 0.5.0-alpha | Mage finished, as Journal: Gear Guide. |
 | 0.5.1 to 0.5.3-alpha | Warrior: hand-picked lists, glyphs and consumables for Arms, Fury and Protection, a Fury (Titan's Grip) list, the tank defense cap, and talent builds for all three. Upgrade arrows judge a one-hander and an off-hand as a pair against a two-hander, and follow your spec's Pawn scale; a craft whose recipe drops in a raid is that raid's step. |
 | 0.6.0-alpha | Warrior finished. |
-| **0.6.1 to 0.6.4-alpha** (now) | Paladin: hand-picked lists, librams, glyphs and consumables for Holy, Protection and Retribution, Holy without two-handers, and talent builds for all three. Loot from chests a script spawns (the Gordok Tribute, the Four Horsemen Chest) and from Lord Hel'nurath; Quel'Serrar and Thunderfury from their quest chains, counted as Hard, with an easier raid step before them. Fury slightly prefers slow weapons in both hands. |
-| 0.7.0-alpha and on | One more class's hand-picked lists in each version. |
+| 0.6.1 to 0.6.4-alpha | Paladin: hand-picked lists, librams, glyphs and consumables for Holy, Protection and Retribution, Holy without two-handers, and talent builds for all three. Loot from chests a script spawns (the Gordok Tribute, the Four Horsemen Chest) and from Lord Hel'nurath; Quel'Serrar and Thunderfury from their quest chains, counted as Hard, with an easier raid step before them. Fury slightly prefers slow weapons in both hands. |
+| **0.7.0-alpha** (now) | Paladin finished. |
+| 0.8.0-alpha and on | One more class's hand-picked lists in each version. |
 | **1.0.0** | The full Classic version: every class's lists worked out. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King. |
 
