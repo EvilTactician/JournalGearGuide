@@ -446,13 +446,17 @@ def needs_world_epic(q, depth=0):
 # Legendary-class quest chains whose epic quest items are made along the way or drop in a raid, rather than a
 # world boss's: Quel'Serrar (Foror's Compendium, its blade tempered in Onyxia's breath) and Thunderfury (the
 # Bindings of the Windseeker from Garr and Baron Geddon). Each is that raid's step.
-RAID_CHAINS = {7509: 249, 7787: 409}
+# ... and the hunter's Rhok'delar chain (the Ancient Petrified Leaf from Molten Core's cache, the sinew from Onyxia).
+RAID_CHAINS = {7509: 249, 7787: 409, 7635: 249, 7636: 409}
+# Rewards a script hands out when the quest's items are turned in, not the quest itself: Rhok'delar for the
+# enchanted sinew (and the stave), Lok'delar for the stave.
+SCRIPTED_REWARDS = {7635: [18713], 7636: [18715]}
 
 for q in quests.values():
     if not quest_ok(q) or (needs_world_epic(q) and q["ID"] not in RAID_CHAINS):
         continue
     rewards = [(q.get("RewardItem%d" % i) or 0) for i in range(1, 5)] + [(q.get("RewardChoiceItemID%d" % i) or 0) for i in range(1, 7)]
-    rewards = [x for x in rewards if x and wanted(x)]
+    rewards = [x for x in rewards + SCRIPTED_REWARDS.get(q["ID"], []) if x and wanted(x)]
     if not rewards:
         continue
     title = q.get("LogTitle") or ""

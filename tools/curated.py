@@ -105,6 +105,30 @@ WARRIOR_TANK = [
     "Chromatically Tempered Sword", "The Hungering Cold", "Blastershot Launcher", "Nerubian Slavemaker",
     ("Quel'Serrar", 145), ("Thunderfury, Blessed Blade of the Windseeker", 180),  # with procs: armor; threat
 ]
+# Hunter: Icy Veins' Classic list, phase by phase (pre-raid to Naxxramas); one gear base for the three specs.
+HUNTER_ALL = [
+    # pre-raid
+    "Mask of the Unforgiven", "Mark of Fordring", "Truestrike Shoulders", "Cape of the Black Baron",
+    "Savage Gladiator Chain", "Wristguards of True Flight", "Devilsaur Gauntlets", "Marksman's Girdle",
+    "Devilsaur Leggings", "Bloodmail Boots", "Blackstone Ring", "Tarnished Elven Ring",
+    ("Blackhand's Breadth", 40), ("Royal Seal of Eldre'Thalas", 30), ("Devilsaur Eye", 40),
+    "Carapace Spine Crossbow",
+    # raids
+    "Giantstalker's Helmet", "Dragonstalker's Helm", "Cryptstalker Headpiece", "Prestor's Talisman of Connivery",
+    "Onyxia Tooth Pendant", "Stormrage's Talisman of Seething", "Giantstalker's Epaulets", "Dragonstalker's Spaulders",
+    "Striker's Pauldrons", "Cryptstalker Spaulders", "Cloak of Draconic Might", "Cloak of the Fallen God",
+    "Shroud of Dominion", "Giantstalker's Breastplate", "Dragonstalker's Breastplate", "Striker's Hauberk",
+    "Cryptstalker Tunic", "Malfurion's Blessed Bulwark", "Dragonstalker's Bracers", "Cryptstalker Wristguards",
+    "Giantstalker's Gloves", "Dragonstalker's Gauntlets", "Gloves of Enforcement", "Cryptstalker Handguards",
+    "Dragonstalker's Belt", "Belt of Preserved Heads", "Cryptstalker Girdle", "Dragonstalker's Legguards",
+    "Striker's Leggings", "Cryptstalker Legguards", "Leggings of Apocalypse", "Dragonstalker's Greaves",
+    "Boots of the Shadow Flame", "Striker's Footguards", "Cryptstalker Boots", "Master Dragonslayer's Ring",
+    "Circle of Applied Force", "Band of Accuria", "Band of Reanimation", "Drake Fang Talisman", ("Jom Gabbar", 40),
+    ("Badge of the Swarmguard", 45), ("Kiss of the Spider", 45), ("Slayer's Crest", 40),
+    "Barbarous Blade", "Ashkandi, Greatsword of the Brotherhood", "Lok'delar, Stave of the Ancient Keepers",
+    "Rhok'delar, Longbow of the Ancient Keepers", "Ashjre'thul, Crossbow of Smiting", "Striker's Mark",
+    "Huhuran's Stinger", "Nerubian Slavemaker",
+]
 # Paladin: Icy Veins' Classic lists, phase by phase (pre-raid to Naxxramas). Librams are worth their effect:
 # Divinity +28 and Light +43 spell power to Flash of Light, Truth +110 Devotion Aura armor, Hope -20 seal mana.
 PALADIN_HEAL = [
@@ -190,6 +214,9 @@ CURATED = {
     "WARRIOR_FURY": WARRIOR_DPS,
     "WARRIOR_FURY_TG": WARRIOR_DPS,
     "WARRIOR_PROT": WARRIOR_TANK,
+    "HUNTER_BM": HUNTER_ALL,
+    "HUNTER_MM": HUNTER_ALL,
+    "HUNTER_SV": HUNTER_ALL,
     "PALADIN_HOLY": PALADIN_HEAL,
     "PALADIN_PROT": PALADIN_TANK,
     "PALADIN_RET": PALADIN_RET,
@@ -329,6 +356,21 @@ WARRIOR_GLYPHS = {
 WARRIOR_GLYPHS["WARRIOR_FURY_TG"] = WARRIOR_GLYPHS["WARRIOR_FURY"]
 # Wrath's picks open with Wrath (Seal of Wisdom, Divine Plea, Seal of Vengeance, Beacon of Light, Hammer of the
 # Righteous, Divine Storm); before that the glyphs after them stand in (Spiritual Attunement for Protection).
+# Wrath's picks open with Wrath; the Classic-era glyphs after them stand in until then.
+HUNTER_GLYPHS = {
+    "HUNTER_BM": {"major": [("Glyph of Bestial Wrath", "Bestial Wrath"), "Glyph of Steady Shot", "Glyph of Serpent Sting",
+                            "Glyph of Hunter's Mark", "Glyph of Aspect of the Viper", "Glyph of Rapid Fire",
+                            "Glyph of Multi-Shot", "Glyph of Arcane Shot"],
+                  "minor": ["Glyph of Mend Pet", "Glyph of Revive Pet", "Glyph of Feign Death", "Glyph of Possessed Strength"]},
+    "HUNTER_MM": {"major": [("Glyph of Chimera Shot", "Chimera Shot"), "Glyph of Steady Shot", "Glyph of Serpent Sting",
+                            "Glyph of Aimed Shot", "Glyph of Hunter's Mark", "Glyph of Aspect of the Viper",
+                            "Glyph of Rapid Fire", "Glyph of Multi-Shot"],
+                  "minor": ["Glyph of Feign Death", "Glyph of Mend Pet", "Glyph of Revive Pet", "Glyph of Possessed Strength"]},
+    "HUNTER_SV": {"major": [("Glyph of Explosive Shot", "Explosive Shot"), "Glyph of Serpent Sting", "Glyph of Kill Shot",
+                            "Glyph of Steady Shot", "Glyph of Hunter's Mark", "Glyph of Aspect of the Viper",
+                            "Glyph of Rapid Fire", "Glyph of Multi-Shot"],
+                  "minor": ["Glyph of Feign Death", "Glyph of Mend Pet", "Glyph of Revive Pet", "Glyph of Possessed Strength"]},
+}
 PALADIN_GLYPHS = {
     "PALADIN_HOLY": {"major": ["Glyph of Holy Light", "Glyph of Seal of Wisdom", ("Glyph of Beacon of Light", "Beacon of Light"),
                                "Glyph of Divinity", "Glyph of Flash of Light", "Glyph of Seal of Light"],
@@ -346,6 +388,7 @@ PALADIN_GLYPHS = {
 GLYPHS = {
     **WARRIOR_GLYPHS,
     **PALADIN_GLYPHS,
+    **HUNTER_GLYPHS,
     # Wrath's picks need Inscription past 300 (Arcane Blast, Molten Armor, Fireball, Frostfire, Frostbolt, Living
     # Bomb); before that Arcane Missiles, Scorch, Eternal Water, Mana Gem and Evocation stand in.
     "MAGE_ARCANE": {
@@ -428,6 +471,8 @@ GLYPHS = {
 # Bosses with something to know before you go: a short tag for the item's source line and a sentence for its
 # tooltip. The Ring of Law is found from the data; these are the ones that need summoning or take turns.
 BOSS_NOTES = {
+    "Lord Hel'nurath": ("summoned", "Summoned in Dire Maul (West) by the ritual of the warlock's Dreadsteed quest, "
+                                    "so the group needs a warlock on that quest."),
     "Lord Valthalak": ("summoned", "Summoned with a Brazier of Beckoning, from Bodley's quest chain in Blackrock "
                                    "Mountain (the dungeon set upgrade quests)."),
     "Mor Grayhoof": ("summoned", "Summoned with a Brazier of Beckoning, from Bodley's quest chain in Blackrock "
@@ -499,11 +544,27 @@ WARRIOR_DPS_CONSUMABLES = ["Elixir of the Mongoose", ("Winterfall Firewater", "D
                            "Grilled Squid", "Mighty Rage Potion"]
 # An entry in a list of alternatives is shown as its first that's open at your stage, so nobody at
 # Molten Core is told to bring what only Zul'Gurub's Zandalar sell (Mageblood Elixir, the brilliant oils).
+class Cheaper(tuple):
+    """Two entries shown side by side: the best one, which takes effort, and the cheaper one to use instead, each a
+    name or (name, note): the tooltips say which is which, like the elixirs'."""
+    def __new__(cls, best, cheaper):
+        return super().__new__(cls, (best, cheaper))
+
+
 def consumable_options(entry):
-    """[(name, note)] for an entry: a name, (name, note), or a list of those, best first."""
-    return [(e, "") if isinstance(e, str) else tuple(e) for e in (entry if isinstance(entry, list) else [entry])]
+    """[(name, note)] for an entry: a name, (name, note), a list of those (best first: the first open one shows) or
+    a Cheaper pair (both show)."""
+    return [(e, "") if isinstance(e, str) else tuple(e)
+            for e in (entry if isinstance(entry, (list, Cheaper)) else [entry])]
 
 
+HUNTER_CONSUMABLES = [
+    Cheaper(("Thorium Headed Arrow", "Arrows, for a bow or crossbow. The quest trades 200 Thorium Shells for 200."),
+            ("Jagged Arrow", "Arrows, for a bow or crossbow.")),
+    Cheaper(("Thorium Shells", "Bullets, for a gun. Made by engineers, or bought at the auction house."),
+            ("Accurate Slugs", "Bullets, for a gun.")),
+    "Elixir of the Mongoose", "Grilled Squid", "Major Mana Potion",
+]
 CONSUMABLES = {
     "ROGUE_SWORDS": [("Instant Poison VI", "Put it on your main hand."), ("Deadly Poison V", "Put it on your off hand, the faster weapon.")]
     + ROGUE_CONSUMABLES,
@@ -528,6 +589,9 @@ CONSUMABLES = {
     "WARRIOR_ARMS": WARRIOR_DPS_CONSUMABLES,
     "WARRIOR_FURY": WARRIOR_DPS_CONSUMABLES,
     "WARRIOR_FURY_TG": WARRIOR_DPS_CONSUMABLES,
+    "HUNTER_BM": HUNTER_CONSUMABLES,
+    "HUNTER_MM": HUNTER_CONSUMABLES,
+    "HUNTER_SV": HUNTER_CONSUMABLES,
     "PALADIN_HOLY": ["Flask of Distilled Wisdom", [("Brilliant Mana Oil", "Put it on your weapon."), ("Lesser Mana Oil", "Put it on your weapon.")], ["Mageblood Elixir", "Elixir of Greater Intellect"],
                      "Nightfin Soup", "Major Mana Potion", ("Demonic Rune", "Costs some health.")],
     "PALADIN_PROT": ["Flask of the Titans", "Elixir of Superior Defense", "Greater Arcane Elixir",

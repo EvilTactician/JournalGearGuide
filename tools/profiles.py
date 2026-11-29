@@ -9,6 +9,10 @@ HEALER = dict(sp=1.0, heal=1.0, mp5=1.5, crit=0.4, scrit=0.4, haste=0.4, shaste=
 TANK = dict(sta=1.0, armor=0.06, **{"def": 1.2}, dodge=1.0, parry=0.9, block=0.5, bv=0.3, hit=0.3, mhit=0.3, exp=0.4)
 
 
+HUNTER_W = dict(agi=1.6, rap=1.0, wskill=0.2, ap=0.3, hit=1.4, mhit=1.4, crit=0.9, mcrit=0.9, haste=0.6, mhaste=0.6,
+                arp=0.3, int=0.3, sta=0.1, mp5=0.5, rdps=12, dps=0.3, odps=0.2)
+
+
 def w(base, **extra):
     d = dict(base)
     d.update(extra)
@@ -18,7 +22,7 @@ def w(base, **extra):
 # weapons: "dw" dual wield, "tg" dual wield with two-handers too (Titan's Grip), "2h" two-hander only, "caster" one-hand + held/shield or a staff, "tank" one-hand + shield,
 # "hunter" melee stat stick + ranged.  mh/oh = weapon subclasses allowed there (None = any the class can use).
 # ranged: "ranged" bows/guns/crossbows/thrown, "wand", "relic".
-# speed: per hand, (speed, worth per second away from it, "slow" or "fast"): weapons slower ("fast": quicker) than
+# speed: per hand ("mh", "oh", "ranged"), (speed, worth per second away from it, "slow" or "fast"): weapons slower ("fast": quicker) than
 # that speed lose that much of their value per second, up to a tenth. Hand-picked items are left alone.
 PROFILES = {
     "ROGUE_SWORDS": dict(cls="ROGUE", name="Swords & maces", role="Melee damage", weapons="dw",
@@ -47,9 +51,14 @@ PROFILES = {
                          w=w(TANK, sp=0.4, dmg=0.4, str=0.3, agi=0.4, int=0.1, dps=2)),
     "PALADIN_RET": dict(cls="PALADIN", name="Retribution", role="Melee damage", weapons="2h", ranged="relic",
                         w=w(MELEE, str=2.0, agi=1.0, int=0.2, sp=0.2, dps=12)),
-    "HUNTER": dict(cls="HUNTER", name="Hunter", role="Ranged damage", weapons="hunter", ranged="ranged",
-                   w=dict(agi=1.6, rap=1.0, wskill=0.2, ap=0.3, hit=1.4, mhit=1.4, crit=0.9, mcrit=0.9, haste=0.6, mhaste=0.6,
-                          arp=0.3, int=0.3, sta=0.1, mp5=0.5, rdps=12, dps=0.3, odps=0.2)),
+    # Hunters: one gear base, a list per spec for its glyphs and talents. Steady, Aimed and Multi-Shot hit for a
+    # whole swing of the ranged weapon, so a slow one, slightly. Survival's talents turn agility into attack power.
+    "HUNTER_BM": dict(cls="HUNTER", name="Beast Mastery", role="Ranged damage", weapons="hunter", ranged="ranged",
+                      speed={"ranged": (2.8, 0.05, "slow")}, w=HUNTER_W),
+    "HUNTER_MM": dict(cls="HUNTER", name="Marksmanship", role="Ranged damage", weapons="hunter", ranged="ranged",
+                      speed={"ranged": (2.8, 0.05, "slow")}, w=w(HUNTER_W, arp=0.5, crit=1.0)),
+    "HUNTER_SV": dict(cls="HUNTER", name="Survival", role="Ranged damage", weapons="hunter", ranged="ranged",
+                      speed={"ranged": (2.8, 0.05, "slow")}, w=w(HUNTER_W, agi=1.9)),
     "PRIEST_HEAL": dict(cls="PRIEST", name="Holy & Discipline", role="Healer", weapons="caster", ranged="wand",
                         w=w(HEALER, spi=0.6, int=0.5)),
     "PRIEST_SHADOW": dict(cls="PRIEST", name="Shadow", role="Spell damage", weapons="caster", ranged="wand",
@@ -92,7 +101,7 @@ PROFILES = {
 BY_TREE = {
     "WARRIOR": ["WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_PROT"],
     "PALADIN": ["PALADIN_HOLY", "PALADIN_PROT", "PALADIN_RET"],
-    "HUNTER": ["HUNTER", "HUNTER", "HUNTER"],
+    "HUNTER": ["HUNTER_BM", "HUNTER_MM", "HUNTER_SV"],
     "ROGUE": ["ROGUE_DAGGERS", "ROGUE_SWORDS", "ROGUE_DAGGERS"],
     "PRIEST": ["PRIEST_HEAL", "PRIEST_HEAL", "PRIEST_SHADOW"],
     "SHAMAN": ["SHAMAN_ELE", "SHAMAN_ENH", "SHAMAN_RESTO"],
