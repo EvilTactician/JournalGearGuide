@@ -335,9 +335,11 @@ def src_lua(i, crafted=True):
             seenq.add(s["q"])
             ch = lambda c: "{ %d, %s, %d, %d, %d }" % (c[0], lstr(c[1]), c[2], c[3], c[4])
             prof = s.get("prof")
+            # ..., classes, profession, its skill, 1 for a legendary-class chain (rare raid drops: Hard)
             out.append("{ \"Q\", %d, %s, %d, %d, %d, %d, %d, %s, %s, %d%s }" % (s["q"], lstr(s["n"]), s["i"] or 0, s["st"], s["races"] or 0,
                        s["lvl"] or 0, s["need"], ch(s["chains"]["A"]), ch(s["chains"]["H"]), s["classes"] or 0,
-                       (", %d, %d" % (prof[0], prof[1])) if prof else ""))
+                       ((", %d, %d" % (prof[0], prof[1])) if prof else (", 0, 0" if s.get("hard") else "")) +
+                       (", 1" if s.get("hard") else "")))
         elif s["k"] == "W":
             out.append("{ \"W\", %s, %d, %d, %d }" % (lval(s["c"]), s["lo"], s["hi"], 1 if s["boe"] else 0))
         elif s["k"] == "V":

@@ -405,7 +405,9 @@ local function readSource(s)
 		src.start, src.startName, src.givers, src.trainer, src.chain = chain[1] or s[2], chain[2] or s[3], chain[3] or 1,
 			chain[4] == 1, chain[5] or 1
 		-- a quest that needs something only a profession gets (a hide skinned from a boss)
-		src.prof, src.profRank = s[12], s[13]
+		src.prof, src.profRank = s[12] ~= 0 and s[12] or nil, s[13]
+		-- a legendary-class chain (Thunderfury, Quel'Serrar): rare raid drops, many runs
+		src.hard = s[14] == 1
 		if src.races ~= 0 and band(src.races, P.raceBit) == 0 then return nil end
 		local classes = s[11] or 0
 		if classes ~= 0 and band(classes, G.CLASS_BIT[P.class] or 0) == 0 then return nil end
@@ -460,7 +462,7 @@ G.Rung = rung
 
 -- How hard a source is: 1 easy, 2 medium, 3 hard.
 function G.Difficulty(src)
-	if src.kind == "Q" then return src.inst and 2 or 1 end
+	if src.kind == "Q" then return src.hard and 3 or (src.inst and 2 or 1) end
 	if src.kind == "V" then return (src.rank or 0) >= 6 and 3 or ((src.rank or 0) >= 5 and 2 or 1) end
 	if src.kind == "X" then return src.raid and 3 or 2 end
 	local c = src.chance or 0
@@ -704,7 +706,8 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	end
 
 	-- The way up through what you can get now: each tier's best when it beats the step before (in
-	-- dungeons, an easier drop first when the best is a rare one).
+	-- dungeons, an easier drop first when the best is a rare one; in a raid, an easier item first when the best
+	-- is a legendary-class chain, Thunderfury's).
 	local tiers, order = {}, {}
 	for _, c in ipairs(pool) do
 		if c.open or c.skillLocked then
@@ -720,9 +723,10 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 		table.sort(list, function (a, b) return a.value > b.value end)
 		local best = list[1]
 		if better(best.value) then
-			if tier == TIER_DUNGEON and G.Difficulty(best.src) >= 2 then
+			local hardAt = (tier == TIER_DUNGEON and 2) or (best.src.hard and 3) or nil
+			if hardAt and G.Difficulty(best.src) >= hardAt then
 				for _, c in ipairs(list) do
-					if c ~= best and G.Difficulty(c.src) == 1 and better(c.value) and c.value * STEP_GAIN < best.value then
+					if c ~= best and G.Difficulty(c.src) < hardAt and better(c.value) and c.value * STEP_GAIN < best.value then
 						table.insert(steps, c)
 						prev = c.value
 						break
@@ -766,6 +770,8 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	-- The second is the best you can get, unless the first is from a dungeon and a small raid has a step: then
 	-- that one, so the way up goes dungeon, small raid, big raid (each disappears once you have it).
 	local second = steps[#steps]
+	-- a legendary-class chain last: the easier step before it is shown, and the chain as what to aim for
+	if #steps >= 3 and second.src.hard then second = steps[#steps - 1] end
 	if #steps >= 2 and rung(steps[1]) == 0 then
 		for i = 2, #steps do
 			if rung(steps[i]) == 1 then second = steps[i]; break end

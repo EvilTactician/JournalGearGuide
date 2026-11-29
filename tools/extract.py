@@ -498,7 +498,8 @@ for q in quests.values():
                 prof = [393, skin_need[ri]]
         sources[it].append({"k": "Q", "q": q["ID"], "n": (q.get("LogTitle") or ""), "lvl": (q.get("QuestLevel") or 0), "i": via, "st": stage, "prof": prof,
                             "need": need, "chains": chains, "tokens": sorted(quest_tokens(q["ID"])) if via in RAIDS else [],
-                            "races": (q.get("AllowableRaces") or 0), "classes": classes, "end": end})
+                            "races": (q.get("AllowableRaces") or 0), "classes": classes, "end": end,
+                            "hard": q["ID"] in RAID_CHAINS})
 
 # ---------------------------------------------------------------- vendors (Eastern Kingdoms / Kalimdor only)
 continent = collections.defaultdict(set)
