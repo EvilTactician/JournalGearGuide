@@ -459,7 +459,7 @@ P.append("--            shield, \"hunter\" melee stat stick and a bow, gun or cr
 P.append("--   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.")
 P.append("--   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.")
 P.append("--   ranged:  \"ranged\" bows, guns, crossbows and thrown; \"wand\"; \"relic\" (libram, idol or totem).")
-P.append("--   speed:   per hand, { speed, worth per second away from it, \"slow\" or \"fast\" }: a weapon quicker (\"fast\":")
+P.append("--   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, \"slow\" or \"fast\" }: a weapon quicker (\"fast\":")
 P.append("--            slower) than that loses that much of its value per second, up to a tenth. Not hand-picked items.")
 P.append("")
 P.append("local G = JournalGearGuide")

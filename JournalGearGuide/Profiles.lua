@@ -9,7 +9,7 @@
 --   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.
 --   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.
 --   ranged:  "ranged" bows, guns, crossbows and thrown; "wand"; "relic" (libram, idol or totem).
---   speed:   per hand, { speed, worth per second away from it, "slow" or "fast" }: a weapon quicker ("fast":
+--   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, "slow" or "fast" }: a weapon quicker ("fast":
 --            slower) than that loses that much of its value per second, up to a tenth. Not hand-picked items.
 
 local G = JournalGearGuide
@@ -33,8 +33,12 @@ G.profiles = {
 		weights = { agi = 0.4, armor = 0.06, block = 0.5, bv = 0.3, def = 1.2, dmg = 0.4, dodge = 1, dps = 2, exp = 0.4, hit = 0.3, int = 0.1, mhit = 0.3, parry = 0.9, sp = 0.4, sta = 1, str = 0.3 } },
 	PALADIN_RET = { class = "PALADIN", name = "Retribution", role = "Melee damage", weapons = "2h", ranged = "relic",
 		weights = { agi = 1, ap = 1, arp = 0.3, crit = 1.3, dps = 12, exp = 1, haste = 0.8, hit = 1.6, int = 0.2, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, sp = 0.2, sta = 0.1, str = 2, wskill = 0.5 } },
-	HUNTER = { class = "HUNTER", name = "Hunter", role = "Ranged damage", weapons = "hunter", ranged = "ranged",
+	HUNTER_BM = { class = "HUNTER", name = "Beast Mastery", role = "Ranged damage", weapons = "hunter", ranged = "ranged", speed = { ranged = { 2.8, 0.05, "slow" } },
 		weights = { agi = 1.6, ap = 0.3, arp = 0.3, crit = 0.9, dps = 0.3, haste = 0.6, hit = 1.4, int = 0.3, mcrit = 0.9, mhaste = 0.6, mhit = 1.4, mp5 = 0.5, odps = 0.2, rap = 1, rdps = 12, sta = 0.1, wskill = 0.2 } },
+	HUNTER_MM = { class = "HUNTER", name = "Marksmanship", role = "Ranged damage", weapons = "hunter", ranged = "ranged", speed = { ranged = { 2.8, 0.05, "slow" } },
+		weights = { agi = 1.6, ap = 0.3, arp = 0.5, crit = 1, dps = 0.3, haste = 0.6, hit = 1.4, int = 0.3, mcrit = 0.9, mhaste = 0.6, mhit = 1.4, mp5 = 0.5, odps = 0.2, rap = 1, rdps = 12, sta = 0.1, wskill = 0.2 } },
+	HUNTER_SV = { class = "HUNTER", name = "Survival", role = "Ranged damage", weapons = "hunter", ranged = "ranged", speed = { ranged = { 2.8, 0.05, "slow" } },
+		weights = { agi = 1.9, ap = 0.3, arp = 0.3, crit = 0.9, dps = 0.3, haste = 0.6, hit = 1.4, int = 0.3, mcrit = 0.9, mhaste = 0.6, mhit = 1.4, mp5 = 0.5, odps = 0.2, rap = 1, rdps = 12, sta = 0.1, wskill = 0.2 } },
 	PRIEST_HEAL = { class = "PRIEST", name = "Holy & Discipline", role = "Healer", weapons = "caster", ranged = "wand",
 		weights = { crit = 0.4, haste = 0.4, heal = 1, int = 0.5, mp5 = 1.5, scrit = 0.4, shaste = 0.4, sp = 1, spi = 0.6, sta = 0.05 } },
 	PRIEST_SHADOW = { class = "PRIEST", name = "Shadow", role = "Spell damage", weapons = "caster", ranged = "wand",
@@ -69,7 +73,7 @@ G.profiles = {
 G.byTree = {
 	WARRIOR = { "WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_PROT" },
 	PALADIN = { "PALADIN_HOLY", "PALADIN_PROT", "PALADIN_RET" },
-	HUNTER = { "HUNTER", "HUNTER", "HUNTER" },
+	HUNTER = { "HUNTER_BM", "HUNTER_MM", "HUNTER_SV" },
 	ROGUE = { "ROGUE_DAGGERS", "ROGUE_SWORDS", "ROGUE_DAGGERS" },
 	PRIEST = { "PRIEST_HEAL", "PRIEST_HEAL", "PRIEST_SHADOW" },
 	SHAMAN = { "SHAMAN_ELE", "SHAMAN_ENH", "SHAMAN_RESTO" },

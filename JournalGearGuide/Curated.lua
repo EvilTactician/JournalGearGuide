@@ -332,6 +332,216 @@ G.curated = {
 		{ 18348, 145 }, -- Quel'Serrar
 		{ 19019, 180 }, -- Thunderfury, Blessed Blade of the Windseeker
 	},
+	HUNTER_BM = {
+		{ 13404 }, -- Mask of the Unforgiven
+		{ 15411 }, -- Mark of Fordring
+		{ 12927 }, -- Truestrike Shoulders
+		{ 13340 }, -- Cape of the Black Baron
+		{ 11726 }, -- Savage Gladiator Chain
+		{ 18812 }, -- Wristguards of True Flight
+		{ 15063 }, -- Devilsaur Gauntlets
+		{ 22232 }, -- Marksman's Girdle
+		{ 15062 }, -- Devilsaur Leggings
+		{ 14616 }, -- Bloodmail Boots
+		{ 17713 }, -- Blackstone Ring
+		{ 18500 }, -- Tarnished Elven Ring
+		{ 13965, 40 }, -- Blackhand's Breadth
+		{ 18473, 30 }, -- Royal Seal of Eldre'Thalas
+		{ 19991, 40 }, -- Devilsaur Eye
+		{ 18738 }, -- Carapace Spine Crossbow
+		{ 16846 }, -- Giantstalker's Helmet
+		{ 16939 }, -- Dragonstalker's Helm
+		{ 22438 }, -- Cryptstalker Headpiece
+		{ 19377 }, -- Prestor's Talisman of Connivery
+		{ 18404 }, -- Onyxia Tooth Pendant
+		{ 23053 }, -- Stormrage's Talisman of Seething
+		{ 16848 }, -- Giantstalker's Epaulets
+		{ 16937 }, -- Dragonstalker's Spaulders
+		{ 21367 }, -- Striker's Pauldrons
+		{ 22439 }, -- Cryptstalker Spaulders
+		{ 19436 }, -- Cloak of Draconic Might
+		{ 21710 }, -- Cloak of the Fallen God
+		{ 23045 }, -- Shroud of Dominion
+		{ 16845 }, -- Giantstalker's Breastplate
+		{ 16942 }, -- Dragonstalker's Breastplate
+		{ 21370 }, -- Striker's Hauberk
+		{ 22436 }, -- Cryptstalker Tunic
+		{ 19405 }, -- Malfurion's Blessed Bulwark
+		{ 16935 }, -- Dragonstalker's Bracers
+		{ 22443 }, -- Cryptstalker Wristguards
+		{ 16852 }, -- Giantstalker's Gloves
+		{ 16940 }, -- Dragonstalker's Gauntlets
+		{ 21672 }, -- Gloves of Enforcement
+		{ 22441 }, -- Cryptstalker Handguards
+		{ 16936 }, -- Dragonstalker's Belt
+		{ 20216 }, -- Belt of Preserved Heads
+		{ 22442 }, -- Cryptstalker Girdle
+		{ 16938 }, -- Dragonstalker's Legguards
+		{ 21368 }, -- Striker's Leggings
+		{ 22437 }, -- Cryptstalker Legguards
+		{ 23071 }, -- Leggings of Apocalypse
+		{ 16941 }, -- Dragonstalker's Greaves
+		{ 19381 }, -- Boots of the Shadow Flame
+		{ 21365 }, -- Striker's Footguards
+		{ 22440 }, -- Cryptstalker Boots
+		{ 19384 }, -- Master Dragonslayer's Ring
+		{ 19432 }, -- Circle of Applied Force
+		{ 17063 }, -- Band of Accuria
+		{ 22961 }, -- Band of Reanimation
+		{ 19406 }, -- Drake Fang Talisman
+		{ 23570, 40 }, -- Jom Gabbar
+		{ 21670, 45 }, -- Badge of the Swarmguard
+		{ 22954, 45 }, -- Kiss of the Spider
+		{ 23041, 40 }, -- Slayer's Crest
+		{ 18520 }, -- Barbarous Blade
+		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
+		{ 18715 }, -- Lok'delar, Stave of the Ancient Keepers
+		{ 18713 }, -- Rhok'delar, Longbow of the Ancient Keepers
+		{ 19361 }, -- Ashjre'thul, Crossbow of Smiting
+		{ 17069 }, -- Striker's Mark
+		{ 21616 }, -- Huhuran's Stinger
+		{ 22812 }, -- Nerubian Slavemaker
+	},
+	HUNTER_MM = {
+		{ 13404 }, -- Mask of the Unforgiven
+		{ 15411 }, -- Mark of Fordring
+		{ 12927 }, -- Truestrike Shoulders
+		{ 13340 }, -- Cape of the Black Baron
+		{ 11726 }, -- Savage Gladiator Chain
+		{ 18812 }, -- Wristguards of True Flight
+		{ 15063 }, -- Devilsaur Gauntlets
+		{ 22232 }, -- Marksman's Girdle
+		{ 15062 }, -- Devilsaur Leggings
+		{ 14616 }, -- Bloodmail Boots
+		{ 17713 }, -- Blackstone Ring
+		{ 18500 }, -- Tarnished Elven Ring
+		{ 13965, 40 }, -- Blackhand's Breadth
+		{ 18473, 30 }, -- Royal Seal of Eldre'Thalas
+		{ 19991, 40 }, -- Devilsaur Eye
+		{ 18738 }, -- Carapace Spine Crossbow
+		{ 16846 }, -- Giantstalker's Helmet
+		{ 16939 }, -- Dragonstalker's Helm
+		{ 22438 }, -- Cryptstalker Headpiece
+		{ 19377 }, -- Prestor's Talisman of Connivery
+		{ 18404 }, -- Onyxia Tooth Pendant
+		{ 23053 }, -- Stormrage's Talisman of Seething
+		{ 16848 }, -- Giantstalker's Epaulets
+		{ 16937 }, -- Dragonstalker's Spaulders
+		{ 21367 }, -- Striker's Pauldrons
+		{ 22439 }, -- Cryptstalker Spaulders
+		{ 19436 }, -- Cloak of Draconic Might
+		{ 21710 }, -- Cloak of the Fallen God
+		{ 23045 }, -- Shroud of Dominion
+		{ 16845 }, -- Giantstalker's Breastplate
+		{ 16942 }, -- Dragonstalker's Breastplate
+		{ 21370 }, -- Striker's Hauberk
+		{ 22436 }, -- Cryptstalker Tunic
+		{ 19405 }, -- Malfurion's Blessed Bulwark
+		{ 16935 }, -- Dragonstalker's Bracers
+		{ 22443 }, -- Cryptstalker Wristguards
+		{ 16852 }, -- Giantstalker's Gloves
+		{ 16940 }, -- Dragonstalker's Gauntlets
+		{ 21672 }, -- Gloves of Enforcement
+		{ 22441 }, -- Cryptstalker Handguards
+		{ 16936 }, -- Dragonstalker's Belt
+		{ 20216 }, -- Belt of Preserved Heads
+		{ 22442 }, -- Cryptstalker Girdle
+		{ 16938 }, -- Dragonstalker's Legguards
+		{ 21368 }, -- Striker's Leggings
+		{ 22437 }, -- Cryptstalker Legguards
+		{ 23071 }, -- Leggings of Apocalypse
+		{ 16941 }, -- Dragonstalker's Greaves
+		{ 19381 }, -- Boots of the Shadow Flame
+		{ 21365 }, -- Striker's Footguards
+		{ 22440 }, -- Cryptstalker Boots
+		{ 19384 }, -- Master Dragonslayer's Ring
+		{ 19432 }, -- Circle of Applied Force
+		{ 17063 }, -- Band of Accuria
+		{ 22961 }, -- Band of Reanimation
+		{ 19406 }, -- Drake Fang Talisman
+		{ 23570, 40 }, -- Jom Gabbar
+		{ 21670, 45 }, -- Badge of the Swarmguard
+		{ 22954, 45 }, -- Kiss of the Spider
+		{ 23041, 40 }, -- Slayer's Crest
+		{ 18520 }, -- Barbarous Blade
+		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
+		{ 18715 }, -- Lok'delar, Stave of the Ancient Keepers
+		{ 18713 }, -- Rhok'delar, Longbow of the Ancient Keepers
+		{ 19361 }, -- Ashjre'thul, Crossbow of Smiting
+		{ 17069 }, -- Striker's Mark
+		{ 21616 }, -- Huhuran's Stinger
+		{ 22812 }, -- Nerubian Slavemaker
+	},
+	HUNTER_SV = {
+		{ 13404 }, -- Mask of the Unforgiven
+		{ 15411 }, -- Mark of Fordring
+		{ 12927 }, -- Truestrike Shoulders
+		{ 13340 }, -- Cape of the Black Baron
+		{ 11726 }, -- Savage Gladiator Chain
+		{ 18812 }, -- Wristguards of True Flight
+		{ 15063 }, -- Devilsaur Gauntlets
+		{ 22232 }, -- Marksman's Girdle
+		{ 15062 }, -- Devilsaur Leggings
+		{ 14616 }, -- Bloodmail Boots
+		{ 17713 }, -- Blackstone Ring
+		{ 18500 }, -- Tarnished Elven Ring
+		{ 13965, 40 }, -- Blackhand's Breadth
+		{ 18473, 30 }, -- Royal Seal of Eldre'Thalas
+		{ 19991, 40 }, -- Devilsaur Eye
+		{ 18738 }, -- Carapace Spine Crossbow
+		{ 16846 }, -- Giantstalker's Helmet
+		{ 16939 }, -- Dragonstalker's Helm
+		{ 22438 }, -- Cryptstalker Headpiece
+		{ 19377 }, -- Prestor's Talisman of Connivery
+		{ 18404 }, -- Onyxia Tooth Pendant
+		{ 23053 }, -- Stormrage's Talisman of Seething
+		{ 16848 }, -- Giantstalker's Epaulets
+		{ 16937 }, -- Dragonstalker's Spaulders
+		{ 21367 }, -- Striker's Pauldrons
+		{ 22439 }, -- Cryptstalker Spaulders
+		{ 19436 }, -- Cloak of Draconic Might
+		{ 21710 }, -- Cloak of the Fallen God
+		{ 23045 }, -- Shroud of Dominion
+		{ 16845 }, -- Giantstalker's Breastplate
+		{ 16942 }, -- Dragonstalker's Breastplate
+		{ 21370 }, -- Striker's Hauberk
+		{ 22436 }, -- Cryptstalker Tunic
+		{ 19405 }, -- Malfurion's Blessed Bulwark
+		{ 16935 }, -- Dragonstalker's Bracers
+		{ 22443 }, -- Cryptstalker Wristguards
+		{ 16852 }, -- Giantstalker's Gloves
+		{ 16940 }, -- Dragonstalker's Gauntlets
+		{ 21672 }, -- Gloves of Enforcement
+		{ 22441 }, -- Cryptstalker Handguards
+		{ 16936 }, -- Dragonstalker's Belt
+		{ 20216 }, -- Belt of Preserved Heads
+		{ 22442 }, -- Cryptstalker Girdle
+		{ 16938 }, -- Dragonstalker's Legguards
+		{ 21368 }, -- Striker's Leggings
+		{ 22437 }, -- Cryptstalker Legguards
+		{ 23071 }, -- Leggings of Apocalypse
+		{ 16941 }, -- Dragonstalker's Greaves
+		{ 19381 }, -- Boots of the Shadow Flame
+		{ 21365 }, -- Striker's Footguards
+		{ 22440 }, -- Cryptstalker Boots
+		{ 19384 }, -- Master Dragonslayer's Ring
+		{ 19432 }, -- Circle of Applied Force
+		{ 17063 }, -- Band of Accuria
+		{ 22961 }, -- Band of Reanimation
+		{ 19406 }, -- Drake Fang Talisman
+		{ 23570, 40 }, -- Jom Gabbar
+		{ 21670, 45 }, -- Badge of the Swarmguard
+		{ 22954, 45 }, -- Kiss of the Spider
+		{ 23041, 40 }, -- Slayer's Crest
+		{ 18520 }, -- Barbarous Blade
+		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
+		{ 18715 }, -- Lok'delar, Stave of the Ancient Keepers
+		{ 18713 }, -- Rhok'delar, Longbow of the Ancient Keepers
+		{ 19361 }, -- Ashjre'thul, Crossbow of Smiting
+		{ 17069 }, -- Striker's Mark
+		{ 21616 }, -- Huhuran's Stinger
+		{ 22812 }, -- Nerubian Slavemaker
+	},
 	PALADIN_HOLY = {
 		{ 18490 }, -- Insightful Hood
 		{ 13374 }, -- Soulstealer Mantle

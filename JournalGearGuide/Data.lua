@@ -288,6 +288,7 @@ G.items = {
 	[11118] = { "Archaedic Stone", 11, 400, 47, 42, 3, 1503, 0, 0, { armor = 50 }, { { "D", 70, 0.6, "Archaedas" } } },
 	[11120] = { "Belgrom's Hammer", 13, 204, 55, 0, 2, 1115, 0, 0, { speed = 2.8, str = 10, wdps = 32.9 }, { { "Q", 3507, "Betrayed", 0, 0, 0, 56, 44, { 3504, "Betrayed", 1, 0, 4 }, { 3504, "Betrayed", 1, 0, 4 }, 0 } } },
 	[11123] = { "Rainstrider Leggings", 7, 401, 55, 0, 3, 1503, 0, 0, { agi = 8, armor = 69, spi = 27, sta = 7 }, { { "Q", 1446, "Jammal'an the Prophet", 0, 0, 0, 53, 38, { 1446, "Jammal'an the Prophet", 1, 0, 1 }, { 1446, "Jammal'an the Prophet", 1, 0, 1 }, 0 } } },
+	[11124] = { "Helm of Exile", 1, 403, 55, 0, 3, 71, 0, 0, { agi = 11, armor = 266, int = 18, spi = 18 }, { { "Q", 1446, "Jammal'an the Prophet", 0, 0, 0, 53, 38, { 1446, "Jammal'an the Prophet", 1, 0, 1 }, { 1446, "Jammal'an the Prophet", 1, 0, 1 }, 0 } } },
 	[11193] = { "Blazewind Breastplate", 5, 402, 57, 0, 2, 1103, 0, 0, { agi = 23, armor = 148, sta = 5, str = 3 }, { { "Q", 717, "Tremors of the Earth", 0, 0, 1101, 50, 40, { 718, "Mirages", 1, 0, 3 }, { 717, "Tremors of the Earth", 1, 0, 1 }, 0 }, { "Q", 793, "Broken Alliances", 0, 0, 690, 50, 40, { 793, "Broken Alliances", 1, 0, 1 }, { 782, "Broken Alliances", 1, 0, 2 }, 0 } } },
 	[11195] = { "Warforged Chestplate", 5, 404, 57, 0, 2, 3, 0, 0, { armor = 543, sta = 2, str = 24 }, { { "Q", 717, "Tremors of the Earth", 0, 0, 1101, 50, 40, { 718, "Mirages", 1, 0, 3 }, { 717, "Tremors of the Earth", 1, 0, 1 }, 0 }, { "Q", 793, "Broken Alliances", 0, 0, 690, 50, 40, { 793, "Broken Alliances", 1, 0, 1 }, { 782, "Broken Alliances", 1, 0, 2 }, 0 } } },
 	[11310] = { "Flameseer Mantle", 3, 401, 47, 42, 3, 1503, 0, 0, { armor = 51, fire = 14, spi = 10 }, { { "D", 70, 0.2, "Galgann Firehammer" } } },
@@ -1297,6 +1298,8 @@ G.items = {
 	[18696] = { "Intricately Runed Shield", 14, 406, 62, 57, 3, 67, 0, 0, { armor = 2121, bv = 87, sta = 8 }, { { "D", 289, 0.083, "Ras Frostwhisper" } } },
 	[18697] = { "Coldstone Slippers", 8, 401, 55, 50, 3, 1503, 0, 0, { armor = 54, int = 14, mp5 = 5, sta = 9 }, { { "C", 289, 0.004, "Old Treasure Chest" } } },
 	[18700] = { "Malefic Bracers", 9, 402, 58, 53, 3, 1103, 0, 0, { agi = 7, armor = 72, sta = 16 }, { { "C", 289, 0.004, "Old Treasure Chest" } } },
+	[18713] = { "Rhok'delar, Longbow of the Ancient Keepers", 15, 202, 75, 60, 4, 4, 0, 1, { crit = 14, rap = 17, speed = 2.9, wdps = 44 }, { { "Q", 7635, "A Proper String", 249, 1, 0, 60, 60, { 7632, "The Ancient Leaf", 0, 0, 2 }, { 7632, "The Ancient Leaf", 0, 0, 2 }, 4, 0, 0, 1 } } },
+	[18715] = { "Lok'delar, Stave of the Ancient Keepers", 17, 210, 75, 60, 4, 4, 0, 1, { crit = 28, int = 15, speed = 3.2, sta = 26, wdps = 73.3 }, { { "Q", 7636, "Stave of the Ancients", 409, 0, 0, 60, 60, { 7632, "The Ancient Leaf", 0, 0, 2 }, { 7632, "The Ancient Leaf", 0, 0, 2 }, 4, 0, 0, 1 } } },
 	[18716] = { "Ash Covered Boots", 8, 402, 61, 56, 3, 1103, 0, 0, { agi = 13, armor = 118, dodge = 12, sta = 13 }, { { "D", 329, 0.22, "Archivist Galford" } } },
 	[18717] = { "Hammer of the Grand Crusader", 17, 205, 63, 58, 3, 1091, 0, 0, { int = 26, sp = 12, speed = 2.7, spi = 9, sta = 10, wdps = 53.9 }, { { "D", 329, 0.098, "Balnazzar" } } },
 	[18718] = { "Grand Crusader's Helm", 1, 404, 63, 58, 3, 3, 0, 0, { armor = 584, spi = 12, sta = 16, str = 16 }, { { "D", 329, 0.098, "Balnazzar" } } },
@@ -1468,6 +1471,7 @@ G.items = {
 	[19615] = { "Zandalarian Shadow Talisman", 2, 400, 60, 0, 3, 8, 0, 1, { agi = 12, sta = 7, str = 6 }, { { "Q", 8142, "Zandalarian Shadow Talisman", 0, 3, 0, 60, 58, { 8141, "Zandalarian Shadow Talisman", 1, 0, 2 }, { 8141, "Zandalarian Shadow Talisman", 1, 0, 2 }, 8 } } },
 	[19616] = { "Zandalarian Shadow Talisman", 2, 400, 68, 0, 3, 8, 0, 1, { agi = 15, sta = 9, str = 6 }, { { "Q", 8143, "Zandalarian Shadow Talisman", 0, 3, 0, 60, 58, { 8141, "Zandalarian Shadow Talisman", 1, 0, 3 }, { 8141, "Zandalarian Shadow Talisman", 1, 0, 3 }, 8 } } },
 	[19617] = { "Zandalarian Shadow Mastery Talisman", 2, 400, 65, 0, 4, 8, 0, 1, { agi = 15, sta = 9, str = 6 }, { { "Q", 8144, "Zandalarian Shadow Mastery Talisman", 0, 3, 0, 60, 58, { 8141, "Zandalarian Shadow Talisman", 1, 0, 4 }, { 8141, "Zandalarian Shadow Talisman", 1, 0, 4 }, 8 } } },
+	[19618] = { "Maelstrom's Tendril", 2, 400, 60, 0, 2, 4, 0, 1, { agi = 12, sta = 7 }, { { "Q", 8145, "The Maelstrom's Tendril", 0, 3, 0, 60, 60, { 8145, "The Maelstrom's Tendril", 1, 0, 1 }, { 8145, "The Maelstrom's Tendril", 1, 0, 1 }, 4 } } },
 	[19619] = { "Maelstrom's Tendril", 2, 400, 60, 0, 3, 4, 0, 1, { agi = 12, int = 6, sta = 7 }, { { "Q", 8146, "The Maelstrom's Tendril", 0, 3, 0, 60, 60, { 8145, "The Maelstrom's Tendril", 1, 0, 2 }, { 8145, "The Maelstrom's Tendril", 1, 0, 2 }, 4 } } },
 	[19620] = { "Maelstrom's Tendril", 2, 400, 68, 0, 3, 4, 0, 1, { agi = 15, int = 6, sta = 9 }, { { "Q", 8147, "The Maelstrom's Tendril", 0, 3, 0, 60, 60, { 8145, "The Maelstrom's Tendril", 1, 0, 3 }, { 8145, "The Maelstrom's Tendril", 1, 0, 3 }, 4 } } },
 	[19621] = { "Maelstrom's Wrath", 2, 400, 65, 0, 4, 4, 0, 1, { agi = 15, int = 6, sta = 9 }, { { "Q", 8148, "Maelstrom's Wrath", 0, 3, 0, 60, 60, { 8145, "The Maelstrom's Tendril", 1, 0, 4 }, { 8145, "The Maelstrom's Tendril", 1, 0, 4 }, 4 } } },
@@ -1569,6 +1573,7 @@ G.items = {
 	[19968] = { "Fiery Retributer", 13, 207, 68, 60, 3, 399, 0, 1, { armor = 60, def = 8, speed = 1.8, str = 7, wdps = 44.7 }, { { "D", 309, 0.5, "Hazza'rah" } } },
 	[19982] = { "Duskbat Drape", 16, 401, 52, 0, 3, 1503, 0, 0, { agi = 14, armor = 37 }, { { "Q", 8236, "The Azure Key", 0, 0, 0, 52, 50, { 8233, "A Simple Request", 8, 1, 4 }, { 8233, "A Simple Request", 8, 1, 4 }, 8 } } },
 	[19984] = { "Ebon Mask", 1, 402, 52, 0, 3, 1103, 0, 0, { ap = 36, armor = 122, crit = 14, sta = 11 }, { { "Q", 8236, "The Azure Key", 0, 0, 0, 52, 50, { 8233, "A Simple Request", 8, 1, 4 }, { 8233, "A Simple Request", 8, 1, 4 }, 8 } } },
+	[19991] = { "Devilsaur Eye", 12, 400, 52, 0, 3, 1503, 0, 0, {  }, { { "Q", 8232, "The Green Drake", 0, 0, 0, 52, 50, { 8152, "REUSE", 0, 0, 5 }, { 8152, "REUSE", 0, 0, 5 }, 4 } } },
 	[19993] = { "Hoodoo Hunting Bow", 15, 202, 68, 60, 3, 13, 0, 0, { agi = 10, speed = 2.8, sta = 4, wdps = 35 }, { { "D", 309, 0.5, "Wushoolay" } } },
 	[19998] = { "Bloodvine Lens", 1, 402, 65, 60, 3, 1103, 0, 0, { armor = 147, crit = 28, sta = 12 }, { { "X", "Crafted: Engineering", 202, 300, 3, "recipe sold by Rin'wosho the Trader (Friendly)", 0 } }, 202, 300 },
 	[19999] = { "Bloodvine Goggles", 1, 401, 65, 60, 3, 1503, 0, 0, { armor = 75, crit = 14, hit = 16, mp5 = 11 }, { { "X", "Crafted: Engineering", 202, 300, 3, "recipe sold by Rin'wosho the Trader (Honored)", 0 } }, 202, 300 },
@@ -2296,6 +2301,7 @@ G.sourceNotes = {
 	["Hedrum the Creeper (Ring of Law)"] = { "one of six", "One of six bosses who take turns in the Ring of Law, so about one run in six is his; the chance shown counts that." },
 	["Isalien"] = { "summoned", "Summoned with a Brazier of Beckoning, from Bodley's quest chain in Blackrock Mountain (the dungeon set upgrade quests)." },
 	["Kormok"] = { "summoned", "Summoned with a Brazier of Beckoning, from Bodley's quest chain in Blackrock Mountain (the dungeon set upgrade quests)." },
+	["Lord Hel'nurath"] = { "summoned", "Summoned in Dire Maul (West) by the ritual of the warlock's Dreadsteed quest, so the group needs a warlock on that quest." },
 	["Lord Valthalak"] = { "summoned", "Summoned with a Brazier of Beckoning, from Bodley's quest chain in Blackrock Mountain (the dungeon set upgrade quests)." },
 	["Mor Grayhoof"] = { "summoned", "Summoned with a Brazier of Beckoning, from Bodley's quest chain in Blackrock Mountain (the dungeon set upgrade quests)." },
 	["Ok'thor the Breaker (Ring of Law)"] = { "one of six", "One of six bosses who take turns in the Ring of Law, so about one run in six is his; the chance shown counts that." },
@@ -2343,6 +2349,8 @@ G.tokens = {
 	[18562] = { 21242, 21244, 21268, 21269, 21272, 21273, 21275, 21520, 21521, 21522, 21523, 21526, 21527 }, -- Elementium Ore
 	[18563] = { 19019 }, -- Bindings of the Windseeker
 	[18564] = { 19019 }, -- Bindings of the Windseeker
+	[18703] = { 18715 }, -- Ancient Petrified Leaf
+	[18705] = { 18713 }, -- Mature Black Dragon Sinew
 	[19002] = { 19366, 19383, 19384 }, -- Head of Nefarian
 	[19003] = { 19366, 19383, 19384 }, -- Head of Nefarian
 	[19017] = { 19019 }, -- Essence of the Firelord

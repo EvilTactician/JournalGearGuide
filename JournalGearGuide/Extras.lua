@@ -663,6 +663,60 @@ G.glyphs = {
 			{ 43367, 57955, 75, 0, 15, "", "Glyph of Lay on Hands" },
 		},
 	},
+	HUNTER_BM = {
+		major = {
+			{ 42902, 56830, 385, 13, 40, "Bestial Wrath", "Glyph of Bestial Wrath" },
+			{ 42914, 56826, 385, 13, 62, "", "Glyph of Steady Shot" },
+			{ 42912, 56832, 90, 0, 15, "", "Glyph of Serpent Sting" },
+			{ 42907, 56829, 80, 0, 15, "", "Glyph of Hunter's Mark" },
+			{ 42901, 56851, 385, 13, 20, "", "Glyph of Aspect of the Viper" },
+			{ 42911, 56828, 315, 8, 26, "", "Glyph of Rapid Fire" },
+			{ 42910, 56836, 150, 0, 18, "", "Glyph of Multi-Shot" },
+			{ 42898, 56841, 100, 0, 15, "", "Glyph of Arcane Shot" },
+		},
+		minor = {
+			{ 43350, 57870, 75, 0, 15, "", "Glyph of Mend Pet" },
+			{ 43338, 57866, 75, 0, 15, "", "Glyph of Revive Pet" },
+			{ 43351, 57903, 150, 0, 30, "", "Glyph of Feign Death" },
+			{ 43354, 57900, 75, 0, 15, "", "Glyph of Possessed Strength" },
+		},
+	},
+	HUNTER_MM = {
+		major = {
+			{ 45625, 63065, 425, 13, 60, "Chimera Shot", "Glyph of Chimera Shot" },
+			{ 42914, 56826, 385, 13, 62, "", "Glyph of Steady Shot" },
+			{ 42912, 56832, 90, 0, 15, "", "Glyph of Serpent Sting" },
+			{ 42897, 56824, 175, 0, 20, "", "Glyph of Aimed Shot" },
+			{ 42907, 56829, 80, 0, 15, "", "Glyph of Hunter's Mark" },
+			{ 42901, 56851, 385, 13, 20, "", "Glyph of Aspect of the Viper" },
+			{ 42911, 56828, 315, 8, 26, "", "Glyph of Rapid Fire" },
+			{ 42910, 56836, 150, 0, 18, "", "Glyph of Multi-Shot" },
+		},
+		minor = {
+			{ 43351, 57903, 150, 0, 30, "", "Glyph of Feign Death" },
+			{ 43350, 57870, 75, 0, 15, "", "Glyph of Mend Pet" },
+			{ 43338, 57866, 75, 0, 15, "", "Glyph of Revive Pet" },
+			{ 43354, 57900, 75, 0, 15, "", "Glyph of Possessed Strength" },
+		},
+	},
+	HUNTER_SV = {
+		major = {
+			{ 45731, 63066, 425, 13, 60, "Explosive Shot", "Glyph of Explosive Shot" },
+			{ 42912, 56832, 90, 0, 15, "", "Glyph of Serpent Sting" },
+			{ 45732, 63067, 425, 13, 71, "", "Glyph of Kill Shot" },
+			{ 42914, 56826, 385, 13, 62, "", "Glyph of Steady Shot" },
+			{ 42907, 56829, 80, 0, 15, "", "Glyph of Hunter's Mark" },
+			{ 42901, 56851, 385, 13, 20, "", "Glyph of Aspect of the Viper" },
+			{ 42911, 56828, 315, 8, 26, "", "Glyph of Rapid Fire" },
+			{ 42910, 56836, 150, 0, 18, "", "Glyph of Multi-Shot" },
+		},
+		minor = {
+			{ 43351, 57903, 150, 0, 30, "", "Glyph of Feign Death" },
+			{ 43350, 57870, 75, 0, 15, "", "Glyph of Mend Pet" },
+			{ 43338, 57866, 75, 0, 15, "", "Glyph of Revive Pet" },
+			{ 43354, 57900, 75, 0, 15, "", "Glyph of Possessed Strength" },
+		},
+	},
 	MAGE_ARCANE = {
 		major = {
 			{ 44955, 62210, 315, 8, 64, "", "Glyph of Arcane Blast" },
@@ -999,6 +1053,33 @@ G.consumables = {
 		{ 13928, "" }, -- Grilled Squid
 		{ 13442, "" }, -- Mighty Rage Potion
 	},
+	HUNTER_BM = {
+		{ 13452, "" }, -- Elixir of the Mongoose
+		{ 18042, "Arrows, for a bow or crossbow." }, -- Thorium Headed Arrow
+		{ 11285, "Arrows, for a bow or crossbow.", true }, -- Jagged Arrow
+		{ 15997, "Bullets, for a gun." }, -- Thorium Shells
+		{ 11284, "Bullets, for a gun.", true }, -- Accurate Slugs
+		{ 13928, "" }, -- Grilled Squid
+		{ 13444, "" }, -- Major Mana Potion
+	},
+	HUNTER_MM = {
+		{ 13452, "" }, -- Elixir of the Mongoose
+		{ 18042, "Arrows, for a bow or crossbow." }, -- Thorium Headed Arrow
+		{ 11285, "Arrows, for a bow or crossbow.", true }, -- Jagged Arrow
+		{ 15997, "Bullets, for a gun." }, -- Thorium Shells
+		{ 11284, "Bullets, for a gun.", true }, -- Accurate Slugs
+		{ 13928, "" }, -- Grilled Squid
+		{ 13444, "" }, -- Major Mana Potion
+	},
+	HUNTER_SV = {
+		{ 13452, "" }, -- Elixir of the Mongoose
+		{ 18042, "Arrows, for a bow or crossbow." }, -- Thorium Headed Arrow
+		{ 11285, "Arrows, for a bow or crossbow.", true }, -- Jagged Arrow
+		{ 15997, "Bullets, for a gun." }, -- Thorium Shells
+		{ 11284, "Bullets, for a gun.", true }, -- Accurate Slugs
+		{ 13928, "" }, -- Grilled Squid
+		{ 13444, "" }, -- Major Mana Potion
+	},
 	PALADIN_HOLY = {
 		{ 13511, "" }, -- Flask of Distilled Wisdom
 		{ 20007, "" }, -- Mageblood Elixir
@@ -1101,6 +1182,8 @@ G.extraItems = {
 	[10546] = { "Deadly Scope", 1, 30, { { "X", "Crafted: Engineering", 202, 210, 0, "recipe sold by Knaz Blunderflame", 0 } } },
 	[10548] = { "Sniper Scope", 1, 40, { { "X", "Crafted: Engineering", 202, 240, 0, "recipe drops from Ragnaros in Molten Core or Onyxia in Onyxia's Lair", 409 } } },
 	[10646] = { "Goblin Sapper Charge", 1, 0, { { "X", "Crafted: Engineering", 202, 205, 0, "from a trainer", 0 } } },
+	[11284] = { "Accurate Slugs", 1, 40, { { "V", "Corporal Bluth <Camp Trader>", 1000, 0, 0, 0 }, { "V", "Uthok <General Supplies>", 1000, 0, 0, 0 }, { "V", "Thurman Mullby <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Lina Stover <Bow & Gun Merchant>", 1000, 0, 0, 0 }, { "V", "Murndan Derth <Gunsmith>", 1000, 0, 0, 0 }, { "V", "Natheril Raincaller <General Goods>", 1000, 0, 0, 0 }, { "V", "Kayren Soothallow <General Goods>", 1000, 0, 0, 0 }, { "V", "Mazk Snipeshot <Engineering Supplies>", 1000, 0, 0, 0 }, { "V", "Malygen <General Goods>", 1000, 0, 0, 0 }, { "V", "Bale <General Goods>", 1000, 0, 0, 0 }, { "V", "Vikki Lonsav <General Goods>", 1000, 0, 0, 0 }, { "V", "Graud <General Goods>", 1000, 0, 0, 0 }, { "V", "Grawl <General Goods>", 1000, 0, 0, 0 }, { "V", "Hogor Thunderhoof <Guns Merchant>", 1000, 0, 0, 0 }, { "V", "Synge <Gun Merchant>", 1000, 0, 0, 0 }, { "V", "Trak'gen <General Goods Merchant>", 1000, 0, 0, 0 }, { "V", "Kaja <Guns and Ammo Merchant>", 1000, 0, 0, 0 }, { "V", "Asoran <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Sarah Raycroft <General Goods>", 1000, 0, 0, 0 }, { "V", "Ellandrieth <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Mydrannul <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Eleanor Rusk <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Nicholas Atwood <Gun Merchant>", 1000, 0, 0, 0 }, { "V", "Torq Ironblast <Gunsmith>", 1000, 0, 0, 0 }, { "V", "Charity Mipsy <General Goods>", 1000, 0, 0, 0 }, { "V", "Bryllia Ironbrand <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Bretta Goldfury <Gun Merchant>", 1000, 0, 0, 0 }, { "V", "Burkrum <Heavy Armor Merchant>", 1000, 0, 0, 0 }, { "V", "Faralorn <General Supplies>", 1000, 0, 0, 0 }, { "V", "Blizrik Buckshot <Gunsmith>", 1000, 0, 0, 0 }, { "V", "Jabbey <General Goods>", 1000, 0, 0, 0 }, { "V", "Kuruk <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Cawind Trueaim <Gunsmith & Bowyer>", 1000, 0, 0, 0 }, { "V", "Starn <Gunsmith & Bowyer>", 1000, 0, 0, 0 }, { "V", "Caretaker Alen <The Argent Dawn>", 1000, 0, 0, 0 }, { "V", "Wixxrak <Weaponsmith & Gunsmith>", 1000, 0, 0, 0 }, { "V", "Gorn One Eye", 1000, 0, 0, 0 }, { "V", "Daeolyn Summerleaf <General Goods>", 1000, 0, 0, 0 }, { "V", "Tukk <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Nergal <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Christi Galvanis <General Goods>", 1000, 0, 0, 0 }, { "V", "Master Smith Burninate <The Thorium Brotherhood>", 1000, 0, 0, 0 }, { "V", "Calandrath <Innkeeper>", 1000, 0, 0, 0 }, { "V", "Galgrom <Provisioner>", 1000, 0, 0, 0 }, { "V", "Gangrenus <General Goods>", 1000, 0, 0, 0 } } },
+	[11285] = { "Jagged Arrow", 1, 40, { { "V", "Avette Fellwood <Bowyer>", 1000, 0, 0, 0 }, { "V", "Corporal Bluth <Camp Trader>", 1000, 0, 0, 0 }, { "V", "Kimberly Hiett <Fletcher>", 1000, 0, 0, 0 }, { "V", "Uthok <General Supplies>", 1000, 0, 0, 0 }, { "V", "Thurman Mullby <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Frederick Stover <Bow & Arrow Merchant>", 1000, 0, 0, 0 }, { "V", "Edwina Monzor <Fletcher>", 1000, 0, 0, 0 }, { "V", "Natheril Raincaller <General Goods>", 1000, 0, 0, 0 }, { "V", "Kayren Soothallow <General Goods>", 1000, 0, 0, 0 }, { "V", "Malygen <General Goods>", 1000, 0, 0, 0 }, { "V", "Bale <General Goods>", 1000, 0, 0, 0 }, { "V", "Vikki Lonsav <General Goods>", 1000, 0, 0, 0 }, { "V", "Graud <General Goods>", 1000, 0, 0, 0 }, { "V", "Haren Kanmae <Superior Bowyer>", 1000, 0, 0, 0 }, { "V", "Grawl <General Goods>", 1000, 0, 0, 0 }, { "V", "Kuna Thunderhorn <Bowyer & Fletching Goods>", 1000, 0, 0, 0 }, { "V", "Trak'gen <General Goods Merchant>", 1000, 0, 0, 0 }, { "V", "Asoran <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Jin'sora <Bow Merchant>", 1000, 0, 0, 0 }, { "V", "Sarah Raycroft <General Goods>", 1000, 0, 0, 0 }, { "V", "Ellandrieth <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Landria <Bow Merchant>", 1000, 0, 0, 0 }, { "V", "Mydrannul <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Eleanor Rusk <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Abigail Sawyer <Bow Merchant>", 1000, 0, 0, 0 }, { "V", "Jensen Farran <Bowyer>", 1000, 0, 0, 0 }, { "V", "Charity Mipsy <General Goods>", 1000, 0, 0, 0 }, { "V", "Bryllia Ironbrand <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Skolmin Goldfury <Bow Merchant>", 1000, 0, 0, 0 }, { "V", "Burkrum <Heavy Armor Merchant>", 1000, 0, 0, 0 }, { "V", "Faralorn <General Supplies>", 1000, 0, 0, 0 }, { "V", "Jabbey <General Goods>", 1000, 0, 0, 0 }, { "V", "Kuruk <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Cawind Trueaim <Gunsmith & Bowyer>", 1000, 0, 0, 0 }, { "V", "Starn <Gunsmith & Bowyer>", 1000, 0, 0, 0 }, { "V", "Zanara <Bowyer>", 1000, 0, 0, 0 }, { "V", "Mu'uta <Bowyer>", 1000, 0, 0, 0 }, { "V", "Caretaker Alen <The Argent Dawn>", 1000, 0, 0, 0 }, { "V", "Gorn One Eye", 1000, 0, 0, 0 }, { "V", "Daeolyn Summerleaf <General Goods>", 1000, 0, 0, 0 }, { "V", "Tukk <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Nergal <General Goods Vendor>", 1000, 0, 0, 0 }, { "V", "Christi Galvanis <General Goods>", 1000, 0, 0, 0 }, { "V", "Brinna Valanaar <Bowyer>", 1000, 0, 0, 0 }, { "V", "Master Smith Burninate <The Thorium Brotherhood>", 1000, 0, 0, 0 }, { "V", "Calandrath <Innkeeper>", 1000, 0, 0, 0 }, { "V", "Renn'az <Ammunition Vendor>", 1000, 0, 0, 0 }, { "V", "Galgrom <Provisioner>", 1000, 0, 0, 0 }, { "V", "Gangrenus <General Goods>", 1000, 0, 0, 0 } } },
 	[11622] = { "Lesser Arcanum of Rumination", 2, 0, { { "Q", 4463, "Libram of Rumination", 0, 0, 0, 55, 50, { 4463, "Libram of Rumination", 1, 0, 1 }, { 4463, "Libram of Rumination", 1, 0, 1 }, 0 } } },
 	[11642] = { "Lesser Arcanum of Constitution", 2, 0, { { "Q", 4481, "Libram of Constitution", 0, 0, 0, 55, 50, { 4481, "Libram of Constitution", 1, 0, 1 }, { 4481, "Libram of Constitution", 1, 0, 1 }, 0 } } },
 	[11643] = { "Lesser Arcanum of Tenacity", 2, 0, { { "Q", 4482, "Libram of Tenacity", 0, 0, 0, 55, 50, { 4482, "Libram of Tenacity", 1, 0, 1 }, { 4482, "Libram of Tenacity", 1, 0, 1 }, 0 } } },
@@ -1129,6 +1212,8 @@ G.extraItems = {
 	[13931] = { "Nightfin Soup", 1, 35, { { "X", "Crafted: Cooking", 185, 250, 0, "recipe sold by Gikkix", 0 } } },
 	[15564] = { "Rugged Armor Kit", 1, 40, { { "X", "Crafted: Leatherworking", 165, 250, 0, "from a trainer", 0 } } },
 	[15993] = { "Thorium Grenade", 1, 0, { { "X", "Crafted: Engineering", 202, 260, 0, "recipe sold by Sovik", 0 } } },
+	[15997] = { "Thorium Shells", 2, 52, { { "X", "Crafted: Engineering", 202, 285, 0, "from a recipe", 0 } } },
+	[18042] = { "Thorium Headed Arrow", 2, 52, { { "Q", 7341, "A Fair Trade", 0, 0, 690, 60, 52, { 7341, "A Fair Trade", 1, 0, 1 }, { 7341, "A Fair Trade", 1, 0, 1 }, 0 }, { "Q", 7342, "Arrows Are For Sissies", 0, 0, 1101, 60, 52, { 7342, "Arrows Are For Sissies", 1, 0, 1 }, { 7342, "Arrows Are For Sissies", 1, 0, 1 }, 0 } } },
 	[18169] = { "Flame Mantle of the Dawn", 2, 0, { { "V", "Argent Quartermaster Hasana <The Argent Dawn>", 100000, 529, 6, 0 }, { "V", "Argent Quartermaster Lightspark <The Argent Dawn>", 100000, 529, 6, 0 }, { "V", "Quartermaster Miranda Breechlock <The Argent Dawn>", 100000, 529, 6, 0 } } },
 	[18170] = { "Frost Mantle of the Dawn", 2, 0, { { "V", "Argent Quartermaster Hasana <The Argent Dawn>", 100000, 529, 6, 0 }, { "V", "Argent Quartermaster Lightspark <The Argent Dawn>", 100000, 529, 6, 0 }, { "V", "Quartermaster Miranda Breechlock <The Argent Dawn>", 100000, 529, 6, 0 } } },
 	[18171] = { "Arcane Mantle of the Dawn", 2, 0, { { "V", "Argent Quartermaster Hasana <The Argent Dawn>", 100000, 529, 6, 0 }, { "V", "Argent Quartermaster Lightspark <The Argent Dawn>", 100000, 529, 6, 0 }, { "V", "Quartermaster Miranda Breechlock <The Argent Dawn>", 100000, 529, 6, 0 } } },
@@ -1248,6 +1333,21 @@ G.talentBuilds = {
 		{ { 1, 1, 3 }, { 1, 2, 5 }, { 2, 1, 2 }, { 3, 3, 2 }, { 3, 4, 3 } },
 		{ { 1, 1, 3 } },
 		{ { 1, 2, 5 }, { 1, 3, 3 }, { 2, 2, 3 }, { 2, 3, 5 }, { 3, 1, 1 }, { 3, 2, 2 }, { 3, 3, 2 }, { 3, 4, 5 }, { 5, 1, 2 }, { 5, 2, 1 }, { 5, 3, 2 }, { 6, 3, 5 }, { 7, 1, 2 }, { 7, 2, 1 }, { 8, 2, 3 }, { 9, 1, 1 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 3 }, { 10, 3, 2 }, { 11, 2, 1 } },
+	} },
+	["HUNTER:1"] = { class = "HUNTER", name = "Gear Guide: Beast Mastery", ranks = {
+		{ { 1, 2, 5 }, { 1, 3, 1 }, { 2, 1, 2 }, { 2, 4, 2 }, { 3, 2, 1 }, { 3, 3, 5 }, { 4, 2, 1 }, { 4, 3, 5 }, { 5, 2, 1 }, { 5, 4, 2 }, { 6, 1, 2 }, { 6, 3, 3 }, { 7, 1, 3 }, { 7, 2, 1 }, { 7, 3, 1 }, { 8, 3, 5 }, { 9, 1, 3 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 5 }, { 11, 2, 1 } },
+		{ { 1, 3, 5 }, { 2, 1, 3 }, { 2, 3, 2 } },
+		{ { 1, 1, 5 }, { 2, 3, 3 } },
+	} },
+	["HUNTER:2"] = { class = "HUNTER", name = "Gear Guide: Marksmanship", ranks = {
+		{ { 1, 2, 5 }, { 2, 1, 2 } },
+		{ { 1, 2, 3 }, { 1, 3, 5 }, { 2, 1, 3 }, { 2, 3, 5 }, { 3, 1, 1 }, { 3, 3, 1 }, { 3, 4, 2 }, { 4, 2, 3 }, { 5, 2, 1 }, { 5, 3, 3 }, { 6, 1, 2 }, { 6, 4, 3 }, { 7, 1, 3 }, { 7, 2, 1 }, { 7, 3, 3 }, { 8, 2, 5 }, { 9, 1, 3 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 5 }, { 11, 2, 1 } },
+		{ { 1, 1, 5 }, { 2, 4, 2 } },
+	} },
+	["HUNTER:3"] = { class = "HUNTER", name = "Gear Guide: Survival", ranks = {
+		{  },
+		{ { 1, 3, 5 }, { 2, 1, 3 }, { 2, 3, 5 }, { 3, 1, 1 }, { 3, 3, 1 } },
+		{ { 1, 1, 5 }, { 2, 3, 3 }, { 2, 4, 2 }, { 3, 1, 5 }, { 4, 2, 3 }, { 4, 4, 3 }, { 5, 1, 3 }, { 5, 2, 3 }, { 6, 1, 5 }, { 6, 3, 3 }, { 7, 1, 1 }, { 7, 2, 1 }, { 7, 3, 3 }, { 8, 1, 5 }, { 8, 2, 3 }, { 9, 2, 1 }, { 9, 4, 3 }, { 10, 3, 3 }, { 11, 2, 1 } },
 	} },
 	["PALADIN:1"] = { class = "PALADIN", name = "Gear Guide: Holy", ranks = {
 		{ { 1, 2, 5 }, { 2, 1, 3 }, { 2, 2, 5 }, { 3, 1, 1 }, { 3, 2, 5 }, { 3, 3, 2 }, { 4, 4, 2 }, { 5, 2, 1 }, { 5, 3, 3 }, { 6, 3, 5 }, { 7, 1, 3 }, { 7, 2, 1 }, { 8, 3, 5 }, { 9, 1, 1 }, { 9, 3, 5 }, { 10, 2, 2 }, { 10, 3, 2 }, { 11, 2, 1 } },

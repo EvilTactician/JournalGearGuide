@@ -570,9 +570,9 @@ local function candidate(t, prof, rowKey, curated)
 		end
 		if type(pick) == "number" then value = math.max(value, pick) end
 		value = value * CURATED_BONUS
-	elseif prof.speed and (rowKey == "MH" or rowKey == "OH") then
+	elseif prof.speed and (rowKey == "MH" or rowKey == "OH" or rowKey == "RANGED") then
 		-- the right speed for the hand (hand-picked items already are)
-		value = value * speedFactor(prof.speed[rowKey == "MH" and "mh" or "oh"], t.stats.speed)
+		value = value * speedFactor(prof.speed[rowKey == "MH" and "mh" or (rowKey == "OH" and "oh" or "ranged")], t.stats.speed)
 	end
 	if value <= 0 then return nil end
 	local src = srcs[1]
