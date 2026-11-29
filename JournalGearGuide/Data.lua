@@ -1176,6 +1176,7 @@ G.items = {
 	[18345] = { "Murmuring Ring", 11, 400, 60, 55, 2, 1503, 0, 0, { int = 10 }, { { "D", 429, 0.333, "Tsu'zee" } } },
 	[18346] = { "Threadbare Trousers", 7, 401, 60, 55, 2, 1503, 0, 0, { armor = 68, sta = 13 }, { { "D", 429, 0.333, "Tsu'zee" } } },
 	[18347] = { "Well Balanced Axe", 13, 200, 61, 56, 2, 71, 0, 0, { agi = 11, speed = 1.9, wdps = 36.3 }, { { "D", 429, 0.25, "Illyanna Ravenoak" } } },
+	[18348] = { "Quel'Serrar", 13, 207, 71, 60, 4, 3, 0, 1, { speed = 2, sta = 12, wdps = 52.5 }, { { "Q", 7509, "The Forging of Quel'Serrar", 249, 1, 0, 60, 60, { 7507, "Foror's Compendium", 0, 0, 3 }, { 7507, "Foror's Compendium", 0, 0, 3 }, 3, 0, 0, 1 } } },
 	[18349] = { "Gauntlets of Accuracy", 10, 403, 61, 56, 2, 71, 0, 0, { agi = 15, armor = 204, hit = 10 }, { { "D", 429, 0.25, "Illyanna Ravenoak" } } },
 	[18350] = { "Amplifying Cloak", 16, 401, 61, 56, 2, 1503, 0, 0, { armor = 39, sp = 18 }, { { "D", 429, 0.255, "Magister Kalendris" } } },
 	[18351] = { "Magically Sealed Bracers", 9, 404, 61, 56, 2, 3, 0, 0, { armor = 383, def = 5 }, { { "D", 429, 0.255, "Magister Kalendris" } } },
@@ -1249,9 +1250,12 @@ G.items = {
 	[18491] = { "Lorespinner", 13, 215, 57, 0, 3, 1501, 0, 0, { int = 6, mp5 = 4, speed = 1.5, spi = 5, sta = 5, wdps = 37.7 }, { { "Q", 7488, "Lethtendris's Web", 429, 0, 1101, 57, 54, { 7494, "Feathermoon Stronghold", 4, 0, 2 }, { 7488, "Lethtendris's Web", 1, 0, 1 }, 0 }, { "Q", 7489, "Lethtendris's Web", 429, 0, 690, 57, 54, { 7489, "Lethtendris's Web", 1, 0, 1 }, { 7492, "Camp Mojache", 4, 0, 2 }, 0 } } },
 	[18493] = { "Bulky Iron Spaulders", 3, 404, 60, 55, 3, 3, 0, 0, { armor = 470, def = 9, spi = 5, sta = 12, str = 15 }, { { "D", 429, 0.148, "Guard Mol'dar, Guard Slip'kik" } } },
 	[18494] = { "Denwatcher's Shoulders", 3, 403, 60, 55, 3, 71, 0, 0, { armor = 266, int = 10, sp = 18, spi = 10, sta = 10 }, { { "D", 429, 0.148, "Guard Mol'dar, Guard Slip'kik" } } },
+	[18495] = { "Redoubt Cloak", 16, 401, 63, 58, 3, 1503, 0, 0, { armor = 45, def = 10, sta = 15 }, { { "C", 429, 0.081, "Gordok Tribute" } } },
 	[18496] = { "Heliotrope Cloak", 16, 401, 60, 55, 3, 1503, 0, 0, { armor = 43, crit = 14, int = 10 }, { { "D", 429, 0.148, "Guard Mol'dar, Guard Slip'kik" } } },
 	[18497] = { "Sublime Wristguards", 9, 401, 60, 55, 3, 1503, 0, 0, { armor = 37, int = 10, sp = 12, spi = 6, sta = 6 }, { { "D", 429, 0.148, "Guard Mol'dar, Guard Slip'kik" } } },
 	[18498] = { "Hedgecutter", 13, 200, 60, 55, 3, 71, 0, 0, { speed = 1.9, sta = 12, str = 5, wdps = 39.5 }, { { "D", 429, 0.148, "Guard Mol'dar, Guard Slip'kik" } } },
+	[18499] = { "Barrier Shield", 14, 406, 62, 57, 3, 67, 0, 0, { armor = 2121, block = 10, bv = 75 }, { { "C", 429, 0.098, "Gordok Tribute" } } },
+	[18500] = { "Tarnished Elven Ring", 11, 400, 61, 56, 3, 1503, 0, 0, { agi = 15, hit = 10 }, { { "C", 429, 0.089, "Gordok Tribute" } } },
 	[18502] = { "Monstrous Glaive", 17, 206, 62, 57, 3, 1031, 0, 0, { def = 10, parry = 20, speed = 2.9, sta = 23, wdps = 53.1 }, { { "D", 429, 0.25, "Captain Kromcrush" } } },
 	[18503] = { "Kromcrush's Chestplate", 5, 404, 62, 57, 3, 3, 0, 0, { armor = 777, def = 15, sta = 16, str = 16 }, { { "D", 429, 0.25, "Captain Kromcrush" } } },
 	[18505] = { "Mugger's Belt", 6, 402, 62, 57, 3, 1103, 0, 0, { armor = 98, crit = 14, exp = 12, sta = 16 }, { { "D", 429, 0.25, "Captain Kromcrush" } } },
@@ -1265,8 +1269,16 @@ G.items = {
 	[18525] = { "Bracers of Prosperity", 9, 402, 63, 58, 3, 1103, 0, 0, { armor = 77, int = 10, sp = 12, spi = 5, sta = 8 }, { { "D", 429, 0.25, "King Gordok" } } },
 	[18526] = { "Crown of the Ogre King", 1, 401, 63, 58, 3, 1503, 0, 0, { armor = 73, crit = 14, int = 18, spi = 11, sta = 16 }, { { "D", 429, 0.25, "King Gordok" } } },
 	[18527] = { "Harmonious Gauntlets", 10, 403, 63, 58, 3, 71, 0, 0, { armor = 231, int = 5, sp = 27, spi = 5, sta = 5 }, { { "D", 429, 0.25, "King Gordok" } } },
+	[18528] = { "Cyclone Spaulders", 3, 402, 61, 56, 3, 1103, 0, 0, { armor = 129, int = 11, sp = 14, spi = 9, sta = 11 }, { { "C", 429, 0.089, "Gordok Tribute" } } },
+	[18529] = { "Elemental Plate Girdle", 6, 404, 61, 56, 3, 3, 0, 0, { armor = 358, sta = 10, str = 17 }, { { "C", 429, 0.046, "Gordok Tribute" } } },
+	[18530] = { "Ogre Forged Hauberk", 5, 403, 62, 57, 3, 71, 0, 0, { agi = 20, armor = 365, crit = 14, int = 8, sta = 13, str = 8 }, { { "C", 429, 0.069, "Gordok Tribute" } } },
+	[18531] = { "Unyielding Maul", 17, 205, 62, 57, 3, 1091, 0, 0, { armor = 250, def = 12, speed = 3.2, sta = 12, wdps = 53 }, { { "C", 429, 0.072, "Gordok Tribute" } } },
+	[18532] = { "Mindsurge Robe", 20, 401, 62, 57, 3, 1503, 0, 0, { armor = 88, int = 13, mp5 = 13, sta = 12 }, { { "C", 429, 0.075, "Gordok Tribute" } } },
+	[18533] = { "Gordok Bracers of Power", 9, 404, 63, 58, 3, 3, 0, 0, { armor = 287, sta = 7, str = 17 }, { { "C", 429, 0.061, "Gordok Tribute" } } },
+	[18534] = { "Rod of the Ogre Magi", 17, 210, 63, 58, 3, 1493, 0, 0, { crit = 14, int = 14, sp = 23, speed = 2.7, spi = 7, sta = 11, wdps = 53.9 }, { { "C", 429, 0.063, "Gordok Tribute" } } },
 	[18535] = { "Milli's Shield", 14, 406, 59, 0, 3, 67, 0, 0, { armor = 2106, bv = 37, spi = 7, sta = 7 }, { { "Q", 5526, "Shards of the Felvine", 0, 0, 0, 60, 56, { 5527, "A Reliquary of Purity", 1, 0, 2 }, { 5527, "A Reliquary of Purity", 1, 0, 2 }, 0 } } },
 	[18536] = { "Milli's Lexicon", 23, 400, 59, 0, 3, 1503, 0, 0, { int = 7, mp5 = 8, sta = 6 }, { { "Q", 5526, "Shards of the Felvine", 0, 0, 0, 60, 56, { 5527, "A Reliquary of Purity", 1, 0, 2 }, { 5527, "A Reliquary of Purity", 1, 0, 2 }, 0 } } },
+	[18537] = { "Counterattack Lodestone", 12, 400, 63, 58, 3, 1503, 0, 0, { ap = 22, parry = 20 }, { { "C", 429, 0.041, "Gordok Tribute" } } },
 	[18602] = { "Tome of Sacrifice", 23, 400, 60, 0, 3, 256, 0, 1, { sta = 8 }, { { "Q", 7583, "Suppression", 0, 0, 0, -1, 60, { 7581, "The Prison's Bindings", 1, 0, 3 }, { 7581, "The Prison's Bindings", 1, 0, 3 }, 256 } } },
 	[18679] = { "Frigid Ring", 11, 400, 61, 56, 2, 1503, 0, 0, { frost = 14, int = 10 }, { { "D", 289, 0.01, "Jandice Barov" }, { "D", 329, 0.01, "Ramstein the Gorger" } } },
 	[18680] = { "Ancient Bone Bow", 15, 202, 61, 56, 3, 13, 0, 0, { agi = 11, speed = 2.8, wdps = 31.3 }, { { "D", 289, 0.075, "Lord Alexei Barov, The Ravenian, Lady Illucia Barov and others" } } },
@@ -1304,6 +1316,10 @@ G.items = {
 	[18738] = { "Carapace Spine Crossbow", 26, 218, 61, 56, 3, 13, 0, 0, { agi = 4, speed = 3.3, sta = 9, wdps = 31.2 }, { { "D", 329, 0.2, "Nerub'enkan" } } },
 	[18739] = { "Chitinous Plate Legguards", 7, 404, 61, 56, 3, 3, 0, 0, { armor = 557, int = 20, mp5 = 6, sta = 20 }, { { "D", 329, 0.2, "Nerub'enkan" } } },
 	[18740] = { "Thuzadin Sash", 6, 401, 61, 56, 3, 1503, 0, 0, { armor = 49, int = 12, sp = 11, spi = 11, sta = 11 }, { { "D", 329, 0.2, "Nerub'enkan" } } },
+	[18754] = { "Fel Hardened Bracers", 9, 404, 62, 57, 3, 3, 0, 0, { armor = 283, def = 5, sta = 12, str = 12 }, { { "D", 429, 0.25, "Lord Hel'nurath" } } },
+	[18755] = { "Xorothian Firestick", 26, 203, 62, 57, 3, 13, 0, 0, { agi = 4, speed = 2.6, sta = 6, wdps = 31.7 }, { { "D", 429, 0.25, "Lord Hel'nurath" } } },
+	[18756] = { "Dreadguard's Protector", 14, 406, 62, 57, 3, 67, 0, 0, { armor = 2121, bv = 39, sta = 5, str = 18 }, { { "D", 429, 0.25, "Lord Hel'nurath" } } },
+	[18757] = { "Diabolic Mantle", 3, 401, 62, 57, 3, 1503, 0, 0, { armor = 66, mp5 = 10, sta = 16 }, { { "D", 429, 0.25, "Lord Hel'nurath" } } },
 	[18762] = { "Shard of the Green Flame", 23, 400, 54, 0, 3, 1503, 0, 0, { fire = 16, sta = 12 }, { { "Q", 7603, "Kroshius' Infernal Core", 0, 0, 0, -1, 50, { 7601, "What Niby Commands", 1, 0, 3 }, { 7601, "What Niby Commands", 1, 0, 3 }, 256 } } },
 	[18803] = { "Finkle's Lava Dredger", 17, 205, 70, 60, 4, 1091, 0, 0, { int = 24, mp5 = 11, speed = 2.9, sta = 25, wdps = 67.1 }, { { "C", 409, 0.2, "Cache of the Firelord" } } },
 	[18805] = { "Core Hound Tooth", 13, 215, 70, 60, 4, 1501, 0, 0, { ap = 20, crit = 14, speed = 1.6, sta = 9, wdps = 51.2 }, { { "C", 409, 0.2, "Cache of the Firelord" } } },
@@ -1332,6 +1348,7 @@ G.items = {
 	[18875] = { "Salamander Scale Pants", 7, 402, 64, 59, 4, 1103, 0, 0, { armor = 171, int = 14, mp5 = 11, sp = 27, sta = 14 }, { { "D", 409, 0.146, "Gehennas, Lucifron, Sulfuron Harbinger and others" } } },
 	[18878] = { "Sorcerous Dagger", 21, 215, 65, 60, 4, 1501, 0, 1, { int = 17, sp = 20, speed = 1.4, sta = 8, wdps = 42.1 }, { { "D", 409, 0.146, "Gehennas, Lucifron, Sulfuron Harbinger and others" } } },
 	[18879] = { "Heavy Dark Iron Ring", 11, 400, 66, 60, 4, 1503, 0, 0, { armor = 110, def = 8, sta = 20 }, { { "D", 409, 0.146, "Gehennas, Lucifron, Sulfuron Harbinger and others" } } },
+	[19019] = { "Thunderfury, Blessed Blade of the Windseeker", 13, 207, 80, 60, 5, 399, 0, 1, { agi = 5, speed = 1.9, sta = 8, wdps = 41.8 }, { { "Q", 7787, "Rise, Thunderfury!", 409, 0, 0, 60, 60, { 7785, "Examine the Vessel", 0, 0, 3 }, { 7785, "Examine the Vessel", 0, 0, 3 }, 0, 0, 0, 1 } } },
 	[19024] = { "Arena Grand Master", 12, 400, 55, 0, 3, 1503, 0, 0, { dodge = 12 }, { { "Q", 7838, "Arena Grandmaster", 0, 0, 0, 55, 51, { 7810, "Arena Master", 0, 0, 2 }, { 7810, "Arena Master", 0, 0, 2 }, 0 } } },
 	[19114] = { "Highland Bow", 15, 202, 51, 0, 2, 13, 0, 0, { agi = 5, speed = 2.5, sta = 4, wdps = 23.6 }, { { "Q", 7847, "Return to Primal Torntusk", 0, 0, 690, 51, 46, { 7847, "Return to Primal Torntusk", 1, 0, 1 }, { 7845, "Kidnapped Elder Torntusk!", 1, 0, 3 }, 0 } } },
 	[19115] = { "Flask of Forest Mojo", 23, 400, 51, 0, 2, 1503, 0, 0, { int = 8, sp = 9 }, { { "Q", 7847, "Return to Primal Torntusk", 0, 0, 690, 51, 46, { 7847, "Return to Primal Torntusk", 1, 0, 1 }, { 7845, "Kidnapped Elder Torntusk!", 1, 0, 3 }, 0 } } },
@@ -2016,6 +2033,8 @@ G.items = {
 	[22394] = { "Staff of Metanoia", 17, 210, 62, 57, 3, 1493, 0, 0, { int = 15, sp = 19, speed = 2.1, spi = 13, sta = 15, wdps = 53.1 }, { { "D", 289, 0.138, "Jandice Barov" } } },
 	[22397] = { "Idol of Ferocity", 28, 408, 57, 52, 3, 1024, 0, 1, {  }, { { "D", 230, 0.25, "Lord Roccor" } } },
 	[22398] = { "Idol of Rejuvenation", 28, 408, 62, 57, 3, 1024, 0, 1, {  }, { { "D", 229, 0.2, "Mor Grayhoof" } } },
+	[22400] = { "Libram of Truth", 28, 407, 57, 52, 3, 2, 0, 1, {  }, { { "D", 230, 0.2, "Magmus" } } },
+	[22401] = { "Libram of Hope", 28, 407, 62, 57, 3, 2, 0, 1, {  }, { { "D", 429, 0.167, "Isalien" } } },
 	[22403] = { "Diana's Pearl Necklace", 2, 400, 61, 56, 3, 1503, 0, 0, { hit = 8, int = 8, sp = 9, sta = 8 }, { { "D", 329, 0.1, "Cannon Master Willey" } } },
 	[22404] = { "Willey's Back Scratcher", 21, 213, 61, 56, 3, 1101, 0, 0, { ap = 10, speed = 2.6, sta = 12, wdps = 40.2 }, { { "D", 329, 0.1, "Cannon Master Willey" } } },
 	[22405] = { "Mantle of the Scarlet Crusade", 3, 401, 61, 56, 3, 1503, 0, 0, { armor = 65, int = 11, sp = 11, spi = 12, sta = 11 }, { { "D", 329, 0.1, "Cannon Master Willey" } } },
@@ -2128,6 +2147,7 @@ G.items = {
 	[22688] = { "Verimonde's Last Resort", 21, 215, 66, 0, 3, 1501, 0, 1, { int = 8, sp = 19, speed = 1.4, sta = 7, wdps = 41.4 }, { { "Q", 9221, "Superior Armaments of Battle - Friend of the Dawn", 0, 6, 0, 60, 55, { 9221, "Superior Armaments of Battle - Friend of the Dawn", 1, 0, 1 }, { 9221, "Superior Armaments of Battle - Friend of the Dawn", 1, 0, 1 }, 0 }, { "Q", 9223, "Superior Armaments of Battle - Honored Amongst the Dawn", 0, 6, 0, 60, 55, { 9223, "Superior Armaments of Battle - Honored Amongst the Dawn", 1, 0, 1 }, { 9223, "Superior Armaments of Battle - Honored Amongst the Dawn", 1, 0, 1 }, 0 }, { "Q", 9226, "Superior Armaments of Battle - Revered Amongst the Dawn", 0, 6, 0, 60, 55, { 9226, "Superior Armaments of Battle - Revered Amongst the Dawn", 1, 0, 1 }, { 9226, "Superior Armaments of Battle - Revered Amongst the Dawn", 1, 0, 1 }, 0 }, { "Q", 9227, "Superior Armaments of Battle - Exalted Amongst the Dawn", 0, 6, 0, 60, 55, { 9227, "Superior Armaments of Battle - Exalted Amongst the Dawn", 1, 0, 1 }, { 9227, "Superior Armaments of Battle - Exalted Amongst the Dawn", 1, 0, 1 }, 0 } } },
 	[22689] = { "Sanctified Leather Helm", 1, 402, 66, 0, 3, 1103, 0, 0, { armor = 149, int = 19, sp = 21, spi = 12, sta = 14 }, { { "Q", 9221, "Superior Armaments of Battle - Friend of the Dawn", 0, 6, 0, 60, 55, { 9221, "Superior Armaments of Battle - Friend of the Dawn", 1, 0, 1 }, { 9221, "Superior Armaments of Battle - Friend of the Dawn", 1, 0, 1 }, 0 }, { "Q", 9223, "Superior Armaments of Battle - Honored Amongst the Dawn", 0, 6, 0, 60, 55, { 9223, "Superior Armaments of Battle - Honored Amongst the Dawn", 1, 0, 1 }, { 9223, "Superior Armaments of Battle - Honored Amongst the Dawn", 1, 0, 1 }, 0 }, { "Q", 9226, "Superior Armaments of Battle - Revered Amongst the Dawn", 0, 6, 0, 60, 55, { 9226, "Superior Armaments of Battle - Revered Amongst the Dawn", 1, 0, 1 }, { 9226, "Superior Armaments of Battle - Revered Amongst the Dawn", 1, 0, 1 }, 0 }, { "Q", 9227, "Superior Armaments of Battle - Exalted Amongst the Dawn", 0, 6, 0, 60, 55, { 9227, "Superior Armaments of Battle - Exalted Amongst the Dawn", 1, 0, 1 }, { 9227, "Superior Armaments of Battle - Exalted Amongst the Dawn", 1, 0, 1 }, 0 } } },
 	[22690] = { "Leggings of the Plague Hunter", 7, 403, 66, 0, 3, 71, 0, 0, { agi = 20, armor = 339, crit = 14, int = 10, sta = 16 }, { { "Q", 9221, "Superior Armaments of Battle - Friend of the Dawn", 0, 6, 0, 60, 55, { 9221, "Superior Armaments of Battle - Friend of the Dawn", 1, 0, 1 }, { 9221, "Superior Armaments of Battle - Friend of the Dawn", 1, 0, 1 }, 0 }, { "Q", 9223, "Superior Armaments of Battle - Honored Amongst the Dawn", 0, 6, 0, 60, 55, { 9223, "Superior Armaments of Battle - Honored Amongst the Dawn", 1, 0, 1 }, { 9223, "Superior Armaments of Battle - Honored Amongst the Dawn", 1, 0, 1 }, 0 }, { "Q", 9226, "Superior Armaments of Battle - Revered Amongst the Dawn", 0, 6, 0, 60, 55, { 9226, "Superior Armaments of Battle - Revered Amongst the Dawn", 1, 0, 1 }, { 9226, "Superior Armaments of Battle - Revered Amongst the Dawn", 1, 0, 1 }, 0 }, { "Q", 9227, "Superior Armaments of Battle - Exalted Amongst the Dawn", 0, 6, 0, 60, 55, { 9227, "Superior Armaments of Battle - Exalted Amongst the Dawn", 1, 0, 1 }, { 9227, "Superior Armaments of Battle - Exalted Amongst the Dawn", 1, 0, 1 }, 0 } } },
+	[22691] = { "Corrupted Ashbringer", 17, 208, 86, 60, 4, 7, 0, 1, { crit = 28, hit = 10, speed = 3.6, sta = -25, wdps = 90 }, { { "C", 533, 0.167, "Four Horsemen Chest" } } },
 	[22699] = { "Icebane Leggings", 7, 404, 80, 0, 4, 3, 0, 0, { armor = 787, def = 9, sta = 25, str = 10 }, { { "Q", 9232, "The Only Song I Know...", 533, 6, 0, 60, 60, { 9121, "The Dread Citadel - Naxxramas", 1, 0, 3 }, { 9121, "The Dread Citadel - Naxxramas", 1, 0, 3 }, 0 } } },
 	[22700] = { "Glacial Leggings", 7, 401, 80, 0, 4, 1503, 0, 0, { armor = 106, sp = 18, sta = 28 }, { { "Q", 9232, "The Only Song I Know...", 533, 6, 0, 60, 60, { 9121, "The Dread Citadel - Naxxramas", 1, 0, 3 }, { 9121, "The Dread Citadel - Naxxramas", 1, 0, 3 }, 0 } } },
 	[22701] = { "Polar Leggings", 7, 402, 80, 0, 4, 1103, 0, 0, { agi = 15, armor = 205, sta = 28 }, { { "Q", 9232, "The Only Song I Know...", 533, 6, 0, 60, 60, { 9121, "The Dread Citadel - Naxxramas", 1, 0, 3 }, { 9121, "The Dread Citadel - Naxxramas", 1, 0, 3 }, 0 } } },
@@ -2156,7 +2176,9 @@ G.items = {
 	[22806] = { "Widow's Remorse", 13, 207, 81, 60, 4, 399, 0, 0, { armor = 100, hit = 10, speed = 1.6, sta = 17, wdps = 62.8 }, { { "D", 533, 0.2, "Grand Widow Faerlina" } } },
 	[22807] = { "Wraith Blade", 21, 207, 83, 60, 4, 399, 0, 1, { crit = 14, hit = 8, int = 8, sp = 95, speed = 1.8, sta = 10, wdps = 40.8 }, { { "D", 533, 0.2, "Maexxna" } } },
 	[22808] = { "The Castigator", 13, 204, 83, 60, 4, 1115, 0, 0, { ap = 16, crit = 14, hit = 10, speed = 2.6, sta = 9, wdps = 65.4 }, { { "D", 533, 0.2, "Thaddius" } } },
+	[22809] = { "Maul of the Redeemed Crusader", 17, 205, 83, 60, 4, 1091, 0, 0, { int = 24, mp5 = 10, sp = 35, speed = 3.6, sta = 29, wdps = 84.9 }, { { "C", 533, 0.167, "Four Horsemen Chest" } } },
 	[22810] = { "Toxin Injector", 26, 203, 81, 60, 4, 13, 0, 0, { ap = 28, speed = 2, sta = 10, wdps = 49 }, { { "D", 533, 0.2, "Grobbulus" } } },
+	[22811] = { "Soulstring", 15, 202, 83, 60, 4, 13, 0, 0, { ap = 16, crit = 14, speed = 2.9, sta = 6, wdps = 50.9 }, { { "C", 533, 0.167, "Four Horsemen Chest" } } },
 	[22812] = { "Nerubian Slavemaker", 26, 218, 89, 60, 4, 13, 0, 0, { ap = 24, crit = 14, speed = 3.2, wdps = 57.2 }, { { "D", 533, 0.182, "Kel'Thuzad" } } },
 	[22813] = { "Claymore of Unholy Might", 17, 208, 81, 60, 4, 7, 0, 0, { ap = 98, speed = 3.6, sta = 20, wdps = 81.8 }, { { "D", 533, 0.2, "Gluth" } } },
 	[22815] = { "Severance", 17, 201, 81, 60, 4, 71, 0, 0, { crit = 28, speed = 3.6, sta = 18, str = 43, wdps = 81.8 }, { { "D", 533, 0.2, "Patchwerk" } } },
@@ -2186,6 +2208,7 @@ G.items = {
 	[22994] = { "Digested Hand of Power", 23, 400, 83, 60, 4, 1503, 0, 0, { int = 14, mp5 = 13, sta = 10 }, { { "D", 533, 0.2, "Gluth" } } },
 	[23000] = { "Plated Abomination Ribcage", 5, 404, 85, 60, 4, 3, 0, 0, { armor = 953, crit = 14, hit = 10, sta = 25, str = 45 }, { { "D", 533, 0.2, "Thaddius" } } },
 	[23001] = { "Eye of Diminution", 12, 400, 85, 60, 4, 1503, 0, 0, { crit = 28 }, { { "D", 533, 0.2, "Thaddius" } } },
+	[23006] = { "Libram of Light", 28, 407, 83, 60, 4, 2, 0, 1, {  }, { { "D", 533, 0.143, "Noth the Plaguebringer" } } },
 	[23009] = { "Wand of the Whispering Dead", 26, 219, 83, 60, 4, 400, 0, 0, { int = 10, sp = 12, speed = 1.5, spi = 9, wdps = 113.7 }, { { "D", 533, 0.167, "Instructor Razuvious" } } },
 	[23014] = { "Iblis, Blade of the Fallen Seraph", 13, 207, 81, 60, 4, 399, 0, 0, { ap = 26, crit = 14, hit = 10, speed = 1.6, wdps = 62.8 }, { { "D", 533, 0.167, "Instructor Razuvious" } } },
 	[23017] = { "Veil of Eclipse", 16, 401, 83, 60, 4, 1503, 0, 0, { armor = 63, int = 10, sp = 28, spen = 10, sta = 10 }, { { "D", 533, 0.167, "Instructor Razuvious" } } },
@@ -2194,6 +2217,8 @@ G.items = {
 	[23020] = { "Polar Helmet", 1, 402, 83, 60, 4, 1103, 0, 0, { agi = 18, armor = 196, sta = 24 }, { { "D", 533, 0.2, "Gothik the Harvester" } } },
 	[23021] = { "The Soul Harvester's Bindings", 9, 401, 83, 60, 4, 1503, 0, 0, { armor = 55, crit = 14, int = 11, sp = 21, sta = 14 }, { { "D", 533, 0.2, "Gothik the Harvester" } } },
 	[23023] = { "Sadist's Collar", 2, 400, 83, 60, 4, 1503, 0, 0, { ap = 20, crit = 14, sta = 24 }, { { "D", 533, 0.2, "Gothik the Harvester" } } },
+	[23025] = { "Seal of the Damned", 11, 400, 85, 60, 4, 1503, 0, 0, { crit = 14, hit = 8, sp = 21, sta = 17 }, { { "C", 533, 0.167, "Four Horsemen Chest" } } },
+	[23027] = { "Warmth of Forgiveness", 12, 400, 85, 60, 4, 1503, 0, 0, { mp5 = 13 }, { { "C", 533, 0.167, "Four Horsemen Chest" } } },
 	[23028] = { "Hailstone Band", 11, 400, 83, 60, 4, 1503, 0, 0, { dodge = 12, sta = 18 }, { { "D", 533, 0.143, "Noth the Plaguebringer" } } },
 	[23029] = { "Noth's Frigid Heart", 23, 400, 83, 60, 4, 1503, 0, 0, { int = 12, sp = 28, spi = 13 }, { { "D", 533, 0.143, "Noth the Plaguebringer" } } },
 	[23030] = { "Cloak of the Scourge", 16, 401, 83, 60, 4, 1503, 0, 0, { ap = 30, armor = 63, hit = 10, sta = 23 }, { { "D", 533, 0.143, "Noth the Plaguebringer" } } },
@@ -2231,12 +2256,14 @@ G.items = {
 	[23068] = { "Legplates of Carnage", 7, 404, 83, 60, 4, 3, 0, 0, { armor = 815, crit = 28, sta = 18, str = 42 }, { { "D", 533, 0.2, "Heigan the Unclean" } } },
 	[23069] = { "Necro-Knight's Garb", 20, 401, 85, 60, 4, 400, 0, 0, { armor = 448, sp = 37, sta = 32 }, { { "D", 533, 0.037, "Crypt Reaver, Infectious Ghoul, Naxxramas Acolyte and others" } } },
 	[23070] = { "Leggings of Polarity", 7, 401, 85, 60, 4, 1503, 0, 0, { armor = 112, crit = 28, int = 14, sp = 44, sta = 20 }, { { "D", 533, 0.2, "Thaddius" } } },
+	[23071] = { "Leggings of Apocalypse", 7, 402, 83, 60, 4, 1103, 0, 0, { agi = 31, armor = 211, crit = 28, sta = 23, str = 15 }, { { "C", 533, 0.167, "Four Horsemen Chest" } } },
 	[23073] = { "Boots of Displacement", 8, 402, 83, 60, 4, 1103, 0, 0, { agi = 33, armor = 166, sta = 21 }, { { "D", 533, 0.2, "Gothik the Harvester" } } },
 	[23075] = { "Death's Bargain", 14, 406, 83, 60, 4, 67, 0, 0, { armor = 3106, bv = 59, crit = 14, int = 12, mp5 = 5, sp = 15, sta = 12 }, { { "D", 533, 0.2, "Gluth" } } },
 	[23078] = { "Gauntlets of Undead Slaying", 10, 404, 63, 0, 3, 3, 0, 0, { armor = 410, sta = 15 }, { { "Q", 9094, "Argent Dawn Gloves", 0, 0, 1101, -1, 50, { 9094, "Argent Dawn Gloves", 1, 0, 1 }, { 9094, "Argent Dawn Gloves", 1, 0, 1 }, 0 }, { "Q", 9333, "Argent Dawn Gloves", 0, 0, 690, -1, 50, { 9333, "Argent Dawn Gloves", 1, 0, 1 }, { 9333, "Argent Dawn Gloves", 1, 0, 1 }, 0 } } },
 	[23081] = { "Handwraps of Undead Slaying", 10, 402, 63, 0, 3, 1103, 0, 0, { armor = 110, sta = 15 }, { { "Q", 9094, "Argent Dawn Gloves", 0, 0, 1101, -1, 50, { 9094, "Argent Dawn Gloves", 1, 0, 1 }, { 9094, "Argent Dawn Gloves", 1, 0, 1 }, 0 }, { "Q", 9333, "Argent Dawn Gloves", 0, 0, 690, -1, 50, { 9333, "Argent Dawn Gloves", 1, 0, 1 }, { 9333, "Argent Dawn Gloves", 1, 0, 1 }, 0 } } },
 	[23197] = { "Idol of the Moon", 28, 408, 65, 60, 3, 1024, 0, 1, {  }, { { "W", 0.026, 55, 70, 1 } } },
 	[23198] = { "Idol of Brutality", 28, 408, 65, 60, 3, 1024, 0, 1, {  }, { { "D", 329, 0.167, "Magistrate Barthilas" } } },
+	[23201] = { "Libram of Divinity", 28, 407, 65, 60, 3, 2, 0, 1, {  }, { { "D", 289, 0.075, "Lord Alexei Barov, The Ravenian, Lady Illucia Barov and others" } } },
 	[23206] = { "Mark of the Champion", 12, 400, 90, 0, 4, 1503, 0, 1, {  }, { { "Q", 9120, "The Fall of Kel'Thuzad", 533, 6, 0, 60, 60, { 9120, "The Fall of Kel'Thuzad", 0, 0, 1 }, { 9120, "The Fall of Kel'Thuzad", 0, 0, 1 }, 0 } } },
 	[23207] = { "Mark of the Champion", 12, 400, 90, 0, 4, 1503, 0, 1, {  }, { { "Q", 9120, "The Fall of Kel'Thuzad", 533, 6, 0, 60, 60, { 9120, "The Fall of Kel'Thuzad", 0, 0, 1 }, { 9120, "The Fall of Kel'Thuzad", 0, 0, 1 }, 0 } } },
 	[23219] = { "Girdle of the Mentor", 6, 404, 85, 60, 4, 3, 0, 0, { agi = 20, armor = 536, crit = 14, hit = 10, sta = 21, str = 21 }, { { "D", 533, 0.167, "Instructor Razuvious" } } },
@@ -2314,8 +2341,11 @@ G.tokens = {
 	[18422] = { 18403, 18404, 18406 }, -- Head of Onyxia
 	[18423] = { 18403, 18404, 18406 }, -- Head of Onyxia
 	[18562] = { 21242, 21244, 21268, 21269, 21272, 21273, 21275, 21520, 21521, 21522, 21523, 21526, 21527 }, -- Elementium Ore
+	[18563] = { 19019 }, -- Bindings of the Windseeker
+	[18564] = { 19019 }, -- Bindings of the Windseeker
 	[19002] = { 19366, 19383, 19384 }, -- Head of Nefarian
 	[19003] = { 19366, 19383, 19384 }, -- Head of Nefarian
+	[19017] = { 19019 }, -- Essence of the Firelord
 	[19716] = { 19827, 19833, 19846 }, -- Primal Hakkari Bindings
 	[19717] = { 19824, 19830, 19836 }, -- Primal Hakkari Armsplint
 	[19718] = { 19840, 19843, 19848 }, -- Primal Hakkari Stanchion
@@ -2371,6 +2401,9 @@ G.tokens = {
 	[21237] = { 21268, 21273, 21275 }, -- Imperial Qiraji Regalia
 	[22216] = { 22347, 22348, 22377, 22378, 22379, 22380 }, -- Venoxis's Venom Sac
 	[22217] = { 22347, 22348, 22377, 22378, 22379, 22380 }, -- Kurinnaxx's Venom Sac
+	[22349] = { 22416, 22476 }, -- Desecrated Breastplate
+	[22350] = { 22425, 22436, 22464, 22488 }, -- Desecrated Tunic
+	[22351] = { 22496, 22504, 22512 }, -- Desecrated Robe
 	[22352] = { 22417, 22477 }, -- Desecrated Legplates
 	[22353] = { 22418, 22478 }, -- Desecrated Helmet
 	[22354] = { 22419, 22479 }, -- Desecrated Pauldrons

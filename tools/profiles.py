@@ -31,14 +31,17 @@ PROFILES = {
                           w=w(MELEE, agi=1.6, str=1.0, dps=9, odps=4, rdps=0.5)),
     "WARRIOR_ARMS": dict(cls="WARRIOR", name="Arms", role="Melee damage", weapons="2h", ranged="ranged",
                          w=w(MELEE, str=2.0, agi=1.0, dps=12, rdps=0.3)),
+    # Whirlwind strikes with both hands and a slow weapon hits harder (a dagger's attack power counts as 1.7
+    # speed), so slow weapons in both hands, slightly
     "WARRIOR_FURY": dict(cls="WARRIOR", name="Fury", role="Melee damage", weapons="dw", ranged="ranged",
+                         speed={"mh": (2.6, 0.05, "slow"), "oh": (2.6, 0.05, "slow")},
                          w=w(MELEE, str=2.0, agi=1.0, dps=10, odps=5, rdps=0.3)),
     # Fury with Titan's Grip (its 51st point): a two-hander or a one-hander in each hand (Engine's ROLE_TALENT)
     "WARRIOR_FURY_TG": dict(cls="WARRIOR", name="Fury (Titan's Grip)", role="Melee damage", weapons="tg",
                             ranged="ranged", w=w(MELEE, str=2.0, agi=1.0, dps=10, odps=5, rdps=0.3)),
     "WARRIOR_PROT": dict(cls="WARRIOR", name="Protection", role="Tank", weapons="tank", ranged="ranged",
                          w=w(TANK, str=0.4, agi=0.6, ap=0.1, dps=2, rdps=0.1)),
-    "PALADIN_HOLY": dict(cls="PALADIN", name="Holy", role="Healer", weapons="caster", ranged="relic",
+    "PALADIN_HOLY": dict(cls="PALADIN", name="Holy", role="Healer", weapons="caster", onehand=True, ranged="relic",
                          w=w(HEALER, int=0.9, spi=0.15)),
     "PALADIN_PROT": dict(cls="PALADIN", name="Protection", role="Tank", weapons="tank", ranged="relic",
                          w=w(TANK, sp=0.4, dmg=0.4, str=0.3, agi=0.4, int=0.1, dps=2)),

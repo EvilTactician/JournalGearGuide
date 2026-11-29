@@ -158,7 +158,7 @@ def fits(prof, it, slot):
             return inv == 17
         if kind == "tg":
             return inv in (13, 17, 21)
-        ok = inv in (13, 21) or (inv == 17 and kind in ("caster", "hunter"))
+        ok = inv in (13, 21) or (inv == 17 and kind in ("caster", "hunter") and not prof.get("onehand"))
         return ok and (prof.get("mh") is None or sub in prof["mh"] or inv == 17)
     if slot == "OH":
         if kind == "tg":
@@ -335,9 +335,11 @@ def src_lua(i, crafted=True):
             seenq.add(s["q"])
             ch = lambda c: "{ %d, %s, %d, %d, %d }" % (c[0], lstr(c[1]), c[2], c[3], c[4])
             prof = s.get("prof")
+            # ..., classes, profession, its skill, 1 for a legendary-class chain (rare raid drops: Hard)
             out.append("{ \"Q\", %d, %s, %d, %d, %d, %d, %d, %s, %s, %d%s }" % (s["q"], lstr(s["n"]), s["i"] or 0, s["st"], s["races"] or 0,
                        s["lvl"] or 0, s["need"], ch(s["chains"]["A"]), ch(s["chains"]["H"]), s["classes"] or 0,
-                       (", %d, %d" % (prof[0], prof[1])) if prof else ""))
+                       ((", %d, %d" % (prof[0], prof[1])) if prof else (", 0, 0" if s.get("hard") else "")) +
+                       (", 1" if s.get("hard") else "")))
         elif s["k"] == "W":
             out.append("{ \"W\", %s, %d, %d, %d }" % (lval(s["c"]), s["lo"], s["hi"], 1 if s["boe"] else 0))
         elif s["k"] == "V":
@@ -454,6 +456,7 @@ P.append("--            dps / odps / rdps: per point of main hand / off hand / r
 P.append("--   weapons: \"dw\" two one-handers, \"tg\" a two-hander or one-hander in each hand (Titan's Grip), \"2h\" a")
 P.append("--            two-hander, \"caster\" a one-hander and held item or shield, or a staff, \"tank\" a one-hander and")
 P.append("--            shield, \"hunter\" melee stat stick and a bow, gun or crossbow.")
+P.append("--   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.")
 P.append("--   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.")
 P.append("--   ranged:  \"ranged\" bows, guns, crossbows and thrown; \"wand\"; \"relic\" (libram, idol or totem).")
 P.append("--   speed:   per hand, { speed, worth per second away from it, \"slow\" or \"fast\" }: a weapon quicker (\"fast\":")
@@ -467,6 +470,8 @@ for k, p in PROFILES.items():
     for hand in ("mh", "oh"):
         if p.get(hand):
             extra += ", %s = { %s }" % (hand, ", ".join("[%d] = true" % x for x in sorted(p[hand])))
+    if p.get("onehand"):
+        extra += ", onehand = true"
     if p.get("speed"):
         extra += ", speed = { %s }" % ", ".join("%s = { %s, %s, %s }" % (h, v[0], v[1], lstr(v[2])) for h, v in sorted(p["speed"].items()))
     P.append("\t%s = { class = %s, name = %s, role = %s, weapons = %s, ranged = %s%s," % (

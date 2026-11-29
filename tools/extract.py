@@ -58,7 +58,7 @@ RING_OF_LAW = {9027, 9028, 9029, 9030, 9031, 9032}
 SUMMONED.update({e: 230 for e in RING_OF_LAW})
 BY_NAME = {"Gri'lek": 309, "Renataki": 309, "Wushoolay": 309, "Lord Valthalak": 2291, "Mor Grayhoof": 229, "Isalien": 429,
            "Kormok": 289, "Sothos": 329, "Jarien": 329, "Postmaster Malown": 329, "Lord Kri": 531, "Vem": 531,
-           "Princess Yauj": 531}
+           "Princess Yauj": 531, "Lord Hel'nurath": 429}
 for c in ctpl.values():
     if c["name"] in BY_NAME and c["lootid"] and c["maxlevel"] <= 63:
         SUMMONED.setdefault(c["entry"], BY_NAME[c["name"]])
@@ -66,6 +66,11 @@ GO_BY_NAME = {"Cache of the Firelord": 409}
 for g in gtpl.values():
     if g["name"] in GO_BY_NAME and g["type"] == 3:
         gmaps[g["entry"]].add(GO_BY_NAME[g["name"]])
+# Chests a script spawns when the encounter ends: Dire Maul's Gordok Tribute, and the 40-player Four Horsemen
+# Chest (the Wrath ones share its name, so by entry).
+for e, m in {179564: 429, 361000: 533}.items():
+    if e in gtpl:
+        gmaps[e].add(m)
 
 # ---------------------------------------------------------------- loot
 def group_loot(table):
@@ -438,8 +443,13 @@ def needs_world_epic(q, depth=0):
     return False
 
 
+# Legendary-class quest chains whose epic quest items are made along the way or drop in a raid, rather than a
+# world boss's: Quel'Serrar (Foror's Compendium, its blade tempered in Onyxia's breath) and Thunderfury (the
+# Bindings of the Windseeker from Garr and Baron Geddon). Each is that raid's step.
+RAID_CHAINS = {7509: 249, 7787: 409}
+
 for q in quests.values():
-    if not quest_ok(q) or needs_world_epic(q):
+    if not quest_ok(q) or (needs_world_epic(q) and q["ID"] not in RAID_CHAINS):
         continue
     rewards = [(q.get("RewardItem%d" % i) or 0) for i in range(1, 5)] + [(q.get("RewardChoiceItemID%d" % i) or 0) for i in range(1, 7)]
     rewards = [x for x in rewards if x and wanted(x)]
@@ -452,6 +462,9 @@ for q in quests.values():
     if re.search(r"\bUNUSED\b|\bNYI\b|\[PH\]|<TXT>|<TEST>|\bDEPRECATED\b|\bOLD\b", title, re.I) or not title:
         continue
     via, stage = quest_via(q["ID"])
+    if q["ID"] in RAID_CHAINS:
+        via = RAID_CHAINS[q["ID"]]
+        stage = max(stage, INSTANCES[via][3])
     if via is None and (q.get("QuestSortID") or 0) in QUEST_ZONE:
         via = QUEST_ZONE[q["QuestSortID"]]
         stage = max(stage, INSTANCES[via][3])
@@ -485,7 +498,8 @@ for q in quests.values():
                 prof = [393, skin_need[ri]]
         sources[it].append({"k": "Q", "q": q["ID"], "n": (q.get("LogTitle") or ""), "lvl": (q.get("QuestLevel") or 0), "i": via, "st": stage, "prof": prof,
                             "need": need, "chains": chains, "tokens": sorted(quest_tokens(q["ID"])) if via in RAIDS else [],
-                            "races": (q.get("AllowableRaces") or 0), "classes": classes, "end": end})
+                            "races": (q.get("AllowableRaces") or 0), "classes": classes, "end": end,
+                            "hard": q["ID"] in RAID_CHAINS})
 
 # ---------------------------------------------------------------- vendors (Eastern Kingdoms / Kalimdor only)
 continent = collections.defaultdict(set)
