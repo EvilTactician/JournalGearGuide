@@ -21,7 +21,7 @@ G.profiles = {
 		weights = { agi = 1.6, ap = 1, arp = 0.3, crit = 1.3, dps = 9, exp = 1, haste = 0.8, hit = 1.6, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, odps = 4, rdps = 0.5, sta = 0.1, str = 1, wskill = 0.5 } },
 	WARRIOR_ARMS = { class = "WARRIOR", name = "Arms", role = "Melee damage", weapons = "2h", ranged = "ranged",
 		weights = { agi = 1, ap = 1, arp = 0.3, crit = 1.3, dps = 12, exp = 1, haste = 0.8, hit = 1.6, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, rdps = 0.3, sta = 0.1, str = 2, wskill = 0.5 } },
-	WARRIOR_FURY = { class = "WARRIOR", name = "Fury", role = "Melee damage", weapons = "dw", ranged = "ranged",
+	WARRIOR_FURY = { class = "WARRIOR", name = "Fury", role = "Melee damage", weapons = "dw", ranged = "ranged", speed = { mh = { 2.6, 0.05, "slow" }, oh = { 2.6, 0.05, "slow" } },
 		weights = { agi = 1, ap = 1, arp = 0.3, crit = 1.3, dps = 10, exp = 1, haste = 0.8, hit = 1.6, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, odps = 5, rdps = 0.3, sta = 0.1, str = 2, wskill = 0.5 } },
 	WARRIOR_FURY_TG = { class = "WARRIOR", name = "Fury (Titan's Grip)", role = "Melee damage", weapons = "tg", ranged = "ranged",
 		weights = { agi = 1, ap = 1, arp = 0.3, crit = 1.3, dps = 10, exp = 1, haste = 0.8, hit = 1.6, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, odps = 5, rdps = 0.3, sta = 0.1, str = 2, wskill = 0.5 } },

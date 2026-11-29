@@ -31,7 +31,10 @@ PROFILES = {
                           w=w(MELEE, agi=1.6, str=1.0, dps=9, odps=4, rdps=0.5)),
     "WARRIOR_ARMS": dict(cls="WARRIOR", name="Arms", role="Melee damage", weapons="2h", ranged="ranged",
                          w=w(MELEE, str=2.0, agi=1.0, dps=12, rdps=0.3)),
+    # Whirlwind strikes with both hands and a slow weapon hits harder (a dagger's attack power counts as 1.7
+    # speed), so slow weapons in both hands, slightly
     "WARRIOR_FURY": dict(cls="WARRIOR", name="Fury", role="Melee damage", weapons="dw", ranged="ranged",
+                         speed={"mh": (2.6, 0.05, "slow"), "oh": (2.6, 0.05, "slow")},
                          w=w(MELEE, str=2.0, agi=1.0, dps=10, odps=5, rdps=0.3)),
     # Fury with Titan's Grip (its 51st point): a two-hander or a one-hander in each hand (Engine's ROLE_TALENT)
     "WARRIOR_FURY_TG": dict(cls="WARRIOR", name="Fury (Titan's Grip)", role="Melee damage", weapons="tg",
