@@ -562,6 +562,10 @@ local function candidate(t, prof, rowKey, curated)
 	local value = G.Score(t.stats, prof.weights, weaponPart(rowKey)) * gripCost(prof, t.inv == 17)
 	local pick = curated[t.id]
 	if pick then
+		-- a hand-picked weapon's worth is for the main hand; in the off hand, as much less as off-hand damage is
+		if type(pick) == "number" and rowKey == "OH" and (prof.weights.dps or 0) > 0 then
+			pick = pick * (prof.weights.odps or 0) / prof.weights.dps
+		end
 		if type(pick) == "number" then value = math.max(value, pick) end
 		value = value * CURATED_BONUS
 	elseif prof.speed and (rowKey == "MH" or rowKey == "OH") then

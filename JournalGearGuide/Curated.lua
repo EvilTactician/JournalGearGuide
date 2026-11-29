@@ -22,6 +22,7 @@ G.curated = {
 		{ 12555 }, -- Battlechaser's Greaves
 		{ 17713 }, -- Blackstone Ring
 		{ 13098 }, -- Painweaver Band
+		{ 18500 }, -- Tarnished Elven Ring
 		{ 11815, 40 }, -- Hand of Justice
 		{ 13965 }, -- Blackhand's Breadth
 		{ 20130, 30 }, -- Diamond Flask
@@ -88,6 +89,7 @@ G.curated = {
 		{ 17069 }, -- Striker's Mark
 		{ 17072 }, -- Blastershot Launcher
 		{ 22812 }, -- Nerubian Slavemaker
+		{ 19019, 640 }, -- Thunderfury, Blessed Blade of the Windseeker
 	},
 	WARRIOR_FURY = {
 		{ 12640 }, -- Lionheart Helm
@@ -105,6 +107,7 @@ G.curated = {
 		{ 12555 }, -- Battlechaser's Greaves
 		{ 17713 }, -- Blackstone Ring
 		{ 13098 }, -- Painweaver Band
+		{ 18500 }, -- Tarnished Elven Ring
 		{ 11815, 40 }, -- Hand of Justice
 		{ 13965 }, -- Blackhand's Breadth
 		{ 20130, 30 }, -- Diamond Flask
@@ -171,6 +174,7 @@ G.curated = {
 		{ 17069 }, -- Striker's Mark
 		{ 17072 }, -- Blastershot Launcher
 		{ 22812 }, -- Nerubian Slavemaker
+		{ 19019, 640 }, -- Thunderfury, Blessed Blade of the Windseeker
 	},
 	WARRIOR_FURY_TG = {
 		{ 12640 }, -- Lionheart Helm
@@ -188,6 +192,7 @@ G.curated = {
 		{ 12555 }, -- Battlechaser's Greaves
 		{ 17713 }, -- Blackstone Ring
 		{ 13098 }, -- Painweaver Band
+		{ 18500 }, -- Tarnished Elven Ring
 		{ 11815, 40 }, -- Hand of Justice
 		{ 13965 }, -- Blackhand's Breadth
 		{ 20130, 30 }, -- Diamond Flask
@@ -254,6 +259,7 @@ G.curated = {
 		{ 17069 }, -- Striker's Mark
 		{ 17072 }, -- Blastershot Launcher
 		{ 22812 }, -- Nerubian Slavemaker
+		{ 19019, 640 }, -- Thunderfury, Blessed Blade of the Windseeker
 	},
 	WARRIOR_PROT = {
 		{ 12640 }, -- Lionheart Helm
@@ -323,6 +329,8 @@ G.curated = {
 		{ 23577 }, -- The Hungering Cold
 		{ 17072 }, -- Blastershot Launcher
 		{ 22812 }, -- Nerubian Slavemaker
+		{ 18348, 145 }, -- Quel'Serrar
+		{ 19019, 180 }, -- Thunderfury, Blessed Blade of the Windseeker
 	},
 	PALADIN_HOLY = {
 		{ 18490 }, -- Insightful Hood
@@ -414,8 +422,10 @@ G.curated = {
 		{ 13091 }, -- Medallion of Grand Marshal Morris
 		{ 14552 }, -- Stockade Pauldrons
 		{ 13397 }, -- Stoneskin Gargoyle Cape
+		{ 18495 }, -- Redoubt Cloak
 		{ 14624 }, -- Deathbone Chestplate
 		{ 12550 }, -- Runed Golem Shackles
+		{ 18754 }, -- Fel Hardened Bracers
 		{ 14622 }, -- Deathbone Gauntlets
 		{ 14620 }, -- Deathbone Girdle
 		{ 14623 }, -- Deathbone Legguards
@@ -464,6 +474,8 @@ G.curated = {
 		{ 17066 }, -- Drillborer Disk
 		{ 19349 }, -- Elementium Reinforced Bulwark
 		{ 21269 }, -- Blessed Qiraji Bulwark
+		{ 18348, 145 }, -- Quel'Serrar
+		{ 19019, 180 }, -- Thunderfury, Blessed Blade of the Windseeker
 	},
 	PALADIN_RET = {
 		{ 13404 }, -- Mask of the Unforgiven
@@ -513,6 +525,7 @@ G.curated = {
 		{ 19357 }, -- Herald of Woe
 		{ 21134 }, -- Dark Edge of Insanity
 		{ 22798 }, -- Might of Menethil
+		{ 22691 }, -- Corrupted Ashbringer
 	},
 	MAGE_ARCANE = {
 		{ 18727 }, -- Crimson Felt Hat

@@ -64,7 +64,7 @@ WARRIOR_DPS = [
     "Lionheart Helm", "Mask of the Unforgiven", "Mark of Fordring", "Truestrike Shoulders", "Cape of the Black Baron",
     "Savage Gladiator Chain", "Vambraces of the Sadist", "Wristguards of Stability", "Devilsaur Gauntlets",
     "Omokk's Girth Restrainer", "Brigam Girdle", "Devilsaur Leggings", "Battlechaser's Greaves", "Blackstone Ring",
-    "Painweaver Band", ("Hand of Justice", 40), "Blackhand's Breadth", ("Diamond Flask", 30),
+    "Painweaver Band", "Tarnished Elven Ring", ("Hand of Justice", 40), "Blackhand's Breadth", ("Diamond Flask", 30),
     "Dal'Rend's Sacred Charge", "Dal'Rend's Tribal Guardian", "Rivenspike", "Bone Slicing Hatchet", "Ironfoe",
     "Arcanite Reaper", "Riphook",
     # raids
@@ -83,6 +83,7 @@ WARRIOR_DPS = [
     "Widow's Remorse", "The Hungering Cold", "Bonereaver's Edge", "Obsidian Edged Blade",
     "Ashkandi, Greatsword of the Brotherhood", "Herald of Woe", "Dark Edge of Insanity", "Might of Menethil",
     "Severance", "Striker's Mark", "Blastershot Launcher", "Nerubian Slavemaker",
+    ("Thunderfury, Blessed Blade of the Windseeker", 640),  # with its nature proc, about 20 damage a second
 ]
 WARRIOR_TANK = [
     # pre-raid
@@ -102,6 +103,7 @@ WARRIOR_TANK = [
     ("Mark of Tyranny", 30), "Elementium Reinforced Bulwark", "Drillborer Disk", "Aegis of the Blood God",
     "Brutality Blade", "Deathbringer",
     "Chromatically Tempered Sword", "The Hungering Cold", "Blastershot Launcher", "Nerubian Slavemaker",
+    ("Quel'Serrar", 145), ("Thunderfury, Blessed Blade of the Windseeker", 180),  # with procs: armor; threat
 ]
 # Paladin: Icy Veins' Classic lists, phase by phase (pre-raid to Naxxramas). Librams are worth their effect:
 # Divinity +28 and Light +43 spell power to Flash of Light, Truth +110 Devotion Aura armor, Hope -20 seal mana.
@@ -128,7 +130,7 @@ PALADIN_HEAL = [
 PALADIN_TANK = [
     # pre-raid
     "Gyth's Skull", "Medallion of Grand Marshal Morris", "Stockade Pauldrons", "Stoneskin Gargoyle Cape",
-    "Deathbone Chestplate", "Runed Golem Shackles", "Deathbone Gauntlets",
+    "Redoubt Cloak", "Deathbone Chestplate", "Runed Golem Shackles", "Fel Hardened Bracers", "Deathbone Gauntlets",
     "Deathbone Girdle", "Deathbone Legguards", "Deathbone Sabatons", "Naglering", ("Force of Will", 35),
     "Demon's Blood", "Arbiter's Blade", "Mind Carver", "Draconian Deflector", ("Libram of Truth", 5),
     # raids
@@ -139,6 +141,7 @@ PALADIN_TANK = [
     "Signet Ring of the Bronze Dragonflight", "Onyxia Blood Talisman", ("Styleen's Impeding Scarab", 30),
     "Azuresong Mageblade", "Lok'amir il Romathis", "Sharpened Silithid Femur", "Drillborer Disk",
     "Elementium Reinforced Bulwark", "Blessed Qiraji Bulwark",
+    ("Quel'Serrar", 145), ("Thunderfury, Blessed Blade of the Windseeker", 180),  # with procs: armor; threat
 ]
 PALADIN_RET = [
     # pre-raid
@@ -154,6 +157,7 @@ PALADIN_RET = [
     "Chromatic Boots", "Avenger's Greaves", "Band of Accuria", "Circle of Applied Force", "Master Dragonslayer's Ring",
     "Band of Unnatural Forces", "Drake Fang Talisman", ("Kiss of the Spider", 45), ("Slayer's Crest", 40),
     ("Badge of the Swarmguard", 45), "Bonereaver's Edge", "Herald of Woe", "Dark Edge of Insanity", "Might of Menethil",
+    "Corrupted Ashbringer",
 ]
 MAGE_COMMON = [
     # pre-raid
