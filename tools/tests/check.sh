@@ -7,6 +7,7 @@
 # prints rdiff.py's summary; run rdiff.py by hand for --full or --grep.
 set -e
 REV=${1:-main}
+OPTS=${2:-}
 ROOT=$(git rev-parse --show-toplevel)
 OUT=$ROOT/tools/build
 mkdir -p "$OUT"
@@ -19,7 +20,7 @@ SIM=$ROOT/tools/tests/sim.lua
 # the other revision's addon files, in a scratch folder
 OLD=$(mktemp -d)
 git -C "$ROOT" archive "$REV" JournalGearGuide | tar -x -C "$OLD"
-$LUA "$SIM" "$OLD/JournalGearGuide" > "$OUT/sim-$REV.txt"
-$LUA "$SIM" "$ROOT/JournalGearGuide" > "$OUT/sim-work.txt"
+$LUA "$SIM" "$OLD/JournalGearGuide" $OPTS > "$OUT/sim-$REV.txt"
+$LUA "$SIM" "$ROOT/JournalGearGuide" $OPTS > "$OUT/sim-work.txt"
 rm -rf "$OLD"
 python3 "$ROOT/tools/tests/rdiff.py" "$OUT/sim-$REV.txt" "$OUT/sim-work.txt"

@@ -201,7 +201,9 @@ curated_ids = {i for i, it in items.items() if i >= TBC_ID and (it["name"] in cu
                and it["InventoryType"] in EQUIP}
 EXTRA = {i for i, it in items.items() if i >= TBC_ID and not it["name"].startswith(("Monster", "Test", "Deprecated"))
          and (enchant_item(it) or profession_gear(it) or gem(it) or it["name"] in consumable_names or it["name"] in gem_names)} | curated_ids
-for sid, ench in [(sid, e) for e, sids in crafts.enchants.items() for sid in sids] + [(sid, None) for i in list(EXTRA) for sid in crafts.creates.get(i, [])]:
+# (and the recipes for crafted gear: where a pattern's sold says when and for which reputation it opens)
+_crafted_gear = [i for i in items if tbc_gear(i)]
+for sid, ench in [(sid, e) for e, sids in crafts.enchants.items() for sid in sids] + [(sid, None) for i in list(EXTRA) + _crafted_gear for sid in crafts.creates.get(i, [])]:
     if sid in crafts.recipe and (crafts.rank(sid) or 0) <= TBC_CAP:
         EXTRA.add(crafts.recipe[sid])
 
@@ -280,6 +282,9 @@ for r in R("gameobject_queststarter"):
 spawn_maps = collections.defaultdict(set)
 for r in R("creature"):
     spawn_maps[r["id1"]].add(r["map"])
+
+
+isle_givers = {r["id1"] for r in R("creature") if r["map"] == OUTLAND and (r.get("position_x") or 0) > 11000}
 
 
 def tbc_quest(q):
@@ -365,7 +370,9 @@ def quest_tokens(qid, depth=0, seen=None):
 ERA_SCRIPTS = {"npc_ipp_pre_tbc": (0, 8), "gobject_ipp_pre_tbc": (0, 8), "npc_ipp_tbc": (8, 255), "gobject_ipp_tbc": (8, 255),
                "npc_ipp_tbc_pvp": (8, 13), "npc_ipp_tbc_pre_t3": (8, 10), "npc_ipp_tbc_t3": (10, 255),
                "npc_ipp_tbc_pre_t4": (8, 12), "npc_ipp_tbc_t4": (12, 255), "npc_ipp_za": (9, 255),
-               "npc_ipp_pre_wotlk": (0, 13), "gobject_ipp_pre_wotlk": (0, 13)}
+               "npc_ipp_pre_wotlk": (0, 13), "gobject_ipp_pre_wotlk": (0, 13),
+               # Anwehu, Shattrath's Sunwell-era badge vendor: there once you've done the Isle's "Making Ready"
+               "npc_ioq_making_ready": (12, 255)}
 quest_era = collections.defaultdict(lambda: [0, 255])
 for r in R("conditions"):
     if (r.get("SourceTypeOrReferenceId") == 19 and r.get("ConditionTypeOrReference") == 8 and not r.get("NegativeCondition")
@@ -442,7 +449,7 @@ for q in quests.values():
         via = QUEST_ZONE[zone]
     if via is not None:
         stage = max(stage, INSTANCES[via][3])
-    stage = max(stage, 8, 12 if zone == QUEL_DANAS else 0)
+    stage = max(stage, 8, 12 if zone == QUEL_DANAS or any(c in isle_givers for c in qstarters.get(q["ID"], [])) else 0)
     a = qaddon.get(q["ID"], {})
     rep, rlvl = 0, 0
     for f in (q.get("RequiredFactionId1"), q.get("RequiredFactionId2"), a.get("RequiredMinRepFaction")):
@@ -482,12 +489,23 @@ def script_of(r):
     return r.get("ScriptName") or ctpl.get(r["id1"], {}).get("ScriptName") or ""
 
 
+# The Isle of Quel'Danas (Sun's Reach, stage 12): the far east of Outland's map, past Eversong Woods.
+ISLE_X = 11000
+
+
+def on_isle(r):
+    return r["map"] == OUTLAND and (r.get("position_x") or 0) > ISLE_X
+
+
 vendor_maps, vendor_era, vendor_season = collections.defaultdict(set), {}, {}
 for r in R("creature"):
     sn = script_of(r)
     if sn.startswith(("npc_ipp_pre_tbc", "npc_ipp_wotlk")):
         continue
     vendor_maps[r["id1"]].add(r["map"])
+    if on_isle(r):
+        vendor_era[r["id1"]] = (12, 255)
+        continue
     if sn in ARENA_SCRIPTS:
         vendor_season[r["id1"]] = ARENA_SCRIPTS[sn]
         vendor_era[r["id1"]] = (8, 13)

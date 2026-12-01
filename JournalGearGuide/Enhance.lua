@@ -9,6 +9,11 @@ local G = JournalGearGuide
 if not (G and G.enchants and G.Build and G.player) then return end
 local band, P = G.band, G.player
 
+-- The list's own tables: The Burning Crusade's (DataTBC.lua) in its list, else Classic's.
+local function phased(name)
+	return (P.phase == 1 and G[name .. "TBC"]) or G[name]
+end
+
 -----------------------------------------
 -- caps
 
@@ -17,16 +22,16 @@ local band, P = G.band, G.player
 -- point of bonus at level 60 for when you have none of it yet. Against raid bosses, three levels above you.
 G.CAPS = {
 	{ keys = { "mhit", "hit" }, roles = { ["Melee damage"] = true, ["Ranged damage"] = true }, rating = 6, cap = 8,
-		extra = function () return GetHitModifier and GetHitModifier() or 0 end, per = 9.84 },
+		extra = function () return GetHitModifier and GetHitModifier() or 0 end, per = 9.84, per70 = 15.77 },
 	{ keys = { "shit", "hit" }, roles = { ["Spell damage"] = true }, rating = 8, cap = 17,
-		extra = function () return G.TalentSpellHit() end, per = 8 },
-	{ keys = { "exp" }, roles = { ["Melee damage"] = true }, rating = 24, cap = 26, per = 2.46,
+		extra = function () return G.TalentSpellHit() end, per = 8, per70 = 12.62 },
+	{ keys = { "exp" }, roles = { ["Melee damage"] = true }, rating = 24, cap = 26, per = 2.46, per70 = 3.94,
 		have = function () return GetExpertise and GetExpertise() or 0 end },
-	{ keys = { "arp" }, roles = { ["Melee damage"] = true, ["Ranged damage"] = true }, rating = 25, cap = 100, per = 4.69,
+	{ keys = { "arp" }, roles = { ["Melee damage"] = true, ["Ranged damage"] = true }, rating = 25, cap = 100, per = 4.69, per70 = 7.52,
 		have = function () return GetArmorPenetration and GetArmorPenetration() or 0 end },
 	-- Defense: 140 skill above the level 60 cap of 300 makes a tank immune to a boss's critical strikes. Bears
 	-- get that from Survival of the Fittest instead (notClass).
-	{ keys = { "def" }, roles = { Tank = true }, notClass = { DRUID = true }, rating = 2, cap = 140, per = 1.5 },
+	{ keys = { "def" }, roles = { Tank = true }, notClass = { DRUID = true }, rating = 2, cap = 140, per = 1.5, per70 = 2.37 },
 }
 
 -- The school your spec's list values most (its biggest school damage weight), as a bit; nil for none.
@@ -72,6 +77,7 @@ local function headroom()
 			local bonus = GetCombatRatingBonus and GetCombatRatingBonus(cap.rating) or 0
 			-- rating per point of bonus: yours when you have some, the level 60 one (scaled down below it) if not
 			local per = (rating > 0 and bonus > 0) and (rating / bonus)
+				or (P.phase == 1 and cap.per70)
 				or cap.per * math.max(0.2, (math.min(P.realLevel or 60, 60) - 8) / 52)
 			local have = cap.have and cap.have() or (bonus + (cap.extra and cap.extra() or 0))
 			local left = math.max(0, (cap.cap - have) * per)
@@ -125,7 +131,7 @@ local function enchantSlots(rowKey, worn)
 		end
 		return {}
 	end
-	return G.enchants[rowKey] and { rowKey } or {}
+	return phased("enchants")[rowKey] and { rowKey } or {}
 end
 
 -- How to get an enchant: its sources, read like an item's, and whether one of them is open to you.
@@ -186,7 +192,7 @@ function G.EnchantFor(r, room)
 	local subType = select(7, GetItemInfo(worn.link))
 	local sub = WEAPON_SUBCLASS[subType]
 	for _, slot in ipairs(enchantSlots(r.row.key, worn)) do
-		for _, o in ipairs(G.enchants[slot] or {}) do
+		for _, o in ipairs(phased("enchants")[slot] or {}) do
 			local fits = (o.sub or 0) == 0 or not sub or band(o.sub, 2 ^ sub) ~= 0
 			if fits and ((o.classes or 0) == 0 or band(o.classes, classBit) ~= 0) then
 				local value = enchantValue(o.e, room, credit, part, speed)
@@ -358,7 +364,7 @@ end
 -- your stage: an entry with alternatives (Mageblood Elixir, then Elixir of Greater Intellect) shows the
 -- first of them that does; one without and nothing open by then (Dirge's chops before Ahn'Qiraj) isn't shown.
 function G.ConsumablesFor()
-	local list = G.consumables and G.consumables[P.profileKey]
+	local list = phased("consumables") and phased("consumables")[P.profileKey]
 	if not list then return nil end
 	local out, taken = {}, false
 	for _, t in ipairs(list) do
@@ -391,7 +397,7 @@ end
 -- { { id, rank (skill to use it), usable, note, sources, name, count } } } }.
 function G.ProfessionConsumablesFor()
 	local out = {}
-	for skill, list in pairs(G.professionConsumables or {}) do
+	for skill, list in pairs(phased("professionConsumables") or {}) do
 		local have = P.skills and P.skills[skill]
 		if have then
 			local entry = { skill = skill, items = {} }

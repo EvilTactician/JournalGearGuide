@@ -868,9 +868,11 @@ local function build(panel)
 				"Gear lists for Wrath of the Lich King come in a later version of Journal: Gear.")
 			return
 		end
-		if G.Phase(level) >= 1 then
+		-- The Burning Crusade's list, for the classes that have one so far (G.tbcReady, DataTBC.lua)
+		if G.Phase(level) >= 1 and not G.HasList(class, level) then
 			showProblem("On to " .. (G.Phase(level) == 1 and "The Burning Crusade" or "Wrath of the Lich King"),
-				"This version has the Classic lists, for levels up to 60. Lists for "
+				"This version has the Classic lists, for levels up to 60" .. (G.Phase(level) == 1 and next(G.tbcReady or {})
+					and ", and The Burning Crusade's for some classes" or "") .. ". Lists for "
 				.. (G.Phase(level) == 1 and "The Burning Crusade" or "Wrath of the Lich King") .. " come in a later version.")
 			return
 		end
@@ -1216,7 +1218,7 @@ local function viewForTips()
 			G.LearnInstances()
 		end
 		local _, class = UnitClass("player")
-		if class == "DEATHKNIGHT" or G.Phase(UnitLevel("player")) ~= 0 then
+		if class == "DEATHKNIGHT" or not G.HasList(class, UnitLevel("player")) then
 			tipView = nil
 		else
 			tipView = G.Build(choice or "active", stage())

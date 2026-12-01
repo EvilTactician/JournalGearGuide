@@ -11,6 +11,7 @@ Profiles.lua
 Curated.lua
 Engine.lua
 Extras.lua
+DataTBC.lua
 Enhance.lua
 Gear.lua
 Arrows.lua

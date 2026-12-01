@@ -2,12 +2,17 @@
 -- list for every class, faction, spec profile, level and stage, and prints it as plain text, one line per
 -- slot step, so two versions can be compared with rdiff.py.
 --
--- usage: texlua sim.lua <addon folder> > out.txt     (any Lua 5.1+ works: lua sim.lua ...)
+-- usage: texlua sim.lua <addon folder> [options] > out.txt     (any Lua 5.1+ works: lua sim.lua ...)
+--   options: za12   the Journal says Zul'Aman opens at stage 12 (a realm's RequiredZulAmanProgression)
+--            aldor  the player has chosen the Aldor (the Scryers' gear isn't theirs)
 --
 -- Runs: every spec profile of every class (role variants such as Feral bear included), both factions, levels
--- 30/58/60, stages 0/2/3/6, no gear worn; plus every profile at level 60, stage 6 with PvP rank 18.
+-- 30/58/60, stages 0/2/3/6, no gear worn; plus every profile at level 60, stage 6 with PvP rank 18. With
+-- DataTBC.lua: every profile at level 64 (a preview) stage 8, and level 70 stages 8/9/10/12.
 
 local DIR = arg[1] or "JournalGearGuide"
+local OPT = {}
+for i = 2, #arg do OPT[arg[i]] = true end
 unpack = unpack or table.unpack
 
 -- the player the stubs describe
@@ -53,16 +58,28 @@ function GetExpertise() return 0 end
 function GetArmorPenetration() return 0 end
 function GetCombatRating() return 0 end
 function GetCombatRatingBonus() return 0 end
+if OPT.aldor then
+	function GetNumFactions() return 2 end
+	function GetFactionInfo(i) return (i == 1 and "The Aldor" or "The Scryers"), nil, (i == 1 and 5 or 2) end
+end
+-- the Journal's instance list (the realm's stages), as its server data would say
+if OPT.za12 then
+	Journal = { LoadInstances = function (cb)
+		cb(nil, { { id = 1, map = 568, name = "Zul'Aman", raid = true, variants = { { expansion = 1, players = 10, reqState = 12 } } } })
+	end }
+end
 
 -- the addon's files, in the toc's order, without the tab (Gear.lua) and the arrows (Arrows.lua)
-local FILES = { "Data.lua", "Profiles.lua", "Curated.lua", "Engine.lua", "Extras.lua", "Enhance.lua" }
+local FILES = { "Data.lua", "Profiles.lua", "Curated.lua", "Engine.lua", "Extras.lua", "DataTBC.lua", "Enhance.lua" }
 local ADDON = "JournalGearGuide"
 local ns = {}
 for _, f in ipairs(FILES) do
-	local chunk = assert(loadfile(DIR .. "/" .. f))
-	chunk(ADDON, ns)
+	local chunk = loadfile(DIR .. "/" .. f)
+	-- (DataTBC.lua: only from 1.1.0 on)
+	if chunk then chunk(ADDON, ns) else assert(f == "DataTBC.lua", "can't load " .. f) end
 end
 local G = JournalGearGuide
+if G.LearnInstances then G.LearnInstances() end
 
 -----------------------------------------
 -- printing
@@ -146,6 +163,12 @@ local function dumpView(v, tag)
 				num(c.value), table.concat(sf, " "), vr and vr.row.key or "-", table.concat(ss, "; ")))
 		end
 		if r.enchant then emit(tag .. " " .. key .. " enchant=" .. show(r.enchant)) end
+		-- the gems for its best in slot (The Burning Crusade)
+		local last = r.steps and r.steps[#r.steps]
+		if v.gems and last and G.sockets and G.sockets[last.item.id] then
+			local val, matched = G.GemFill(last.item, v.profile.weights)
+			emit(tag .. " " .. key .. " gems=" .. show(G.sockets[last.item.id]) .. " fill=" .. num(val) .. (matched and " matched" or " any"))
+		end
 	end
 	for _, which in ipairs({ "dungeons", "raids" }) do
 		local names = {}
@@ -154,6 +177,7 @@ local function dumpView(v, tag)
 		end
 		emit(tag .. " " .. which .. "=" .. table.concat(names, ", "))
 	end
+	if v.gems then emit(tag .. " gempick=" .. show(v.gems.id) .. " metaOff=" .. tostring(v.metaOff)) end
 	emit(tag .. " glyphs=" .. show(v.glyphs))
 	emit(tag .. " consumables=" .. show(v.consumables))
 	emit(tag .. " professionConsumables=" .. show(v.professionConsumables))
@@ -194,6 +218,10 @@ for _, class in ipairs(classes) do
 				end
 			end
 			run(class, faction, pk, 60, 6, 18)
+			if G.itemsTBC then
+				run(class, faction, pk, 64, 8, 0)
+				for _, stage in ipairs({ 8, 9, 10, 12 }) do run(class, faction, pk, 70, stage, 0) end
+			end
 		end
 	end
 end
