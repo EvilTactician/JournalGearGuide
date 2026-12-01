@@ -425,8 +425,10 @@ local function readSource(s)
 			src.tier = TIER_EASY
 		end
 	elseif kind == "W" then
-		-- a world drop: { "W", best chance, lowest level, highest level of the mobs, 1 when it binds on equip }
+		-- a world drop: { "W", best chance, lowest level, highest level of the mobs, 1 when it binds on equip,
+		-- rare spawns with a better chance, their best chance }; how hard it is goes by the ordinary mobs
 		src.chance, src.lo, src.hi, src.boe = s[2], s[3], s[4], s[5] == 1
+		src.rare, src.rareChance = s[6], s[7]
 		src.stage, src.tier = 0, TIER_DUNGEON
 	elseif kind == "T" then
 		-- raid trash: { "T", instance, best chance per kill, 1 when it binds on equip }
@@ -751,8 +753,11 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 			prev = best.value
 		end
 	end
-	-- A first step worth less than half the next isn't worth the detour.
-	if #steps >= 2 and steps[1].value < steps[2].value * 0.5 then table.remove(steps, 1) end
+	-- A first step worth less than half the next isn't worth the detour, unless the next is Hard to get (a rare
+	-- world drop: Totem of Rage before Totem of the Storm).
+	if #steps >= 2 and steps[1].value < steps[2].value * 0.5 and G.Difficulty(steps[2].src) < 3 then
+		table.remove(steps, 1)
+	end
 
 	-- What opens after that, soonest first: by progression stage, then level, then raid order.
 	local locked = {}

@@ -539,7 +539,10 @@ _fullloot = {}
 for i in sorted(curated_ids):
     if sources.get(i):
         continue
+    # Rare spawns (Dire Maul's Circle of Blood: Skarr the Unbreakable) are counted apart: one kill now and then
+    # at a much better chance, named on their own, while the chance and how hard it is come from the rest.
     best, lo, hi = 0.0, 99, 0
+    rare, rbest = [], 0.0
     for e, mset in _world.items():
         c = ctpl.get(e)
         if not c or not c["lootid"] or not (mset & {0, 1}) or e in EVENT_ONLY:
@@ -549,9 +552,19 @@ for i in sorted(curated_ids):
         ch = _fullloot[c["lootid"]].get(i, 0)
         if ch <= 0:
             continue
+        if c["rank"] in (2, 4):
+            rare.append((ch, c["name"]))
+            rbest = max(rbest, ch)
+            continue
         best, lo, hi = max(best, ch), min(lo, c["minlevel"]), max(hi, c["maxlevel"])
-    if best > 0:
-        sources[i].append({"k": "W", "c": round(best, 5), "lo": lo, "hi": hi, "boe": items[i]["bonding"] == 2})
+    rare = [n for ch, n in sorted(rare, key=lambda x: (-x[0], x[1])) if ch > best]
+    rare = list(dict.fromkeys(rare))
+    if best > 0 or rare:
+        sources[i].append({"k": "W", "c": round(best, 6), "lo": lo if best else 0, "hi": hi,
+                           "boe": items[i]["bonding"] == 2,
+                           "rare": (", ".join(rare[:2]) + (" or " + rare[2] if len(rare) == 3 else "") +
+                                    (" and others" if len(rare) > 3 else "")) if rare else "",
+                           "rc": round(rbest, 5) if rare else 0})
 
 # ---------------------------------------------------------------- raid trash (hand-picked items only)
 # A hand-picked item still with no way to get it that raid trash drops (Nightslayer Bracelets in Molten Core,

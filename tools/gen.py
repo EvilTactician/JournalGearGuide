@@ -341,7 +341,11 @@ def src_lua(i, crafted=True):
                        ((", %d, %d" % (prof[0], prof[1])) if prof else (", 0, 0" if s.get("hard") else "")) +
                        (", 1" if s.get("hard") else "")))
         elif s["k"] == "W":
-            out.append("{ \"W\", %s, %d, %d, %d }" % (lval(s["c"]), s["lo"], s["hi"], 1 if s["boe"] else 0))
+            # { "W", best chance from ordinary mobs, their lowest and highest level, 1 when it binds on equip,
+            #   rare spawns with a better chance, their best chance }
+            # (chances to six figures: a world drop can be 1 in 10,000)
+            out.append("{ \"W\", %s, %d, %d, %d%s }" % ("%.6g" % s["c"], s["lo"], s["hi"], 1 if s["boe"] else 0,
+                       (", %s, %s" % (lstr(s["rare"]), "%.6g" % s["rc"])) if s.get("rare") else ""))
         elif s["k"] == "T":
             # raid trash: { "T", instance, best chance per kill, 1 when it binds on equip }
             out.append("{ \"T\", %d, %s, %d }" % (s["i"], lval(s["c"]), 1 if s["boe"] else 0))

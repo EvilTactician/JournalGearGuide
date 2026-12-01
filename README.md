@@ -1,7 +1,7 @@
-# Journal: Gear Guide 0.8.2
+# Journal: Gear Guide 0.8.3
 
 > [!WARNING]
-> **Early alpha (version 0.8.2-alpha).** Journal: Gear Guide is in active development and isn't ready for a
+> **Early alpha (version 0.8.3-alpha).** Journal: Gear Guide is in active development and isn't ready for a
 > live realm or a proper playthrough yet. Expect missing pieces, rough edges and lists that change between
 > versions. Only **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior**, **Paladin**, **Hunter** and **Shaman** have hand-picked lists so far; every other class runs on
 > stat weights alone. The full version (1.0) is coming soon.
@@ -10,7 +10,7 @@
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-0.8.2-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-0.8.3-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -226,7 +226,7 @@ different stage for a raid on your realm, the tab uses the realm's.
   something skinned (Breastplate of Bloodthirst, which only shows for skinners, counting skill from gear
   like Finkle's Skinner), and, for hand-picked items
   with no other way to get them, random world drops (Idol of the Moon), marked Easy, Medium or Hard by how
-  many kills they take, or raid trash drops (Nightslayer Bracelets in Molten Core), always Hard.
+  many kills they take (rare spawns with better odds, like Skarr the Unbreakable, named apart), or raid trash drops (Nightslayer Bracelets in Molten Core), always Hard.
 - **Things to know** before you go are on the source line and in the tooltip: bosses you have to summon
   (Lord Valthalak's Brazier of Beckoning, say), ones that take turns (the Ring of Law, Zul'Gurub's Edge of
   Madness), gear whose use effect only works so many times, and the odd item that needs explaining
@@ -262,7 +262,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 0.7.0-alpha | Paladin finished. |
 | 0.7.1 to 0.7.2-alpha | Hunter: hand-picked lists, glyphs and consumables (with ammo) for Beast Mastery, Marksmanship and Survival, a slight slow ranged weapon preference, Rhok'delar and Lok'delar from their quest chain, and talent builds for all three. |
 | 0.8.0-alpha | Hunter finished. |
-| **0.8.1 to 0.8.2-alpha** (now) | Shaman: hand-picked lists, totems, glyphs and consumables for Elemental, Enhancement and Restoration, Enhancement dual wielding with the Dual Wield talent, and talent builds for all three. Atiesh only for the class its quest is for. Totem of the Storm (a world drop); hand-picked raid trash drops (Nightslayer Bracelets, Neretzek); the better way to fill your hands last as best in slot, the other as Alt when close. |
+| **0.8.1 to 0.8.3-alpha** (now) | Shaman: hand-picked lists, totems, glyphs and consumables for Elemental, Enhancement and Restoration, Enhancement dual wielding with the Dual Wield talent, and talent builds for all three. Atiesh only for the class its quest is for. Totem of the Storm (a world drop); hand-picked raid trash drops (Nightslayer Bracelets, Neretzek); the better way to fill your hands last as best in slot, the other as Alt when close. World drops name rare spawns apart from the mobs that make up the odds, and a cheaper step stays before a Hard one. |
 | 0.9.0-alpha and on | One more class's hand-picked lists in each version. |
 | **1.0.0** | The full Classic version: every class's lists worked out. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King. |

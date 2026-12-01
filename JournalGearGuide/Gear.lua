@@ -88,8 +88,15 @@ function G.SourceText(src)
 		if g then return t .. hint(place(g, "|cff9d9d9d")) end
 		return t
 	elseif src.kind == "W" then
-		local t = "World drop from level " .. src.lo .. (src.hi > src.lo and ("-" .. src.hi) or "") .. " mobs"
-			.. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
+		local function oneIn(c) return "about 1 in " .. math.max(2, math.floor(1 / c + 0.5)) .. " kills" end
+		local t
+		if src.chance > 0 then
+			t = "World drop from level " .. src.lo .. (src.hi > src.lo and ("-" .. src.hi) or "") .. " mobs"
+				.. hint(oneIn(src.chance))
+			if src.rare then t = t .. hint("or from a rare spawn: " .. src.rare .. ", " .. oneIn(src.rareChance)) end
+		else
+			t = "World drop from a rare spawn: " .. src.rare .. hint(oneIn(src.rareChance))
+		end
 		if src.boe then t = t .. hint("or buy it at the Auction House") end
 		return t
 	elseif src.kind == "T" then
