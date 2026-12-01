@@ -1,7 +1,7 @@
-# Journal: Gear Guide 0.8.1
+# Journal: Gear Guide 0.8.2
 
 > [!WARNING]
-> **Early alpha (version 0.8.1-alpha).** Journal: Gear Guide is in active development and isn't ready for a
+> **Early alpha (version 0.8.2-alpha).** Journal: Gear Guide is in active development and isn't ready for a
 > live realm or a proper playthrough yet. Expect missing pieces, rough edges and lists that change between
 > versions. Only **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior**, **Paladin**, **Hunter** and **Shaman** have hand-picked lists so far; every other class runs on
 > stat weights alone. The full version (1.0) is coming soon.
@@ -10,7 +10,7 @@
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-0.8.1-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-0.8.2-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -157,9 +157,10 @@ power with no fighting stats), however much damage it does. The weapon row says 
 only has two-handers, which is why there's no off-hand row then, and the ranged row says
 **Relic** or **Wand** for the classes that use those. When a caster's main hand mixes the two, each step
 says whether it's a two-hander or a one-hander that goes with an off-hand, the off-hand row says it's
-"With a one-hander only", and a two-hander as best in slot (Atiesh) comes with the best one-hander too, so
-the off-hand row keeps going until you have the staff. The better of the two in the end (the two-hander, or
-the one-hander with the best off-hand) says "the better choice". The list follows what you wear: with a one-hander on, the
+"With a one-hander only", and the two ways to fill your hands are weighed against each other: the two-hander,
+or the best one-hander with the best off-hand. The better of the two is the last step, best in slot ("the
+better choice"); the other stays just above it as **Alt** when it's close behind (within 15%), and goes when
+it isn't. The list follows what you wear: with a one-hander on, the
 off-hand row stays even when the only upgrade left is a two-hander; with the two-hander on, it goes.
 
 **Titan's Grip:** a Fury warrior with Titan's Grip gets the **Fury (Titan's Grip)** list, where either hand
@@ -225,7 +226,7 @@ different stage for a raid on your realm, the tab uses the realm's.
   something skinned (Breastplate of Bloodthirst, which only shows for skinners, counting skill from gear
   like Finkle's Skinner), and, for hand-picked items
   with no other way to get them, random world drops (Idol of the Moon), marked Easy, Medium or Hard by how
-  many kills they take.
+  many kills they take, or raid trash drops (Nightslayer Bracelets in Molten Core), always Hard.
 - **Things to know** before you go are on the source line and in the tooltip: bosses you have to summon
   (Lord Valthalak's Brazier of Beckoning, say), ones that take turns (the Ring of Law, Zul'Gurub's Edge of
   Madness), gear whose use effect only works so many times, and the odd item that needs explaining
@@ -261,7 +262,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 0.7.0-alpha | Paladin finished. |
 | 0.7.1 to 0.7.2-alpha | Hunter: hand-picked lists, glyphs and consumables (with ammo) for Beast Mastery, Marksmanship and Survival, a slight slow ranged weapon preference, Rhok'delar and Lok'delar from their quest chain, and talent builds for all three. |
 | 0.8.0-alpha | Hunter finished. |
-| **0.8.1-alpha** (now) | Shaman: hand-picked lists, totems, glyphs and consumables for Elemental, Enhancement and Restoration, Enhancement dual wielding with the Dual Wield talent, and talent builds for all three. Atiesh only for the class its quest is for. |
+| **0.8.1 to 0.8.2-alpha** (now) | Shaman: hand-picked lists, totems, glyphs and consumables for Elemental, Enhancement and Restoration, Enhancement dual wielding with the Dual Wield talent, and talent builds for all three. Atiesh only for the class its quest is for. Totem of the Storm (a world drop); hand-picked raid trash drops (Nightslayer Bracelets, Neretzek); the better way to fill your hands last as best in slot, the other as Alt when close. |
 | 0.9.0-alpha and on | One more class's hand-picked lists in each version. |
 | **1.0.0** | The full Classic version: every class's lists worked out. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King. |

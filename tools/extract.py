@@ -553,6 +553,31 @@ for i in sorted(curated_ids):
     if best > 0:
         sources[i].append({"k": "W", "c": round(best, 5), "lo": lo, "hi": hi, "boe": items[i]["bonding"] == 2})
 
+# ---------------------------------------------------------------- raid trash (hand-picked items only)
+# A hand-picked item still with no way to get it that raid trash drops (Nightslayer Bracelets in Molten Core,
+# Neretzek in Ahn'Qiraj): the raid where it's likeliest, and the chance per kill there.
+for i in sorted(curated_ids):
+    if sources.get(i):
+        continue
+    best = {}
+    for e, mset in _world.items():
+        c = ctpl.get(e)
+        if not c or not c["lootid"] or c["rank"] not in (0, 1) or e in EVENT_ONLY:
+            continue
+        raids = mset & RAIDS
+        if not raids:
+            continue
+        if c["lootid"] not in _fullloot:
+            _fullloot[c["lootid"]] = resolve(CLT.get(c["lootid"], []))
+        ch = _fullloot[c["lootid"]].get(i, 0)
+        for m in raids:
+            if ch > best.get(m, 0):
+                best[m] = ch
+    if best:
+        m = max(best, key=lambda k: best[k])
+        sources[i].append({"k": "T", "i": m, "c": round(best[m], 5), "st": INSTANCES[m][3],
+                           "boe": items[i]["bonding"] == 2})
+
 pickle.dump({"sources": dict(sources), "instances": INSTANCES, "extra": sorted(EXTRA)}, open(os.path.join(BUILD, "sources.pkl"), "wb"))
 print("items with sources:", len(sources))
 cnt = collections.Counter(s["k"] for v in sources.values() for s in v)

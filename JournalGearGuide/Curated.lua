@@ -363,6 +363,7 @@ G.curated = {
 		{ 18814 }, -- Choker of the Fire Lord
 		{ 23057 }, -- Gem of Trapped Innocents
 		{ 21608 }, -- Amulet of Vek'nilash
+		{ 22711 }, -- Cloak of the Hakkari Worshippers
 		{ 17078 }, -- Sapphiron Drape
 		{ 23050 }, -- Cloak of the Necropolis
 		{ 21186 }, -- Rockfury Bracers
@@ -389,6 +390,7 @@ G.curated = {
 		{ 21597 }, -- Royal Scepter of Vek'lor
 		{ 19356 }, -- Staff of the Shadow Flame
 		{ 21128 }, -- Staff of the Qiraji Prophets
+		{ 23199, 28 }, -- Totem of the Storm
 	},
 	SHAMAN_ENH = {
 		{ 13404 }, -- Mask of the Unforgiven
@@ -593,6 +595,7 @@ G.curated = {
 		{ 18520 }, -- Barbarous Blade
 		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
 		{ 18715 }, -- Lok'delar, Stave of the Ancient Keepers
+		{ 21856 }, -- Neretzek, The Blood Drinker
 		{ 18713 }, -- Rhok'delar, Longbow of the Ancient Keepers
 		{ 19361 }, -- Ashjre'thul, Crossbow of Smiting
 		{ 17069 }, -- Striker's Mark
@@ -663,6 +666,7 @@ G.curated = {
 		{ 18520 }, -- Barbarous Blade
 		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
 		{ 18715 }, -- Lok'delar, Stave of the Ancient Keepers
+		{ 21856 }, -- Neretzek, The Blood Drinker
 		{ 18713 }, -- Rhok'delar, Longbow of the Ancient Keepers
 		{ 19361 }, -- Ashjre'thul, Crossbow of Smiting
 		{ 17069 }, -- Striker's Mark
@@ -733,6 +737,7 @@ G.curated = {
 		{ 18520 }, -- Barbarous Blade
 		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
 		{ 18715 }, -- Lok'delar, Stave of the Ancient Keepers
+		{ 21856 }, -- Neretzek, The Blood Drinker
 		{ 18713 }, -- Rhok'delar, Longbow of the Ancient Keepers
 		{ 19361 }, -- Ashjre'thul, Crossbow of Smiting
 		{ 17069 }, -- Striker's Mark
@@ -1371,6 +1376,7 @@ G.curated = {
 		{ 22476 }, -- Bonescythe Breastplate
 		{ 16710 }, -- Shadowcraft Bracers
 		{ 19146 }, -- Wristguards of Stability
+		{ 16825 }, -- Nightslayer Bracelets
 		{ 16911 }, -- Bloodfang Bracers
 		{ 22483 }, -- Bonescythe Bracers
 		{ 15063 }, -- Devilsaur Gauntlets
@@ -1445,6 +1451,7 @@ G.curated = {
 		{ 22476 }, -- Bonescythe Breastplate
 		{ 16710 }, -- Shadowcraft Bracers
 		{ 19146 }, -- Wristguards of Stability
+		{ 16825 }, -- Nightslayer Bracelets
 		{ 16911 }, -- Bloodfang Bracers
 		{ 22483 }, -- Bonescythe Bracers
 		{ 15063 }, -- Devilsaur Gauntlets

@@ -342,6 +342,9 @@ def src_lua(i, crafted=True):
                        (", 1" if s.get("hard") else "")))
         elif s["k"] == "W":
             out.append("{ \"W\", %s, %d, %d, %d }" % (lval(s["c"]), s["lo"], s["hi"], 1 if s["boe"] else 0))
+        elif s["k"] == "T":
+            # raid trash: { "T", instance, best chance per kill, 1 when it binds on equip }
+            out.append("{ \"T\", %d, %s, %d }" % (s["i"], lval(s["c"]), 1 if s["boe"] else 0))
         elif s["k"] == "V":
             name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
             out.append("{ \"V\", %s, %d, %d, %d, %d }" % (lstr(name), s["price"] or 0, s["rep"] or 0, s["rank"] or 0, s["st"]))

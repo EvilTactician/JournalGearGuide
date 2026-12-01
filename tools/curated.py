@@ -18,8 +18,8 @@ ROGUE_COMMON = [
     "Cape of the Black Baron", "Cloak of Firemaw", "Cloak of the Fallen God", "Cloak of the Shrouded Mists", "Shroud of Dominion",
     # chest
     "Cadaverous Armor", "Nightslayer Chestpiece", "Bloodfang Chestpiece", "Deathdealer's Vest", "Bonescythe Breastplate",
-    # wrist (Nightslayer Bracelets have no source on the realm: a rare Molten Core trash drop)
-    "Shadowcraft Bracers", "Wristguards of Stability", "Bloodfang Bracers", "Bonescythe Bracers",
+    # wrist (Nightslayer Bracelets: a rare Molten Core trash drop)
+    "Shadowcraft Bracers", "Wristguards of Stability", "Nightslayer Bracelets", "Bloodfang Bracers", "Bonescythe Bracers",
     # hands
     "Devilsaur Gauntlets", "Nightslayer Gloves", "Bloodfang Gloves", "Gloves of Enforcement", "Bonescythe Gauntlets",
     # waist
@@ -107,7 +107,7 @@ WARRIOR_TANK = [
 ]
 # Shaman: Icy Veins' Classic lists, phase by phase (pre-raid to Naxxramas). Totems are worth their effect: Rage
 # +30 spell power to the shocks, Sustaining +53 and Life +80 to Lesser Healing Wave, Flowing Water a little mana
-# back from it. (Totem of the Storm drops only from trash and grab-bags.)
+# back from it, the Storm +33 to Lightning Bolt and Chain Lightning (a world drop).
 SHAMAN_ELE = [
     # pre-raid
     "Robe of Volatile Power", "Tome of the Lost", "Briarwood Reed", "Staff of Dominance", ("Totem of Rage", 8),
@@ -118,7 +118,7 @@ SHAMAN_ELE = [
     "Greaves of Ten Storms", "Stormcaller's Diadem", "Stormcaller's Pauldrons", "Stormcaller's Hauberk",
     "Stormcaller's Leggings", "Stormcaller's Footguards", "Mish'undare, Circlet of the Mind Flayer",
     "Pauldrons of Elemental Fury", "Choker of the Fire Lord", "Gem of Trapped Innocents", "Amulet of Vek'nilash",
-    "Sapphiron Drape", "Cloak of the Necropolis", "Rockfury Bracers",
+    "Cloak of the Hakkari Worshippers", "Sapphiron Drape", "Cloak of the Necropolis", "Rockfury Bracers",
     "Dark Storm Gauntlets", "Gloves of the Hypnotic Flame", "Mana Igniting Cord", "Eyestalk Waist Cord",
     "Leggings of Polarity", "Verdant Footpads", "Boots of Epiphany",
     "Ring of Spell Power", "Band of Forced Concentration", "Ring of the Fallen God", "Band of the Inevitable",
@@ -126,6 +126,7 @@ SHAMAN_ELE = [
     ("The Restrained Essence of Sapphiron", 40), "Jin'do's Hexxer",
     "Claw of Chromaggus", "Lok'amir il Romathis", "Jin'do's Bag of Whammies", "Sapphiron's Left Eye",
     "Royal Scepter of Vek'lor", "Staff of the Shadow Flame", "Staff of the Qiraji Prophets",
+    ("Totem of the Storm", 28),
 ]
 SHAMAN_HEAL = [
     # pre-raid
@@ -181,6 +182,7 @@ HUNTER_ALL = [
     "Circle of Applied Force", "Band of Accuria", "Band of Reanimation", "Drake Fang Talisman", ("Jom Gabbar", 40),
     ("Badge of the Swarmguard", 45), ("Kiss of the Spider", 45), ("Slayer's Crest", 40),
     "Barbarous Blade", "Ashkandi, Greatsword of the Brotherhood", "Lok'delar, Stave of the Ancient Keepers",
+    "Neretzek, The Blood Drinker",
     "Rhok'delar, Longbow of the Ancient Keepers", "Ashjre'thul, Crossbow of Smiting", "Striker's Mark",
     "Huhuran's Stinger", "Nerubian Slavemaker",
 ]
