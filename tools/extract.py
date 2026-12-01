@@ -448,6 +448,9 @@ def needs_world_epic(q, depth=0):
 # Bindings of the Windseeker from Garr and Baron Geddon). Each is that raid's step.
 # ... and the hunter's Rhok'delar chain (the Ancient Petrified Leaf from Molten Core's cache, the sinew from Onyxia).
 RAID_CHAINS = {7509: 249, 7787: 409, 7635: 249, 7636: 409}
+# Quests the database leaves open to every class whose script lets one class only: Atiesh's four last quests
+# (priest, druid, mage, warlock).
+QUEST_CLASSES = {9257: 16, 9269: 1024, 9270: 128, 9271: 256}
 # Rewards a script hands out when the quest's items are turned in, not the quest itself: Rhok'delar for the
 # enchanted sinew (and the stave), Lok'delar for the stave.
 SCRIPTED_REWARDS = {7635: [18713], 7636: [18715]}
@@ -492,7 +495,7 @@ for q in quests.values():
             chains[side] = (start, quests[start].get("LogTitle") or "", givers, 1 if trainer else 0, steps)
         need = max(quest_min_level(q), min(quest_min_level(quests[chains["A"][0]]), quest_min_level(quests[chains["H"][0]])))
         # the classes that can do it: the quest's own, or its chain's first quest's (a class quest chain)
-        classes = a.get("AllowableClasses", 0) or 0
+        classes = a.get("AllowableClasses", 0) or QUEST_CLASSES.get(q["ID"], 0)
         for side in ("A", "H"):
             classes = classes or (qaddon.get(chains[side][0], {}).get("AllowableClasses", 0) or 0)
         # a quest that needs something skinned: only for skinners
@@ -536,7 +539,10 @@ _fullloot = {}
 for i in sorted(curated_ids):
     if sources.get(i):
         continue
+    # Rare spawns (Dire Maul's Circle of Blood: Skarr the Unbreakable) are counted apart: one kill now and then
+    # at a much better chance, named on their own, while the chance and how hard it is come from the rest.
     best, lo, hi = 0.0, 99, 0
+    rare, rbest = [], 0.0
     for e, mset in _world.items():
         c = ctpl.get(e)
         if not c or not c["lootid"] or not (mset & {0, 1}) or e in EVENT_ONLY:
@@ -546,9 +552,44 @@ for i in sorted(curated_ids):
         ch = _fullloot[c["lootid"]].get(i, 0)
         if ch <= 0:
             continue
+        if c["rank"] in (2, 4):
+            rare.append((ch, c["name"]))
+            rbest = max(rbest, ch)
+            continue
         best, lo, hi = max(best, ch), min(lo, c["minlevel"]), max(hi, c["maxlevel"])
-    if best > 0:
-        sources[i].append({"k": "W", "c": round(best, 5), "lo": lo, "hi": hi, "boe": items[i]["bonding"] == 2})
+    rare = [n for ch, n in sorted(rare, key=lambda x: (-x[0], x[1])) if ch > best]
+    rare = list(dict.fromkeys(rare))
+    if best > 0 or rare:
+        sources[i].append({"k": "W", "c": round(best, 6), "lo": lo if best else 0, "hi": hi,
+                           "boe": items[i]["bonding"] == 2,
+                           "rare": (", ".join(rare[:2]) + (" or " + rare[2] if len(rare) == 3 else "") +
+                                    (" and others" if len(rare) > 3 else "")) if rare else "",
+                           "rc": round(rbest, 5) if rare else 0})
+
+# ---------------------------------------------------------------- raid trash (hand-picked items only)
+# A hand-picked item still with no way to get it that raid trash drops (Nightslayer Bracelets in Molten Core,
+# Neretzek in Ahn'Qiraj): the raid where it's likeliest, and the chance per kill there.
+for i in sorted(curated_ids):
+    if sources.get(i):
+        continue
+    best = {}
+    for e, mset in _world.items():
+        c = ctpl.get(e)
+        if not c or not c["lootid"] or c["rank"] not in (0, 1) or e in EVENT_ONLY:
+            continue
+        raids = mset & RAIDS
+        if not raids:
+            continue
+        if c["lootid"] not in _fullloot:
+            _fullloot[c["lootid"]] = resolve(CLT.get(c["lootid"], []))
+        ch = _fullloot[c["lootid"]].get(i, 0)
+        for m in raids:
+            if ch > best.get(m, 0):
+                best[m] = ch
+    if best:
+        m = max(best, key=lambda k: best[k])
+        sources[i].append({"k": "T", "i": m, "c": round(best[m], 5), "st": INSTANCES[m][3],
+                           "boe": items[i]["bonding"] == 2})
 
 pickle.dump({"sources": dict(sources), "instances": INSTANCES, "extra": sorted(EXTRA)}, open(os.path.join(BUILD, "sources.pkl"), "wb"))
 print("items with sources:", len(sources))

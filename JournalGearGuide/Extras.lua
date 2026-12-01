@@ -717,6 +717,71 @@ G.glyphs = {
 			{ 43354, 57900, 75, 0, 15, "", "Glyph of Possessed Strength" },
 		},
 	},
+	SHAMAN_ELE = {
+		major = {
+			{ 41524, 55454, 385, 13, 66, "", "Glyph of Lava" },
+			{ 41536, 55453, 140, 0, 15, "", "Glyph of Lightning Bolt" },
+			{ 41531, 55447, 85, 0, 15, "", "Glyph of Flame Shock" },
+			{ 45776, 63280, 255, 0, 50, "Totem of Wrath", "Glyph of Totem of Wrath" },
+			{ 41532, 55451, 125, 0, 15, "", "Glyph of Flametongue Weapon" },
+			{ 41537, 55448, 95, 0, 15, "", "Glyph of Lightning Shield" },
+			{ 41526, 55442, 385, 13, 15, "", "Glyph of Shocking" },
+		},
+		minor = {
+			{ 45770, 63270, 425, 13, 60, "Thunderstorm", "Glyph of Thunder" },
+			{ 43388, 58057, 150, 0, 28, "", "Glyph of Water Walking" },
+			{ 43385, 58059, 150, 0, 30, "", "Glyph of Renewed Life" },
+			{ 43725, 59289, 100, 0, 16, "", "Glyph of Ghost Wolf" },
+		},
+	},
+	SHAMAN_ENH = {
+		major = {
+			{ 45771, 63271, 425, 13, 60, "Feral Spirit", "Glyph of Feral Spirit" },
+			{ 41539, 55446, 375, 8, 40, "Stormstrike", "Glyph of Stormstrike" },
+			{ 41542, 55445, 330, 8, 30, "", "Glyph of Windfury Weapon" },
+			{ 41532, 55451, 125, 0, 15, "", "Glyph of Flametongue Weapon" },
+			{ 41537, 55448, 95, 0, 15, "", "Glyph of Lightning Shield" },
+			{ 41540, 55444, 165, 0, 15, "Lava Lash", "Glyph of Lava Lash" },
+		},
+		minor = {
+			{ 43725, 59289, 100, 0, 16, "", "Glyph of Ghost Wolf" },
+			{ 43388, 58057, 150, 0, 28, "", "Glyph of Water Walking" },
+			{ 43385, 58059, 150, 0, 30, "", "Glyph of Renewed Life" },
+		},
+	},
+	SHAMAN_ENH_DW = {
+		major = {
+			{ 45771, 63271, 425, 13, 60, "Feral Spirit", "Glyph of Feral Spirit" },
+			{ 41539, 55446, 375, 8, 40, "Stormstrike", "Glyph of Stormstrike" },
+			{ 41542, 55445, 330, 8, 30, "", "Glyph of Windfury Weapon" },
+			{ 41532, 55451, 125, 0, 15, "", "Glyph of Flametongue Weapon" },
+			{ 41537, 55448, 95, 0, 15, "", "Glyph of Lightning Shield" },
+			{ 41540, 55444, 165, 0, 15, "Lava Lash", "Glyph of Lava Lash" },
+		},
+		minor = {
+			{ 43725, 59289, 100, 0, 16, "", "Glyph of Ghost Wolf" },
+			{ 43388, 58057, 150, 0, 28, "", "Glyph of Water Walking" },
+			{ 43385, 58059, 150, 0, 30, "", "Glyph of Renewed Life" },
+		},
+	},
+	SHAMAN_RESTO = {
+		major = {
+			{ 41527, 55439, 300, 0, 30, "", "Glyph of Earthliving Weapon" },
+			{ 45775, 63279, 250, 0, 50, "Earth Shield", "Glyph of Earth Shield" },
+			{ 45772, 63273, 425, 13, 60, "Riptide", "Glyph of Riptide" },
+			{ 41517, 55437, 385, 13, 40, "", "Glyph of Chain Heal" },
+			{ 41535, 55438, 235, 0, 20, "", "Glyph of Lesser Healing Wave" },
+			{ 41534, 55440, 385, 13, 15, "", "Glyph of Healing Wave" },
+			{ 41533, 55456, 215, 0, 20, "", "Glyph of Healing Stream Totem" },
+			{ 41538, 55441, 385, 13, 40, "Mana Tide Totem", "Glyph of Mana Tide Totem" },
+		},
+		minor = {
+			{ 43388, 58057, 150, 0, 28, "", "Glyph of Water Walking" },
+			{ 43385, 58059, 150, 0, 30, "", "Glyph of Renewed Life" },
+			{ 43344, 58055, 125, 0, 22, "", "Glyph of Water Breathing" },
+			{ 43725, 59289, 100, 0, 16, "", "Glyph of Ghost Wolf" },
+		},
+	},
 	MAGE_ARCANE = {
 		major = {
 			{ 44955, 62210, 315, 8, 64, "", "Glyph of Arcane Blast" },
@@ -1053,6 +1118,37 @@ G.consumables = {
 		{ 13928, "" }, -- Grilled Squid
 		{ 13442, "" }, -- Mighty Rage Potion
 	},
+	SHAMAN_ELE = {
+		{ 13512, "" }, -- Flask of Supreme Power
+		{ 13454, "" }, -- Greater Arcane Elixir
+		{ 20749, "Put it on your weapon." }, -- Brilliant Wizard Oil
+		{ 20750, "Put it on your weapon.", true }, -- Wizard Oil
+		{ 18254, "" }, -- Runn Tum Tuber Surprise
+		{ 13444, "" }, -- Major Mana Potion
+		{ 12662, "Costs some health." }, -- Demonic Rune
+	},
+	SHAMAN_ENH = {
+		{ 13452, "" }, -- Elixir of the Mongoose
+		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
+		{ 13928, "" }, -- Grilled Squid
+		{ 13444, "" }, -- Major Mana Potion
+	},
+	SHAMAN_ENH_DW = {
+		{ 13452, "" }, -- Elixir of the Mongoose
+		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
+		{ 13928, "" }, -- Grilled Squid
+		{ 13444, "" }, -- Major Mana Potion
+	},
+	SHAMAN_RESTO = {
+		{ 13511, "" }, -- Flask of Distilled Wisdom
+		{ 20007, "" }, -- Mageblood Elixir
+		{ 9179, "", true }, -- Elixir of Greater Intellect
+		{ 20748, "Put it on your weapon." }, -- Brilliant Mana Oil
+		{ 20747, "Put it on your weapon.", true }, -- Lesser Mana Oil
+		{ 13931, "" }, -- Nightfin Soup
+		{ 13444, "" }, -- Major Mana Potion
+		{ 12662, "Costs some health." }, -- Demonic Rune
+	},
 	HUNTER_BM = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 18042, "Arrows, for a bow or crossbow. The quest trades 200 Thorium Shells for 200." }, -- Thorium Headed Arrow
@@ -1333,6 +1429,21 @@ G.talentBuilds = {
 		{ { 1, 1, 3 }, { 1, 2, 5 }, { 2, 1, 2 }, { 3, 3, 2 }, { 3, 4, 3 } },
 		{ { 1, 1, 3 } },
 		{ { 1, 2, 5 }, { 1, 3, 3 }, { 2, 2, 3 }, { 2, 3, 5 }, { 3, 1, 1 }, { 3, 2, 2 }, { 3, 3, 2 }, { 3, 4, 5 }, { 5, 1, 2 }, { 5, 2, 1 }, { 5, 3, 2 }, { 6, 3, 5 }, { 7, 1, 2 }, { 7, 2, 1 }, { 8, 2, 3 }, { 9, 1, 1 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 3 }, { 10, 3, 2 }, { 11, 2, 1 } },
+	} },
+	["SHAMAN:1"] = { class = "SHAMAN", name = "Gear Guide: Elemental", ranks = {
+		{ { 1, 2, 3 }, { 1, 3, 5 }, { 2, 1, 3 }, { 3, 2, 1 }, { 3, 3, 5 }, { 4, 1, 2 }, { 4, 4, 3 }, { 5, 1, 2 }, { 5, 2, 1 }, { 5, 4, 3 }, { 6, 1, 3 }, { 6, 3, 5 }, { 7, 2, 1 }, { 7, 3, 3 }, { 8, 1, 2 }, { 8, 2, 2 }, { 8, 3, 3 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 5 }, { 11, 2, 1 } },
+		{ { 1, 3, 5 }, { 2, 2, 5 }, { 3, 1, 3 }, { 3, 3, 1 } },
+		{  },
+	} },
+	["SHAMAN:2"] = { class = "SHAMAN", name = "Gear Guide: Enhancement", ranks = {
+		{ { 1, 3, 5 }, { 2, 1, 3 }, { 2, 3, 3 }, { 3, 3, 5 }, { 4, 1, 2 } },
+		{ { 1, 1, 3 }, { 1, 3, 2 }, { 2, 2, 5 }, { 2, 4, 3 }, { 3, 1, 3 }, { 4, 2, 5 }, { 5, 1, 2 }, { 5, 2, 1 }, { 5, 3, 3 }, { 6, 1, 3 }, { 6, 3, 3 }, { 7, 1, 3 }, { 7, 2, 1 }, { 7, 3, 1 }, { 8, 1, 3 }, { 8, 2, 1 }, { 8, 3, 1 }, { 9, 1, 3 }, { 9, 2, 1 }, { 10, 2, 5 }, { 11, 2, 1 } },
+		{  },
+	} },
+	["SHAMAN:3"] = { class = "SHAMAN", name = "Gear Guide: Restoration", ranks = {
+		{  },
+		{ { 1, 3, 5 }, { 2, 2, 5 }, { 2, 4, 3 } },
+		{ { 1, 3, 5 }, { 2, 2, 3 }, { 2, 3, 5 }, { 3, 1, 3 }, { 3, 2, 3 }, { 3, 3, 1 }, { 3, 4, 3 }, { 4, 2, 3 }, { 4, 3, 5 }, { 5, 3, 1 }, { 6, 3, 5 }, { 7, 2, 1 }, { 7, 3, 1 }, { 8, 1, 2 }, { 8, 2, 2 }, { 8, 3, 3 }, { 9, 1, 3 }, { 9, 2, 1 }, { 9, 3, 2 }, { 10, 2, 5 }, { 11, 2, 1 } },
 	} },
 	["HUNTER:1"] = { class = "HUNTER", name = "Gear Guide: Beast Mastery", ranks = {
 		{ { 1, 2, 5 }, { 1, 3, 1 }, { 2, 1, 2 }, { 2, 4, 2 }, { 3, 2, 1 }, { 3, 3, 5 }, { 4, 2, 1 }, { 4, 3, 5 }, { 5, 2, 1 }, { 5, 4, 2 }, { 6, 1, 2 }, { 6, 3, 3 }, { 7, 1, 3 }, { 7, 2, 1 }, { 7, 3, 1 }, { 8, 3, 5 }, { 9, 1, 3 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 5 }, { 11, 2, 1 } },

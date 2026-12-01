@@ -22,8 +22,9 @@ def w(base, **extra):
 # weapons: "dw" dual wield, "tg" dual wield with two-handers too (Titan's Grip), "2h" two-hander only, "caster" one-hand + held/shield or a staff, "tank" one-hand + shield,
 # "hunter" melee stat stick + ranged.  mh/oh = weapon subclasses allowed there (None = any the class can use).
 # ranged: "ranged" bows/guns/crossbows/thrown, "wand", "relic".
-# speed: per hand ("mh", "oh", "ranged"), (speed, worth per second away from it, "slow" or "fast"): weapons slower ("fast": quicker) than
-# that speed lose that much of their value per second, up to a tenth. Hand-picked items are left alone.
+# speed: per hand ("mh", "oh", "ranged"), (speed, worth per second away from it, "slow" or "fast"[, most it can take]):
+# weapons slower ("fast": quicker) than that speed lose that much of their value per second, up to a tenth unless
+# given. Hand-picked items are left alone.
 PROFILES = {
     "ROGUE_SWORDS": dict(cls="ROGUE", name="Swords & maces", role="Melee damage", weapons="dw",
                          mh={4, 7, 13}, oh={4, 7, 13, 15}, ranged="ranged",
@@ -67,6 +68,11 @@ PROFILES = {
                        w=w(CASTER, int=0.4, mp5=0.6, crit=0.8, scrit=0.8, nature=1.0, fire=0.3, frost=0.3)),
     "SHAMAN_ENH": dict(cls="SHAMAN", name="Enhancement", role="Melee damage", weapons="2h", ranged="relic",
                        w=w(MELEE, str=2.0, agi=1.3, int=0.2, dps=12)),
+    # with the Dual Wield talent: a one-hander in each hand, and slow ones: Stormstrike counts a dagger's attack
+    # power at 1.7 speed, Windfury and Lava Lash hit for a whole swing, so a quick weapon loses up to a fifth
+    "SHAMAN_ENH_DW": dict(cls="SHAMAN", name="Enhancement (Dual Wield)", role="Melee damage", weapons="dw",
+                          ranged="relic", speed={"mh": (2.6, 0.2, "slow", 0.2), "oh": (2.6, 0.2, "slow", 0.2)},
+                          w=w(MELEE, str=2.0, agi=1.3, int=0.2, dps=10, odps=5)),
     "SHAMAN_RESTO": dict(cls="SHAMAN", name="Restoration", role="Healer", weapons="caster", ranged="relic",
                          w=w(HEALER, int=0.7, spi=0.2, mp5=1.6)),
     # Arcane casts arcane (Arcane Blast, Arcane Missiles); Arcane Mind and Mind Mastery make intellect worth more,

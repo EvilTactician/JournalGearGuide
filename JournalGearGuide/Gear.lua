@@ -88,8 +88,19 @@ function G.SourceText(src)
 		if g then return t .. hint(place(g, "|cff9d9d9d")) end
 		return t
 	elseif src.kind == "W" then
-		local t = "World drop from level " .. src.lo .. (src.hi > src.lo and ("-" .. src.hi) or "") .. " mobs"
-			.. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
+		local function oneIn(c) return "about 1 in " .. math.max(2, math.floor(1 / c + 0.5)) .. " kills" end
+		local t
+		if src.chance > 0 then
+			t = "World drop from level " .. src.lo .. (src.hi > src.lo and ("-" .. src.hi) or "") .. " mobs"
+				.. hint(oneIn(src.chance))
+			if src.rare then t = t .. hint("or from a rare spawn: " .. src.rare .. ", " .. oneIn(src.rareChance)) end
+		else
+			t = "World drop from a rare spawn: " .. src.rare .. hint(oneIn(src.rareChance))
+		end
+		if src.boe then t = t .. hint("or buy it at the Auction House") end
+		return t
+	elseif src.kind == "T" then
+		local t = "Trash in " .. place(g) .. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
 		if src.boe then t = t .. hint("or buy it at the Auction House") end
 		return t
 	elseif src.kind == "V" then
@@ -771,6 +782,8 @@ local function build(panel)
 			end
 			if e.role == "bis" then
 				GameTooltip:AddLine(G.BIS_TEXT[0], 1, 0.82, 0, true)
+			elseif e.role == "alt" then
+				GameTooltip:AddLine("The other way to fill your hands, close behind the best in slot below it.", 1, 0.82, 0, true)
 			end
 			if e.curated then GameTooltip:AddLine("A hand-picked item for this spec.", 0.5, 0.85, 1, true) end
 			local note = G.curatedNotes and G.curatedNotes[e.item.id]
@@ -821,7 +834,7 @@ local function build(panel)
 		end
 		return row.name
 	end
-	local ROLE = { get = "|cff40ff40Now|r", next = "|cffff6060Next|r", bis = "|cffffd200BiS|r" }
+	local ROLE = { get = "|cff40ff40Now|r", next = "|cffff6060Next|r", bis = "|cffffd200BiS|r", alt = "|cffc8a060Alt|r" }
 	-- a Now or Next you're not the level for yet
 	local SOON = "|cffff9933Soon|r"
 	-- an enchant icon's frame: the best on, a weaker one, none, or only one that opens later
@@ -1025,7 +1038,7 @@ local function build(panel)
 					st:ClearAllPoints()
 					st:SetPoint("TOPLEFT", c, "TOPLEFT", 0, -y)
 					st:SetWidth(width)
-					st.num:SetText((e.soon and e.role ~= "bis" and SOON) or ROLE[e.role] or "")
+					st.num:SetText((e.soon and e.role ~= "bis" and e.role ~= "alt" and SOON) or ROLE[e.role] or "")
 					st.icon:SetTexture(GetItemIcon and GetItemIcon(e.item.id) or J.ItemIcon(e.item.id))
 					st.icon:SetDesaturated(not e.open)
 					-- the main hand mixes one- and two-handers: which this one is

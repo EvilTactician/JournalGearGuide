@@ -63,6 +63,9 @@ local TIER_EASY, TIER_DUNGEON, TIER_RAID = 1, 2, 10
 -- An upgrade beats what you have by MIN_GAIN; a step is only worth taking when it's STEP_GAIN better than
 -- the one before it. A slot shows at most SHOWN steps.
 local MIN_GAIN, STEP_GAIN, SHOWN = 1.03, 1.08, 3
+-- In a main hand that can take a two-hander or a one-hander with an off-hand: the way that loses is still shown,
+-- as the alternative, when it's worth at least this share of the better one.
+local ALT_CLOSE = 0.85
 -- Curated items win their tier unless the stat-weighted pick is much better.
 local CURATED_BONUS = 1.15
 -- Drop chances: at least EASY is easy, at least MEDIUM is medium, below that hard.
@@ -121,8 +124,10 @@ end
 -- The tree a class's list uses before any talent points are spent.
 G.DEFAULT_TREE = { ROGUE = 2 }
 
--- Feral druids tank or fight in Cat Form from the same tree: Natural Reaction is a bear's talent only.
-G.ROLE_TALENT = { DRUID_CAT = { "Natural Reaction", "DRUID_BEAR" }, WARRIOR_FURY = { "Titan's Grip", "WARRIOR_FURY_TG" } }
+-- A talent that changes the list within a tree: a feral druid tanks with Natural Reaction, Fury with Titan's Grip
+-- wields two-handers, Enhancement with Dual Wield wields a one-hander in each hand.
+G.ROLE_TALENT = { DRUID_CAT = { "Natural Reaction", "DRUID_BEAR" }, WARRIOR_FURY = { "Titan's Grip", "WARRIOR_FURY_TG" },
+	SHAMAN_ENH = { "Dual Wield", "SHAMAN_ENH_DW" } }
 
 -- The profile for a talent group (1 or 2): the tree with the most points.
 function G.TalentProfile(group)
@@ -420,9 +425,18 @@ local function readSource(s)
 			src.tier = TIER_EASY
 		end
 	elseif kind == "W" then
-		-- a world drop: { "W", best chance, lowest level, highest level of the mobs, 1 when it binds on equip }
+		-- a world drop: { "W", best chance, lowest level, highest level of the mobs, 1 when it binds on equip,
+		-- rare spawns with a better chance, their best chance }; how hard it is goes by the ordinary mobs
 		src.chance, src.lo, src.hi, src.boe = s[2], s[3], s[4], s[5] == 1
+		src.rare, src.rareChance = s[6], s[7]
 		src.stage, src.tier = 0, TIER_DUNGEON
+	elseif kind == "T" then
+		-- raid trash: { "T", instance, best chance per kill, 1 when it binds on equip }
+		src.inst, src.chance, src.boe = s[2], s[3], s[4] == 1
+		local g = G.instances[src.inst]
+		src.stage = G.InstanceStage(src.inst)
+		src.raid = g and G.IsRaid(g)
+		src.tier = src.raid and (TIER_RAID + (G.RAID_ORDER[src.inst] or 0)) or TIER_DUNGEON
 	elseif kind == "V" then
 		src.who, src.price, src.rep, src.rank, src.stage = s[2], s[3], s[4], s[5], s[6]
 		src.tier = TIER_EASY
@@ -467,6 +481,8 @@ function G.Difficulty(src)
 	if src.kind == "X" then return src.raid and 3 or 2 end
 	local c = src.chance or 0
 	-- a world drop: by how long it takes, at about two kills a minute (half an hour or less is easy)
+	-- raid trash: many runs' worth of trash for one drop
+	if src.kind == "T" then return 3 end
 	if src.kind == "W" then
 		if c >= 1 / 60 then return 1 end
 		if c >= 1 / 240 then return 2 end
@@ -518,7 +534,7 @@ local function speedFactor(pref, speed)
 	if not pref or not speed or speed <= 0 then return 1 end
 	local off = pref[3] == "slow" and (pref[1] - speed) or (speed - pref[1])
 	if off <= 0 then return 1 end
-	return 1 - math.min(0.1, off * pref[2])
+	return 1 - math.min(pref[4] or 0.1, off * pref[2])
 end
 
 -- A caster's weapon (intellect, spell power, spirit, no fighting stats): never a melee or tank pick, however
@@ -737,8 +753,11 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 			prev = best.value
 		end
 	end
-	-- A first step worth less than half the next isn't worth the detour.
-	if #steps >= 2 and steps[1].value < steps[2].value * 0.5 then table.remove(steps, 1) end
+	-- A first step worth less than half the next isn't worth the detour, unless the next is Hard to get (a rare
+	-- world drop: Totem of Rage before Totem of the Storm).
+	if #steps >= 2 and steps[1].value < steps[2].value * 0.5 and G.Difficulty(steps[2].src) < 3 then
+		table.remove(steps, 1)
+	end
 
 	-- What opens after that, soonest first: by progression stage, then level, then raid order.
 	local locked = {}
@@ -1107,7 +1126,25 @@ function G.Build(choice, stage)
 				local cmp = { one = one.item.name, off = ohName,
 					twoWins = mh.final.value >= pairValue }
 				mh.final.handsCompare = cmp
-				if alt then alt.handsCompare = cmp end
+				if alt then
+					alt.handsCompare = cmp
+					-- the better of the two goes last, as the row's best in slot; the other stays just above it as
+					-- the alternative when it's close (within ALT_CLOSE), and goes when it isn't
+					local two = mh.final
+					local winner, loser = alt, two
+					if cmp.twoWins then winner, loser = two, alt end
+					local high = math.max(two.value, pairValue)
+					local low = math.min(two.value, pairValue)
+					for k = #mh.steps, 1, -1 do
+						if mh.steps[k] == winner or mh.steps[k] == loser then table.remove(mh.steps, k) end
+					end
+					if low >= high * ALT_CLOSE then
+						loser.role = "alt"
+						table.insert(mh.steps, loser)
+					end
+					winner.role = "bis"
+					table.insert(mh.steps, winner)
+				end
 				-- the off-hand row is for the one-hander (yours, or the one to get), not the two-hander
 				if ohRow then ohRow.withOneHander = true end
 			end

@@ -341,7 +341,14 @@ def src_lua(i, crafted=True):
                        ((", %d, %d" % (prof[0], prof[1])) if prof else (", 0, 0" if s.get("hard") else "")) +
                        (", 1" if s.get("hard") else "")))
         elif s["k"] == "W":
-            out.append("{ \"W\", %s, %d, %d, %d }" % (lval(s["c"]), s["lo"], s["hi"], 1 if s["boe"] else 0))
+            # { "W", best chance from ordinary mobs, their lowest and highest level, 1 when it binds on equip,
+            #   rare spawns with a better chance, their best chance }
+            # (chances to six figures: a world drop can be 1 in 10,000)
+            out.append("{ \"W\", %s, %d, %d, %d%s }" % ("%.6g" % s["c"], s["lo"], s["hi"], 1 if s["boe"] else 0,
+                       (", %s, %s" % (lstr(s["rare"]), "%.6g" % s["rc"])) if s.get("rare") else ""))
+        elif s["k"] == "T":
+            # raid trash: { "T", instance, best chance per kill, 1 when it binds on equip }
+            out.append("{ \"T\", %d, %s, %d }" % (s["i"], lval(s["c"]), 1 if s["boe"] else 0))
         elif s["k"] == "V":
             name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
             out.append("{ \"V\", %s, %d, %d, %d, %d }" % (lstr(name), s["price"] or 0, s["rep"] or 0, s["rank"] or 0, s["st"]))
@@ -459,8 +466,9 @@ P.append("--            shield, \"hunter\" melee stat stick and a bow, gun or cr
 P.append("--   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.")
 P.append("--   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.")
 P.append("--   ranged:  \"ranged\" bows, guns, crossbows and thrown; \"wand\"; \"relic\" (libram, idol or totem).")
-P.append("--   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, \"slow\" or \"fast\" }: a weapon quicker (\"fast\":")
-P.append("--            slower) than that loses that much of its value per second, up to a tenth. Not hand-picked items.")
+P.append("--   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, \"slow\" or \"fast\"[, most] }: a weapon")
+P.append("--            quicker (\"fast\": slower) than that loses that much of its value per second, up to a tenth unless")
+P.append("--            given. Not hand-picked items.")
 P.append("")
 P.append("local G = JournalGearGuide")
 P.append("")
@@ -473,7 +481,8 @@ for k, p in PROFILES.items():
     if p.get("onehand"):
         extra += ", onehand = true"
     if p.get("speed"):
-        extra += ", speed = { %s }" % ", ".join("%s = { %s, %s, %s }" % (h, v[0], v[1], lstr(v[2])) for h, v in sorted(p["speed"].items()))
+        extra += ", speed = { %s }" % ", ".join("%s = { %s }" % (h, ", ".join([str(v[0]), str(v[1]), lstr(v[2])] + [str(x) for x in v[3:]]))
+                                                for h, v in sorted(p["speed"].items()))
     P.append("\t%s = { class = %s, name = %s, role = %s, weapons = %s, ranged = %s%s," % (
         k, lstr(p["cls"]), lstr(p["name"]), lstr(p["role"]), lstr(p["weapons"]), lstr(p["ranged"]), extra))
     P.append("\t\tweights = %s }," % ltable(p["w"]))

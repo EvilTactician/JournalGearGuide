@@ -332,6 +332,205 @@ G.curated = {
 		{ 18348, 145 }, -- Quel'Serrar
 		{ 19019, 180 }, -- Thunderfury, Blessed Blade of the Windseeker
 	},
+	SHAMAN_ELE = {
+		{ 19145 }, -- Robe of Volatile Power
+		{ 22253 }, -- Tome of the Lost
+		{ 12930 }, -- Briarwood Reed
+		{ 18842 }, -- Staff of Dominance
+		{ 22395, 8 }, -- Totem of Rage
+		{ 16842 }, -- Earthfury Helmet
+		{ 16844 }, -- Earthfury Epaulets
+		{ 16841 }, -- Earthfury Vestments
+		{ 16840 }, -- Earthfury Bracers
+		{ 16839 }, -- Earthfury Gauntlets
+		{ 16838 }, -- Earthfury Belt
+		{ 16843 }, -- Earthfury Legguards
+		{ 16837 }, -- Earthfury Boots
+		{ 16947 }, -- Helmet of Ten Storms
+		{ 16945 }, -- Epaulets of Ten Storms
+		{ 16943 }, -- Bracers of Ten Storms
+		{ 16948 }, -- Gauntlets of Ten Storms
+		{ 16944 }, -- Belt of Ten Storms
+		{ 16946 }, -- Legplates of Ten Storms
+		{ 16949 }, -- Greaves of Ten Storms
+		{ 21372 }, -- Stormcaller's Diadem
+		{ 21376 }, -- Stormcaller's Pauldrons
+		{ 21374 }, -- Stormcaller's Hauberk
+		{ 21375 }, -- Stormcaller's Leggings
+		{ 21373 }, -- Stormcaller's Footguards
+		{ 19375 }, -- Mish'undare, Circlet of the Mind Flayer
+		{ 23664 }, -- Pauldrons of Elemental Fury
+		{ 18814 }, -- Choker of the Fire Lord
+		{ 23057 }, -- Gem of Trapped Innocents
+		{ 21608 }, -- Amulet of Vek'nilash
+		{ 22711 }, -- Cloak of the Hakkari Worshippers
+		{ 17078 }, -- Sapphiron Drape
+		{ 23050 }, -- Cloak of the Necropolis
+		{ 21186 }, -- Rockfury Bracers
+		{ 21585 }, -- Dark Storm Gauntlets
+		{ 18808 }, -- Gloves of the Hypnotic Flame
+		{ 19136 }, -- Mana Igniting Cord
+		{ 22730 }, -- Eyestalk Waist Cord
+		{ 23070 }, -- Leggings of Polarity
+		{ 13954 }, -- Verdant Footpads
+		{ 21600 }, -- Boots of Epiphany
+		{ 19147 }, -- Ring of Spell Power
+		{ 19403 }, -- Band of Forced Concentration
+		{ 21709 }, -- Ring of the Fallen God
+		{ 23031 }, -- Band of the Inevitable
+		{ 18820, 40 }, -- Talisman of Ephemeral Power
+		{ 19950, 40 }, -- Zandalarian Hero Charm
+		{ 19379 }, -- Neltharion's Tear
+		{ 23046, 40 }, -- The Restrained Essence of Sapphiron
+		{ 19890 }, -- Jin'do's Hexxer
+		{ 19347 }, -- Claw of Chromaggus
+		{ 19360 }, -- Lok'amir il Romathis
+		{ 19891 }, -- Jin'do's Bag of Whammies
+		{ 23049 }, -- Sapphiron's Left Eye
+		{ 21597 }, -- Royal Scepter of Vek'lor
+		{ 19356 }, -- Staff of the Shadow Flame
+		{ 21128 }, -- Staff of the Qiraji Prophets
+		{ 23199, 28 }, -- Totem of the Storm
+	},
+	SHAMAN_ENH = {
+		{ 13404 }, -- Mask of the Unforgiven
+		{ 15411 }, -- Mark of Fordring
+		{ 12927 }, -- Truestrike Shoulders
+		{ 13340 }, -- Cape of the Black Baron
+		{ 11726 }, -- Savage Gladiator Chain
+		{ 15063 }, -- Devilsaur Gauntlets
+		{ 15062 }, -- Devilsaur Leggings
+		{ 14616 }, -- Bloodmail Boots
+		{ 17713 }, -- Blackstone Ring
+		{ 18500 }, -- Tarnished Elven Ring
+		{ 11815, 40 }, -- Hand of Justice
+		{ 13965, 40 }, -- Blackhand's Breadth
+		{ 12784 }, -- Arcanite Reaper
+		{ 17104 }, -- Spinal Reaper
+		{ 22395, 10 }, -- Totem of Rage
+		{ 18404 }, -- Onyxia Tooth Pendant
+		{ 23053 }, -- Stormrage's Talisman of Seething
+		{ 19436 }, -- Cloak of Draconic Might
+		{ 21710 }, -- Cloak of the Fallen God
+		{ 23226 }, -- Ghoul Skin Tunic
+		{ 21672 }, -- Gloves of Enforcement
+		{ 23071 }, -- Leggings of Apocalypse
+		{ 19381 }, -- Boots of the Shadow Flame
+		{ 19384 }, -- Master Dragonslayer's Ring
+		{ 19432 }, -- Circle of Applied Force
+		{ 23038 }, -- Band of Unnatural Forces
+		{ 19406 }, -- Drake Fang Talisman
+		{ 22954, 45 }, -- Kiss of the Spider
+		{ 23041, 40 }, -- Slayer's Crest
+		{ 21670, 45 }, -- Badge of the Swarmguard
+		{ 19353 }, -- Drake Talon Cleaver
+		{ 21134 }, -- Dark Edge of Insanity
+		{ 22798 }, -- Might of Menethil
+		{ 17068 }, -- Deathbringer
+		{ 19363 }, -- Crul'shorukh, Edge of Chaos
+		{ 19362 }, -- Doom's Edge
+		{ 19365 }, -- Claw of the Black Drake
+		{ 21673 }, -- Silithid Claw
+		{ 22816 }, -- Hatchet of Sundered Bone
+		{ 23221 }, -- Misplaced Servo Arm
+	},
+	SHAMAN_ENH_DW = {
+		{ 13404 }, -- Mask of the Unforgiven
+		{ 15411 }, -- Mark of Fordring
+		{ 12927 }, -- Truestrike Shoulders
+		{ 13340 }, -- Cape of the Black Baron
+		{ 11726 }, -- Savage Gladiator Chain
+		{ 15063 }, -- Devilsaur Gauntlets
+		{ 15062 }, -- Devilsaur Leggings
+		{ 14616 }, -- Bloodmail Boots
+		{ 17713 }, -- Blackstone Ring
+		{ 18500 }, -- Tarnished Elven Ring
+		{ 11815, 40 }, -- Hand of Justice
+		{ 13965, 40 }, -- Blackhand's Breadth
+		{ 12784 }, -- Arcanite Reaper
+		{ 17104 }, -- Spinal Reaper
+		{ 22395, 10 }, -- Totem of Rage
+		{ 18404 }, -- Onyxia Tooth Pendant
+		{ 23053 }, -- Stormrage's Talisman of Seething
+		{ 19436 }, -- Cloak of Draconic Might
+		{ 21710 }, -- Cloak of the Fallen God
+		{ 23226 }, -- Ghoul Skin Tunic
+		{ 21672 }, -- Gloves of Enforcement
+		{ 23071 }, -- Leggings of Apocalypse
+		{ 19381 }, -- Boots of the Shadow Flame
+		{ 19384 }, -- Master Dragonslayer's Ring
+		{ 19432 }, -- Circle of Applied Force
+		{ 23038 }, -- Band of Unnatural Forces
+		{ 19406 }, -- Drake Fang Talisman
+		{ 22954, 45 }, -- Kiss of the Spider
+		{ 23041, 40 }, -- Slayer's Crest
+		{ 21670, 45 }, -- Badge of the Swarmguard
+		{ 19353 }, -- Drake Talon Cleaver
+		{ 21134 }, -- Dark Edge of Insanity
+		{ 22798 }, -- Might of Menethil
+		{ 17068 }, -- Deathbringer
+		{ 19363 }, -- Crul'shorukh, Edge of Chaos
+		{ 19362 }, -- Doom's Edge
+		{ 19365 }, -- Claw of the Black Drake
+		{ 21673 }, -- Silithid Claw
+		{ 22816 }, -- Hatchet of Sundered Bone
+		{ 23221 }, -- Misplaced Servo Arm
+	},
+	SHAMAN_RESTO = {
+		{ 13346 }, -- Robes of the Exalted
+		{ 18386 }, -- Padre's Trousers
+		{ 18471 }, -- Royal Seal of Eldre'Thalas
+		{ 12930 }, -- Briarwood Reed
+		{ 18371 }, -- Mindtap Talisman
+		{ 18510 }, -- Hide of the Wild
+		{ 22253 }, -- Tome of the Lost
+		{ 23200, 15 }, -- Totem of Sustaining
+		{ 16842 }, -- Earthfury Helmet
+		{ 16844 }, -- Earthfury Epaulets
+		{ 16841 }, -- Earthfury Vestments
+		{ 16840 }, -- Earthfury Bracers
+		{ 16839 }, -- Earthfury Gauntlets
+		{ 16838 }, -- Earthfury Belt
+		{ 16843 }, -- Earthfury Legguards
+		{ 16837 }, -- Earthfury Boots
+		{ 16947 }, -- Helmet of Ten Storms
+		{ 16945 }, -- Epaulets of Ten Storms
+		{ 16950 }, -- Breastplate of Ten Storms
+		{ 16943 }, -- Bracers of Ten Storms
+		{ 16948 }, -- Gauntlets of Ten Storms
+		{ 16944 }, -- Belt of Ten Storms
+		{ 16946 }, -- Legplates of Ten Storms
+		{ 16949 }, -- Greaves of Ten Storms
+		{ 22466 }, -- Earthshatter Headpiece
+		{ 22467 }, -- Earthshatter Spaulders
+		{ 22464 }, -- Earthshatter Tunic
+		{ 22471 }, -- Earthshatter Wristguards
+		{ 22469 }, -- Earthshatter Handguards
+		{ 22470 }, -- Earthshatter Girdle
+		{ 22465 }, -- Earthshatter Legguards
+		{ 22468 }, -- Earthshatter Boots
+		{ 23065 }, -- Ring of the Earthshatterer
+		{ 19885 }, -- Jin'do's Evil Eye
+		{ 21678 }, -- Necklace of Purity
+		{ 23036 }, -- Necklace of Necropsy
+		{ 21583 }, -- Cloak of Clarity
+		{ 21663 }, -- Robes of the Guardian Saint
+		{ 21698 }, -- Leggings of Immersion
+		{ 19140 }, -- Cauterizing Band
+		{ 19382 }, -- Pure Elementium Band
+		{ 19395, 30 }, -- Rejuvenating Gem
+		{ 17064 }, -- Shard of the Scale
+		{ 23047 }, -- Eye of the Dead
+		{ 23056 }, -- Hammer of the Twisting Nether
+		{ 17105 }, -- Aurastone Hammer
+		{ 19360 }, -- Lok'amir il Romathis
+		{ 22713 }, -- Zulian Scepter of Rites
+		{ 21839 }, -- Scepter of the False Prophet
+		{ 17106 }, -- Malistar's Defender
+		{ 22819 }, -- Shield of Condemnation
+		{ 22396, 22 }, -- Totem of Life
+		{ 23005, 10 }, -- Totem of Flowing Water
+	},
 	HUNTER_BM = {
 		{ 13404 }, -- Mask of the Unforgiven
 		{ 15411 }, -- Mark of Fordring
@@ -396,6 +595,7 @@ G.curated = {
 		{ 18520 }, -- Barbarous Blade
 		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
 		{ 18715 }, -- Lok'delar, Stave of the Ancient Keepers
+		{ 21856 }, -- Neretzek, The Blood Drinker
 		{ 18713 }, -- Rhok'delar, Longbow of the Ancient Keepers
 		{ 19361 }, -- Ashjre'thul, Crossbow of Smiting
 		{ 17069 }, -- Striker's Mark
@@ -466,6 +666,7 @@ G.curated = {
 		{ 18520 }, -- Barbarous Blade
 		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
 		{ 18715 }, -- Lok'delar, Stave of the Ancient Keepers
+		{ 21856 }, -- Neretzek, The Blood Drinker
 		{ 18713 }, -- Rhok'delar, Longbow of the Ancient Keepers
 		{ 19361 }, -- Ashjre'thul, Crossbow of Smiting
 		{ 17069 }, -- Striker's Mark
@@ -536,6 +737,7 @@ G.curated = {
 		{ 18520 }, -- Barbarous Blade
 		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
 		{ 18715 }, -- Lok'delar, Stave of the Ancient Keepers
+		{ 21856 }, -- Neretzek, The Blood Drinker
 		{ 18713 }, -- Rhok'delar, Longbow of the Ancient Keepers
 		{ 19361 }, -- Ashjre'thul, Crossbow of Smiting
 		{ 17069 }, -- Striker's Mark
@@ -1174,6 +1376,7 @@ G.curated = {
 		{ 22476 }, -- Bonescythe Breastplate
 		{ 16710 }, -- Shadowcraft Bracers
 		{ 19146 }, -- Wristguards of Stability
+		{ 16825 }, -- Nightslayer Bracelets
 		{ 16911 }, -- Bloodfang Bracers
 		{ 22483 }, -- Bonescythe Bracers
 		{ 15063 }, -- Devilsaur Gauntlets
@@ -1248,6 +1451,7 @@ G.curated = {
 		{ 22476 }, -- Bonescythe Breastplate
 		{ 16710 }, -- Shadowcraft Bracers
 		{ 19146 }, -- Wristguards of Stability
+		{ 16825 }, -- Nightslayer Bracelets
 		{ 16911 }, -- Bloodfang Bracers
 		{ 22483 }, -- Bonescythe Bracers
 		{ 15063 }, -- Devilsaur Gauntlets
