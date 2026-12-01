@@ -833,19 +833,23 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	-- that one, so the way up goes dungeon, small raid, big raid (each disappears once you have it).
 	local second = steps[#steps]
 	-- a legendary-class chain, a world boss or Hard PvP gear (a high rank, Revered) last: the easier step before it
-	-- is shown, and that as what to aim for
+	-- is shown as what to aim for, and the big ask after it as a row of its own
 	local function bigAsk(src) return src.hard or src.kind == "B" or (src.kind == "P" and G.Difficulty(src) == 3) end
-	if #steps >= 3 and bigAsk(second.src) then second = steps[#steps - 1] end
+	local extra
+	if #steps >= 3 and bigAsk(second.src) then extra = second; second = steps[#steps - 1] end
 	if #steps >= 2 and rung(steps[1]) == 0 then
 		for i = 2, #steps do
 			if rung(steps[i]) == 1 then second = steps[i]; break end
 		end
 	end
+	if extra == second then extra = nil end
+	local most = SHOWN + (extra and 1 or 0)
 	local shown = {}
 	if #steps >= 1 then table.insert(shown, steps[1]) end
 	if #steps >= 2 then table.insert(shown, second) end
+	if extra then table.insert(shown, extra) end
 	for _, c in ipairs(chain) do
-		if #shown < SHOWN - 1 and c ~= final then table.insert(shown, c) end
+		if #shown < most - 1 and c ~= final then table.insert(shown, c) end
 		break
 	end
 	local last = shown[#shown]
@@ -853,7 +857,7 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 		local present = false
 		for _, c in ipairs(shown) do if c == final then present = true end end
 		if not present and (not last or final.value > last.value) then
-			if #shown >= SHOWN then table.remove(shown, #shown) end
+			if #shown >= most then table.remove(shown, #shown) end
 			table.insert(shown, final)
 		end
 	end
