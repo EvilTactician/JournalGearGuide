@@ -174,12 +174,15 @@ def fits(prof, it, slot):
 
 
 def group_keys(srcs):
+    # each way to get things keeps its own best few, so PvP gear and world bosses don't push quest rewards out
     keys = set()
     for s in srcs:
-        if s["k"] in ("D", "C"):
+        if s["k"] in ("D", "C", "T"):
             keys.add(s["i"])
         elif s["k"] == "Q":
             keys.add(s["i"] if s["i"] else "E")
+        elif s["k"] in ("P", "B"):
+            keys.add(s["k"] + (s.get("n") if s["k"] == "B" else str(s.get("prank", 0) // 4)))
         else:
             keys.add("E")
     return keys
@@ -335,20 +338,31 @@ def src_lua(i, crafted=True):
             seenq.add(s["q"])
             ch = lambda c: "{ %d, %s, %d, %d, %d }" % (c[0], lstr(c[1]), c[2], c[3], c[4])
             prof = s.get("prof")
-            # ..., classes, profession, its skill, 1 for a legendary-class chain (rare raid drops: Hard)
+            # ..., classes, profession, its skill, 1 for a legendary-class chain (rare raid drops: Hard), 2 for an
+            # Alterac Valley quest (a battleground: Medium)
             out.append("{ \"Q\", %d, %s, %d, %d, %d, %d, %d, %s, %s, %d%s }" % (s["q"], lstr(s["n"]), s["i"] or 0, s["st"], s["races"] or 0,
                        s["lvl"] or 0, s["need"], ch(s["chains"]["A"]), ch(s["chains"]["H"]), s["classes"] or 0,
-                       ((", %d, %d" % (prof[0], prof[1])) if prof else (", 0, 0" if s.get("hard") else "")) +
-                       (", 1" if s.get("hard") else "")))
+                       ((", %d, %d" % (prof[0], prof[1])) if prof else (", 0, 0" if (s.get("hard") or s.get("bg")) else "")) +
+                       (", 1" if s.get("hard") else (", 2" if s.get("bg") else ""))))
         elif s["k"] == "W":
             # { "W", best chance from ordinary mobs, their lowest and highest level, 1 when it binds on equip,
             #   rare spawns with a better chance, their best chance }
             # (chances to six figures: a world drop can be 1 in 10,000)
             out.append("{ \"W\", %s, %d, %d, %d%s }" % ("%.6g" % s["c"], s["lo"], s["hi"], 1 if s["boe"] else 0,
                        (", %s, %s" % (lstr(s["rare"]), "%.6g" % s["rc"])) if s.get("rare") else ""))
+        elif s["k"] == "B":
+            # a world boss: { "B", who, where, chance, stage }
+            out.append("{ \"B\", %s, %s, %s, %d }" % (lstr(s["n"]), lstr(s["z"]), lval(s["c"]), s["st"]))
         elif s["k"] == "T":
             # raid trash: { "T", instance, best chance per kill, 1 when it binds on equip }
             out.append("{ \"T\", %d, %s, %d }" % (s["i"], lval(s["c"]), 1 if s["boe"] else 0))
+        elif s["k"] == "P":
+            # a PvP vendor: { "P", who, honor, PvP rank needed (5 Private to 18 Grand Marshal, 0 none), reputation's
+            #   faction, its standing }
+            name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
+            #   faction, its standing, stage it's sold from, stage it's no longer sold at (0: never) }
+            out.append("{ \"P\", %s, %d, %d, %d, %d, %d, %d }" % (lstr(name), s["honor"], s["prank"], s["rep"], s["rank"],
+                                                               s["st"], s["end"]))
         elif s["k"] == "V":
             name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
             out.append("{ \"V\", %s, %d, %d, %d, %d }" % (lstr(name), s["price"] or 0, s["rep"] or 0, s["rank"] or 0, s["st"]))

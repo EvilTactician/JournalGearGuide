@@ -34,7 +34,25 @@ local PROFESSION_GEAR_GAIN = 1.10
 G.FACTIONS = {
 	[59] = "Thorium Brotherhood", [270] = "Zandalar Tribe", [529] = "Argent Dawn", [576] = "Timbermaw Hold",
 	[609] = "Cenarion Circle", [749] = "Hydraxian Waterlords", [809] = "Shen'dralar", [910] = "Brood of Nozdormu",
+	[729] = "Frostwolf Clan", [730] = "Stormpike Guard", [509] = "League of Arathor", [510] = "The Defilers",
+	[889] = "Warsong Outriders", [890] = "Silverwing Sentinels",
 }
+-- Battleground reputations, each one side's: a PvP vendor's item with the other side's isn't yours to buy.
+local SIDE_REP = { [729] = "Horde", [510] = "Horde", [889] = "Horde", [730] = "Alliance", [509] = "Alliance", [890] = "Alliance" }
+-- The Classic PvP ranks an item can need (5 to 18), by side.
+G.PVP_RANKS = {
+	Alliance = { "Private", "Corporal", "Sergeant", "Master Sergeant", "Sergeant Major", "Knight", "Knight-Lieutenant",
+		"Knight-Captain", "Knight-Champion", "Lieutenant Commander", "Commander", "Marshal", "Field Marshal", "Grand Marshal" },
+	Horde = { "Scout", "Grunt", "Sergeant", "Senior Sergeant", "First Sergeant", "Stone Guard", "Blood Guard", "Legionnaire",
+		"Centurion", "Champion", "Lieutenant General", "General", "Warlord", "High Warlord" },
+}
+-- Your highest PvP rank ever (the game's own number, 5 Private to 18 Grand Marshal; 0 none): what a rank item
+-- checks, so the list can't be told wrong by a server's settings.
+function G.PvPRank()
+	if not GetPVPLifetimeStats then return 0 end
+	local _, _, highest = GetPVPLifetimeStats()
+	return highest or 0
+end
 
 -- The rows of the list, top to bottom. inv: the inventory types that go there; slots: where you wear it
 -- (two for rings and trinkets).
@@ -413,6 +431,8 @@ local function readSource(s)
 		src.prof, src.profRank = s[12] ~= 0 and s[12] or nil, s[13]
 		-- a legendary-class chain (Thunderfury, Quel'Serrar): rare raid drops, many runs
 		src.hard = s[14] == 1
+		-- an Alterac Valley quest: a battleground's worth of time
+		src.bg = s[14] == 2
 		if src.races ~= 0 and band(src.races, P.raceBit) == 0 then return nil end
 		local classes = s[11] or 0
 		if classes ~= 0 and band(classes, G.CLASS_BIT[P.class] or 0) == 0 then return nil end
@@ -422,7 +442,8 @@ local function readSource(s)
 			src.raid = g and G.IsRaid(g)
 			src.tier = src.raid and (TIER_RAID + (G.RAID_ORDER[src.inst] or 0)) or TIER_DUNGEON
 		else
-			src.tier = TIER_EASY
+			-- an Alterac Valley quest goes with the PvP gear, not with the easy quests out in the world
+			src.tier = src.bg and (TIER_RAID + 8) or TIER_EASY
 		end
 	elseif kind == "W" then
 		-- a world drop: { "W", best chance, lowest level, highest level of the mobs, 1 when it binds on equip,
@@ -430,6 +451,10 @@ local function readSource(s)
 		src.chance, src.lo, src.hi, src.boe = s[2], s[3], s[4], s[5] == 1
 		src.rare, src.rareChance = s[6], s[7]
 		src.stage, src.tier = 0, TIER_DUNGEON
+	elseif kind == "B" then
+		-- a world boss: { "B", who, where, chance, stage }: a 40-player raid out in the world, days between spawns
+		src.who, src.zone, src.chance, src.stage = s[2], s[3], s[4], s[5]
+		src.raid, src.tier = true, TIER_RAID + 9
 	elseif kind == "T" then
 		-- raid trash: { "T", instance, best chance per kill, 1 when it binds on equip }
 		src.inst, src.chance, src.boe = s[2], s[3], s[4] == 1
@@ -437,6 +462,13 @@ local function readSource(s)
 		src.stage = G.InstanceStage(src.inst)
 		src.raid = g and G.IsRaid(g)
 		src.tier = src.raid and (TIER_RAID + (G.RAID_ORDER[src.inst] or 0)) or TIER_DUNGEON
+	elseif kind == "P" then
+		-- a PvP vendor: { "P", who, honor, PvP rank needed (5-18, 0 none), reputation's faction, its standing,
+		-- stage it's sold from, stage it's no longer sold at (0: never) }
+		src.who, src.honor, src.prank, src.rep, src.rank = s[2], s[3], s[4], s[5], s[6]
+		if SIDE_REP[src.rep] and SIDE_REP[src.rep] ~= P.faction then return nil end
+		if (s[8] or 0) > 0 and P.stage >= s[8] then return nil end
+		src.stage, src.tier = s[7] or 0, TIER_RAID + 8
 	elseif kind == "V" then
 		src.who, src.price, src.rep, src.rank, src.stage = s[2], s[3], s[4], s[5], s[6]
 		src.tier = TIER_EASY
@@ -476,13 +508,15 @@ G.Rung = rung
 
 -- How hard a source is: 1 easy, 2 medium, 3 hard.
 function G.Difficulty(src)
-	if src.kind == "Q" then return src.hard and 3 or (src.inst and 2 or 1) end
+	if src.kind == "Q" then return src.hard and 3 or ((src.inst or src.bg) and 2 or 1) end
 	if src.kind == "V" then return (src.rank or 0) >= 6 and 3 or ((src.rank or 0) >= 5 and 2 or 1) end
+	-- PvP: battlegrounds' worth of honor; Hard for rank 12 (General, Marshal) and up, or Revered and up
+	if src.kind == "P" then return ((src.prank or 0) >= 16 or (src.rank or 0) >= 6) and 3 or 2 end
 	if src.kind == "X" then return src.raid and 3 or 2 end
 	local c = src.chance or 0
 	-- a world drop: by how long it takes, at about two kills a minute (half an hour or less is easy)
-	-- raid trash: many runs' worth of trash for one drop
-	if src.kind == "T" then return 3 end
+	-- raid trash: many runs' worth of trash for one drop; a world boss: days between kills
+	if src.kind == "T" or src.kind == "B" then return 3 end
 	if src.kind == "W" then
 		if c >= 1 / 60 then return 1 end
 		if c >= 1 / 240 then return 2 end
@@ -530,6 +564,12 @@ end
 -- A candidate: { item, value, sources, src (the one shown), tier, open, lock }
 -- How much of a weapon's value its speed keeps in a hand, by the profile's preference: { speed, per second,
 -- "slow" or "fast" }; at most a tenth off.
+-- Best value first; equal values by item id, so a list doesn't change with the order items were read in.
+local function byValue(a, b)
+	if a.value ~= b.value then return a.value > b.value end
+	return a.item.id < b.item.id
+end
+
 local function speedFactor(pref, speed)
 	if not pref or not speed or speed <= 0 then return 1 end
 	local off = pref[3] == "slow" and (pref[1] - speed) or (speed - pref[1])
@@ -670,7 +710,7 @@ local function ownedFor(row, prof, curated)
 	end
 	local o
 	if row.pair then
-		table.sort(list, function (a, b) return a.value > b.value end)
+		table.sort(list, byValue)
 		if #list < 2 then
 			o = { value = 0, weak = nil, strong = list[1], all = list }
 		else
@@ -736,7 +776,7 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	local function better(v) return v > prev * (#steps == 0 and MIN_GAIN or STEP_GAIN) + 0.5 end
 	for _, tier in ipairs(order) do
 		local list = tiers[tier]
-		table.sort(list, function (a, b) return a.value > b.value end)
+		table.sort(list, byValue)
 		local best = list[1]
 		if better(best.value) then
 			local hardAt = (tier == TIER_DUNGEON and 2) or (best.src.hard and 3) or nil
@@ -768,7 +808,8 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 		if a.stage ~= b.stage then return a.stage < b.stage end
 		if a.need ~= b.need then return a.need < b.need end
 		if a.tier ~= b.tier then return a.tier < b.tier end
-		return a.value > b.value
+		if a.value ~= b.value then return a.value > b.value end
+		return a.item.id < b.item.id
 	end)
 	local chain, prevL = {}, prev
 	for _, c in ipairs(locked) do
@@ -789,8 +830,10 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	-- The second is the best you can get, unless the first is from a dungeon and a small raid has a step: then
 	-- that one, so the way up goes dungeon, small raid, big raid (each disappears once you have it).
 	local second = steps[#steps]
-	-- a legendary-class chain last: the easier step before it is shown, and the chain as what to aim for
-	if #steps >= 3 and second.src.hard then second = steps[#steps - 1] end
+	-- a legendary-class chain, a world boss or Hard PvP gear (a high rank, Revered) last: the easier step before it
+	-- is shown, and that as what to aim for
+	local function bigAsk(src) return src.hard or src.kind == "B" or (src.kind == "P" and G.Difficulty(src) == 3) end
+	if #steps >= 3 and bigAsk(second.src) then second = steps[#steps - 1] end
 	if #steps >= 2 and rung(steps[1]) == 0 then
 		for i = 2, #steps do
 			if rung(steps[i]) == 1 then second = steps[i]; break end
@@ -846,7 +889,7 @@ function G.BuildPairRow(row, prof, profileKey)
 	for _, c in ipairs(cands) do
 		if not mine[c.item.id] and c.value > owned.value * MIN_GAIN + 0.5 then table.insert(pool, c) end
 	end
-	table.sort(pool, function (a, b) return a.value > b.value end)
+	table.sort(pool, byValue)
 
 	-- the two best in slot, and the two best you can get now, one step up the way at a time: the best without
 	-- raiding first (a dungeon or quest ring), then a better one from a small raid, else the best of all. With
@@ -885,7 +928,8 @@ function G.BuildPairRow(row, prof, profileKey)
 	table.sort(locked, function (a, b)
 		if a.stage ~= b.stage then return a.stage < b.stage end
 		if a.need ~= b.need then return a.need < b.need end
-		return a.value > b.value
+		if a.value ~= b.value then return a.value > b.value end
+		return a.item.id < b.item.id
 	end)
 	nextLocked = locked[1]
 	-- No Next when one of the best in slot opens as soon: that one is what's next.
@@ -972,7 +1016,8 @@ function G.Recommend(rows)
 			local mine = stepItem[inst] or {}
 			table.sort(e.items, function (a, b)
 				if (mine[a.item.id] or false) ~= (mine[b.item.id] or false) then return mine[a.item.id] == true end
-				return a.value > b.value
+				if a.value ~= b.value then return a.value > b.value end
+				return a.item.id < b.item.id
 			end)
 			table.insert(e.raid and raids or dungeons, e)
 		end

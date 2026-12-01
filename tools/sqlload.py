@@ -213,8 +213,12 @@ def apply_module(db, folder=MOD):
                 tab = db[t]
                 cols = [x.strip(" `\n\t") for x in m.group(3).split(",")] if m.group(3) else tab.cols
                 body = re.sub(r"@(\w+)", lambda mm: str(variables.get(mm.group(1).upper(), 0)), st[m.end():])
-                # simple arithmetic like @ENTRY+1 -> evaluate
-                body = re.sub(r"(-?\d+)\s*\+\s*(\d+)", lambda mm: str(int(mm.group(1)) + int(mm.group(2))), body)
+                # simple arithmetic like @ENTRY+1 -> evaluate, over and over for sums like 16 + 32 + 64 + 128
+                while True:
+                    nb = re.sub(r"(-?\d+)\s*\+\s*(\d+)", lambda mm: str(int(mm.group(1)) + int(mm.group(2))), body)
+                    if nb == body:
+                        break
+                    body = nb
                 rows, _ = parse_tuples(body + ";", 0)
                 for r in rows:
                     if len(r) != len(cols): stats["err"] += 1; continue
