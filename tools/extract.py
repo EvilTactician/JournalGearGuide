@@ -530,9 +530,16 @@ for q in quests.values():
                             "hard": q["ID"] in RAID_CHAINS, "bg": (q.get("QuestSortID") or 0) == 2597})
 
 # ---------------------------------------------------------------- vendors (Eastern Kingdoms / Kalimdor only)
+# Only spawns you can see in Classic: mod-individual-progression shows some only from The Burning Crusade or Wrath
+# on (their spawn's or template's script, npc_ipp_tbc..., npc_ipp_wotlk...), such as the honor quartermasters in
+# Orgrimmar's and Stormwind's officers' halls, which stand where Classic's reagent and food vendors do.
+def classic_spawn(r):
+    sn = r.get("ScriptName") or ctpl.get(r["id1"], {}).get("ScriptName") or ""
+    return not (sn.startswith("npc_ipp_tbc") or sn.startswith("npc_ipp_wotlk"))
 continent = collections.defaultdict(set)
 for r in R("creature"):
-    continent[r["id1"]].add(r["map"])
+    if classic_spawn(r):
+        continent[r["id1"]].add(r["map"])
 for r in R("npc_vendor"):
     it, e = r["item"], r["entry"]
     if not wanted(it) or r.get("ExtendedCost"):
