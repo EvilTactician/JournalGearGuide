@@ -1,16 +1,10 @@
-# Journal: Gear Guide 0.9.4
-
-> [!WARNING]
-> **Early alpha (version 0.9.4-alpha).** Journal: Gear Guide is in active development and isn't ready for a
-> live realm or a proper playthrough yet. Expect missing pieces, rough edges and lists that change between
-> versions. Only **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior**, **Paladin**, **Hunter** and **Shaman** have hand-picked lists so far; every other class runs on
-> stat weights alone. The full version (1.0) is coming soon.
+# Journal: Gear Guide 1.0.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-0.9.4-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.0.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -30,6 +24,10 @@ three steps from what you're wearing:
 
 Once you have the best you can get, the slot says **Best you can get now**, and if nothing in Classic beats
 what you're wearing, it says **Best in Slot until The Burning Crusade**.
+
+## Screenshots
+
+Screenshots are coming soon.
 
 ## Enchants, glyphs and consumables
 
@@ -111,10 +109,6 @@ with. Clicking a step:
 Each step's tooltip says which of these a click does. Shift-click links the item; Ctrl-click tries it on.
 
 Open it with `/gear` (or `/bis`), or from the Journal's tabs (next to Progression).
-
-## Screenshots
-
-Screenshots are coming soon.
 
 ## What each step shows
 
@@ -243,15 +237,22 @@ different stage for a raid on your realm, the tab uses the realm's.
 - **Item stats**, including the *Equip:* lines (attack power, crit, hit, spell power and the rest), come
   from the item table and the client's Spell.dbc.
 - **Stat weights** for every spec are in `Profiles.lua`.
-- **Hand-picked items** in `Curated.lua` win their raid or dungeon step over the stat-weighted pick. In
-  this alpha they cover **Rogue** (swords and maces, and daggers), **Priest** (Holy and Discipline, and
+- **Hand-picked items** in `Curated.lua` win their raid or dungeon step over the stat-weighted pick. They
+  cover every Classic class: **Rogue** (swords and maces, and daggers), **Priest** (Holy and Discipline, and
   Shadow), **Druid** (Balance, Feral cat, Feral bear and Restoration), **Warlock** (Affliction and
   Demonology, and Destruction), **Mage** (Arcane, Fire and Frost), **Warrior** (Arms; Fury, with and
   without Titan's Grip; Protection), **Paladin** (Holy, Protection and Retribution), **Hunter**
   (Beast Mastery, Marksmanship and Survival) and **Shaman** (Elemental; Enhancement, with and without Dual Wield;
   Restoration).
 
-## Versions
+## Version changelog
+
+| Version | What's in it |
+| --- | --- |
+| **1.0.0** (now) | The full Classic version: hand-picked lists, talent builds, glyphs and consumables for every Classic class (Rogue, Priest, Druid, Warlock, Mage, Warrior, Paladin, Hunter and Shaman), with world bosses and PvP gear. |
+| later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
+
+<details><summary>Click to read more</summary>
 
 | Version | What's in it |
 | --- | --- |
@@ -273,9 +274,9 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 0.8.0-alpha | Hunter finished. |
 | 0.8.1 to 0.8.3-alpha | Shaman: hand-picked lists, totems, glyphs and consumables for Elemental, Enhancement and Restoration, Enhancement dual wielding with the Dual Wield talent, and talent builds for all three. Atiesh only for the class its quest is for. Totem of the Storm (a world drop); hand-picked raid trash drops (Nightslayer Bracelets, Neretzek); the better way to fill your hands last as best in slot, the other as Alt when close. World drops name rare spawns apart from the mobs that make up the odds, and a cheaper step stays before a Hard one. |
 | 0.9.0-alpha | Shaman finished. |
-| **0.9.1 to 0.9.4-alpha** (now) | World bosses (Azuregos, Lord Kazzak, the Emerald dragons), PvP gear (battleground quartermasters with their reputation and honor, Alterac Valley's quests, the PvP rank gear with your rank, from your own side's vendors only and not the officers' halls' quartermasters, which the module only shows from The Burning Crusade on), big asks in a row of their own after the easier step, and equal values breaking the same way every time. |
-| **1.0.0** | The full Classic version: every class's lists worked out. |
-| later updates | The Burning Crusade lists, then Wrath of the Lich King. |
+| 0.9.1 to 0.9.4-alpha | World bosses (Azuregos, Lord Kazzak, the Emerald dragons), PvP gear (battleground quartermasters with their reputation and honor, Alterac Valley's quests, the PvP rank gear with your rank, from your own side's vendors only and not the officers' halls' quartermasters, which the module only shows from The Burning Crusade on), big asks in a row of their own after the easier step, and equal values breaking the same way every time. |
+
+</details>
 
 ## Requirements
 
