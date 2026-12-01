@@ -464,9 +464,11 @@ local function readSource(s)
 		src.tier = src.raid and (TIER_RAID + (G.RAID_ORDER[src.inst] or 0)) or TIER_DUNGEON
 	elseif kind == "P" then
 		-- a PvP vendor: { "P", who, honor, PvP rank needed (5-18, 0 none), reputation's faction, its standing,
-		-- stage it's sold from, stage it's no longer sold at (0: never) }
+		-- stage it's sold from, stage it's no longer sold at (0: never), vendor's side (1 Alliance, 2 Horde, 0 either) }
 		src.who, src.honor, src.prank, src.rep, src.rank = s[2], s[3], s[4], s[5], s[6]
 		if SIDE_REP[src.rep] and SIDE_REP[src.rep] ~= P.faction then return nil end
+		local side = (s[9] == 1 and "Alliance") or (s[9] == 2 and "Horde") or nil
+		if side and side ~= P.faction then return nil end
 		if (s[8] or 0) > 0 and P.stage >= s[8] then return nil end
 		src.stage, src.tier = s[7] or 0, TIER_RAID + 8
 	elseif kind == "V" then

@@ -553,6 +553,11 @@ for r in R("npc_vendor"):
 # sells again (each item needing the rank: 5 is Private, 18 Grand Marshal). One per item and reputation: the
 # cheapest, so a side's two quartermasters count once.
 XCOST, _, _ = dbc_load(os.path.join(BUILD, "dbc", "ItemExtendedCost.dbc"))
+# the vendor's side (the faction template's group: 2 Alliance, 4 Horde), as the rank gear isn't race-limited itself
+FTPL, _, _ = dbc_load(os.path.join(BUILD, "dbc", "FactionTemplate.dbc"))
+def vendor_side(c):
+    g = (FTPL.get(c.get("faction") or 0) or (0, 0, 0, 0))[3]
+    return 1 if g & 2 and not g & 4 else (2 if g & 4 and not g & 2 else 0)
 vend_rep, vend_era = {}, collections.defaultdict(lambda: [0, 0])
 for r in R("conditions"):
     if r.get("SourceTypeOrReferenceId") != 23:
@@ -582,13 +587,15 @@ for r in R("npc_vendor"):
         continue
     rep, rlvl = vend_rep.get((e, it), (x["RequiredReputationFaction"] or 0, x["RequiredReputationRank"] or 0))
     st, end = vend_era[(e, it)] if (e, it) in vend_era else (0, 0)
-    key = (it, rep)
     c = ctpl.get(e, {})
+    side = vendor_side(c)
+    key = (it, rep, side)
     if key in _pvp and (_pvp[key]["honor"], -_pvp[key]["rank"]) <= (honor, -rlvl):
         continue
     _pvp[key] = {"k": "P", "n": c.get("name", "?"), "sub": c.get("subname") or "", "honor": honor,
-                 "prank": x["requiredhonorrank"] or 0, "rep": rep, "rank": rlvl, "st": st, "end": end}
-for (it, rep), src in sorted(_pvp.items()):
+                 "prank": x["requiredhonorrank"] or 0, "rep": rep, "rank": rlvl, "st": st, "end": end,
+                 "side": side}
+for (it, rep, side), src in sorted(_pvp.items()):
     sources[it].append(src)
 
 # ---------------------------------------------------------------- crafted (the extras: consumables, kits, profession gear)

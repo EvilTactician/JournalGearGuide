@@ -358,11 +358,11 @@ def src_lua(i, crafted=True):
             out.append("{ \"T\", %d, %s, %d }" % (s["i"], lval(s["c"]), 1 if s["boe"] else 0))
         elif s["k"] == "P":
             # a PvP vendor: { "P", who, honor, PvP rank needed (5 Private to 18 Grand Marshal, 0 none), reputation's
-            #   faction, its standing }
+            #   faction, its standing, stage it's sold from, stage it's no longer sold at (0: never),
+            #   vendor's side (1 Alliance, 2 Horde, 0 either) }
             name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
-            #   faction, its standing, stage it's sold from, stage it's no longer sold at (0: never) }
-            out.append("{ \"P\", %s, %d, %d, %d, %d, %d, %d }" % (lstr(name), s["honor"], s["prank"], s["rep"], s["rank"],
-                                                               s["st"], s["end"]))
+            out.append("{ \"P\", %s, %d, %d, %d, %d, %d, %d, %d }" % (lstr(name), s["honor"], s["prank"], s["rep"], s["rank"],
+                                                                   s["st"], s["end"], s.get("side", 0)))
         elif s["k"] == "V":
             name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
             out.append("{ \"V\", %s, %d, %d, %d, %d }" % (lstr(name), s["price"] or 0, s["rep"] or 0, s["rank"] or 0, s["st"]))
