@@ -65,7 +65,23 @@ local DUNGEON_COLOUR, RAID_COLOUR = "|cff0070dd", "|cffa335ee"
 local function place(g, resume)
 	if not g then return "" end
 	local raid = G.IsRaid(g)
+	if g.heroic then
+		return DUNGEON_COLOUR .. g.name:gsub(" %(Heroic%)$", "") .. (resume or "|r") .. " (heroic dungeon)"
+	end
 	return (raid and RAID_COLOUR or DUNGEON_COLOUR) .. g.name .. (resume or "|r") .. (raid and " (raid)" or " (dungeon)")
+end
+
+-- What a heroic dungeon needs: its key (and the reputation that buys it), or its quest.
+local function heroicNeeds(g)
+	if not (g and g.heroic) then return "" end
+	local horde = (UnitFactionGroup and UnitFactionGroup("player")) == "Horde"
+	local key = G.keyItems and G.keyItems[g.keys and g.keys[horde and 2 or 1] or 0]
+	local t = ""
+	if key then
+		t = hint("needs the " .. key[1] .. " (" .. (G.STANDINGS[key[3]] or "?") .. " with " .. (G.FACTIONS[key[2]] or "a faction") .. ")")
+	end
+	if (g.quest or 0) > 0 then t = t .. hint(key and "and its attunement quest" or "needs its attunement quest") end
+	return t
 end
 
 -- How to get it, in one line.
@@ -74,7 +90,7 @@ function G.SourceText(src)
 	if src.kind == "D" or src.kind == "C" then
 		-- a boss to know about first (summoned, or one of several that take turns): its tag
 		local note = G.sourceNotes and G.sourceNotes[src.who]
-		return src.who .. " in " .. place(g) .. hint(runs(src.chance)) .. (note and hint(note[1]) or "")
+		return src.who .. " in " .. place(g) .. hint(runs(src.chance)) .. heroicNeeds(g) .. (note and hint(note[1]) or "")
 	elseif src.kind == "Q" then
 		local t = (src.chain or 1) > 1 and ("Quest chain starting with " .. src.startName) or ("Quest: " .. src.who)
 		if src.bg then
@@ -85,6 +101,9 @@ function G.SourceText(src)
 			t = t .. hint("from several quest givers")
 		elseif (src.givers or 1) == 0 and not g then
 			t = t .. hint("starts from an item")
+		end
+		if (src.rep or 0) > 0 then
+			t = t .. hint("needs " .. (G.STANDINGS[src.rank] or "?") .. " with " .. (G.FACTIONS[src.rep] or "a faction"))
 		end
 		if g and G.IsRaid(g) then return t .. hint("needs an item from " .. place(g, "|cff9d9d9d")) end
 		if g then return t .. hint(place(g, "|cff9d9d9d")) end
@@ -102,7 +121,7 @@ function G.SourceText(src)
 		if src.boe then t = t .. hint("or buy it at the Auction House") end
 		return t
 	elseif src.kind == "B" then
-		return src.who .. " in " .. src.zone .. " |cff9d9d9d(world boss, 40 players)|r"
+		return src.who .. " in " .. src.zone .. " |cff9d9d9d(world boss, " .. ((G.player and G.player.phase == 1) and 25 or 40) .. " players)|r"
 			.. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
 	elseif src.kind == "T" then
 		local t = "Trash in " .. place(g) .. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
@@ -111,6 +130,8 @@ function G.SourceText(src)
 	elseif src.kind == "P" then
 		local t = "Sold by " .. src.who
 		if (src.honor or 0) > 0 then t = t .. hint(src.honor .. " honor") end
+		if (src.arena or 0) > 0 then t = t .. hint(src.arena .. " arena points") end
+		if (src.rating or 0) > 0 then t = t .. hint("personal arena rating " .. src.rating) end
 		if (src.prank or 0) > 0 then
 			local side = G.P and G.P.faction == "Horde" and "Horde" or ((UnitFactionGroup and UnitFactionGroup("player")) == "Horde" and "Horde" or "Alliance")
 			local names = G.PVP_RANKS[side]
@@ -127,6 +148,7 @@ function G.SourceText(src)
 		if (src.rep or 0) > 0 then
 			t = t .. hint((G.STANDINGS[src.rank] or "?") .. " with " .. (G.FACTIONS[src.rep] or "a faction"))
 		end
+		if (src.badges or 0) > 0 then t = t .. hint(src.badges .. " Badges of Justice") end
 		if (src.price or 0) > 0 and J.Money then t = t .. "  " .. J.Money(src.price) end
 		return t
 	elseif src.kind == "X" then
@@ -807,6 +829,24 @@ local function build(panel)
 			if e.curated then GameTooltip:AddLine("A hand-picked item for this spec.", 0.5, 0.85, 1, true) end
 			local note = G.curatedNotes and G.curatedNotes[e.item.id]
 			if note then GameTooltip:AddLine(note, 1, 0.82, 0, true) end
+			-- its sockets (The Burning Crusade): the gems to put in, counted in its worth
+			local P = G.player
+			local sockets = P and P.gems and G.sockets and G.sockets[e.item.id]
+			if sockets then
+				local _, matched = G.GemFill(e.item, P.profile.weights)
+				local function gemName(id) return id and ((GetItemInfo(id)) or (G.extraItems[id] and G.extraItems[id][1])) or "?" end
+				local names = {}
+				for _, col in ipairs(sockets) do
+					if col == 1 then
+						table.insert(names, P.metaOff and "no meta gem (the list's gems don't meet one's requirement)" or gemName(P.gems.id[1]))
+					else
+						table.insert(names, gemName(matched and P.gems.id[col] or P.gems.bestId))
+					end
+				end
+				GameTooltip:AddLine("Gems: " .. table.concat(names, ", ")
+					.. (matched and " (matching the sockets, for the socket bonus)" or " (the best gem in each: the socket bonus isn't worth matching)"),
+					0.5, 0.85, 1, true)
+			end
 			GameTooltip:AddLine(" ")
 			local click = clickText(e)
 			if click then GameTooltip:AddLine(click, 0.5, 0.85, 1, true) end
@@ -1043,7 +1083,7 @@ local function build(panel)
 				elseif v.preview then
 					h.state:SetText("")
 				elseif r.best and have then
-					h.state:SetText("|cff40ff40" .. G.BIS_TEXT[0] .. "|r")
+					h.state:SetText("|cff40ff40" .. (G.BIS_TEXT[v.phase or 0] or G.BIS_TEXT[0]) .. "|r")
 				elseif open == 0 and #r.steps > 0 then
 					h.state:SetText("|cff40ff40Best you can get now|r")
 				elseif open > 0 then
@@ -1094,6 +1134,20 @@ local function build(panel)
 				end
 				y = y + 6
 			end
+		end
+		-- notes under The Burning Crusade's list (the hit from its best in slot)
+		for _, note in ipairs(v.listNotes or {}) do
+			local h = headers:Get()
+			h:ClearAllPoints()
+			h:SetPoint("TOPLEFT", c, "TOPLEFT", 0, -y)
+			h:SetWidth(width)
+			h.slot:SetText("Note")
+			h.link, h.ench.enchant = nil, nil
+			h.icon:Hide()
+			h.ench:Hide()
+			h.have:SetText("|cff9d9d9d" .. note .. "|r")
+			h.state:SetText("")
+			y = y + 32
 		end
 		-- glyphs: the best of each kind for your spec, in the order the slots open
 		if #v.rows > 0 then

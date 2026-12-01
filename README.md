@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.0.0
+# Journal: Gear Guide 1.0.1-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.0.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.0.1--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -259,7 +259,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.0.0** (now) | The full Classic version: hand-picked lists, talent builds, glyphs and consumables for every Classic class (Rogue, Priest, Druid, Warlock, Mage, Warrior, Paladin, Hunter and Shaman), with world bosses and PvP gear. |
+| **1.0.1-alpha** (now) | The Burning Crusade, first steps: Rogue's list for levels 61 to 70 (heroic dungeons, Badge of Justice and reputation gear, arena and honor gear, gems for each socket), on the way to 1.1.0. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 
 <details><summary>Click to read more</summary>
@@ -285,6 +285,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 0.8.1 to 0.8.3-alpha | Shaman: hand-picked lists, totems, glyphs and consumables for Elemental, Enhancement and Restoration, Enhancement dual wielding with the Dual Wield talent, and talent builds for all three. Atiesh only for the class its quest is for. Totem of the Storm (a world drop); hand-picked raid trash drops (Nightslayer Bracelets, Neretzek); the better way to fill your hands last as best in slot, the other as Alt when close. World drops name rare spawns apart from the mobs that make up the odds, and a cheaper step stays before a Hard one. |
 | 0.9.0-alpha | Shaman finished. |
 | 0.9.1 to 0.9.4-alpha | World bosses (Azuregos, Lord Kazzak, the Emerald dragons), PvP gear (battleground quartermasters with their reputation and honor, Alterac Valley's quests, the PvP rank gear with your rank, from your own side's vendors only and not the officers' halls' quartermasters, which the module only shows from The Burning Crusade on), big asks in a row of their own after the easier step, and equal values breaking the same way every time. |
+| 1.0.0 | The full Classic version: hand-picked lists, talent builds, glyphs and consumables for every Classic class (Rogue, Priest, Druid, Warlock, Mage, Warrior, Paladin, Hunter and Shaman), with world bosses and PvP gear. |
 
 </details>
 

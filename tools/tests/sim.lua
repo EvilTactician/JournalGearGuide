@@ -177,6 +177,7 @@ local function dumpView(v, tag)
 		end
 		emit(tag .. " " .. which .. "=" .. table.concat(names, ", "))
 	end
+	if v.listNotes then emit(tag .. " notes=" .. show(v.listNotes)) end
 	if v.gems then emit(tag .. " gempick=" .. show(v.gems.id) .. " metaOff=" .. tostring(v.metaOff)) end
 	emit(tag .. " glyphs=" .. show(v.glyphs))
 	emit(tag .. " consumables=" .. show(v.consumables))

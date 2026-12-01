@@ -6,6 +6,9 @@
 MELEE = dict(ap=1.0, wskill=0.5, hit=1.6, mhit=1.6, crit=1.3, mcrit=1.3, haste=0.8, mhaste=0.8, arp=0.3, exp=1.0, sta=0.1)
 CASTER = dict(sp=1.0, dmg=1.0, hit=1.2, shit=1.2, crit=0.6, scrit=0.6, haste=0.6, shaste=0.6, sta=0.1, spen=0.1)
 HEALER = dict(sp=1.0, heal=1.0, mp5=1.5, crit=0.4, scrit=0.4, haste=0.4, shaste=0.4, sta=0.05)
+# The Burning Crusade's lists (wtbc): ratings per point at level 70, where each is worth less than at 60 and haste
+# and expertise matter more; resilience is PvP-only and worth nothing here.
+MELEE_TBC = dict(ap=1.0, hit=1.4, mhit=1.4, crit=1.1, mcrit=1.1, haste=1.3, mhaste=1.3, arp=0.25, exp=1.5, sta=0.1)
 TANK = dict(sta=1.0, armor=0.06, **{"def": 1.2}, dodge=1.0, parry=0.9, block=0.5, bv=0.3, hit=0.3, mhit=0.3, exp=0.4)
 
 
@@ -29,11 +32,13 @@ PROFILES = {
     "ROGUE_SWORDS": dict(cls="ROGUE", name="Swords & maces", role="Melee damage", weapons="dw",
                          mh={4, 7, 13}, oh={4, 7, 13, 15}, ranged="ranged",
                          speed={"mh": (2.6, 0.08, "slow"), "oh": (1.5, 0.08, "fast")},
-                         w=w(MELEE, agi=1.6, str=1.0, dps=9, odps=4, rdps=0.5)),
+                         w=w(MELEE, agi=1.6, str=1.0, dps=9, odps=4, rdps=0.5),
+                         wtbc=w(MELEE_TBC, agi=1.7, str=1.0, dps=9, odps=4, rdps=0.5)),
     "ROGUE_DAGGERS": dict(cls="ROGUE", name="Daggers", role="Melee damage", weapons="dw",
                           mh={15}, oh={15}, ranged="ranged",
                           speed={"mh": (1.8, 0.05, "slow"), "oh": (1.4, 0.15, "fast")},
-                          w=w(MELEE, agi=1.6, str=1.0, dps=9, odps=4, rdps=0.5)),
+                          w=w(MELEE, agi=1.6, str=1.0, dps=9, odps=4, rdps=0.5),
+                          wtbc=w(MELEE_TBC, agi=1.7, str=1.0, dps=9, odps=4, rdps=0.5)),
     "WARRIOR_ARMS": dict(cls="WARRIOR", name="Arms", role="Melee damage", weapons="2h", ranged="ranged",
                          w=w(MELEE, str=2.0, agi=1.0, dps=12, rdps=0.3)),
     # Whirlwind strikes with both hands and a slow weapon hits harder (a dagger's attack power counts as 1.7

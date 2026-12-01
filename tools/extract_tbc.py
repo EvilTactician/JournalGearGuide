@@ -189,7 +189,7 @@ def profession_gear(it):
 
 def gem(it):
     """A gem The Burning Crusade's sockets take (not Wrath's: those need level 71 or skill past 375)."""
-    return (it["class"] == 3 and (it.get("GemProperties") or 0) and it["Quality"] >= 2 and it["entry"] >= TBC_ID
+    return (it["class"] == 3 and (it.get("GemProperties") or 0) and it["Quality"] >= 2 and it["entry"] >= 23000
             and (it["RequiredLevel"] or 0) <= 70 and (it.get("RequiredSkillRank") or 0) <= TBC_CAP and it["ItemLevel"] <= 100)
 
 
@@ -199,8 +199,10 @@ curated_names = {e if isinstance(e, str) else e[0] for lst in CURATED.values() f
 gem_names = {o[0] for g in GEMS.values() for lst in g.values() for e in lst for o in consumable_options(e)}
 curated_ids = {i for i, it in items.items() if i >= TBC_ID and (it["name"] in curated_names or i in curated_names)
                and it["InventoryType"] in EQUIP}
-EXTRA = {i for i, it in items.items() if i >= TBC_ID and not it["name"].startswith(("Monster", "Test", "Deprecated"))
-         and (enchant_item(it) or profession_gear(it) or gem(it) or it["name"] in consumable_names or it["name"] in gem_names)} | curated_ids
+# (the hand-picked consumables and gems by name: some of The Burning Crusade's have ids below its first gear)
+EXTRA = {i for i, it in items.items() if not it["name"].startswith(("Monster", "Test", "Deprecated"))
+         and ((i >= TBC_ID and (enchant_item(it) or profession_gear(it) or gem(it)))
+              or it["name"] in consumable_names or it["name"] in gem_names)} | curated_ids
 # (and the recipes for crafted gear: where a pattern's sold says when and for which reputation it opens)
 _crafted_gear = [i for i in items if tbc_gear(i)]
 for sid, ench in [(sid, e) for e, sids in crafts.enchants.items() for sid in sids] + [(sid, None) for i in list(EXTRA) + _crafted_gear for sid in crafts.creates.get(i, [])]:
@@ -543,7 +545,7 @@ _best = {}
 for r in R("npc_vendor"):
     it, e, xc = r["item"], r["entry"], r.get("ExtendedCost") or 0
     x = items.get(it)
-    if not x or not wanted(it) or e in EVENT_ONLY or not (vendor_maps.get(e, set()) & {0, 1, OUTLAND}):
+    if not x or not wanted(it) or e in EVENT_ONLY or not (vendor_maps.get(e, set()) & ({0, 1, OUTLAND} | set(INSTANCES))):
         continue
     c = ctpl.get(e, {})
     era = vendor_era.get(e, (8, 255))

@@ -245,7 +245,7 @@ for pk, prof in PROFILES.items():
         else:
             parts = [slot]
         for part in parts:
-            sc = score(st, prof["w"], {"MH": "dps", "OH": "odps", "RANGED": "rdps"}.get(part, "dps"))
+            sc = score(st, (prof.get("wtbc") or prof["w"]) if TBC else prof["w"], {"MH": "dps", "OH": "odps", "RANGED": "rdps"}.get(part, "dps"))
             if sc <= 0:
                 continue
             for g in group_keys(srcs):
@@ -404,7 +404,8 @@ def merge_open(name):
 
 
 def merge_close(name):
-    return "}) do G.%s[k] = v end" % name if TBC else "}"
+    # (an entry Classic already has stays Classic's: Thistle Tea is the same item in both)
+    return "}) do if G.%s[k] == nil then G.%s[k] = v end end" % (name, name) if TBC else "}"
 
 
 # The Burning Crusade's factions, for its reputation gear and heroic keys (Engine.lua has Classic's)

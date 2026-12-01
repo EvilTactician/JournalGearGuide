@@ -420,6 +420,37 @@ end
 -----------------------------------------
 -- into the view
 
+-- Notes under The Burning Crusade's list: how much hit its best in slot gives (gems included), against the cap.
+function G.ListNotes(v)
+	if P.phase ~= 1 then return nil end
+	local role = P.profile.role
+	for _, cap in ipairs(G.CAPS) do
+		if cap.roles[role] and cap.keys[1] ~= "exp" and cap.keys[1] ~= "arp" and cap.keys[1] ~= "def" then
+			local total = 0
+			local function add(stats)
+				total = total + ((stats or {})[cap.keys[1]] or 0) + (cap.keys[2] and (stats or {})[cap.keys[2]] or 0)
+			end
+			for _, r in ipairs(v.rows) do
+				local c = r.steps and r.steps[#r.steps]
+				if c then
+					add(c.item.stats)
+					local sk = P.gems and G.sockets and G.sockets[c.item.id]
+					if sk then
+						local _, matched = G.GemFill(c.item, P.profile.weights)
+						for _, col in ipairs(sk) do
+							local id = col ~= 1 and (matched and P.gems.id[col] or P.gems.bestId)
+							if id then add(G.gemInfo[id][3]) end
+						end
+					end
+				end
+			end
+			local need = math.floor((cap.cap - (cap.extra and cap.extra() or 0)) * cap.per70 + 0.5)
+			return { string.format("Hit rating from this list's best in slot: %d, and the hit cap is about %d.", total, need) }
+		end
+	end
+	return nil
+end
+
 local build = G.Build
 function G.Build(...)
 	local v, why = build(...)
@@ -429,6 +460,7 @@ function G.Build(...)
 		v.glyphs = G.GlyphsFor()
 		v.consumables = G.ConsumablesFor()
 		v.professionConsumables = G.ProfessionConsumablesFor()
+		v.listNotes = G.ListNotes(v)
 	end
 	return v, why
 end
