@@ -27,7 +27,17 @@ what you're wearing, it says **Best in Slot until The Burning Crusade**.
 
 ## Screenshots
 
-Screenshots are coming soon.
+<img width="1420" height="973" alt="image" src="https://github.com/user-attachments/assets/1a40fc7b-0f1e-47e1-a8c5-20915d91dda8" />
+<details>
+<summary>Click for more screenshots</summary>
+  <img width="1427" height="979" alt="image" src="https://github.com/user-attachments/assets/a871964e-5b18-4f56-b53a-c3596b8015a4" />
+  <img width="1581" height="1059" alt="image" src="https://github.com/user-attachments/assets/cf557129-be18-48ae-9e85-bfc6fd89c8e8" />
+  <img width="1423" height="983" alt="image" src="https://github.com/user-attachments/assets/f40680aa-5124-4b71-bb3d-6841dbdfbd03" />
+  <img width="1425" height="1026" alt="image" src="https://github.com/user-attachments/assets/b435341e-cc83-472b-9fb8-47432c30ca51" />
+  <img width="1420" height="975" alt="image" src="https://github.com/user-attachments/assets/3c20fe09-52c8-49a7-9e6b-ea311a980cbf" />
+  <img width="497" height="553" alt="image" src="https://github.com/user-attachments/assets/ef740f0f-271e-4468-976c-ffd9b75f73a5" /><img width="500" height="622" alt="image" src="https://github.com/user-attachments/assets/0032941c-8480-4ff3-a9bd-874e6e4c0c20" />
+
+</details>
 
 ## Enchants, glyphs and consumables
 
