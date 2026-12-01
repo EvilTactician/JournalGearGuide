@@ -77,7 +77,9 @@ function G.SourceText(src)
 		return src.who .. " in " .. place(g) .. hint(runs(src.chance)) .. (note and hint(note[1]) or "")
 	elseif src.kind == "Q" then
 		local t = (src.chain or 1) > 1 and ("Quest chain starting with " .. src.startName) or ("Quest: " .. src.who)
-		if src.trainer then
+		if src.bg then
+			t = t .. hint("in Alterac Valley |cff9d9d9d(battleground)|r")
+		elseif src.trainer then
 			t = t .. hint("from your class trainer")
 		elseif (src.givers or 1) > 1 and not g then
 			t = t .. hint("from several quest givers")
@@ -99,9 +101,26 @@ function G.SourceText(src)
 		end
 		if src.boe then t = t .. hint("or buy it at the Auction House") end
 		return t
+	elseif src.kind == "B" then
+		return src.who .. " in " .. src.zone .. " |cff9d9d9d(world boss, 40 players)|r"
+			.. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
 	elseif src.kind == "T" then
 		local t = "Trash in " .. place(g) .. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
 		if src.boe then t = t .. hint("or buy it at the Auction House") end
+		return t
+	elseif src.kind == "P" then
+		local t = "Sold by " .. src.who
+		if (src.honor or 0) > 0 then t = t .. hint(src.honor .. " honor") end
+		if (src.prank or 0) > 0 then
+			local side = G.P and G.P.faction == "Horde" and "Horde" or ((UnitFactionGroup and UnitFactionGroup("player")) == "Horde" and "Horde" or "Alliance")
+			local names = G.PVP_RANKS[side]
+			local mine = G.PvPRank()
+			t = t .. hint("PvP rank " .. (src.prank - 4) .. " (" .. (names[src.prank - 4] or "?") .. ")"
+				.. ((mine >= src.prank and ", you have it") or (mine >= 5 and (", you're rank " .. (mine - 4))) or ", you have no rank yet"))
+		end
+		if (src.rep or 0) > 0 then
+			t = t .. hint((G.STANDINGS[src.rank] or "?") .. " with " .. (G.FACTIONS[src.rep] or "a faction"))
+		end
 		return t
 	elseif src.kind == "V" then
 		local t = "Sold by " .. src.who

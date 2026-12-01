@@ -193,6 +193,27 @@ for e, maps in list(cmaps.items()) + [(k, {v}) for k, v in SUMMONED.items()]:
                 sources[it].append({"k": "D", "i": ik, "n": c["name"] + (" (Ring of Law)" if e in RING_OF_LAW else ""),
                                     "c": round(ch, 4), "rank": c["rank"], "sum": e in SUMMONED})
 
+# World bosses, out in the world for a 40-player raid, respawning after days: Azuregos and Lord Kazzak from the
+# start, the four Emerald dragons once past Onyxia (mod-individual-progression phases them in then).
+WORLD_BOSSES = {6109: ("Azshara", 0), 12397: ("the Blasted Lands", 0),
+                14887: ("the Great Trees", 2), 14888: ("the Great Trees", 2),
+                14889: ("the Great Trees", 2), 14890: ("the Great Trees", 2)}
+_wb = collections.defaultdict(dict)  # item -> {boss name: (chance, zone, stage)}
+for e, (zone, st) in WORLD_BOSSES.items():
+    c = ctpl.get(e)
+    if not c or not c["lootid"]:
+        continue
+    for it, ch in resolve(CLT.get(c["lootid"], [])).items():
+        # (their own loot, not the shared world-epic table every one of them rolls too)
+        if ch >= 0.05 and wanted(it):
+            _wb[it][c["name"]] = (ch, zone, st)
+for it, bosses in _wb.items():
+    names = sorted(bosses)
+    ch = max(v[0] for v in bosses.values())
+    zone, st = bosses[names[0]][1], max(v[2] for v in bosses.values())
+    who = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " or " + names[-1]
+    sources[it].append({"k": "B", "n": who, "z": zone, "c": round(ch, 4), "st": st})
+
 for e, maps in gmaps.items():
     g = gtpl.get(e)
     if not g or g["type"] != 3 or not g["Data1"]:
@@ -463,8 +484,8 @@ for q in quests.values():
     if not rewards:
         continue
     title = q.get("LogTitle") or ""
-    if q["ID"] in SKIP_QUESTS or (q.get("QuestSortID") or 0) in (-364, -25, 2597, 3277, 3358):
-        continue  # world events, the Darkmoon Faire, battlegrounds
+    if q["ID"] in SKIP_QUESTS or (q.get("QuestSortID") or 0) in (-364, -25, 3277, 3358):
+        continue  # world events, the Darkmoon Faire, battlegrounds (Alterac Valley's quests are in: Bloodseeker)
     # placeholder markers as whole words ("NYI" inside "Unyielding", "old" ending "Gold" don't count)
     if re.search(r"\bUNUSED\b|\bNYI\b|\[PH\]|<TXT>|<TEST>|\bDEPRECATED\b|\bOLD\b", title, re.I) or not title:
         continue
@@ -506,12 +527,19 @@ for q in quests.values():
         sources[it].append({"k": "Q", "q": q["ID"], "n": (q.get("LogTitle") or ""), "lvl": (q.get("QuestLevel") or 0), "i": via, "st": stage, "prof": prof,
                             "need": need, "chains": chains, "tokens": sorted(quest_tokens(q["ID"])) if via in RAIDS else [],
                             "races": (q.get("AllowableRaces") or 0), "classes": classes, "end": end,
-                            "hard": q["ID"] in RAID_CHAINS})
+                            "hard": q["ID"] in RAID_CHAINS, "bg": (q.get("QuestSortID") or 0) == 2597})
 
 # ---------------------------------------------------------------- vendors (Eastern Kingdoms / Kalimdor only)
+# Only spawns you can see in Classic: mod-individual-progression shows some only from The Burning Crusade or Wrath
+# on (their spawn's or template's script, npc_ipp_tbc..., npc_ipp_wotlk...), such as the honor quartermasters in
+# Orgrimmar's and Stormwind's officers' halls, which stand where Classic's reagent and food vendors do.
+def classic_spawn(r):
+    sn = r.get("ScriptName") or ctpl.get(r["id1"], {}).get("ScriptName") or ""
+    return not (sn.startswith("npc_ipp_tbc") or sn.startswith("npc_ipp_wotlk"))
 continent = collections.defaultdict(set)
 for r in R("creature"):
-    continent[r["id1"]].add(r["map"])
+    if classic_spawn(r):
+        continent[r["id1"]].add(r["map"])
 for r in R("npc_vendor"):
     it, e = r["item"], r["entry"]
     if not wanted(it) or r.get("ExtendedCost"):
@@ -525,6 +553,57 @@ for r in R("npc_vendor"):
     sources[it].append({"k": "V", "n": c.get("name", "?"), "sub": c.get("subname") or "", "price": x["BuyPrice"],
                         "rep": x["RequiredReputationFaction"], "rank": x["RequiredReputationRank"],
                         "st": FACTION_STAGE.get(x["RequiredReputationFaction"], 0)})
+
+# ---------------------------------------------------------------- PvP vendors (honor, PvP rank, battleground reputation)
+# Gear bought with honor: Alterac Valley's and the other battlegrounds' quartermasters (with that side's reputation,
+# from the item or, for Alterac Valley, the vendor's conditions) and the PvP rank gear mod-individual-progression
+# sells again (each item needing the rank: 5 is Private, 18 Grand Marshal). One per item and reputation: the
+# cheapest, so a side's two quartermasters count once.
+XCOST, _, _ = dbc_load(os.path.join(BUILD, "dbc", "ItemExtendedCost.dbc"))
+# the vendor's side (the faction template's group: 2 Alliance, 4 Horde), as the rank gear isn't race-limited itself
+FTPL, _, _ = dbc_load(os.path.join(BUILD, "dbc", "FactionTemplate.dbc"))
+def vendor_side(c):
+    g = (FTPL.get(c.get("faction") or 0) or (0, 0, 0, 0))[3]
+    return 1 if g & 2 and not g & 4 else (2 if g & 4 and not g & 2 else 0)
+vend_rep, vend_era = {}, collections.defaultdict(lambda: [0, 0])
+for r in R("conditions"):
+    if r.get("SourceTypeOrReferenceId") != 23:
+        continue
+    key = (r["SourceGroup"], r["SourceEntry"])
+    if r.get("ConditionTypeOrReference") == 5 and not r.get("NegativeCondition"):
+        mask = r.get("ConditionValue2") or 0
+        low = min((b for b in range(8) if mask & (1 << b)), default=0)
+        vend_rep[key] = (r["ConditionValue1"], low)
+    # the stage it's sold from, or (not having done that stage) until: the Classic rank sets give way to the
+    # revamped ones with Ahn'Qiraj
+    v = r.get("ConditionValue1") or 0
+    if r.get("ConditionTypeOrReference") == 8 and 66001 <= v <= 66018:
+        if r.get("NegativeCondition"):
+            vend_era[key][1] = v - 66000
+        else:
+            vend_era[key][0] = max(vend_era[key][0], v - 66000)
+_pvp = {}
+for r in R("npc_vendor"):
+    it, e, xc = r["item"], r["entry"], r.get("ExtendedCost") or 0
+    x = items.get(it)
+    if not x or not wanted(it) or e in EVENT_ONLY or not (continent.get(e, set()) & {0, 1, 30}):
+        continue
+    cost = XCOST.get(xc)
+    honor = cost[1] if cost else 0
+    if not honor and not x["requiredhonorrank"]:
+        continue
+    rep, rlvl = vend_rep.get((e, it), (x["RequiredReputationFaction"] or 0, x["RequiredReputationRank"] or 0))
+    st, end = vend_era[(e, it)] if (e, it) in vend_era else (0, 0)
+    c = ctpl.get(e, {})
+    side = vendor_side(c)
+    key = (it, rep, side)
+    if key in _pvp and (_pvp[key]["honor"], -_pvp[key]["rank"]) <= (honor, -rlvl):
+        continue
+    _pvp[key] = {"k": "P", "n": c.get("name", "?"), "sub": c.get("subname") or "", "honor": honor,
+                 "prank": x["requiredhonorrank"] or 0, "rep": rep, "rank": rlvl, "st": st, "end": end,
+                 "side": side}
+for (it, rep, side), src in sorted(_pvp.items()):
+    sources[it].append(src)
 
 # ---------------------------------------------------------------- crafted (the extras: consumables, kits, profession gear)
 for i in sorted(EXTRA):

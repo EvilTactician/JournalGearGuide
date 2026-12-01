@@ -1,16 +1,10 @@
-# Journal: Gear Guide 0.9.0
-
-> [!WARNING]
-> **Early alpha (version 0.9.0-alpha).** Journal: Gear Guide is in active development and isn't ready for a
-> live realm or a proper playthrough yet. Expect missing pieces, rough edges and lists that change between
-> versions. Only **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior**, **Paladin**, **Hunter** and **Shaman** have hand-picked lists so far; every other class runs on
-> stat weights alone. The full version (1.0) is coming soon.
+# Journal: Gear Guide 1.0.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-0.9.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.0.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -18,16 +12,22 @@ running [mod-individual-progression](https://github.com/Grimfeather/mod-individu
 
 </div>
 
-It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows up to
-three steps from what you're wearing:
+It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows the steps
+from what you're wearing to its best in slot:
 
 - **Now**: what you can get now. Where there is one, an easy item comes first (a quest reward, a crafted
-  piece, or a dungeon drop that comes often), then the best you can get.
+  piece, or a dungeon drop that comes often), then the best you can get. When that best is a big ask (a world
+  boss, Hard PvP gear, a legendary quest chain), the easier step before it comes first and the big ask gets a
+  row of its own after it, so a slot can show four.
 - **Next**: the one upgrade that opens next, such as the next raid at your progression stage.
 - **BiS**: the slot's best in slot in Classic.
 
 Once you have the best you can get, the slot says **Best you can get now**, and if nothing in Classic beats
 what you're wearing, it says **Best in Slot until The Burning Crusade**.
+
+## Screenshots
+
+Screenshots are coming soon.
 
 ## Enchants, glyphs and consumables
 
@@ -60,14 +60,13 @@ what you're wearing, it says **Best in Slot until The Burning Crusade**.
   have the profession at the skill it needs, and only when it's clearly better than what you can get
   otherwise: it's often costly and hard to make.
 
-Glyphs and consumables are hand-picked, so for now they're there for **Rogue**, **Priest**, **Druid**, **Warlock**, **Mage**, **Warrior**, **Paladin**, **Hunter** and **Shaman**.
+Glyphs and consumables are hand-picked for every Classic class's specs.
 
 - **Talent builds (with DragonUI):** a book icon at the end of the title saves a level 80 talent build for
   your spec to DragonUI's talent builds, named "Gear Guide: …" so you can tell where it came from. There you
-  can follow it as a plan; below level 80, spend your points along it as far as they go. The builds are
-  the first ones Warcraft Tavern's Wrath guides list for each spec (Combat and Balance picked by hand from
-  its calculator, and the five points Arcane mage's guide leaves open picked by hand), checked against the
-  realm's own talent trees. Fire mage has two builds for the same gear, each with its own book: Torment the
+  can follow it as a plan; below level 80, spend your points along it as far as they go. The builds come
+  from Warcraft Tavern's Wrath guides (written for 3.3.5a) and its talent calculator, a few of them picked by
+  hand, and are checked against the realm's own talent trees. Fire mage has two builds for the same gear, each with its own book: Torment the
   Weak and Frostfire Bolt. Clicking again doesn't make a duplicate, but a copy you've renamed or changed is left alone, and
   the next click saves a fresh one. The icon only shows with a DragonUI that lets other addons save builds.
 
@@ -90,7 +89,7 @@ windows can show the same one, as does DragonUI's quest log on the world map; ot
 `JournalGearGuide.ShowsArrow(link)`.
 
 At the top, **Where to go next** names the two dungeons with the most upgrades for you right now, two more
-that are also good, and the raid with the most (Upper Blackrock Spire counts as a raid). Each says how many
+that are also good, and the raids with the most: a smaller one and a 40-player one (Upper Blackrock Spire counts as a smaller raid). Each says how many
 upgrades it has and how many of them are on your list; hover over one to see the items, or click it to open
 it in the Journal. Dungeon names are blue and raid names purple, here and on every source line. They're
 weighted by how big the upgrades are and how often they drop, with the items your list shows counting most
@@ -110,10 +109,6 @@ Each step's tooltip says which of these a click does. Shift-click links the item
 
 Open it with `/gear` (or `/bis`), or from the Journal's tabs (next to Progression).
 
-## Screenshots
-
-Screenshots are coming soon.
-
 ## What each step shows
 
 | Status | Meaning |
@@ -122,13 +117,14 @@ Screenshots are coming soon.
 | **Next** | The upgrade that opens next. |
 | **Soon** | It's open at your stage, but you're not the level for it yet. |
 | **BiS** | The slot's best in slot: Best in Slot until The Burning Crusade. |
+| **Alt** | The other way to fill your hands (a two-hander, or a one-hander with an off-hand), when it's close behind the best in slot. |
 | Equipped | You're wearing it. |
 | **+N%** | How much better than what you have it is, for your spec. |
 | new | You have nothing in that slot yet. |
 | In your bags: wear it | You already own it. |
 | Opens with *raid* (Stage *N*) / Opens at Stage *N* | Your progression stage keeps it locked until that stage. |
 | Requires level *N* | You, or its quest, need a higher level. |
-| Easy / Medium / Hard | How easy it is to get: quest rewards are easy; drops go by how often they drop. |
+| Easy / Medium / Hard | How easy it is to get: quest rewards are Easy (Medium when they need a dungeon, raid or battleground); drops go by how often they drop; world bosses, raid trash drops and legendary quest chains are always Hard. |
 
 A slot's header shows what you wear there and how many upgrades you can get now, **Best you can get now**
 when the rest are locked, or **Best in Slot until The Burning Crusade** when nothing beats it.
@@ -219,8 +215,15 @@ different stage for a raid on your realm, the tab uses the realm's.
   (with drop chances, all of an instance's bosses counted together), quest rewards and vendors. Quest
   rewards follow the module's stage gating (Dungeon Set 2 opens at stage 3, the Scourge Invasion at 6, and
   so on). Rewards for raid tokens, such as the tier 2.5 and 3 sets and Head of Onyxia's rewards, count as
-  part of that raid. Rewards behind world bosses, the Darkmoon Faire or battlegrounds are left out, and so is
-  anything only a world event brings (the Darkmoon Faire's vendors, the Scourge Invasion's bosses).
+  part of that raid. Rewards behind the Darkmoon Faire are left out, and so is anything only a world event
+  brings (the Darkmoon Faire's vendors, the Scourge Invasion's bosses).
+- **World bosses and PvP** count too, all as bigger asks than a dungeon or raid step at the same point:
+  Azuregos, Lord Kazzak and the four Emerald dragons (from Blackwing Lair's stage, as the module phases them
+  in), always Hard; gear bought with honor from the battlegrounds' quartermasters, with the reputation it
+  needs (Don Julio's Band: 5,000 honor, Exalted with your side of Alterac Valley), Medium or, from Revered,
+  Hard; Alterac Valley's quests (Bloodseeker), Medium; and the PvP rank gear mod-individual-progression
+  sells again, with the rank it needs and the rank you have (from the game, so a server's settings can't
+  make it wrong), Hard from rank 12. Each side only sees its own.
 - **Odd ways to get things** count too: bosses the realm summons rather than spawns (Gyth, and the six that
   take turns in Blackrock Depths' Ring of Law, each counted as a sixth of a chance), quests that need
   something skinned (Breastplate of Bloodthirst, which only shows for skinners, counting skill from gear
@@ -234,15 +237,22 @@ different stage for a raid on your realm, the tab uses the realm's.
 - **Item stats**, including the *Equip:* lines (attack power, crit, hit, spell power and the rest), come
   from the item table and the client's Spell.dbc.
 - **Stat weights** for every spec are in `Profiles.lua`.
-- **Hand-picked items** in `Curated.lua` win their raid or dungeon step over the stat-weighted pick. In
-  this alpha they cover **Rogue** (swords and maces, and daggers), **Priest** (Holy and Discipline, and
+- **Hand-picked items** in `Curated.lua` win their raid or dungeon step over the stat-weighted pick. They
+  cover every Classic class: **Rogue** (swords and maces, and daggers), **Priest** (Holy and Discipline, and
   Shadow), **Druid** (Balance, Feral cat, Feral bear and Restoration), **Warlock** (Affliction and
   Demonology, and Destruction), **Mage** (Arcane, Fire and Frost), **Warrior** (Arms; Fury, with and
   without Titan's Grip; Protection), **Paladin** (Holy, Protection and Retribution), **Hunter**
   (Beast Mastery, Marksmanship and Survival) and **Shaman** (Elemental; Enhancement, with and without Dual Wield;
   Restoration).
 
-## Versions
+## Version changelog
+
+| Version | What's in it |
+| --- | --- |
+| **1.0.0** (now) | The full Classic version: hand-picked lists, talent builds, glyphs and consumables for every Classic class (Rogue, Priest, Druid, Warlock, Mage, Warrior, Paladin, Hunter and Shaman), with world bosses and PvP gear. |
+| later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
+
+<details><summary>Click to read more</summary>
 
 | Version | What's in it |
 | --- | --- |
@@ -263,10 +273,10 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 0.7.1 to 0.7.2-alpha | Hunter: hand-picked lists, glyphs and consumables (with ammo) for Beast Mastery, Marksmanship and Survival, a slight slow ranged weapon preference, Rhok'delar and Lok'delar from their quest chain, and talent builds for all three. |
 | 0.8.0-alpha | Hunter finished. |
 | 0.8.1 to 0.8.3-alpha | Shaman: hand-picked lists, totems, glyphs and consumables for Elemental, Enhancement and Restoration, Enhancement dual wielding with the Dual Wield talent, and talent builds for all three. Atiesh only for the class its quest is for. Totem of the Storm (a world drop); hand-picked raid trash drops (Nightslayer Bracelets, Neretzek); the better way to fill your hands last as best in slot, the other as Alt when close. World drops name rare spawns apart from the mobs that make up the odds, and a cheaper step stays before a Hard one. |
-| **0.9.0-alpha** (now) | Shaman finished. |
-| 0.10.0-alpha | World bosses, Alterac Valley and PvP rank gear. |
-| **1.0.0** | The full Classic version: every class's lists worked out. |
-| later updates | The Burning Crusade lists, then Wrath of the Lich King. |
+| 0.9.0-alpha | Shaman finished. |
+| 0.9.1 to 0.9.4-alpha | World bosses (Azuregos, Lord Kazzak, the Emerald dragons), PvP gear (battleground quartermasters with their reputation and honor, Alterac Valley's quests, the PvP rank gear with your rank, from your own side's vendors only and not the officers' halls' quartermasters, which the module only shows from The Burning Crusade on), big asks in a row of their own after the easier step, and equal values breaking the same way every time. |
+
+</details>
 
 ## Requirements
 
@@ -319,7 +329,7 @@ the Lua copies. You need Python 3 and:
   client-data release
 
 ```
-for f in Spell AreaTable SpellItemEnchantment SkillLineAbility GlyphProperties; do python3 tools/rangezip.py $f.dbc; done
+for f in Spell AreaTable SpellItemEnchantment SkillLine SkillLineAbility GlyphProperties Talent TalentTab ItemExtendedCost FactionTemplate; do python3 tools/rangezip.py $f.dbc; done
 python3 tools/sqlload.py     # a few minutes: loads the tables and applies the module's changes
 python3 tools/extract.py     # where every item comes from
 python3 tools/gen.py         # writes the Lua files into JournalGearGuide/
@@ -328,8 +338,8 @@ python3 tools/gen.py         # writes the Lua files into JournalGearGuide/
 ## Things to know
 
 - **Stat weights are rules of thumb.** Hand-picked items fix the cases weights get wrong (set bonuses,
-  procs). For classes without hand-picked items yet, the list is a good stat-for-stat path rather than a
-  theorycrafted one.
+  procs), so the best in slot and the raid steps follow the guides. Between them, steps that aren't
+  hand-picked are a good stat-for-stat path rather than a theorycrafted one.
 - **Crafted gear** comes from hand-picked items (Devilsaur, Truefaith Vestments, Hide of the Wild) and
   profession gear (Engineering goggles); other crafted gear isn't on the lists yet. Crafted gear that binds
   on pickup (Truefaith Vestments, Robe of the Void) only shows for a crafter of that profession. Crafted
@@ -338,8 +348,9 @@ python3 tools/gen.py         # writes the Lua files into JournalGearGuide/
   only instance drops, quests, vendors and crafting are worked out.
 - **Random-enchant items** you wear ("of the Monkey") are read from their tooltip, in English.
 - **Bank items** aren't checked, only your bags.
-- **Realm settings** aren't visible to an addon, such as `AllowEarlyDungeonSet2`. The lists assume
-  mod-individual-progression's defaults.
+- **Realm settings** aren't visible to an addon, such as `AllowEarlyDungeonSet2` or the kills each PvP rank
+  needs. The lists assume mod-individual-progression's defaults, and rank gear only says the rank it needs
+  and the rank you have.
 - **Journal updates:** the tab uses the Journal's widgets and data functions, so a large Journal update
   may need a matching update here.
 
