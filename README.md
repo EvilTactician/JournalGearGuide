@@ -318,6 +318,8 @@ Nothing needs installing on the server beyond those two modules.
 
 ## Regenerating the data (tools)
 
+Please note that for a normal user, this is never necessary. This is only for people who have a heavily customised server and want to generate a version of this addon which takes into account all the custom items on their server. If you have a standard AzerothCore server with mod-individual-progression, the addon works as it is now.
+
 `tools/` builds `Data.lua`, `Extras.lua`, `Profiles.lua` and `Curated.lua` from AzerothCore's world database and
 mod-individual-progression's SQL. If you regenerate, edit `profiles.py` and `curated.py` there rather than
 the Lua copies. You need Python 3 and:
