@@ -280,6 +280,7 @@ OUTLAND = 530
 QUEL_DANAS = 4080          # Isle of Quel'Danas: Sun's Reach opens at stage 12
 QUEST_ZONE = {z: m for z, a in AREAS.items() for m in INSTANCES if a[1] == m and a[2] == 0}
 QUEST_ZONE[2562] = 532     # Karazhan's door, in Deadwind Pass: the Violet Eye's quests
+CAVERNS_OF_TIME = 1941     # in Tanaris: the Scale of the Sands' rings (their reputation sets the stage)
 # Reputations whose content opens later: the Ashtongue Deathsworn and the Scale of the Sands (Black Temple, Hyjal),
 # the Shattered Sun Offensive (Sun's Reach).
 FACTION_STAGE = {1012: 10, 990: 10, 1077: 12}
@@ -303,7 +304,7 @@ def tbc_quest(q):
     if (q.get("MinLevel") or 0) > 70 or (q.get("QuestLevel") or 0) > 73 or (q.get("QuestLevel") or 0) < 58:
         return False
     if zone > 0 and zone in AREAS:
-        return AREAS[zone][1] == OUTLAND or zone in QUEST_ZONE
+        return AREAS[zone][1] == OUTLAND or zone in QUEST_ZONE or zone == CAVERNS_OF_TIME
     maps = set()
     for c in qstarters.get(q["ID"], []):
         maps |= spawn_maps.get(c, set())
@@ -455,8 +456,8 @@ for q in quests.values():
         continue
     via, stage = quest_via(q["ID"])
     zone = q.get("QuestSortID") or 0
-    if zone == 2562 and title.endswith(" No More"):
-        continue  # the Violet Eye's path switches: each path's own Exalted quest gives its ring
+    if zone in (2562, CAVERNS_OF_TIME) and title.endswith(" No More"):
+        continue  # the Violet Eye's and the Scale of the Sands' path switches: each path's own quest gives its ring
     if via is None and zone in QUEST_ZONE:
         via = QUEST_ZONE[zone]
     if via is not None:
@@ -469,6 +470,9 @@ for q in quests.values():
             stage = max(stage, FACTION_STAGE[f])
     if a.get("RequiredMinRepFaction"):
         rep, rlvl = a["RequiredMinRepFaction"], {3000: 5, 9000: 6, 21000: 7}.get(a.get("RequiredMinRepValue") or 0, 0)
+    if q.get("RequiredFactionId1") and q.get("RequiredFactionValue1"):
+        # the standing it takes to hand in (the add-on's value is the one to be offered it)
+        rep, rlvl = q["RequiredFactionId1"], {3000: 4, 9000: 5, 21000: 6, 42000: 7}.get(q["RequiredFactionValue1"], rlvl)
     era = era_of(q["ID"])
     end = 255
     if era:
