@@ -180,7 +180,7 @@ local function dumpView(v, tag)
 	end
 	for _, cl in ipairs(v.capLines or {}) do emit(tag .. " cap=" .. cl.text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") .. " tip=" .. table.concat(cl.tip, "; ")) end
 	if v.gems then emit(tag .. " gempick=" .. show(v.gems.id) .. " cheap=" .. show(v.gems.cheap) .. " metaOff=" .. tostring(v.metaOff)
-		.. " bisMet=" .. tostring(v.bisMet)) end
+		.. " bisMet=" .. tostring(v.bisMet) .. " hitScale=" .. (v.hitScale and num(v.hitScale.scale) or "-")) end
 	emit(tag .. " glyphs=" .. show(v.glyphs))
 	emit(tag .. " consumables=" .. show(v.consumables))
 	emit(tag .. " professionConsumables=" .. show(v.professionConsumables))

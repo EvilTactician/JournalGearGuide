@@ -1390,14 +1390,18 @@ local function build(panel)
 				st.name:SetWidth(width - 230)
 				st.name:SetText("|cffffffff" .. cl.name .. "|r")
 				st.source:SetWidth(width - 230)
-				st.source:SetText(string.format("You: |cffffffff%d|r   This list: |cffffffff%d|r   Cap: |cffffffff%d|r", cl.now, cl.list, cl.need))
+				st.source:SetText(string.format("You: |cffffffff%d|r   This list: |cffffffff%d|r   Cap: |cffffffff%d|r", cl.now, cl.list, cl.need)
+					.. (cl.dual and string.format("   Auto attacks: |cffffffff%d|r", cl.dual) or ""))
 				local diff, near = cl.list - cl.need, math.max(5, cl.need * 0.05)
 				if math.abs(diff) <= near then
 					st.state:SetText("|cff40ff40At the cap|r")
 				elseif diff < 0 then
 					st.state:SetText("|cffff6060" .. -diff .. " short|r")
+				elseif cl.dual and cl.list <= cl.dual then
+					-- (a dual-wielder: past the special attacks' cap, hit still helps the auto attacks)
+					st.state:SetText("|cffffd200" .. diff .. " over: worth about half|r")
 				else
-					st.state:SetText("|cffffd200" .. diff .. " over: wasted|r")
+					st.state:SetText("|cffffd200" .. (cl.list - (cl.dual or cl.need)) .. " over: wasted|r")
 				end
 				st.how:SetText("")
 				st.band:SetTexture(1, 1, 1, 0.03)

@@ -802,12 +802,13 @@ function G.GemPlan(list, balance)
 	end
 	local meta = metaAt and pick.id[1] and G.gemInfo[pick.id[1]] and G.gemInfo[pick.id[1]].meta
 	if not meta then return plan, metaAt and true or nil end
-	local function counts(swapI, swapK, swapGem)
+	-- coloured gems by colour bit, with some sockets swapped (swap["i:k"] = gem)
+	local function counts(swap)
 		local count = { [2] = 0, [4] = 0, [8] = 0 }
 		for i in ipairs(list) do
 			local sk = G.sockets[list[i].id]
 			for k, col in ipairs(sk or {}) do
-				local id = (i == swapI and k == swapK) and swapGem or plan[i][k]
+				local id = swap and swap[i .. ":" .. k] or plan[i][k]
 				if col ~= 1 and id then
 					for b in pairs(count) do
 						if band(G.gemInfo[id][1], b) ~= 0 then count[b] = count[b] + 1 end
@@ -817,40 +818,110 @@ function G.GemPlan(list, balance)
 		end
 		return count
 	end
-	for _ = 1, 12 do
-		local now = counts()
-		local need = metaNeeds(meta, now)
-		if not need then return plan, true end
-		if balance == false then return plan, false end
-		local bestCost, bi, bk, bgem
-		for i, it in ipairs(list) do
-			local sk = G.sockets[it.id]
-			for k, col in ipairs(sk or {}) do
-				local cur = plan[i][k]
-				if col ~= 1 and not (cur and band(G.gemInfo[cur][1], need) ~= 0) then
-					local before = itemWorth(i, plan[i])
-					for _, bit in ipairs({ 2, 4, 8 }) do
-						local g = (it.best and pick.id or pick.cheap)[bit]
-						if g and band(G.gemInfo[g][1], need) ~= 0 then
-							local trial = {}
-							for kk, v in pairs(plan[i]) do trial[kk] = v end
-							trial[k] = g
-							local cost = before - itemWorth(i, trial)
-							-- (a swap mustn't undo a requirement already met: no trading one colour for another)
-							local after, keeps = counts(i, k, g), true
-							for _, m in ipairs(meta) do
-								if conditionMet(m, now) and not conditionMet(m, after) then keeps = false end
-							end
-							if keeps and (not bestCost or cost < bestCost) then bestCost, bi, bk, bgem = cost, i, k, g end
-						end
+	local now = counts()
+	if not metaNeeds(meta, now) then return plan, true end
+	if balance == false then return plan, false end
+	-- the colours still missing, and how many: only gems giving one of them are worth swapping in, and no more
+	-- swaps than that (plus one, for a swap that also costs a colour)
+	local missing, short = {}, 0
+	for _, m in ipairs(meta) do
+		local b = CONDITION_BIT[m[1]] or 0
+		local gap = m[2] == 5 and (m[4] - (now[b] or 0)) or (m[2] == 3 and ((now[CONDITION_BIT[m[3]] or 0] or 0) + 1 - (now[b] or 0)) or 0)
+		if gap > 0 then missing[b], short = true, short + gap end
+	end
+	-- Every set of swaps (one per socket, up to four) to another of the item's gems; the cheapest that meets the
+	-- requirement wins, each item's worth counted with all its swaps (so socket bonuses lost or gained count).
+	-- the moves: one socket to a gem giving a missing colour, or a whole item to its matching gems (its socket
+	-- bonus in one move); each move is { i = item, set = { [socket] = gem } }
+	local function gives(g)
+		for b in pairs(missing) do
+			if band(G.gemInfo[g][1], b) ~= 0 then return true end
+		end
+		return false
+	end
+	local cands = {}
+	for i, it in ipairs(list) do
+		local ids = it.best and pick.id or pick.cheap
+		local sk = G.sockets[it.id] or {}
+		local match, differs = {}, false
+		for k, col in ipairs(sk) do
+			if col ~= 1 then
+				local seen = {}
+				for _, bit in ipairs({ 2, 4, 8 }) do
+					local g = ids[bit]
+					if g and g ~= plan[i][k] and not seen[g] and gives(g) then
+						seen[g] = true
+						table.insert(cands, { i = i, set = { [k] = g } })
 					end
+				end
+				match[k] = ids[col]
+				if ids[col] and ids[col] ~= plan[i][k] then differs = true end
+			end
+		end
+		if differs then table.insert(cands, { i = i, set = match }) end
+	end
+	local base = {}
+	for i in ipairs(list) do base[i] = itemWorth(i, plan[i]) end
+	-- the counts as swaps go in and out (one gem's colours off, the other's on), so each combination is cheap
+	local count = counts()
+	local function shift(id, by)
+		local bits = G.gemInfo[id][1]
+		for b in pairs(count) do
+			if band(bits, b) ~= 0 then count[b] = count[b] + by end
+		end
+	end
+	local swapAt, chosen = {}, {}
+	for i in ipairs(list) do swapAt[i] = {} end
+	local bestCost, bestSet
+	local function cost()
+		local touched, total = {}, 0
+		for _, c in ipairs(chosen) do touched[c.i] = true end
+		for i in pairs(touched) do
+			local trial = {}
+			for k, v in pairs(plan[i]) do trial[k] = swapAt[i][k] or v end
+			total = total + base[i] - itemWorth(i, trial)
+		end
+		return total
+	end
+	local MAX_SWAPS = math.min(3, short + 1)
+	local function search(from)
+		if #chosen > 0 and not metaNeeds(meta, count) then
+			local c = cost()
+			if not bestCost or c < bestCost then
+				bestCost, bestSet = c, {}
+				for n, x in ipairs(chosen) do bestSet[n] = x end
+			end
+		end
+		if #chosen == MAX_SWAPS then return end
+		for n = from, #cands do
+			local c = cands[n]
+			local free = true
+			for k in pairs(c.set) do
+				if swapAt[c.i][k] then free = false end
+			end
+			if free then
+				for k, g in pairs(c.set) do
+					swapAt[c.i][k] = g
+					if plan[c.i][k] then shift(plan[c.i][k], -1) end
+					shift(g, 1)
+				end
+				chosen[#chosen + 1] = c
+				search(n + 1)
+				chosen[#chosen] = nil
+				for k, g in pairs(c.set) do
+					shift(g, -1)
+					if plan[c.i][k] then shift(plan[c.i][k], 1) end
+					swapAt[c.i][k] = nil
 				end
 			end
 		end
-		if not bi then return plan, false end
-		plan[bi][bk] = bgem
 	end
-	return plan, metaNeeds(meta, counts()) == nil
+	search(1)
+	if not bestSet then return plan, false end
+	for _, c in ipairs(bestSet) do
+		for k, g in pairs(c.set) do plan[c.i][k] = g end
+	end
+	return plan, true
 end
 
 -- The best in slot's items (each row's last step), for its gem plan.
@@ -893,7 +964,10 @@ local function candidate(t, prof, rowKey, curated)
 		end
 	end
 	if #srcs == 0 then return nil end
-	local value = (G.Score(t.stats, prof.weights, weaponPart(rowKey)) + G.GemFill(t, prof.weights)) * gripCost(prof, t.inv == 17)
+	-- (the second pass's weights, with hit worth less, for the items picked by their stats; hand-picked ones
+	-- keep theirs, so the guides' best in slot stays)
+	local listWeights = (P.scaledWeights and not curated[t.id]) and P.scaledWeights or prof.weights
+	local value = (G.Score(t.stats, listWeights, weaponPart(rowKey)) + G.GemFill(t, listWeights)) * gripCost(prof, t.inv == 17)
 	local pick = curated[t.id]
 	if pick then
 		-- a hand-picked weapon's worth is for the main hand; in the off hand, as much less as off-hand damage is
@@ -975,7 +1049,8 @@ local function ownedFor(row, prof, curated)
 		local w = P.worn[slot]
 		if w then
 			-- (with its sockets filled as a candidate's would be)
-			local value = (G.Score(w.stats, prof.weights, part) + (w.item and G.GemFill(w.item, prof.weights) or 0))
+			local weights = P.scaledWeights or prof.weights
+			local value = (G.Score(w.stats, weights, part) + (w.item and G.GemFill(w.item, weights) or 0))
 				* gripCost(prof, w.twoHand)
 			-- valued as the same item would be in the list
 			local pick = curated[w.id]
@@ -1324,6 +1399,7 @@ function G.Build(choice, stage)
 	P.phase = phase
 	P.shattrath = phase == 1 and G.ShattrathSide() or nil
 	P.metaOff, G.metaRetry = G.metaRetry or false, nil
+	P.hitScale, G.hitRetry = G.hitRetry, nil
 	P.preview = P.realLevel < G.READY[phase]
 	-- A preview is the list as it will be at the level cap.
 	P.level = P.preview and G.CAP[phase] or P.realLevel
@@ -1366,6 +1442,15 @@ function G.Build(choice, stage)
 	if phase == 1 and prof.weightsTBC then prof = setmetatable({ weights = prof.weightsTBC }, { __index = prof }) end
 	P.profileKey, P.profile, P.treeIndex = profileKey, prof, treeIndex
 	P.gems = phase == 1 and pickGems(profileKey, prof.weights) or nil
+	-- the second pass (P.hitScale): hit worth less, for the items picked by their stats
+	P.scaledWeights = nil
+	if P.hitScale then
+		P.scaledWeights = {}
+		for k, x in pairs(prof.weights) do P.scaledWeights[k] = x end
+		for _, k in ipairs(P.hitScale.keys) do
+			if P.scaledWeights[k] then P.scaledWeights[k] = P.scaledWeights[k] * P.hitScale.scale end
+		end
+	end
 
 	-- The off-hand you'd pair with a one-hander: yours, or the best you can get.
 	local ohRef = 0
@@ -1526,8 +1611,16 @@ function G.Build(choice, stage)
 		end
 	end
 	-- a meta gem whose requirement the list's gems don't meet is worth nothing: the list again without it
+	-- more hit than the cap: the list again, with hit worth what it adds on average (once)
+	if phase == 1 and not P.hitScale and G.HitScale then
+		local scale, keys = G.HitScale({ rows = rows })
+		if scale then
+			G.hitRetry = { scale = scale, keys = keys }
+			return G.Build(choice, stage)
+		end
+	end
 	if P.gems and not P.metaOff and not metaMet(rows) then
-		G.metaRetry = true
+		G.metaRetry, G.hitRetry = true, P.hitScale
 		return G.Build(choice, stage)
 	end
 	-- the gems to put in: for the best in slot (its tooltips), and for what you wear (the slots' socket icons),
@@ -1553,7 +1646,7 @@ function G.Build(choice, stage)
 	return {
 		profileKey = profileKey, profile = prof, treeName = treeName, treeIndex = treeIndex, group = which, active = active, groups = groups,
 		gems = P.gems, metaOff = P.metaOff, shattrath = P.shattrath,
-		bisGems = bisGems, bisMet = bisMet, wornGems = wornGems, wornMet = wornMet,
+		bisGems = bisGems, bisMet = bisMet, wornGems = wornGems, wornMet = wornMet, hitScale = P.hitScale,
 		rows = rows, dungeons = dungeons, raids = raids, class = class, adviceNote = adviceNote,
 		preview = P.preview, readyLevel = G.READY[phase], cap = G.CAP[phase], phase = phase,
 		worn = P.worn, bags = P.bags, level = P.realLevel,

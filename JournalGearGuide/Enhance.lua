@@ -21,7 +21,8 @@ end
 -- bonus; expertise in expertise points), what you have now beyond rating (talents, buffs), and the rating per
 -- point of bonus at level 60 for when you have none of it yet. Against raid bosses, three levels above you.
 G.CAPS = {
-	{ keys = { "mhit", "hit" }, roles = { ["Melee damage"] = true, ["Ranged damage"] = true }, rating = 6, cap = 8,
+	-- (dual = the dual-wield cap: auto attacks keep gaining from hit up to it, at about half its worth)
+	{ keys = { "mhit", "hit" }, roles = { ["Melee damage"] = true, ["Ranged damage"] = true }, rating = 6, cap = 8, dual = 27,
 		extra = function () return GetHitModifier and GetHitModifier() or 0 end, per = 9.84, per70 = 15.77 },
 	{ keys = { "shit", "hit" }, roles = { ["Spell damage"] = true }, rating = 8, cap = 17,
 		extra = function () return G.TalentSpellHit() end, per = 8, per70 = 12.62 },
@@ -68,8 +69,15 @@ function G.TalentSpellHit()
 end
 
 -- Rating points still worth having, by stat key (none for a stat with no cap).
+-- Whether the list's spec wields two weapons (its auto attacks miss more, so hit past the cap still helps).
+local function dualWields()
+	local w = P.profile and P.profile.weapons
+	return w == "dw" or w == "tg"
+end
+G.DualWields = dualWields
+
 local function headroom()
-	local room = {}
+	local room, half = {}, {}
 	local _, class = UnitClass("player")
 	for _, cap in ipairs(G.CAPS) do
 		if cap.roles[P.profile and P.profile.role or ""] and not (cap.notClass and cap.notClass[class]) then
@@ -81,11 +89,15 @@ local function headroom()
 				or cap.per * math.max(0.2, (math.min(P.realLevel or 60, 60) - 8) / 52)
 			local have = cap.have and cap.have() or (bonus + (cap.extra and cap.extra() or 0))
 			local left = math.max(0, (cap.cap - have) * per)
+			-- past the cap, up to the dual-wield one: worth about half to a dual-wielder
+			local halfLeft = (cap.dual and dualWields()) and math.max(0, (cap.dual - math.max(have, cap.cap)) * per) or 0
 			for _, k in ipairs(cap.keys) do
 				room[k] = math.min(room[k] or math.huge, left)
+				half[k] = math.min(half[k] or math.huge, halfLeft)
 			end
 		end
 	end
+	room.half = half
 	return room
 end
 
@@ -100,7 +112,9 @@ local function worth(stats, room, credit, part, speed)
 			if k == "wdmg" then
 				total = total + (w[part or "dps"] or 0) * v / (speed or 2.6)
 			elseif room[k] then
-				total = total + (w[k] or 0) * math.min(v, room[k] + (credit and credit[k] or 0))
+				local full = math.min(v, room[k] + (credit and credit[k] or 0))
+				local halfPart = math.min(v - full, room.half and room.half[k] or 0)
+				total = total + (w[k] or 0) * (full + 0.5 * halfPart)
 			else
 				total = total + (w[k] or 0) * v
 			end
@@ -463,6 +477,8 @@ function G.CapLines(v)
 			-- what talents and racials give, in %: counted off the cap
 			local other = cap.have and (cap.have() - bonus) or (cap.extra and cap.extra() or 0)
 			local need = math.max(0, math.floor((cap.cap - other) * per + 0.5))
+			-- a dual-wielder's auto attacks: hit keeps helping, at about half, up to the dual-wield cap
+			local dual = (cap.dual and dualWields()) and math.max(0, math.floor((cap.dual - other) * per + 0.5)) or nil
 			local list = items + gems + enchants
 			local over = list > need * 1.05
 			local text = string.format("%s: |cffffffff%d|r now, |cffffffff%d|r from this list's best in slot, cap about |cffffffff%d|r%s",
@@ -472,11 +488,30 @@ function G.CapLines(v)
 				string.format("From its enchants: %d", enchants),
 				string.format("Talents and racials: %.1f%s, already off the cap", other, CAP_UNITS[key]),
 				string.format("The cap: %d%s, about %d rating at level 70", cap.cap, CAP_UNITS[key], need),
+				dual and string.format("Dual-wielding, your auto attacks keep gaining from hit, at about half its worth, up to %d%%: about %d rating",
+					cap.dual, dual) or nil,
 				"Once your own gear reaches the cap, the gems and enchants this list suggests stop counting this stat and pick others." }
-			table.insert(out, { text = text, tip = tip, name = CAP_NAMES[key], key = key, now = rating, list = list, need = need })
+			local lines = {}
+			for k = 1, 10 do if tip[k] then table.insert(lines, tip[k]) end end
+			table.insert(out, { text = text, tip = lines, name = CAP_NAMES[key], key = key, now = rating, list = list, need = need, dual = dual })
 		end
 	end
 	return out
+end
+
+-- The Burning Crusade's list, second pass: when its best in slot gives more hit than the cap, a point of hit is
+-- only worth what it adds on average (past the cap nothing, or for a dual-wielder half up to the dual-wield cap).
+-- The scale for hit and its stat keys, or nil when the list's within the cap.
+function G.HitScale(v)
+	if P.phase ~= 1 then return nil end
+	for _, cl in ipairs(G.CapLines(v) or {}) do
+		if (cl.key == "mhit" or cl.key == "shit") and cl.list > 0 and cl.list > cl.need * 1.05 then
+			local worth = cl.need + (cl.dual and 0.5 * math.max(0, math.min(cl.list, cl.dual) - cl.need) or 0)
+			local scale = worth / cl.list
+			if scale < 0.95 then return scale, cl.key == "mhit" and { "mhit", "hit" } or { "shit", "hit" } end
+		end
+	end
+	return nil
 end
 
 local build = G.Build
