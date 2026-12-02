@@ -321,6 +321,10 @@ def recipe_way(skill, rank, sid, recipe, label=None, bop=False):
             where = "recipe from the quest %s" % s["n"]
             stage = max(stage, s["st"])
             break
+        if s["k"] == "T":
+            where = "recipe drops from trash in %s" % INSTANCES[s["i"]][0]
+            stage, inst = max(stage, s["st"]), s["i"]
+            break
     else:
         if recipe:
             where = "from a recipe"
@@ -393,7 +397,8 @@ def src_lua(i, crafted=True):
     elif crafted:
         for s in sources.get(i, []):
             if s["k"] == "X":
-                out.append(recipe_way(s["skill"], s["rank"], s["spell"], s["recipe"]))
+                # (The Burning Crusade's Bind on Pickup crafts: only for a crafter; Classic's go through CRAFTED)
+                out.append(recipe_way(s["skill"], s["rank"], s["spell"], s["recipe"], bop=TBC and items[i].get("bonding") == 1))
                 break
     return "{ " + ", ".join(out) + " }"
 

@@ -60,7 +60,9 @@ def map_of(key):
 SUMMONED = {16152: 532, 17533: 532, 17534: 532, 17521: 532, 18168: 532,
             17767: 534, 17808: 534, 17888: 534, 17842: 534, 23420: 564,
             24892: 580, 25038: 580, 25840: 580, 25315: 580,
-            17879: 269, 17880: 269, 17881: 269, 17848: 560, 17862: 560, 18096: 560, 20912: 552, 17537: 543, 17536: 543}
+            17879: 269, 17880: 269, 17881: 269, 17848: 560, 17862: 560, 18096: 560, 20912: 552, 17537: 543, 17536: 543, 18478: 558}
+# Summoned in a heroic only: Yor, from the stasis chamber in Mana-Tombs.
+SUMMONED_HEROIC = {22930: 557}
 OPERA = {17533: "Romulo and Julianne", 17534: "Romulo and Julianne", 17521: "The Big Bad Wolf", 18168: "The Crone"}
 # Chests a script spawns when the encounter ends: Karazhan's Chess Event.
 SCRIPT_CHESTS = {185119: 532}
@@ -90,6 +92,8 @@ for e, m in SUMMONED.items():
     cmaps[e].add(m)
     if m in DUNGEONS:
         cmaps[e].add(HEROIC + m)
+for e, m in SUMMONED_HEROIC.items():
+    cmaps[e].add(HEROIC + m)
 gmaps = collections.defaultdict(set)
 for r in R("gameobject"):
     m = r["map"]
@@ -243,7 +247,7 @@ for e, keys in cmaps.items():
             if ch < 0.004 or not wanted(it):
                 continue
             sources[it].append({"k": "D", "i": ik, "n": name + (" (Opera, one play in three)" if third else ""),
-                                "c": round(ch, 4), "rank": c["rank"], "sum": e in SUMMONED})
+                                "c": round(ch, 4), "rank": c["rank"], "sum": e in SUMMONED or e in SUMMONED_HEROIC})
 
 for e, keys in gmaps.items():
     g = gtpl.get(e)
@@ -275,6 +279,7 @@ AREAS, _, _ = dbc_load(os.path.join(BUILD, "dbc", "AreaTable.dbc"))
 OUTLAND = 530
 QUEL_DANAS = 4080          # Isle of Quel'Danas: Sun's Reach opens at stage 12
 QUEST_ZONE = {z: m for z, a in AREAS.items() for m in INSTANCES if a[1] == m and a[2] == 0}
+QUEST_ZONE[2562] = 532     # Karazhan's door, in Deadwind Pass: the Violet Eye's quests
 # Reputations whose content opens later: the Ashtongue Deathsworn and the Scale of the Sands (Black Temple, Hyjal),
 # the Shattered Sun Offensive (Sun's Reach).
 FACTION_STAGE = {1012: 10, 990: 10, 1077: 12}
@@ -450,6 +455,8 @@ for q in quests.values():
         continue
     via, stage = quest_via(q["ID"])
     zone = q.get("QuestSortID") or 0
+    if zone == 2562 and title.endswith(" No More"):
+        continue  # the Violet Eye's path switches: each path's own Exalted quest gives its ring
     if via is None and zone in QUEST_ZONE:
         via = QUEST_ZONE[zone]
     if via is not None:
@@ -599,7 +606,7 @@ for i in sorted(EXTRA | {i for i in items if tbc_gear(i)}):
             sources[i].append({"k": "X", "skill": skill, "rank": rank, "spell": sid, "recipe": recipe})
             break
 
-# ---------------------------------------------------------------- world drops and raid trash (hand-picked items only)
+# ---------------------------------------------------------------- world drops (hand-picked items only) and raid trash
 _fullloot = {}
 for i in sorted(curated_ids):
     if sources.get(i):
@@ -628,7 +635,8 @@ for i in sorted(curated_ids):
                            "rare": (", ".join(rare[:2]) + (" or " + rare[2] if len(rare) == 3 else "") +
                                     (" and others" if len(rare) > 3 else "")) if rare else "",
                            "rc": round(rbest, 5) if rare else 0})
-for i in sorted(curated_ids):
+# raid trash: the hand-picked items', and the recipes' (Sunwell Plateau's patterns: when a craft opens)
+for i in sorted(curated_ids | {r for r in EXTRA if items[r]["class"] == 9}):
     if sources.get(i):
         continue
     best = {}

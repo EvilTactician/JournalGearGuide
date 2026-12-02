@@ -1392,8 +1392,9 @@ local function build(panel)
 				st.source:SetWidth(width - 230)
 				st.source:SetText(string.format("You: |cffffffff%d|r   This list: |cffffffff%d|r   Cap: |cffffffff%d|r", cl.now, cl.list, cl.need)
 					.. (cl.dual and string.format("   Auto attacks: |cffffffff%d|r", cl.dual) or ""))
-				local diff, near = cl.list - cl.need, math.max(5, cl.need * 0.05)
-				-- top: against the cap; under it, for a dual-wielder's hit: against the auto attacks' cap
+				-- the verdict is on what you have now (the list's total is there to read, not judged): top, against the
+				-- cap; under it, for a dual-wielder's hit, against the auto attacks' cap
+				local diff, near = cl.now - cl.need, math.max(5, cl.need * 0.05)
 				if math.abs(diff) <= near then
 					st.state:SetText("|cff40ff40At the cap|r")
 				elseif diff < 0 then
@@ -1402,7 +1403,7 @@ local function build(panel)
 					st.state:SetText("|cffffd200" .. diff .. (cl.dual and " over|r" or " over: wasted|r"))
 				end
 				if cl.dual then
-					local dualDiff = cl.list - cl.dual
+					local dualDiff = cl.now - cl.dual
 					if math.abs(dualDiff) <= math.max(5, cl.dual * 0.05) then
 						st.how:SetText("|cff40ff40At auto attacks' cap|r")
 					elseif dualDiff < 0 then
