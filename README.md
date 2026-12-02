@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.0.10-alpha
+# Journal: Gear Guide 1.0.11-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.0.10--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.0.11--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -142,7 +142,8 @@ A slot's header shows what you wear there and how many upgrades you can get now,
 when the rest are locked, or **Best in Slot until The Burning Crusade** when nothing beats it.
 
 **Rings and trinkets** come in twos and are mostly unique, so their header shows both you wear, and their
-list can have up to five steps: two you can get now, the one that opens next, and the two best in slot.
+list can have up to six steps: an easier one, the two best you can get now (a best in slot you can get among
+them), the one that opens next, and the two best in slot.
 They're compared with the weaker of the two you wear, so an upgrade over either counts.
 
 ## Which list you see
@@ -261,7 +262,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.0.1 to 1.0.10-alpha** (now) | The Burning Crusade, first steps: Rogue's list for levels 61 to 70, checked against the meta guides for every phase (heroic dungeons, Badge of Justice and reputation gear, arena and honor gear, gems for each socket), Bind on Pickup crafts only for crafters and Sunwell Plateau's patterns at its stage, stat caps judged on what you wear, with their breakdown (hit past the cap at half its worth for dual-wielders, and a list that steers away from surplus hit), gem plans that switch your meta gem on (cheaper gems in items you'll replace), the gems for what you wear on each slot, vendors flagged on your map, and a Gear Guide button in DragonUI's micro menu; every list (Classic too) now shows the best you can get, with the best of the easier upgrades before it, and counts every upgrade, however small; on the way to 1.1.0. |
+| **1.0.1 to 1.0.11-alpha** (now) | The Burning Crusade, first steps: Rogue's list for levels 61 to 70, checked against the meta guides for every phase (heroic dungeons, Badge of Justice and reputation gear, arena and honor gear, gems for each socket), Bind on Pickup crafts only for crafters and Sunwell Plateau's patterns at its stage, stat caps judged on what you wear, with their breakdown (hit past the cap at half its worth for dual-wielders, and a list that steers away from surplus hit), gem plans that switch your meta gem on (cheaper gems in items you'll replace), the gems for what you wear on each slot, vendors flagged on your map, and a Gear Guide button in DragonUI's micro menu; every list (Classic too) now shows the best you can get, with the best of the easier upgrades before it, and counts every upgrade, however small; on the way to 1.1.0. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 
 <details><summary>Click to read more</summary>

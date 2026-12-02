@@ -1234,28 +1234,26 @@ function G.BuildPairRow(row, prof, profileKey)
 	end
 	table.sort(pool, byValue)
 
-	-- the two best in slot, and two you can get now: the best of the easiest ones (Easy, else Medium, else Hard)
-	-- when it's easier to get than the best you can get now, then that best; else the two best you can get now
-	local finals, now = {}, {}
-	local top
+	-- the two best in slot; the two best you can get now (you wear two), and before them the best of the easiest
+	-- ones (Easy, else Medium, else Hard) when it's easier to get than both
+	local finals, now, top = {}, {}, {}
 	for _, c in ipairs(pool) do
 		if #finals < 2 then table.insert(finals, c) end
-		if c.open and not top then top = c end
+		if c.open and #top < 2 then table.insert(top, c) end
 	end
 	local first, band
-	if top then
-		local d0 = G.Difficulty(top.src)
+	if #top > 0 then
+		local d0 = G.Difficulty(top[1].src)
+		if top[2] then d0 = math.min(d0, G.Difficulty(top[2].src)) end
 		for _, c in ipairs(pool) do
-			if c.open and c ~= top then
+			if c.open and c ~= top[1] and c ~= top[2] then
 				local d = G.Difficulty(c.src)
 				if d < d0 and (not band or d < band) then first, band = c, d end
 			end
 		end
 	end
 	if first then table.insert(now, first) end
-	for _, c in ipairs(pool) do
-		if c.open and #now < 2 and c ~= first then table.insert(now, c) end
-	end
+	for _, c in ipairs(top) do table.insert(now, c) end
 	local isFinal = {}
 	for _, c in ipairs(finals) do isFinal[c] = true end
 
@@ -1283,12 +1281,14 @@ function G.BuildPairRow(row, prof, profileKey)
 		if nextLocked and not c.open and c.stage <= nextLocked.stage then nextLocked = nil end
 	end
 
-	local shown = {}
-	for _, c in ipairs(now) do
-		if not isFinal[c] then table.insert(shown, c) end
-	end
+	-- what you can get now first (a best in slot you can get among them, still as best in slot), then what
+	-- opens next, then the best in slot still to open
+	local shown, inShown = {}, {}
+	for _, c in ipairs(now) do table.insert(shown, c); inShown[c] = true end
 	if nextLocked then table.insert(shown, nextLocked) end
-	for _, c in ipairs(finals) do table.insert(shown, c) end
+	for _, c in ipairs(finals) do
+		if not inShown[c] then table.insert(shown, c) end
+	end
 
 	local wearing = {}
 	for _, o in ipairs(owned.all) do wearing[o.id] = true end

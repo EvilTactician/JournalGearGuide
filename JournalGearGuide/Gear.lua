@@ -945,7 +945,7 @@ local function build(panel)
 				GameTooltip:AddLine("Requires level " .. e.availableAt .. ".", 1, 0.4, 0.4, true)
 			end
 			if e.role == "bis" then
-				GameTooltip:AddLine(G.BIS_TEXT[0], 1, 0.82, 0, true)
+				GameTooltip:AddLine(G.BIS_TEXT[(G.shownView and G.shownView.phase) or 0] or G.BIS_TEXT[0], 1, 0.82, 0, true)
 			elseif e.role == "alt" then
 				GameTooltip:AddLine("The other way to fill your hands, close behind the best in slot below it.", 1, 0.82, 0, true)
 			end
