@@ -480,7 +480,7 @@ function G.CapLines(v)
 			-- a dual-wielder's auto attacks: hit keeps helping, at about half, up to the dual-wield cap
 			local dual = (cap.dual and dualWields()) and math.max(0, math.floor((cap.dual - other) * per + 0.5)) or nil
 			local list = items + gems + enchants
-			local over = list > need * 1.05
+			local over = list > need * 1.05 and not (dual and list <= dual)
 			local text = string.format("%s: |cffffffff%d|r now, |cffffffff%d|r from this list's best in slot, cap about |cffffffff%d|r%s",
 				CAP_NAMES[key], rating, list, need, over and "  |cffffd200(the list goes over: past the cap it's wasted)|r" or "")
 			local tip = { CAP_NAMES[key],
@@ -490,7 +490,8 @@ function G.CapLines(v)
 				string.format("The cap: %d%s, about %d rating at level 70", cap.cap, CAP_UNITS[key], need),
 				dual and string.format("Dual-wielding, your auto attacks keep gaining from hit, at about half its worth, up to %d%%: about %d rating",
 					cap.dual, dual) or nil,
-				"Once your own gear reaches the cap, the gems and enchants this list suggests stop counting this stat and pick others." }
+				dual and "Past the cap, the gems and enchants this list suggests count hit at about half, and not at all past the dual-wield cap."
+					or "Once your own gear reaches the cap, the gems and enchants this list suggests stop counting this stat and pick others." }
 			local lines = {}
 			for k = 1, 10 do if tip[k] then table.insert(lines, tip[k]) end end
 			table.insert(out, { text = text, tip = lines, name = CAP_NAMES[key], key = key, now = rating, list = list, need = need, dual = dual })
