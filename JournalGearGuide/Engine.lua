@@ -88,9 +88,9 @@ local function tierAfterRaids(n) return TIER_RAID + n + (P.phase == 1 and 10 or 
 -- vendors are there.
 G.ARENA_SEASON = 1
 
--- An upgrade beats what you have by MIN_GAIN; a step is only worth taking when it's STEP_GAIN better than
--- the one before it. A slot shows at most SHOWN steps.
-local MIN_GAIN, STEP_GAIN, SHOWN = 1.03, 1.08, 3
+-- An upgrade beats what you have by MIN_GAIN (any gain is one); a step on the easy way in is only worth taking
+-- when it's STEP_GAIN better than the one before it. A slot shows at most SHOWN steps.
+local MIN_GAIN, STEP_GAIN, SHOWN = 1, 1.08, 3
 -- In a main hand that can take a two-hander or a one-hander with an off-hand: the way that loses is still shown,
 -- as the alternative, when it's worth at least this share of the better one.
 local ALT_CLOSE = 0.85
@@ -122,8 +122,8 @@ G.CAP = { [0] = 60, 70, 80 }
 G.READY = { [0] = 55, 65, 75 }
 -- What a slot's best in slot is, per list: Classic now; The Burning Crusade's and Wrath's for when they come.
 G.BIS_TEXT = { [0] = "Best in Slot until The Burning Crusade", "Best in Slot until Wrath of the Lich King", "Best in Slot" }
--- An item tooltip says it's on your gear list when it's at least this much better than what you have.
-G.TOOLTIP_GAIN = 1.05
+-- An item tooltip says it's an upgrade when it's at least this much better than what you have (any gain is).
+G.TOOLTIP_GAIN = 1
 
 -----------------------------------------
 -- the item table
@@ -1126,7 +1126,8 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	end
 	table.sort(order)
 	local steps, prev = {}, owned.value
-	local function better(v) return v > prev * (#steps == 0 and MIN_GAIN or STEP_GAIN) + 0.5 end
+	-- (a clear step each time, the first one too: no detour through small upgrades when a good one's as easy)
+	local function better(v) return v > prev * STEP_GAIN + 0.5 end
 	for _, tier in ipairs(order) do
 		local list = tiers[tier]
 		table.sort(list, byValue)
@@ -1144,6 +1145,14 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 			end
 			table.insert(steps, best)
 			prev = best.value
+		end
+	end
+	-- Nothing a clear step better: the easiest upgrade there is, however small.
+	if #steps == 0 then
+		for _, tier in ipairs(order) do
+			local list = tiers[tier]
+			table.sort(list, byValue)
+			if list[1].value > owned.value * MIN_GAIN + 0.5 then table.insert(steps, list[1]); break end
 		end
 	end
 	-- A first step worth less than half the next isn't worth the detour, unless the next is Hard to get (a rare
@@ -1164,7 +1173,11 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 		if a.value ~= b.value then return a.value > b.value end
 		return a.item.id < b.item.id
 	end)
+	-- (better than the best you can get now)
 	local chain, prevL = {}, prev
+	for _, c in ipairs(pool) do
+		if (c.open or c.skillLocked) and c.value > prevL then prevL = c.value end
+	end
 	for _, c in ipairs(locked) do
 		if c.value > prevL * STEP_GAIN + 0.5 then
 			table.insert(chain, c)
@@ -1180,24 +1193,29 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 
 	-- Shown: what to get now (the easy way in and the best you can get), then what opens next (one: you
 	-- can't get it yet anyway), then the best in slot; three at most.
-	-- The second is the best you can get, unless the first is from a dungeon and a small raid has a step: then
-	-- that one, so the way up goes dungeon, small raid, big raid (each disappears once you have it).
-	local second = steps[#steps]
-	-- a legendary-class chain, a world boss or Hard PvP gear (a high rank, Revered) last: the easier step before it
-	-- is shown as what to aim for, and the big ask after it as a row of its own
+	-- The second is the best you can get now, however little it beats the step before (the steps above only
+	-- decide the easy way in).
+	-- a legendary-class chain, a world boss or Hard PvP gear (a high rank, Revered): the best of the rest is
+	-- shown as what to aim for, and the big ask after it as a row of its own
 	local function bigAsk(src) return src.hard or src.kind == "B" or (src.kind == "P" and G.Difficulty(src) == 3) end
-	local extra
-	if #steps >= 3 and bigAsk(second.src) then extra = second; second = steps[#steps - 1] end
-	if #steps >= 2 and rung(steps[1]) == 0 then
-		for i = 2, #steps do
-			if rung(steps[i]) == 1 then second = steps[i]; break end
+	local second, extra
+	for _, c in ipairs(pool) do
+		if c.open or c.skillLocked then
+			if bigAsk(c.src) then
+				if not extra or c.value > extra.value then extra = c end
+			elseif not second or c.value > second.value then
+				second = c
+			end
 		end
 	end
+	if extra and second and extra.value <= second.value then extra = nil end
+	if not second then second, extra = extra, nil end
+	if #steps >= 1 and second == steps[1] then second = nil end
 	if extra == second then extra = nil end
 	local most = SHOWN + (extra and 1 or 0)
 	local shown = {}
 	if #steps >= 1 then table.insert(shown, steps[1]) end
-	if #steps >= 2 then table.insert(shown, second) end
+	if second then table.insert(shown, second) end
 	if extra then table.insert(shown, extra) end
 	for _, c in ipairs(chain) do
 		if #shown < most - 1 and c ~= final then table.insert(shown, c) end

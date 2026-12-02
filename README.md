@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.0.8-alpha
+# Journal: Gear Guide 1.0.9-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.0.8--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.0.9--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -15,8 +15,10 @@ running [mod-individual-progression](https://github.com/Grimfeather/mod-individu
 It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows the steps
 from what you're wearing to its best in slot:
 
-- **Now**: what you can get now. Where there is one, an easy item comes first (a quest reward, a crafted
-  piece, or a dungeon drop that comes often), then the best you can get. When that best is a big ask (a world
+- **Now**: what you can get now. Where there is one, an easy item comes first (the easiest clear step up: a
+  quest reward, a crafted piece, or a dungeon drop that comes often), then the best you can get, however
+  little it beats the rest. Every upgrade counts, however small: once you have the easy one, the next takes
+  its place, and an item's tooltip says when it's an upgrade. When that best is a big ask (a world
   boss, Hard PvP gear, a legendary quest chain), the easier step before it comes first and the big ask gets a
   row of its own after it, so a slot can show four.
 - **Next**: the one upgrade that opens next, such as the next raid at your progression stage.
@@ -259,7 +261,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.0.1 to 1.0.8-alpha** (now) | The Burning Crusade, first steps: Rogue's list for levels 61 to 70, checked against the meta guides for every phase (heroic dungeons, Badge of Justice and reputation gear, arena and honor gear, gems for each socket), Bind on Pickup crafts only for crafters and Sunwell Plateau's patterns at its stage, stat caps judged on what you wear, with their breakdown (hit past the cap at half its worth for dual-wielders, and a list that steers away from surplus hit), gem plans that switch your meta gem on (cheaper gems in items you'll replace), the gems for what you wear on each slot, vendors flagged on your map, and a Gear Guide button in DragonUI's micro menu; on the way to 1.1.0. |
+| **1.0.1 to 1.0.9-alpha** (now) | The Burning Crusade, first steps: Rogue's list for levels 61 to 70, checked against the meta guides for every phase (heroic dungeons, Badge of Justice and reputation gear, arena and honor gear, gems for each socket), Bind on Pickup crafts only for crafters and Sunwell Plateau's patterns at its stage, stat caps judged on what you wear, with their breakdown (hit past the cap at half its worth for dual-wielders, and a list that steers away from surplus hit), gem plans that switch your meta gem on (cheaper gems in items you'll replace), the gems for what you wear on each slot, vendors flagged on your map, and a Gear Guide button in DragonUI's micro menu; every list (Classic too) now shows the best you can get and counts every upgrade, however small; on the way to 1.1.0. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 
 <details><summary>Click to read more</summary>
