@@ -663,6 +663,23 @@ function G.SocketIcon(col)
 	return "Interface\\ItemSocketingFrame\\UI-EmptySocket-" .. (SOCKET_ICONS[col] or "Prismatic")
 end
 
+-- Why a gem isn't one you can get yet, briefly: "(Jewelcrafting 350)", "(stage 12)"; nil when you can.
+local SKILL_NAMES = { [755] = "Jewelcrafting" }
+function G.GemNote(id)
+	local info = G.gemInfo and G.gemInfo[id]
+	if info and info.skill and (P.skills[info.skill] or 0) < (info.rank or 0) then
+		return "(" .. (SKILL_NAMES[info.skill] or "a profession") .. " " .. info.rank .. ")"
+	end
+	local x = G.extraItems and G.extraItems[id]
+	local stage
+	for _, s in ipairs(x and x[4] or {}) do
+		local src = readSource(s)
+		if src and src.open then return nil end
+		if src and src.stage and (not stage or src.stage < stage) then stage = src.stage end
+	end
+	return stage and stage > (P.stage or 0) and ("(stage " .. stage .. ")") or nil
+end
+
 local function gemOpen(id)
 	local x = G.extraItems and G.extraItems[id]
 	for _, s in ipairs(x and x[4] or {}) do
@@ -680,7 +697,8 @@ local function pickGems(profileKey, weights)
 	-- what a gem's worth: counting the caps your gear's already reached (Enhance.lua), as enchants do
 	local room = G.CapRoom and G.CapWorth and G.CapRoom()
 	local function worth(stats) return room and G.CapWorth(stats, room) or G.Score(stats, weights) end
-	local pick = { id = {}, value = {}, best = 0, bestId = nil }
+	-- id: the gem for each colour; cheap: its Cheaper partner (for items you'll replace); worth: every gem's worth
+	local pick = { id = {}, cheap = {}, value = {}, worth = {}, best = 0, bestId = nil }
 	for bit, col in pairs(SOCKET_LIST) do
 		local first, chosen
 		-- the first open in the list's order (a Cheaper pair: the better gem, then the cheaper one); a gem that
@@ -694,8 +712,13 @@ local function pickGems(profileKey, weights)
 		end
 		chosen = chosen or first
 		if chosen then
+			pick.cheap[bit] = chosen
+			for _, e in ipairs(lists[col] or {}) do
+				if e[4] == chosen and G.gemInfo[e[1]] then pick.cheap[bit] = e[1] end
+			end
+			for _, id in ipairs({ chosen, pick.cheap[bit] }) do pick.worth[id] = worth(G.gemInfo[id][3]) end
 			pick.id[bit], pick.value[bit] = chosen, worth(G.gemInfo[chosen][3])
-			if bit ~= 1 and pick.value[bit] > pick.best then pick.best, pick.bestId = pick.value[bit], chosen end
+			if bit ~= 1 and pick.value[bit] > pick.best then pick.best, pick.bestId, pick.bestBit = pick.value[bit], chosen, bit end
 		end
 	end
 	return pick
@@ -724,32 +747,126 @@ function G.GemFill(t, weights)
 	return any, false
 end
 
--- Does the list meet its meta gem's requirement, counting the gems in each slot's best in slot?
+-- Meta gem requirements: { colour (2 red, 3 yellow, 4 blue), comparator (5: at least count, 3: more than the other
+-- colour), other colour, count }. Met by colour counts (bits), or the colour (bit) still needed.
 local CONDITION_BIT = { [2] = 2, [3] = 4, [4] = 8 }
-local function metaMet(rows)
-	local meta = P.gems and P.gems.id[1] and G.gemInfo[P.gems.id[1]]
-	if not (meta and meta.meta) then return true end
-	local count = { [2] = 0, [4] = 0, [8] = 0 }
-	for _, r in ipairs(rows) do
-		local c = r.steps and r.steps[#r.steps]
-		local sk = c and G.sockets and G.sockets[c.item.id]
+G.CONDITION_BIT = CONDITION_BIT
+local function conditionMet(m, count)
+	local have = count[CONDITION_BIT[m[1]] or 0] or 0
+	return not ((m[2] == 5 and have < m[4]) or (m[2] == 3 and have <= (count[CONDITION_BIT[m[3]] or 0] or 0)))
+end
+local function metaNeeds(meta, count)
+	for _, m in ipairs(meta) do
+		if not conditionMet(m, count) then return CONDITION_BIT[m[1]] end
+	end
+	return nil
+end
+G.MetaConditionMet = conditionMet
+
+-- The gems for some items' sockets: { { id =, best = } ... } -> plan[i][k] = gem, met (nil: no meta gem among them).
+-- Each item as its worth counts it (its colour's gems and the bonus, or the best gem in every socket); the best
+-- gems in a best-in-slot item, the cheaper of each pair in one you'll replace. With a meta gem among them whose
+-- requirement isn't met, gems that give the colours it needs go in where they cost least (socket bonuses
+-- counted), until it is or nothing's left to swap. balance = false: no swapping (one item on its own).
+function G.GemPlan(list, balance)
+	local pick = P.gems
+	if not pick then return {}, nil end
+	local plan, metaAt = {}, false
+	local function itemWorth(i, gems)
+		local sk, total, all = G.sockets[list[i].id], 0, true
+		for k, col in ipairs(sk) do
+			local id = gems[k]
+			if col ~= 1 then
+				total = total + (id and pick.worth[id] or 0)
+				if not (id and band(G.gemInfo[id][1], col) ~= 0) then all = false end
+			end
+		end
+		local bonus = all and G.enchantStats and G.enchantStats[sk.bonus]
+		return total + (bonus and G.Score(bonus, P.profile.weights) or 0)
+	end
+	for i, it in ipairs(list) do
+		local sk = G.sockets and G.sockets[it.id]
+		plan[i] = {}
 		if sk then
-			local _, matched = G.GemFill(c.item, P.profile.weights)
-			for _, col in ipairs(sk) do
-				local id = col ~= 1 and (matched and P.gems.id[col] or P.gems.bestId)
-				local bits = id and G.gemInfo[id][1] or 0
-				for b in pairs(count) do
-					if band(bits, b) ~= 0 then count[b] = count[b] + 1 end
+			local ids = it.best and pick.id or pick.cheap
+			local _, matched = G.GemFill({ id = it.id }, P.profile.weights)
+			local anyGem = it.best and pick.bestId or pick.cheap[pick.bestBit or 0] or pick.bestId
+			for k, col in ipairs(sk) do
+				if col == 1 then
+					plan[i][k], metaAt = pick.id[1], true
+				else
+					plan[i][k] = matched and ids[col] or anyGem
 				end
 			end
 		end
 	end
-	for _, m in ipairs(meta.meta) do
-		local have = count[CONDITION_BIT[m[1]] or 0] or 0
-		if m[2] == 5 and have < m[4] then return false end
-		if m[2] == 3 and have <= (count[CONDITION_BIT[m[3]] or 0] or 0) then return false end
+	local meta = metaAt and pick.id[1] and G.gemInfo[pick.id[1]] and G.gemInfo[pick.id[1]].meta
+	if not meta then return plan, metaAt and true or nil end
+	local function counts(swapI, swapK, swapGem)
+		local count = { [2] = 0, [4] = 0, [8] = 0 }
+		for i in ipairs(list) do
+			local sk = G.sockets[list[i].id]
+			for k, col in ipairs(sk or {}) do
+				local id = (i == swapI and k == swapK) and swapGem or plan[i][k]
+				if col ~= 1 and id then
+					for b in pairs(count) do
+						if band(G.gemInfo[id][1], b) ~= 0 then count[b] = count[b] + 1 end
+					end
+				end
+			end
+		end
+		return count
 	end
-	return true
+	for _ = 1, 12 do
+		local now = counts()
+		local need = metaNeeds(meta, now)
+		if not need then return plan, true end
+		if balance == false then return plan, false end
+		local bestCost, bi, bk, bgem
+		for i, it in ipairs(list) do
+			local sk = G.sockets[it.id]
+			for k, col in ipairs(sk or {}) do
+				local cur = plan[i][k]
+				if col ~= 1 and not (cur and band(G.gemInfo[cur][1], need) ~= 0) then
+					local before = itemWorth(i, plan[i])
+					for _, bit in ipairs({ 2, 4, 8 }) do
+						local g = (it.best and pick.id or pick.cheap)[bit]
+						if g and band(G.gemInfo[g][1], need) ~= 0 then
+							local trial = {}
+							for kk, v in pairs(plan[i]) do trial[kk] = v end
+							trial[k] = g
+							local cost = before - itemWorth(i, trial)
+							-- (a swap mustn't undo a requirement already met: no trading one colour for another)
+							local after, keeps = counts(i, k, g), true
+							for _, m in ipairs(meta) do
+								if conditionMet(m, now) and not conditionMet(m, after) then keeps = false end
+							end
+							if keeps and (not bestCost or cost < bestCost) then bestCost, bi, bk, bgem = cost, i, k, g end
+						end
+					end
+				end
+			end
+		end
+		if not bi then return plan, false end
+		plan[bi][bk] = bgem
+	end
+	return plan, metaNeeds(meta, counts()) == nil
+end
+
+-- The best in slot's items (each row's last step), for its gem plan.
+local function bisItems(rows)
+	local list = {}
+	for _, r in ipairs(rows) do
+		local c = r.steps and r.steps[#r.steps]
+		if c and G.sockets and G.sockets[c.item.id] then table.insert(list, { id = c.item.id, best = true, row = r.row.key }) end
+	end
+	return list
+end
+
+-- Does the best in slot's gem plan switch its meta gem on (or has it none)?
+local function metaMet(rows)
+	local _, met = G.GemPlan(bisItems(rows))
+	return met ~= false
 end
 
 local function candidate(t, prof, rowKey, curated)
@@ -1413,9 +1530,30 @@ function G.Build(choice, stage)
 		G.metaRetry = true
 		return G.Build(choice, stage)
 	end
+	-- the gems to put in: for the best in slot (its tooltips), and for what you wear (the slots' socket icons),
+	-- each by item; best gems in a best-in-slot item, the cheaper ones in what you'll replace
+	local bisGems, bisMet, wornGems, wornMet = {}, nil, {}, nil
+	if P.gems then
+		local list = bisItems(rows)
+		local plan
+		plan, bisMet = G.GemPlan(list)
+		for i, it in ipairs(list) do bisGems[it.id] = plan[i] end
+		local worn = {}
+		for _, r in ipairs(rows) do
+			local last = r.steps and r.steps[#r.steps]
+			for _, o in ipairs(r.owned and r.owned.all or {}) do
+				if o.id and G.sockets and G.sockets[o.id] then
+					table.insert(worn, { id = o.id, best = (r.best or (last and last.item.id == o.id)) and true or false })
+				end
+			end
+		end
+		plan, wornMet = G.GemPlan(worn)
+		for i, it in ipairs(worn) do wornGems[it.id] = plan[i] end
+	end
 	return {
 		profileKey = profileKey, profile = prof, treeName = treeName, treeIndex = treeIndex, group = which, active = active, groups = groups,
 		gems = P.gems, metaOff = P.metaOff, shattrath = P.shattrath,
+		bisGems = bisGems, bisMet = bisMet, wornGems = wornGems, wornMet = wornMet,
 		rows = rows, dungeons = dungeons, raids = raids, class = class, adviceNote = adviceNote,
 		preview = P.preview, readyLevel = G.READY[phase], cap = G.CAP[phase], phase = phase,
 		worn = P.worn, bags = P.bags, level = P.realLevel,

@@ -563,22 +563,25 @@ for r in db["creature"].rows:
 
 
 def npc_zone(e):
+    """(zone name, x, y): where on that zone's world map (0-1 across, 0-1 down), 0, 0 when there's no map."""
     m, x, y = _spawn_at.get(e, (None, 0, 0))
-    fits = [(abs((z[3] - z[2]) * (z[5] - z[4])), z[1]) for z in _ZONES if z[0] == m and z[2] <= y <= z[3] and z[4] <= x <= z[5]]
+    fits = [(abs((z[3] - z[2]) * (z[5] - z[4])), z) for z in _ZONES if z[0] == m and z[2] <= y <= z[3] and z[4] <= x <= z[5]]
     if not fits:
         # (inside an instance: its name)
-        return next((v[0] for k, v in INSTANCES.items() if k == m), "")
-    area = min(fits)[1]
+        return next((v[0] for k, v in INSTANCES.items() if k == m), ""), 0, 0
+    z = min(fits)[1]
+    _, area, right, left, bottom, top = z
     row = _AREA_NAMES[0].get(area)
-    return _AREA_NAMES[1](row[11]) if row else ""
+    return (_AREA_NAMES[1](row[11]) if row else ""), round((left - y) / (left - right), 3), round((top - x) / (top - bottom), 3)
 
 
-L.append("-- npcs[name] = { creature, zone }: vendors and world bosses, flagged on the map when clicked")
+L.append("-- npcs[name] = { creature, zone, x, y }: vendors and world bosses, flagged on the zone's world map when clicked")
 L.append(merge_open("npcs"))
 for n in sorted(_npc_names):
     es = sorted(_by_name.get(n, []), key=lambda e: (not (_ctpl[e].get("npcflag") or 0) & 128, e)) if _npc_names[n] != "B" else sorted(_by_name.get(n, []))
     if es:
-        L.append("\t[%s] = { %d, %s }," % (lstr(n), es[0], lstr(npc_zone(es[0]))))
+        zone, zx, zy = npc_zone(es[0])
+        L.append("\t[%s] = { %d, %s, %s, %s }," % (lstr(n), es[0], lstr(zone), zx, zy))
 L.append(merge_close("npcs"))
 L.append("")
 L.append(merge_open("charges"))

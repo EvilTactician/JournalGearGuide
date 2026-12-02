@@ -473,7 +473,7 @@ function G.CapLines(v)
 				string.format("Talents and racials: %.1f%s, already off the cap", other, CAP_UNITS[key]),
 				string.format("The cap: %d%s, about %d rating at level 70", cap.cap, CAP_UNITS[key], need),
 				"Once your own gear reaches the cap, the gems and enchants this list suggests stop counting this stat and pick others." }
-			table.insert(out, { text = text, tip = tip })
+			table.insert(out, { text = text, tip = tip, name = CAP_NAMES[key], key = key, now = rating, list = list, need = need })
 		end
 	end
 	return out

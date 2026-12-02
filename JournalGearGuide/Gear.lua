@@ -39,7 +39,7 @@ end
 -----------------------------------------
 -- text
 
-local enchantTooltip, glyphTooltip, professionTooltip, socketTooltip, ENCHANT_COLOURS
+local enchantTooltip, glyphTooltip, professionTooltip, socketTooltip, ENCHANT_COLOURS, CAP_ICONS
 
 local function itemName(t)
 	local name, _, quality = GetItemInfo(t.id)
@@ -183,20 +183,67 @@ local function openMapAt(where)
 	SetMapZoom(bc, bz)
 end
 
--- A vendor or world boss flagged on your map, as the Journal's other pointers do, and the map opened there.
+-- Gear Guide's flag on the world map, for the vendor or world boss last clicked: shown while the map shows its
+-- zone, at its spot (Data/DataTBC npcs: x, y across that zone's map).
+local flag
+local function zoneShown()
+	local c, z = GetCurrentMapContinent and GetCurrentMapContinent(), GetCurrentMapZone and GetCurrentMapZone()
+	if not (c and z and c > 0 and z > 0) then return nil end
+	return (select(z, GetMapZones(c)))
+end
+local function placeFlag()
+	if not flag then return end
+	local here = WorldMapFrame and WorldMapFrame:IsShown() and zoneShown()
+	if here and here == flag.zone then
+		local w, h = WorldMapDetailFrame:GetWidth(), WorldMapDetailFrame:GetHeight()
+		flag:ClearAllPoints()
+		flag:SetPoint("BOTTOM", WorldMapDetailFrame, "TOPLEFT", flag.x * w, -flag.y * h)
+		flag:Show()
+	else
+		flag:Hide()
+	end
+end
+local function showFlag(n, name)
+	if not (WorldMapButton and WorldMapDetailFrame) then return end
+	if not flag then
+		flag = CreateFrame("Frame", nil, WorldMapButton)
+		flag:SetSize(22, 22)
+		flag:SetFrameLevel(WorldMapButton:GetFrameLevel() + 20)
+		flag.tex = flag:CreateTexture(nil, "OVERLAY")
+		flag.tex:SetAllPoints(flag)
+		flag.tex:SetTexture("Interface\\WorldStateFrame\\HordeFlag")
+		flag:EnableMouse(true)
+		flag:SetScript("OnEnter", function (self)
+			local tip = WorldMapTooltip or GameTooltip
+			tip:SetOwner(self, "ANCHOR_RIGHT")
+			tip:SetText(self.name, 1, 1, 1)
+			tip:AddLine("Flagged by Gear Guide", 0.6, 0.6, 0.6)
+			tip:Show()
+		end)
+		flag:SetScript("OnLeave", function () (WorldMapTooltip or GameTooltip):Hide() end)
+		local events = CreateFrame("Frame")
+		events:RegisterEvent("WORLD_MAP_UPDATE")
+		events:SetScript("OnEvent", placeFlag)
+		WorldMapFrame:HookScript("OnShow", placeFlag)
+	end
+	flag.zone, flag.name, flag.x, flag.y = n[2], name, n[3], n[4]
+	placeFlag()
+end
+
+-- A vendor or world boss: the world map opened on their zone, with a flag where they stand. In an instance (no
+-- map of its own here), just where they are.
 local function flagNpc(who)
 	local n = npcOf(who)
-	if not (n and J.Has(J.HELLO_MAP_PINS) and J.Request) then return false end
+	if not n or n[2] == "" then return false end
 	local name = who:gsub(" <.*>$", "")
-	J.Request("M", { "C", tostring(n[1]) }, function (result)
-		if result and result[1] == "ok" then
-			local where = J.Unescape and J.Unescape(result[2] or "") or (result[2] or "")
-			DEFAULT_CHAT_FRAME:AddMessage("|cffffd200Gear Guide:|r " .. where)
-			openMapAt(where ~= "" and where or n[2])
-		else
-			DEFAULT_CHAT_FRAME:AddMessage("|cffffd200Gear Guide:|r " .. name .. " isn't on any map the journal knows.")
-		end
-	end)
+	if (n[3] or 0) == 0 and (n[4] or 0) == 0 then
+		DEFAULT_CHAT_FRAME:AddMessage("|cffffd200Gear Guide:|r " .. name .. " is in " .. n[2] .. ".")
+		return true
+	end
+	DEFAULT_CHAT_FRAME:AddMessage(string.format("|cffffd200Gear Guide:|r %s is in %s (%d, %d), flagged on your map.",
+		name, n[2], n[3] * 100 + 0.5, n[4] * 100 + 0.5))
+	openMapAt(n[2])
+	showFlag(n, name)
 	return true
 end
 
@@ -230,7 +277,7 @@ local function clickText(c)
 		return nil
 	elseif src.kind == "Q" and J.Has(J.HELLO_MAP_PINS) and J.ShowOnMap then
 		return "Click to mark where the quest starts on your map."
-	elseif (src.kind == "V" or src.kind == "P" or src.kind == "B") and npcOf(src.who) and J.Has(J.HELLO_MAP_PINS) then
+	elseif (src.kind == "V" or src.kind == "P" or src.kind == "B") and npcOf(src.who) then
 		return "Click to flag " .. src.who:gsub(" <.*>$", "") .. " on your map."
 	end
 	return nil
@@ -849,7 +896,7 @@ local function build(panel)
 		hl:SetAllPoints(r)
 		r:SetScript("OnClick", function (self)
 			local e = self.entry
-			if not e then return end
+			if not e or e.cap then return end
 			if e.glyph then
 				J.HandleItemClick(e.glyph.item, GetItemInfo(e.glyph.item))
 				return
@@ -861,6 +908,14 @@ local function build(panel)
 			local e = self.entry
 			if not e then return end
 			if e.glyph then return glyphTooltip(self, e) end
+			-- a stat cap's row: its breakdown
+			if e.cap then
+				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+				GameTooltip:SetText(e.cap.tip[1], 1, 1, 1)
+				for k = 2, #e.cap.tip do GameTooltip:AddLine(e.cap.tip[k], 0.8, 0.8, 0.8, true) end
+				GameTooltip:Show()
+				return
+			end
 			J.ShowItemTooltip(self, e.item.id)
 			GameTooltip:AddLine(" ")
 			GameTooltip:AddLine("Where to get it", 1, 0.82, 0)
@@ -897,25 +952,24 @@ local function build(panel)
 			if e.curated then GameTooltip:AddLine("A hand-picked item for this spec.", 0.5, 0.85, 1, true) end
 			local note = G.curatedNotes and G.curatedNotes[e.item.id]
 			if note then GameTooltip:AddLine(note, 1, 0.82, 0, true) end
-			-- its sockets (The Burning Crusade): the gems to put in, counted in its worth
-			local P = G.player
-			local sockets = P and P.gems and G.sockets and G.sockets[e.item.id]
+			-- its sockets (The Burning Crusade): the gems to put in, as the best in slot's plan has them, or (an item
+			-- you'll replace) the cheaper ones
+			local v = G.shownView
+			local sockets = G.player and G.player.gems and G.sockets and G.sockets[e.item.id]
 			if sockets then
-				local _, matched = G.GemFill(e.item, P.profile.weights)
+				local plan = v and v.bisGems and v.bisGems[e.item.id]
+				local isBis = plan ~= nil
+				if not plan then plan = (G.GemPlan({ { id = e.item.id, best = false } }, false))[1] or {} end
 				local function gemName(id) return id and ((GetItemInfo(id)) or (G.extraItems[id] and G.extraItems[id][1])) or "?" end
-				local names = {}
-				for _, col in ipairs(sockets) do
-					if col == 1 then
-						table.insert(names, P.metaOff and "no meta gem (the list's gems don't meet one's requirement)" or gemName(P.gems.id[1]))
-					else
-						table.insert(names, gemName(matched and P.gems.id[col] or P.gems.bestId))
-					end
-				end
 				GameTooltip:AddLine(" ")
-				GameTooltip:AddLine("Gems" .. (matched and " (matching the sockets, for the socket bonus):"
-					or " (the best gem in each: the socket bonus isn't worth matching):"), 0.5, 0.85, 1, true)
+				GameTooltip:AddLine("Gems:", 0.5, 0.85, 1)
 				for k, col in ipairs(sockets) do
-					GameTooltip:AddLine("|T" .. G.SocketIcon(col) .. ":14:14|t " .. names[k], 1, 1, 1, true)
+					local id = plan[k]
+					local text = gemName(id)
+					if col == 1 and isBis and v.bisMet == false then text = text .. " |cffff6060(requirements unmet)|r" end
+					local note = id and G.GemNote(id)
+					if note then text = text .. " |cff9d9d9d" .. note .. "|r" end
+					GameTooltip:AddLine("|T" .. G.SocketIcon(col) .. ":14:14|t " .. text, 1, 1, 1, true)
 				end
 			end
 			GameTooltip:AddLine(" ")
@@ -970,22 +1024,70 @@ local function build(panel)
 	-- an enchant icon's frame: the best on, a weaker one, none, or only one that opens later
 	-- A socket's tooltip: the gem to put in, the one in it now, and why.
 	local SOCKET_NAMES = { [1] = "Meta socket", [2] = "Red socket", [4] = "Yellow socket", [8] = "Blue socket" }
+	-- the colour words of a meta gem's requirement, each in its colour
+	local COLOUR_WORDS = { [2] = "|cffff4040red|r", [3] = "|cffffd200yellow|r", [4] = "|cff4f9bffblue|r" }
+	local function requirementText(meta)
+		local parts = {}
+		for _, m in ipairs(meta) do
+			if m[2] == 5 then
+				table.insert(parts, m[4] .. " " .. (COLOUR_WORDS[m[1]] or "?"))
+			elseif m[2] == 3 then
+				table.insert(parts, "more " .. (COLOUR_WORDS[m[1]] or "?") .. " than " .. (COLOUR_WORDS[m[3]] or "?"))
+			end
+		end
+		local text = #parts > 1 and (table.concat(parts, ", ", 1, #parts - 1) .. " and " .. parts[#parts]) or (parts[1] or "")
+		return "Requires having " .. text .. " gems equipped in other slots."
+	end
+	-- the coloured gems you have in what you wear now, by colour bit
+	local function wornGemCounts()
+		local count = { [2] = 0, [4] = 0, [8] = 0 }
+		for slot = 1, 18 do
+			local link = GetInventoryItemLink("player", slot)
+			for k = 1, 3 do
+				local gem = link and GetItemGem and select(2, GetItemGem(link, k))
+				local id = gem and tonumber(gem:match("item:(%d+)"))
+				local info = id and G.gemInfo and G.gemInfo[id]
+				for b in pairs(count) do
+					if info and G.band(info[1], b) ~= 0 then count[b] = count[b] + 1 end
+				end
+			end
+		end
+		return count
+	end
 	function socketTooltip(self)
 		local function name(id) return id and ((GetItemInfo(id)) or (G.extraItems[id] and G.extraItems[id][1])) end
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 		GameTooltip:SetText("|T" .. G.SocketIcon(self.col) .. ":16:16|t " .. (SOCKET_NAMES[self.col] or "Socket"), 1, 1, 1)
-		if self.want then
-			GameTooltip:AddLine("Put in: " .. (name(self.want) or "?"), 0.25, 1, 0.25, true)
-		else
-			GameTooltip:AddLine("No meta gem: this list's gems don't meet one's requirement.", 1, 0.82, 0, true)
-		end
+		local note = self.want and G.GemNote(self.want)
+		GameTooltip:AddLine("Put in: " .. (name(self.want) or "?") .. (note and (" |cff9d9d9d" .. note .. "|r") or ""), 0.25, 1, 0.25, true)
 		GameTooltip:AddLine("Now: " .. (self.now and (name(self.now) or "a gem") or "empty"), 0.8, 0.8, 0.8, true)
-		if self.col ~= 1 then
+		local info = self.col == 1 and self.want and G.gemInfo[self.want]
+		if info and info.meta then
+			GameTooltip:AddLine(" ")
+			GameTooltip:AddLine(requirementText(info.meta), 1, 1, 1, true)
+			local count = wornGemCounts()
+			local met = true
+			for _, m in ipairs(info.meta) do
+				if not G.MetaConditionMet(m, count) then met = false end
+			end
+			GameTooltip:AddLine(string.format("You have %d |cffff4040red|r, %d |cffffd200yellow|r and %d |cff4f9bffblue|r now: %s",
+				count[2], count[4], count[8], met and "|cff40ff40met|r" or "|cffff6060not met yet|r"), 0.8, 0.8, 0.8, true)
+			if self.metaMet then
+				GameTooltip:AddLine("The gems Gear Guide suggests for your other slots meet it.", 0.6, 0.6, 0.6, true)
+			end
+		elseif self.col ~= 1 then
+			GameTooltip:AddLine(" ")
 			GameTooltip:AddLine(self.matched and "Matching the socket colours is worth it here, for the socket bonus."
 				or "The socket bonus isn't worth matching here: the best gem goes in every socket.", 0.6, 0.6, 0.6, true)
+			GameTooltip:AddLine("A gem can't be taken out: a new one replaces it. Items you'll replace get the cheaper gems.",
+				0.6, 0.6, 0.6, true)
 		end
 		GameTooltip:Show()
 	end
+
+	-- each stat cap's icon, on its row
+	CAP_ICONS = { mhit = "Interface\\Icons\\Ability_Marksmanship", shit = "Interface\\Icons\\Spell_Holy_MagicalSentry",
+		exp = "Interface\\Icons\\INV_Sword_27", def = "Interface\\Icons\\Ability_Defend" }
 
 	ENCHANT_COLOURS = { good = { 0.25, 1, 0.25 }, weak = { 1, 0.82, 0 }, none = { 1, 0.3, 0.3 }, later = { 0.5, 0.5, 0.5 } }
 
@@ -1016,6 +1118,7 @@ local function build(panel)
 
 		local s = stage()
 		local v = G.Build(db.choice or "active", s)
+		G.shownView = v
 		if not v then
 			showProblem("No list for this class", "")
 			return
@@ -1181,7 +1284,8 @@ local function build(panel)
 						local gemLink = GetItemGem and select(2, GetItemGem(have.worn.link, k))
 						b.col, b.matched = col, matched
 						b.now = gemLink and tonumber(gemLink:match("item:(%d+)"))
-						b.want = (col == 1) and (not P.metaOff and P.gems.id[1] or nil) or (matched and P.gems.id[col] or P.gems.bestId)
+						b.want = v.wornGems and v.wornGems[have.id] and v.wornGems[have.id][k]
+		b.metaMet = v.wornMet
 						b.icon:SetTexture(b.now and (GetItemIcon and GetItemIcon(b.now) or J.ItemIcon(b.now)) or G.SocketIcon(col))
 						local state = not b.now and "none" or ((b.want == nil or b.now == b.want) and "good" or "weak")
 						local cc = ENCHANT_COLOURS[state]
@@ -1257,21 +1361,49 @@ local function build(panel)
 				y = y + 6
 			end
 		end
-		-- stat caps under The Burning Crusade's list: one line each, its breakdown in the tooltip
-		for k, cl in ipairs(v.capLines or {}) do
+		-- stat caps under The Burning Crusade's list: a header, then a row each (as the items' rows), its verdict on
+		-- the right and its breakdown in the tooltip
+		local caps = v.capLines or {}
+		if #caps > 0 then
 			local h = headers:Get()
 			h:ClearAllPoints()
 			h:SetPoint("TOPLEFT", c, "TOPLEFT", 0, -y)
 			h:SetWidth(width)
-			h.slot:SetText(k == 1 and "Stat caps" or "")
+			h.slot:SetText("Stat caps")
 			h.link, h.ench.enchant, h.capTip = nil, nil, nil
 			h.icon:Hide()
 			h.ench:Hide()
 			for _, b in ipairs(h.sock) do b:Hide() end
-			h.have:SetText(cl.text)
-			h.capTip = cl.tip
+			h.have:SetText("")
 			h.state:SetText("")
-			y = y + 32
+			y = y + 26
+			for _, cl in ipairs(caps) do
+				local st = steps:Get()
+				st.entry = { cap = cl }
+				st:ClearAllPoints()
+				st:SetPoint("TOPLEFT", c, "TOPLEFT", 0, -y)
+				st:SetWidth(width)
+				st:SetHeight(34)
+				st.num:SetText("")
+				st.icon:SetTexture(CAP_ICONS[cl.key] or "Interface\\Icons\\INV_Misc_QuestionMark")
+				st.icon:SetDesaturated(false)
+				st.name:SetWidth(width - 230)
+				st.name:SetText("|cffffffff" .. cl.name .. "|r")
+				st.source:SetWidth(width - 230)
+				st.source:SetText(string.format("You: |cffffffff%d|r   This list: |cffffffff%d|r   Cap: |cffffffff%d|r", cl.now, cl.list, cl.need))
+				local diff, near = cl.list - cl.need, math.max(5, cl.need * 0.05)
+				if math.abs(diff) <= near then
+					st.state:SetText("|cff40ff40At the cap|r")
+				elseif diff < 0 then
+					st.state:SetText("|cffff6060" .. -diff .. " short|r")
+				else
+					st.state:SetText("|cffffd200" .. diff .. " over: wasted|r")
+				end
+				st.how:SetText("")
+				st.band:SetTexture(1, 1, 1, 0.03)
+				y = y + 36
+			end
+			y = y + 6
 		end
 		-- glyphs: the best of each kind for your spec, in the order the slots open
 		if #v.rows > 0 then
@@ -1523,10 +1655,22 @@ if D and D.RegisterMicroButton and not _G.JournalGearGuideMicroButton then
 		GameTooltip:Show()
 	end)
 	btn:SetScript("OnLeave", function () GameTooltip:Hide() end)
-	-- the lighter helmet drawn over the normal one, not added to it (which washes it out and looks doubled)
-	btn:HookScript("OnEnter", function (self)
+	-- the lighter helmet drawn over the one showing (normal or pressed), exactly on it: not added to it, and not
+	-- moved by the pressed offset (which showed two helmets)
+	local function alignHighlight(self)
 		local hl = self:GetHighlightTexture()
-		if hl then hl:SetBlendMode("BLEND") end
+		local shown = (self:GetButtonState() == "PUSHED") and self:GetPushedTexture() or self:GetNormalTexture()
+		if not (hl and shown) then return end
+		hl:SetBlendMode("BLEND")
+		hl:ClearAllPoints()
+		-- (the pressed art sits one art pixel lower right: half a pixel at the button's size)
+		local d = (self:GetButtonState() == "PUSHED") and 0.5 or 0
+		hl:SetPoint("TOPLEFT", shown, "TOPLEFT", d, -d)
+		hl:SetPoint("BOTTOMRIGHT", shown, "BOTTOMRIGHT", d, -d)
+	end
+	btn:HookScript("OnEnter", function (self)
+		alignHighlight(self)
+		if J.Debounce then J.Debounce("gearguide-micro-hl", 0.01, function () alignHighlight(self) end) end
 	end)
 
 	D.RegisterMicroButton(btn, { after = "LFD", label = "Gear Guide",

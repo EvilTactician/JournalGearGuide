@@ -167,7 +167,8 @@ local function dumpView(v, tag)
 		local last = r.steps and r.steps[#r.steps]
 		if v.gems and last and G.sockets and G.sockets[last.item.id] then
 			local val, matched = G.GemFill(last.item, v.profile.weights)
-			emit(tag .. " " .. key .. " gems=" .. show(G.sockets[last.item.id]) .. " fill=" .. num(val) .. (matched and " matched" or " any"))
+			emit(tag .. " " .. key .. " gems=" .. show(G.sockets[last.item.id]) .. " fill=" .. num(val) .. (matched and " matched" or " any")
+				.. " plan=" .. show(v.bisGems and v.bisGems[last.item.id]))
 		end
 	end
 	for _, which in ipairs({ "dungeons", "raids" }) do
@@ -178,7 +179,8 @@ local function dumpView(v, tag)
 		emit(tag .. " " .. which .. "=" .. table.concat(names, ", "))
 	end
 	for _, cl in ipairs(v.capLines or {}) do emit(tag .. " cap=" .. cl.text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") .. " tip=" .. table.concat(cl.tip, "; ")) end
-	if v.gems then emit(tag .. " gempick=" .. show(v.gems.id) .. " metaOff=" .. tostring(v.metaOff)) end
+	if v.gems then emit(tag .. " gempick=" .. show(v.gems.id) .. " cheap=" .. show(v.gems.cheap) .. " metaOff=" .. tostring(v.metaOff)
+		.. " bisMet=" .. tostring(v.bisMet)) end
 	emit(tag .. " glyphs=" .. show(v.glyphs))
 	emit(tag .. " consumables=" .. show(v.consumables))
 	emit(tag .. " professionConsumables=" .. show(v.professionConsumables))
