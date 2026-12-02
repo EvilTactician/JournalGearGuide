@@ -89,6 +89,8 @@ local function headroom()
 	return room
 end
 
+G.CapRoom = headroom
+
 -- What some stats are worth to your spec, counting caps. credit: the stats the thing they'd replace gives
 -- now (they're inside what you have, so they're room for its replacement).
 local function worth(stats, room, credit, part, speed)
@@ -106,6 +108,7 @@ local function worth(stats, room, credit, part, speed)
 	end
 	return total
 end
+G.CapWorth = worth
 
 -----------------------------------------
 -- enchants
@@ -420,35 +423,60 @@ end
 -----------------------------------------
 -- into the view
 
--- Notes under The Burning Crusade's list: how much hit its best in slot gives (gems included), against the cap.
-function G.ListNotes(v)
+-- The caps under The Burning Crusade's list: for each that matters to the spec (hit and expertise for melee,
+-- spell hit for casters, defence for tanks), what you have now, what this list's best in slot gives (its items,
+-- gems and enchants) and the cap, in rating; with a breakdown for the tooltip.
+local CAP_NAMES = { mhit = "Hit rating", shit = "Spell hit rating", exp = "Expertise rating", def = "Defense rating" }
+local CAP_UNITS = { mhit = "%", shit = "%", exp = " expertise", def = " defense skill" }
+function G.CapLines(v)
 	if P.phase ~= 1 then return nil end
 	local role = P.profile.role
+	local _, class = UnitClass("player")
+	local out = {}
 	for _, cap in ipairs(G.CAPS) do
-		if cap.roles[role] and cap.keys[1] ~= "exp" and cap.keys[1] ~= "arp" and cap.keys[1] ~= "def" then
-			local total = 0
-			local function add(stats)
-				total = total + ((stats or {})[cap.keys[1]] or 0) + (cap.keys[2] and (stats or {})[cap.keys[2]] or 0)
+		local key = cap.keys[1]
+		if CAP_NAMES[key] and cap.roles[role] and not (cap.notClass and cap.notClass[class]) then
+			local function of(stats)
+				stats = stats or {}
+				return (stats[key] or 0) + (cap.keys[2] and stats[cap.keys[2]] or 0)
 			end
+			local items, gems, enchants = 0, 0, 0
 			for _, r in ipairs(v.rows) do
 				local c = r.steps and r.steps[#r.steps]
 				if c then
-					add(c.item.stats)
+					items = items + of(c.item.stats)
 					local sk = P.gems and G.sockets and G.sockets[c.item.id]
 					if sk then
 						local _, matched = G.GemFill(c.item, P.profile.weights)
 						for _, col in ipairs(sk) do
 							local id = col ~= 1 and (matched and P.gems.id[col] or P.gems.bestId)
-							if id then add(G.gemInfo[id][3]) end
+							if id then gems = gems + of(G.gemInfo[id][3]) end
 						end
 					end
 				end
+				local o = r.enchant and (r.enchant.now or r.enchant.next or r.enchant.later)
+				if o and o.e then enchants = enchants + of(G.enchantStats[o.e]) end
 			end
-			local need = math.floor((cap.cap - (cap.extra and cap.extra() or 0)) * cap.per70 + 0.5)
-			return { string.format("Hit rating from this list's best in slot: %d, and the hit cap is about %d.", total, need) }
+			local rating = GetCombatRating and GetCombatRating(cap.rating) or 0
+			local bonus = GetCombatRatingBonus and GetCombatRatingBonus(cap.rating) or 0
+			local per = (rating > 0 and bonus > 0) and (rating / bonus) or cap.per70
+			-- what talents and racials give, in %: counted off the cap
+			local other = cap.have and (cap.have() - bonus) or (cap.extra and cap.extra() or 0)
+			local need = math.max(0, math.floor((cap.cap - other) * per + 0.5))
+			local list = items + gems + enchants
+			local over = list > need * 1.05
+			local text = string.format("%s: |cffffffff%d|r now, |cffffffff%d|r from this list's best in slot, cap about |cffffffff%d|r%s",
+				CAP_NAMES[key], rating, list, need, over and "  |cffffd200(the list goes over: past the cap it's wasted)|r" or "")
+			local tip = { CAP_NAMES[key],
+				string.format("From this list's items: %d", items), string.format("From its gems: %d", gems),
+				string.format("From its enchants: %d", enchants),
+				string.format("Talents and racials: %.1f%s, already off the cap", other, CAP_UNITS[key]),
+				string.format("The cap: %d%s, about %d rating at level 70", cap.cap, CAP_UNITS[key], need),
+				"Once your own gear reaches the cap, the gems and enchants this list suggests stop counting this stat and pick others." }
+			table.insert(out, { text = text, tip = tip })
 		end
 	end
-	return nil
+	return out
 end
 
 local build = G.Build
@@ -460,7 +488,7 @@ function G.Build(...)
 		v.glyphs = G.GlyphsFor()
 		v.consumables = G.ConsumablesFor()
 		v.professionConsumables = G.ProfessionConsumablesFor()
-		v.listNotes = G.ListNotes(v)
+		v.capLines = G.CapLines(v)
 	end
 	return v, why
 end

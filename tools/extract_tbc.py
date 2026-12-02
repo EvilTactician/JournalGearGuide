@@ -187,9 +187,12 @@ def profession_gear(it):
             and TBC_ILVL[0] <= it["ItemLevel"] <= TBC_ILVL[1] and (it["RequiredLevel"] or 0) <= 70)
 
 
+WRATH_GEMS = 36000  # Wrath's gems (the Dragon's Eyes need only skill 350 here) start past this id
+
+
 def gem(it):
     """A gem The Burning Crusade's sockets take (not Wrath's: those need level 71 or skill past 375)."""
-    return (it["class"] == 3 and (it.get("GemProperties") or 0) and it["Quality"] >= 2 and it["entry"] >= 23000
+    return (it["class"] == 3 and (it.get("GemProperties") or 0) and it["Quality"] >= 2 and 23000 <= it["entry"] < WRATH_GEMS
             and (it["RequiredLevel"] or 0) <= 70 and (it.get("RequiredSkillRank") or 0) <= TBC_CAP and it["ItemLevel"] <= 100)
 
 

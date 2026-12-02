@@ -107,6 +107,9 @@ function G.Phase(level)
 	return 0
 end
 
+-- Each list's expansion, by phase: the window's title
+G.EXPANSION_NAMES = { [0] = "Classic", [1] = "The Burning Crusade", [2] = "Wrath of the Lich King" }
+
 -- Whether a class has a list at a level: Classic's for all; The Burning Crusade's for those G.tbcReady names.
 function G.HasList(class, level)
 	local phase = G.Phase(level)
@@ -654,6 +657,11 @@ end
 -- Socket colours (bits, as DataTBC.lua's sockets) and the gem lists' names for them.
 local SOCKET_LIST = { [2] = "red", [4] = "yellow", [8] = "blue", [1] = "meta" }
 G.SOCKET_LIST = SOCKET_LIST
+-- each socket colour's icon, as in the item's own tooltip
+local SOCKET_ICONS = { [1] = "Meta", [2] = "Red", [4] = "Yellow", [8] = "Blue" }
+function G.SocketIcon(col)
+	return "Interface\\ItemSocketingFrame\\UI-EmptySocket-" .. (SOCKET_ICONS[col] or "Prismatic")
+end
 
 local function gemOpen(id)
 	local x = G.extraItems and G.extraItems[id]
@@ -669,18 +677,24 @@ end
 local function pickGems(profileKey, weights)
 	local lists = G.gems and G.gems[profileKey]
 	if not lists then return nil end
+	-- what a gem's worth: counting the caps your gear's already reached (Enhance.lua), as enchants do
+	local room = G.CapRoom and G.CapWorth and G.CapRoom()
+	local function worth(stats) return room and G.CapWorth(stats, room) or G.Score(stats, weights) end
 	local pick = { id = {}, value = {}, best = 0, bestId = nil }
 	for bit, col in pairs(SOCKET_LIST) do
 		local first, chosen
+		-- the first open in the list's order (a Cheaper pair: the better gem, then the cheaper one); a gem that
+		-- needs a profession (Wrath's Dragon's Eyes: Jewelcrafting) only with it
 		for _, e in ipairs(lists[col] or {}) do
-			if e[4] == nil and G.gemInfo[e[1]] then
+			local info = G.gemInfo[e[1]]
+			if info and (not info.skill or (P.skills[info.skill] or 0) >= (info.rank or 0)) then
 				first = first or e[1]
 				if not P.preview and gemOpen(e[1]) then chosen = e[1]; break end
 			end
 		end
 		chosen = chosen or first
 		if chosen then
-			pick.id[bit], pick.value[bit] = chosen, G.Score(G.gemInfo[chosen][3], weights)
+			pick.id[bit], pick.value[bit] = chosen, worth(G.gemInfo[chosen][3])
 			if bit ~= 1 and pick.value[bit] > pick.best then pick.best, pick.bestId = pick.value[bit], chosen end
 		end
 	end

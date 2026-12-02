@@ -527,6 +527,60 @@ L.append(merge_close("sourceNotes"))
 L.append("")
 # Gear you use, with only so many uses (Manual Crowd Pummeler's 3).
 L.append("-- Gear with only so many uses: charges[id] = uses.")
+# vendors and world bosses by name -> their creature, for flagging them on the map (the Journal's pointer):
+# the spawned one, a vendor for vendors
+_ctpl = {r["entry"]: r for r in db["creature_template"].rows}
+_spawned = {r["id1"] for r in db["creature"].rows}
+_by_name = collections.defaultdict(list)
+for e, c in _ctpl.items():
+    if e in _spawned:
+        _by_name[c["name"]].append(e)
+_npc_names = {}
+for i in sorted(set(keep) | set(SRC.get("extra", []))):
+    for s in SRC["sources"].get(i, []):
+        if s["k"] in ("V", "P", "B") and s.get("n"):
+            _npc_names[s["n"]] = s["k"]
+# ... and the zone they stand in: the smallest world map zone whose bounds hold their spawn
+def _world_map_zones():
+    import struct
+    d = open(os.path.join(BUILD, "dbc", "WorldMapArea.dbc"), "rb").read()
+    n, rs = struct.unpack("<I", d[4:8])[0], struct.unpack("<I", d[12:16])[0]
+    out = []
+    for k in range(n):
+        r = d[20 + k * rs:20 + (k + 1) * rs]
+        _, m, area = struct.unpack("<3I", r[:12])
+        left, right, top, bottom = struct.unpack("<4f", r[16:32])
+        if area:
+            out.append((m, area, right, left, bottom, top))
+    return out
+
+
+_ZONES = _world_map_zones()
+_AREA_NAMES = dbc_load(os.path.join(BUILD, "dbc", "AreaTable.dbc"))
+_spawn_at = {}
+for r in db["creature"].rows:
+    _spawn_at.setdefault(r["id1"], (r["map"], r.get("position_x") or 0, r.get("position_y") or 0))
+
+
+def npc_zone(e):
+    m, x, y = _spawn_at.get(e, (None, 0, 0))
+    fits = [(abs((z[3] - z[2]) * (z[5] - z[4])), z[1]) for z in _ZONES if z[0] == m and z[2] <= y <= z[3] and z[4] <= x <= z[5]]
+    if not fits:
+        # (inside an instance: its name)
+        return next((v[0] for k, v in INSTANCES.items() if k == m), "")
+    area = min(fits)[1]
+    row = _AREA_NAMES[0].get(area)
+    return _AREA_NAMES[1](row[11]) if row else ""
+
+
+L.append("-- npcs[name] = { creature, zone }: vendors and world bosses, flagged on the map when clicked")
+L.append(merge_open("npcs"))
+for n in sorted(_npc_names):
+    es = sorted(_by_name.get(n, []), key=lambda e: (not (_ctpl[e].get("npcflag") or 0) & 128, e)) if _npc_names[n] != "B" else sorted(_by_name.get(n, []))
+    if es:
+        L.append("\t[%s] = { %d, %s }," % (lstr(n), es[0], lstr(npc_zone(es[0]))))
+L.append(merge_close("npcs"))
+L.append("")
 L.append(merge_open("charges"))
 for i in sorted(keep):
     it = items[i]
@@ -938,8 +992,9 @@ if TBC:
         st = {k: (round(v, 1) if v != int(v) else int(v)) for k, v in st.items() if v}
         meta = meta_conditions(e)
         extra_items.add(i)
-        X.append("\t[%d] = { %d, %d, %s%s }, -- %s" % (i, gp[4], e, ltable(st),
-                 (", meta = { %s }" % ", ".join("{ %d, %d, %d, %d }" % m for m in meta)) if meta else "", items[i]["name"]))
+        need = (", skill = %d, rank = %d" % (items[i]["RequiredSkill"], items[i]["RequiredSkillRank"])) if items[i].get("RequiredSkill") else ""
+        X.append("\t[%d] = { %d, %d, %s%s%s }, -- %s" % (i, gp[4], e, ltable(st),
+                 (", meta = { %s }" % ", ".join("{ %d, %d, %d, %d }" % m for m in meta)) if meta else "", need, items[i]["name"]))
     X.append("}")
 
 

@@ -39,7 +39,7 @@ end
 -----------------------------------------
 -- text
 
-local enchantTooltip, glyphTooltip, professionTooltip, ENCHANT_COLOURS
+local enchantTooltip, glyphTooltip, professionTooltip, socketTooltip, ENCHANT_COLOURS
 
 local function itemName(t)
 	local name, _, quality = GetItemInfo(t.id)
@@ -121,14 +121,14 @@ function G.SourceText(src)
 		if src.boe then t = t .. hint("or buy it at the Auction House") end
 		return t
 	elseif src.kind == "B" then
-		return src.who .. " in " .. src.zone .. " |cff9d9d9d(world boss, " .. ((G.player and G.player.phase == 1) and 25 or 40) .. " players)|r"
+		return src.who .. " in " .. (src.zone or "?") .. " |cff9d9d9d(world boss, " .. ((G.player and G.player.phase == 1) and 25 or 40) .. " players)|r"
 			.. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
 	elseif src.kind == "T" then
 		local t = "Trash in " .. place(g) .. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
 		if src.boe then t = t .. hint("or buy it at the Auction House") end
 		return t
 	elseif src.kind == "P" then
-		local t = "Sold by " .. src.who
+		local t = "Sold by " .. src.who .. zoneOf(src.who)
 		if (src.honor or 0) > 0 then t = t .. hint(src.honor .. " honor") end
 		if (src.arena or 0) > 0 then t = t .. hint(src.arena .. " arena points") end
 		if (src.rating or 0) > 0 then t = t .. hint("personal arena rating " .. src.rating) end
@@ -144,7 +144,7 @@ function G.SourceText(src)
 		end
 		return t
 	elseif src.kind == "V" then
-		local t = "Sold by " .. src.who
+		local t = "Sold by " .. src.who .. zoneOf(src.who)
 		if (src.rep or 0) > 0 then
 			t = t .. hint((G.STANDINGS[src.rank] or "?") .. " with " .. (G.FACTIONS[src.rep] or "a faction"))
 		end
@@ -160,9 +160,51 @@ function G.SourceText(src)
 	return ""
 end
 
+-- A vendor's or world boss's creature and zone (Data/DataTBC npcs); a vendor's name carries its title.
+local function npcOf(who)
+	return G.npcs and who and G.npcs[(who:gsub(" <.*>$", ""))]
+end
+local function zoneOf(who)
+	local n = npcOf(who)
+	return (n and n[2] ~= "") and (" in " .. n[2]) or ""
+end
+
+-- The world map opened on the zone a place is in, found in the Journal's answer ("... in Shattrath City").
+local function openMapAt(where)
+	if not (where and WorldMapFrame and GetMapContinents and GetMapZones and SetMapZoom) then return end
+	local best, bc, bz = 0
+	for c = 1, select("#", GetMapContinents()) do
+		for z, name in ipairs({ GetMapZones(c) }) do
+			if #name > best and where:find(name, 1, true) then best, bc, bz = #name, c, z end
+		end
+	end
+	if not bc then return end
+	if not WorldMapFrame:IsShown() then ShowUIPanel(WorldMapFrame) end
+	SetMapZoom(bc, bz)
+end
+
+-- A vendor or world boss flagged on your map, as the Journal's other pointers do, and the map opened there.
+local function flagNpc(who)
+	local n = npcOf(who)
+	if not (n and J.Has(J.HELLO_MAP_PINS) and J.Request) then return false end
+	local name = who:gsub(" <.*>$", "")
+	J.Request("M", { "C", tostring(n[1]) }, function (result)
+		if result and result[1] == "ok" then
+			local where = J.Unescape and J.Unescape(result[2] or "") or (result[2] or "")
+			DEFAULT_CHAT_FRAME:AddMessage("|cffffd200Gear Guide:|r " .. where)
+			openMapAt(where ~= "" and where or n[2])
+		else
+			DEFAULT_CHAT_FRAME:AddMessage("|cffffd200Gear Guide:|r " .. name .. " isn't on any map the journal knows.")
+		end
+	end)
+	return true
+end
+
 local function gainText(c, owned)
 	if owned <= 0 then return "|cff40ff40new|r" end
 	local pct = math.floor((c.value / owned - 1) * 100 + 0.5)
+	-- (past +300% the number says nothing: what you wear barely counts for your spec)
+	if pct > 300 then return "|cff40ff40Major upgrade|r" end
 	return "|cff40ff40+" .. math.max(1, pct) .. "%|r"
 end
 
@@ -188,6 +230,8 @@ local function clickText(c)
 		return nil
 	elseif src.kind == "Q" and J.Has(J.HELLO_MAP_PINS) and J.ShowOnMap then
 		return "Click to mark where the quest starts on your map."
+	elseif (src.kind == "V" or src.kind == "P" or src.kind == "B") and npcOf(src.who) and J.Has(J.HELLO_MAP_PINS) then
+		return "Click to flag " .. src.who:gsub(" <.*>$", "") .. " on your map."
 	end
 	return nil
 end
@@ -215,6 +259,7 @@ function openSource(c, notInQuestsTab)
 		end
 		return
 	end
+	if (src.kind == "V" or src.kind == "P" or src.kind == "B") and flagNpc(src.who) then return end
 	if not g then return end
 	local function open(extra)
 		if g.journalId then J.OpenInstance(g.journalId, extra) end
@@ -258,12 +303,12 @@ local function build(panel)
 
 	-- top: the list's title, whose talents it's for, and the choice of list
 
-	-- The title reads "Classic gear: <spec> <class>  <role>". The spec is a button: click it for any of your
+	-- The title reads "Gear Guide: <spec> <class>  <role>" (the window's title names the expansion). The spec is a button: click it for any of your
 	-- class's lists (a gold arrow after it says so), the one your talents pick marked.
 	local title = body:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 	title:SetPoint("TOPLEFT", body, "TOPLEFT", 8, -8)
 	title:SetJustifyH("LEFT")
-	title:SetText("Classic gear:")
+	title:SetText("Gear Guide:")
 	local specButton = CreateFrame("Button", nil, body)
 	specButton:SetHeight(20)
 	specButton:SetPoint("LEFT", title, "RIGHT", 5, 0)
@@ -734,7 +779,30 @@ local function build(panel)
 		h.ench.icon:SetPoint("BOTTOMRIGHT", h.ench, "BOTTOMRIGHT", -2, 2)
 		h.ench:SetScript("OnEnter", function (self) enchantTooltip(self, self.enchant) end)
 		h.ench:SetScript("OnLeave", function () GameTooltip:Hide() end)
+		-- the sockets of what you wear (The Burning Crusade on): an icon each, framed as the enchant is
+		h.sock = {}
+		for k = 1, 3 do
+			local b = CreateFrame("Button", nil, h)
+			b:SetSize(18, 18)
+			b.frame = b:CreateTexture(nil, "BACKGROUND")
+			b.frame:SetAllPoints(b)
+			b.icon = b:CreateTexture(nil, "ARTWORK")
+			b.icon:SetPoint("TOPLEFT", b, "TOPLEFT", 2, -2)
+			b.icon:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -2, 2)
+			b:SetScript("OnEnter", socketTooltip)
+			b:SetScript("OnLeave", function () GameTooltip:Hide() end)
+			b:Hide()
+			h.sock[k] = b
+		end
 		h:SetScript("OnEnter", function (self)
+			-- a stat cap's line: its breakdown
+			if self.capTip then
+				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+				GameTooltip:SetText(self.capTip[1], 1, 1, 1)
+				for k = 2, #self.capTip do GameTooltip:AddLine(self.capTip[k], 0.8, 0.8, 0.8, true) end
+				GameTooltip:Show()
+				return
+			end
 			if not self.link then return end
 			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 			GameTooltip:SetHyperlink(self.link:match("(item:[%-%d:]+)") or self.link)
@@ -843,9 +911,12 @@ local function build(panel)
 						table.insert(names, gemName(matched and P.gems.id[col] or P.gems.bestId))
 					end
 				end
-				GameTooltip:AddLine("Gems: " .. table.concat(names, ", ")
-					.. (matched and " (matching the sockets, for the socket bonus)" or " (the best gem in each: the socket bonus isn't worth matching)"),
-					0.5, 0.85, 1, true)
+				GameTooltip:AddLine(" ")
+				GameTooltip:AddLine("Gems" .. (matched and " (matching the sockets, for the socket bonus):"
+					or " (the best gem in each: the socket bonus isn't worth matching):"), 0.5, 0.85, 1, true)
+				for k, col in ipairs(sockets) do
+					GameTooltip:AddLine("|T" .. G.SocketIcon(col) .. ":14:14|t " .. names[k], 1, 1, 1, true)
+				end
 			end
 			GameTooltip:AddLine(" ")
 			local click = clickText(e)
@@ -897,11 +968,34 @@ local function build(panel)
 	-- a Now or Next you're not the level for yet
 	local SOON = "|cffff9933Soon|r"
 	-- an enchant icon's frame: the best on, a weaker one, none, or only one that opens later
+	-- A socket's tooltip: the gem to put in, the one in it now, and why.
+	local SOCKET_NAMES = { [1] = "Meta socket", [2] = "Red socket", [4] = "Yellow socket", [8] = "Blue socket" }
+	function socketTooltip(self)
+		local function name(id) return id and ((GetItemInfo(id)) or (G.extraItems[id] and G.extraItems[id][1])) end
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:SetText("|T" .. G.SocketIcon(self.col) .. ":16:16|t " .. (SOCKET_NAMES[self.col] or "Socket"), 1, 1, 1)
+		if self.want then
+			GameTooltip:AddLine("Put in: " .. (name(self.want) or "?"), 0.25, 1, 0.25, true)
+		else
+			GameTooltip:AddLine("No meta gem: this list's gems don't meet one's requirement.", 1, 0.82, 0, true)
+		end
+		GameTooltip:AddLine("Now: " .. (self.now and (name(self.now) or "a gem") or "empty"), 0.8, 0.8, 0.8, true)
+		if self.col ~= 1 then
+			GameTooltip:AddLine(self.matched and "Matching the socket colours is worth it here, for the socket bonus."
+				or "The socket bonus isn't worth matching here: the best gem goes in every socket.", 0.6, 0.6, 0.6, true)
+		end
+		GameTooltip:Show()
+	end
+
 	ENCHANT_COLOURS = { good = { 0.25, 1, 0.25 }, weak = { 1, 0.82, 0 }, none = { 1, 0.3, 0.3 }, later = { 0.5, 0.5, 0.5 } }
 
 	render = function ()
 		if not panel:IsVisible() then return end
 		local level = UnitLevel("player")
+		-- the window's title names the expansion of the list (the Journal names it after the tab)
+		if JournalFrame and JournalFrame.title then
+			JournalFrame.title:SetText("Gear Guide: " .. (G.EXPANSION_NAMES[G.Phase(level)] or "Classic"))
+		end
 		local _, class = UnitClass("player")
 		if class == "DEATHKNIGHT" then
 			showProblem("Death knights start in Wrath of the Lich King",
@@ -912,8 +1006,8 @@ local function build(panel)
 		if G.Phase(level) >= 1 and not G.HasList(class, level) then
 			showProblem("On to " .. (G.Phase(level) == 1 and "The Burning Crusade" or "Wrath of the Lich King"),
 				"This version has the Classic lists, for levels up to 60" .. (G.Phase(level) == 1 and next(G.tbcReady or {})
-					and ", and The Burning Crusade's for some classes" or "") .. ". Lists for "
-				.. (G.Phase(level) == 1 and "The Burning Crusade" or "Wrath of the Lich King") .. " come in a later version.")
+					and ", and The Burning Crusade's for some classes" or "") .. ". Your class's list for "
+				.. (G.Phase(level) == 1 and "The Burning Crusade" or "Wrath of the Lich King") .. " comes in a later version.")
 			return
 		end
 		status:Hide()
@@ -1049,7 +1143,7 @@ local function build(panel)
 				h:SetWidth(width)
 				h.slot:SetText(rowName(r.row, v.profile, r.twoHandOnly))
 				local have = r.owned.weak or r.owned.strong
-				h.link = have and have.worn.link
+				h.link, h.capTip = have and have.worn.link, nil
 				if have then
 					h.icon:SetTexture(GetItemIcon and GetItemIcon(have.id) or J.ItemIcon(have.id))
 					h.icon:Show()
@@ -1074,6 +1168,31 @@ local function build(panel)
 					h.ench:Show()
 				else
 					h.ench:Hide()
+					for _, b in ipairs(h.sock) do b:Hide() end
+				end
+				-- the sockets of what you wear, with the gem each should hold
+				local P = G.player
+				local sockets = have and v.gems and G.sockets and G.sockets[have.id]
+				local matched = sockets and select(2, G.GemFill({ id = have.id }, P.profile.weights))
+				local anchor = h.ench:IsShown() and h.ench or h.have
+				for k = 1, 3 do
+					local b, col = h.sock[k], sockets and sockets[k]
+					if col then
+						local gemLink = GetItemGem and select(2, GetItemGem(have.worn.link, k))
+						b.col, b.matched = col, matched
+						b.now = gemLink and tonumber(gemLink:match("item:(%d+)"))
+						b.want = (col == 1) and (not P.metaOff and P.gems.id[1] or nil) or (matched and P.gems.id[col] or P.gems.bestId)
+						b.icon:SetTexture(b.now and (GetItemIcon and GetItemIcon(b.now) or J.ItemIcon(b.now)) or G.SocketIcon(col))
+						local state = not b.now and "none" or ((b.want == nil or b.now == b.want) and "good" or "weak")
+						local cc = ENCHANT_COLOURS[state]
+						b.frame:SetTexture(cc[1], cc[2], cc[3], 0.9)
+						b:ClearAllPoints()
+						b:SetPoint("LEFT", anchor, "RIGHT", anchor == h.have and 8 or 3, 0)
+						anchor = b
+						b:Show()
+					else
+						b:Hide()
+					end
 				end
 				local open = 0
 				for _, e in ipairs(r.steps) do if e.open then open = open + 1 end end
@@ -1123,10 +1242,13 @@ local function build(panel)
 					local note = G.curatedNotes and G.curatedNotes[e.item.id]
 					st.source:SetText(G.SourceText(e.src) .. ((note and note:find("^Optional")) and hint("optional") or ""))
 					st.source:SetWidth(width - 230)
+					-- a source that wraps makes its row taller, and the rows below move down
+					local extra = math.max(0, math.ceil(st.source:GetStringHeight()) - 13)
+					st:SetHeight(34 + extra)
 					st.state:SetText(stepState(e, r))
 					st.how:SetText(DIFFICULTY[G.Difficulty(e.src)] or "")
 					if e.open then st.band:SetTexture(1, 1, 1, 0.03) else st.band:SetTexture(0.5, 0.1, 0.1, 0.12) end
-					y = y + 36
+					y = y + 36 + extra
 				end
 				if #r.steps == 0 and not r.best then
 					-- nothing listed: an empty slot with no candidates (a relic, say)
@@ -1135,17 +1257,19 @@ local function build(panel)
 				y = y + 6
 			end
 		end
-		-- notes under The Burning Crusade's list (the hit from its best in slot)
-		for _, note in ipairs(v.listNotes or {}) do
+		-- stat caps under The Burning Crusade's list: one line each, its breakdown in the tooltip
+		for k, cl in ipairs(v.capLines or {}) do
 			local h = headers:Get()
 			h:ClearAllPoints()
 			h:SetPoint("TOPLEFT", c, "TOPLEFT", 0, -y)
 			h:SetWidth(width)
-			h.slot:SetText("Note")
-			h.link, h.ench.enchant = nil, nil
+			h.slot:SetText(k == 1 and "Stat caps" or "")
+			h.link, h.ench.enchant, h.capTip = nil, nil, nil
 			h.icon:Hide()
 			h.ench:Hide()
-			h.have:SetText("|cff9d9d9d" .. note .. "|r")
+			for _, b in ipairs(h.sock) do b:Hide() end
+			h.have:SetText(cl.text)
+			h.capTip = cl.tip
 			h.state:SetText("")
 			y = y + 32
 		end
@@ -1156,9 +1280,10 @@ local function build(panel)
 			h:SetPoint("TOPLEFT", c, "TOPLEFT", 0, -y)
 			h:SetWidth(width)
 			h.slot:SetText("Glyphs")
-			h.link, h.ench.enchant = nil, nil
+			h.link, h.ench.enchant, h.capTip = nil, nil, nil
 			h.icon:Hide()
 			h.ench:Hide()
+			for _, b in ipairs(h.sock) do b:Hide() end
 			local missing = 0
 			for _, kind in ipairs({ "major", "minor" }) do
 				for _, gs in ipairs(v.glyphs and v.glyphs[kind] or {}) do
@@ -1190,6 +1315,9 @@ local function build(panel)
 					st.name:SetWidth(width - 230)
 					st.source:SetText("Crafted: Inscription (" .. g.rank .. ")" .. (gs.hint and hint(gs.hint) or ""))
 					st.source:SetWidth(width - 230)
+					-- a source that wraps makes its row taller, and the rows below move down
+					local extra = math.max(0, math.ceil(st.source:GetStringHeight()) - 13)
+					st:SetHeight(34 + extra)
 					if gs.locked then
 						st.state:SetText("|cffff6060Requires level " .. gs.unlock .. "|r")
 					elseif gs.equipped then
@@ -1208,7 +1336,7 @@ local function build(panel)
 						st.how:SetText("")
 					end
 					if gs.locked then st.band:SetTexture(0.5, 0.1, 0.1, 0.12) else st.band:SetTexture(1, 1, 1, 0.03) end
-					y = y + 36
+					y = y + 36 + extra
 				end
 			end
 			y = y + 6
@@ -1364,6 +1492,52 @@ Journal.RegisterTab({
 	build = function (panel) load = build(panel) end,
 	onShow = function () if load then load() end end,
 })
+
+-- DragonUI's micro menu: a Gear Guide button that opens the tab, when DragonUI can take one
+-- (DragonUI.RegisterMicroButton), right of Progression's when that's there too (it loads first: OptionalDeps).
+-- DragonUI's micro menu options show or hide it.
+local D = _G.DragonUI
+if D and D.RegisterMicroButton and not _G.JournalGearGuideMicroButton then
+	local ART = "Interface\\AddOns\\JournalGearGuide\\Textures\\MicroButton"
+	-- Four 64x82 states across the top of a 256x256 sheet, as DragonUI's Professions button.
+	local function cell(i) return { (i - 1) * 0.25, i * 0.25, 0, 0.3203125, ART } end
+
+	local btn = CreateFrame("Button", "JournalGearGuideMicroButton", UIParent)
+	btn:SetSize(32, 40)
+	btn:Hide()
+	btn:SetNormalTexture(ART)
+	btn:SetPushedTexture(ART)
+	btn:SetDisabledTexture(ART)
+	btn:SetHighlightTexture(ART)
+	btn:RegisterForClicks("LeftButtonUp")
+	btn:SetScript("OnClick", function () J.ToggleSection("gear") end)
+	btn:SetScript("OnEnter", function (self)
+		if SHOW_NEWBIE_TIPS == "1" then
+			GameTooltip_SetDefaultAnchor(GameTooltip, self)
+		else
+			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		end
+		GameTooltip:SetText("Gear Guide", 1, 1, 1)
+		GameTooltip:AddLine("Your best gear, slot by slot, and where to get it.", NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g,
+			NORMAL_FONT_COLOR.b, true)
+		GameTooltip:Show()
+	end)
+	btn:SetScript("OnLeave", function () GameTooltip:Hide() end)
+
+	D.RegisterMicroButton(btn, { after = "LFD", label = "Gear Guide",
+		art = { Up = cell(1), Down = cell(2), Mouseover = cell(3), Disabled = cell(4) } })
+
+	-- Pressed while the journal shows the tab, as the stock buttons are while their window is open.
+	local function sync()
+		local on = JournalFrame and JournalFrame:IsShown() and J.view and J.view.section == "gear"
+		btn:SetButtonState(on and "PUSHED" or "NORMAL")
+	end
+	hooksecurefunc(J, "Show", sync)
+	if JournalFrame then
+		JournalFrame:HookScript("OnShow", sync)
+		JournalFrame:HookScript("OnHide", sync)
+	end
+end
 
 SLASH_JOURNALGEARGUIDE1 = "/gear"
 SLASH_JOURNALGEARGUIDE2 = "/bis"
