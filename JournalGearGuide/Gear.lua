@@ -84,6 +84,15 @@ local function heroicNeeds(g)
 	return t
 end
 
+-- A vendor's or world boss's creature and zone (Data/DataTBC npcs); a vendor's name carries its title.
+local function npcOf(who)
+	return G.npcs and who and G.npcs[(who:gsub(" <.*>$", ""))]
+end
+local function zoneOf(who)
+	local n = npcOf(who)
+	return (n and n[2] ~= "") and (" in " .. n[2]) or ""
+end
+
 -- How to get it, in one line.
 function G.SourceText(src)
 	local g = src.inst and G.instances[src.inst]
@@ -158,15 +167,6 @@ function G.SourceText(src)
 		return t
 	end
 	return ""
-end
-
--- A vendor's or world boss's creature and zone (Data/DataTBC npcs); a vendor's name carries its title.
-local function npcOf(who)
-	return G.npcs and who and G.npcs[(who:gsub(" <.*>$", ""))]
-end
-local function zoneOf(who)
-	local n = npcOf(who)
-	return (n and n[2] ~= "") and (" in " .. n[2]) or ""
 end
 
 -- The world map opened on the zone a place is in, found in the Journal's answer ("... in Shattrath City").
@@ -1523,16 +1523,26 @@ if D and D.RegisterMicroButton and not _G.JournalGearGuideMicroButton then
 		GameTooltip:Show()
 	end)
 	btn:SetScript("OnLeave", function () GameTooltip:Hide() end)
+	-- the lighter helmet drawn over the normal one, not added to it (which washes it out and looks doubled)
+	btn:HookScript("OnEnter", function (self)
+		local hl = self:GetHighlightTexture()
+		if hl then hl:SetBlendMode("BLEND") end
+	end)
 
 	D.RegisterMicroButton(btn, { after = "LFD", label = "Gear Guide",
 		art = { Up = cell(1), Down = cell(2), Mouseover = cell(3), Disabled = cell(4) } })
 
-	-- Pressed while the journal shows the tab, as the stock buttons are while their window is open.
-	local function sync()
+	-- Pressed while the journal shows the tab, as the stock buttons are while their window is open: locked
+	-- (so letting go of the mouse doesn't undo it), and checked a moment later, once the Journal has switched.
+	local function apply()
 		local on = JournalFrame and JournalFrame:IsShown() and J.view and J.view.section == "gear"
-		btn:SetButtonState(on and "PUSHED" or "NORMAL")
+		if on then btn:SetButtonState("PUSHED", 1) else btn:SetButtonState("NORMAL") end
+	end
+	local function sync()
+		if J.Debounce then J.Debounce("gearguide-micro", 0.05, apply) else apply() end
 	end
 	hooksecurefunc(J, "Show", sync)
+	if J.ToggleSection then hooksecurefunc(J, "ToggleSection", sync) end
 	if JournalFrame then
 		JournalFrame:HookScript("OnShow", sync)
 		JournalFrame:HookScript("OnHide", sync)

@@ -24,3 +24,5 @@ $LUA "$SIM" "$OLD/JournalGearGuide" $OPTS > "$OUT/sim-$REV.txt"
 $LUA "$SIM" "$ROOT/JournalGearGuide" $OPTS > "$OUT/sim-work.txt"
 rm -rf "$OLD"
 python3 "$ROOT/tools/tests/rdiff.py" "$OUT/sim-$REV.txt" "$OUT/sim-work.txt"
+# a local used above its declaration (the harness doesn't load Gear.lua)
+python3 "$ROOT/tools/tests/locals.py" "$ROOT/JournalGearGuide"
