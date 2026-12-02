@@ -88,8 +88,8 @@ local function tierAfterRaids(n) return TIER_RAID + n + (P.phase == 1 and 10 or 
 -- vendors are there.
 G.ARENA_SEASON = 1
 
--- An upgrade beats what you have by MIN_GAIN (any gain is one); a step on the easy way in is only worth taking
--- when it's STEP_GAIN better than the one before it. A slot shows at most SHOWN steps.
+-- An upgrade beats what you have by MIN_GAIN (any gain is one); what opens next is only worth showing when it's
+-- STEP_GAIN better than the best you can get now. A slot shows at most SHOWN steps.
 local MIN_GAIN, STEP_GAIN, SHOWN = 1, 1.08, 3
 -- In a main hand that can take a two-hander or a one-hander with an off-hand: the way that loses is still shown,
 -- as the alternative, when it's worth at least this share of the better one.
@@ -1114,52 +1114,7 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 		end
 	end
 
-	-- The way up through what you can get now: each tier's best when it beats the step before (in
-	-- dungeons, an easier drop first when the best is a rare one; in a raid, an easier item first when the best
-	-- is a legendary-class chain, Thunderfury's).
-	local tiers, order = {}, {}
-	for _, c in ipairs(pool) do
-		if c.open or c.skillLocked then
-			if not tiers[c.tier] then tiers[c.tier] = {}; table.insert(order, c.tier) end
-			table.insert(tiers[c.tier], c)
-		end
-	end
-	table.sort(order)
-	local steps, prev = {}, owned.value
-	-- (a clear step each time, the first one too: no detour through small upgrades when a good one's as easy)
-	local function better(v) return v > prev * STEP_GAIN + 0.5 end
-	for _, tier in ipairs(order) do
-		local list = tiers[tier]
-		table.sort(list, byValue)
-		local best = list[1]
-		if better(best.value) then
-			local hardAt = (tier == TIER_DUNGEON and 2) or (best.src.hard and 3) or nil
-			if hardAt and G.Difficulty(best.src) >= hardAt then
-				for _, c in ipairs(list) do
-					if c ~= best and G.Difficulty(c.src) < hardAt and better(c.value) and c.value * STEP_GAIN < best.value then
-						table.insert(steps, c)
-						prev = c.value
-						break
-					end
-				end
-			end
-			table.insert(steps, best)
-			prev = best.value
-		end
-	end
-	-- Nothing a clear step better: the easiest upgrade there is, however small.
-	if #steps == 0 then
-		for _, tier in ipairs(order) do
-			local list = tiers[tier]
-			table.sort(list, byValue)
-			if list[1].value > owned.value * MIN_GAIN + 0.5 then table.insert(steps, list[1]); break end
-		end
-	end
-	-- A first step worth less than half the next isn't worth the detour, unless the next is Hard to get (a rare
-	-- world drop: Totem of Rage before Totem of the Storm).
-	if #steps >= 2 and steps[1].value < steps[2].value * 0.5 and G.Difficulty(steps[2].src) < 3 then
-		table.remove(steps, 1)
-	end
+	local prev = owned.value
 
 	-- What opens after that, soonest first: by progression stage, then level, then raid order.
 	local locked = {}
@@ -1210,11 +1165,24 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	end
 	if extra and second and extra.value <= second.value then extra = nil end
 	if not second then second, extra = extra, nil end
-	if #steps >= 1 and second == steps[1] then second = nil end
-	if extra == second then extra = nil end
+	-- The first: the best of the easiest upgrades between what you wear and the best you can get now (Easy,
+	-- else Medium, else Hard), when it's easier to get than that best (once you have it, the next takes its place).
+	local first
+	if second then
+		local top = G.Difficulty(second.src)
+		local band
+		for _, c in ipairs(pool) do
+			if (c.open or c.skillLocked) and c ~= second and c ~= extra and c.value < second.value then
+				local d = G.Difficulty(c.src)
+				if d < top and (not band or d < band or (d == band and c.value > first.value)) then
+					first, band = c, d
+				end
+			end
+		end
+	end
 	local most = SHOWN + (extra and 1 or 0)
 	local shown = {}
-	if #steps >= 1 then table.insert(shown, steps[1]) end
+	if first then table.insert(shown, first) end
 	if second then table.insert(shown, second) end
 	if extra then table.insert(shown, extra) end
 	for _, c in ipairs(chain) do
@@ -1246,7 +1214,7 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 
 	return {
 		row = row, owned = owned, steps = shown, upgrades = upgrades, final = final,
-		best = final == nil, openSteps = #steps, candidates = cands, ohRef = row.key == "MH" and ohRef or nil,
+		best = final == nil, openSteps = (first and 1 or 0) + (second and 1 or 0) + (extra and 1 or 0), candidates = cands, ohRef = row.key == "MH" and ohRef or nil,
 	}
 end
 
@@ -1266,22 +1234,25 @@ function G.BuildPairRow(row, prof, profileKey)
 	end
 	table.sort(pool, byValue)
 
-	-- the two best in slot, and the two best you can get now, one step up the way at a time: the best without
-	-- raiding first (a dungeon or quest ring), then a better one from a small raid, else the best of all. With
-	-- nothing left without raiding, the small raid's comes first and the best of all second.
+	-- the two best in slot, and two you can get now: the best of the easiest ones (Easy, else Medium, else Hard)
+	-- when it's easier to get than the best you can get now, then that best; else the two best you can get now
 	local finals, now = {}, {}
-	local best = {}
+	local top
 	for _, c in ipairs(pool) do
 		if #finals < 2 then table.insert(finals, c) end
-		local k = c.open and rung(c)
-		if k and not best[k] then best[k] = c end
+		if c.open and not top then top = c end
 	end
-	local first = best[0] or best[1]
-	if first then
-		table.insert(now, first)
-		local up = best[1]
-		if first == best[0] and up and up.value > first.value then table.insert(now, up) end
+	local first, band
+	if top then
+		local d0 = G.Difficulty(top.src)
+		for _, c in ipairs(pool) do
+			if c.open and c ~= top then
+				local d = G.Difficulty(c.src)
+				if d < d0 and (not band or d < band) then first, band = c, d end
+			end
+		end
 	end
+	if first then table.insert(now, first) end
 	for _, c in ipairs(pool) do
 		if c.open and #now < 2 and c ~= first then table.insert(now, c) end
 	end
