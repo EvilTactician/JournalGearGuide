@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.0.5-alpha
+# Journal: Gear Guide 1.0.6-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.0.5--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.0.6--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -259,7 +259,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.0.1 to 1.0.5-alpha** (now) | The Burning Crusade, first steps: Rogue's list for levels 61 to 70 (heroic dungeons, Badge of Justice and reputation gear, arena and honor gear, gems for each socket), stat caps with their breakdown (hit past the cap at half its worth for dual-wielders, and a list that steers away from surplus hit), gem plans that switch your meta gem on (cheaper gems in items you'll replace), the gems for what you wear on each slot, vendors flagged on your map, and a Gear Guide button in DragonUI's micro menu; on the way to 1.1.0. |
+| **1.0.1 to 1.0.6-alpha** (now) | The Burning Crusade, first steps: Rogue's list for levels 61 to 70 (heroic dungeons, Badge of Justice and reputation gear, arena and honor gear, gems for each socket), stat caps with their breakdown (hit past the cap at half its worth for dual-wielders, and a list that steers away from surplus hit), gem plans that switch your meta gem on (cheaper gems in items you'll replace), the gems for what you wear on each slot, vendors flagged on your map, and a Gear Guide button in DragonUI's micro menu; on the way to 1.1.0. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 
 <details><summary>Click to read more</summary>
