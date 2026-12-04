@@ -19,6 +19,8 @@ local band = bit and bit.band or function (a, b)
 end
 G.band = band
 
+local P  -- this render's player (filled below)
+
 G.CLASS_BIT = { WARRIOR = 1, PALADIN = 2, HUNTER = 4, ROGUE = 8, PRIEST = 16, DEATHKNIGHT = 32, SHAMAN = 64,
 	MAGE = 128, WARLOCK = 256, DRUID = 1024 }
 G.RACE_BIT = { Human = 1, Orc = 2, Dwarf = 4, NightElf = 8, Scourge = 16, Tauren = 32, Gnome = 64, Troll = 128,
@@ -75,12 +77,20 @@ G.ROWS = {
 }
 
 -- Raids in the order they open; dungeons come before them all.
-G.RAID_ORDER = { [409] = 1, [249] = 2, [469] = 3, [309] = 4, [509] = 5, [531] = 6, [533] = 7 }
-local TIER_EASY, TIER_DUNGEON, TIER_RAID = 1, 2, 10
+G.RAID_ORDER = { [409] = 1, [249] = 2, [469] = 3, [309] = 4, [509] = 5, [531] = 6, [533] = 7,
+	-- The Burning Crusade's
+	[532] = 1, [565] = 2, [544] = 3, [548] = 4, [550] = 5, [568] = 6, [534] = 7, [564] = 8, [580] = 9 }
+-- heroic dungeons (and the Badge of Justice gear they pay for) come between the dungeons and the raids
+local TIER_EASY, TIER_DUNGEON, TIER_HEROIC, TIER_RAID = 1, 2, 3, 10
+-- PvP gear and world bosses after the raids: past The Burning Crusade's nine
+local function tierAfterRaids(n) return TIER_RAID + n + (P.phase == 1 and 10 or 0) end
+-- The arena season the realm runs (mod-individual-progression's IndividualProgression.TBC.ArenaSeason): only its
+-- vendors are there.
+G.ARENA_SEASON = 1
 
--- An upgrade beats what you have by MIN_GAIN; a step is only worth taking when it's STEP_GAIN better than
--- the one before it. A slot shows at most SHOWN steps.
-local MIN_GAIN, STEP_GAIN, SHOWN = 1.03, 1.08, 3
+-- An upgrade beats what you have by MIN_GAIN (any gain is one); what opens next is only worth showing when it's
+-- STEP_GAIN better than the best you can get now. A slot shows at most SHOWN steps.
+local MIN_GAIN, STEP_GAIN, SHOWN = 1, 1.08, 3
 -- In a main hand that can take a two-hander or a one-hander with an off-hand: the way that loses is still shown,
 -- as the alternative, when it's worth at least this share of the better one.
 local ALT_CLOSE = 0.85
@@ -97,20 +107,30 @@ function G.Phase(level)
 	return 0
 end
 
+-- Each list's expansion, by phase: the window's title
+G.EXPANSION_NAMES = { [0] = "Classic", [1] = "The Burning Crusade", [2] = "Wrath of the Lich King" }
+
+-- Whether a class has a list at a level: Classic's for all; The Burning Crusade's for those G.tbcReady names.
+function G.HasList(class, level)
+	local phase = G.Phase(level)
+	if phase == 0 then return true end
+	return phase == 1 and G.itemsTBC ~= nil and G.tbcReady ~= nil and G.tbcReady[class] == true
+end
+
 -- Each expansion's level cap, and the level gearing for it starts: below that the list is a preview.
 G.CAP = { [0] = 60, 70, 80 }
 G.READY = { [0] = 55, 65, 75 }
 -- What a slot's best in slot is, per list: Classic now; The Burning Crusade's and Wrath's for when they come.
 G.BIS_TEXT = { [0] = "Best in Slot until The Burning Crusade", "Best in Slot until Wrath of the Lich King", "Best in Slot" }
--- An item tooltip says it's on your gear list when it's at least this much better than what you have.
-G.TOOLTIP_GAIN = 1.05
+-- An item tooltip says it's an upgrade when it's at least this much better than what you have (any gain is).
+G.TOOLTIP_GAIN = 1
 
 -----------------------------------------
 -- the item table
 
 -- Data.lua's arrays, as named fields.
 local function item(id)
-	local t = G.items[id]
+	local t = G.items[id] or (G.itemsTBC and G.itemsTBC[id])
 	if not t then return nil end
 	if not t.id then
 		t.id, t.name, t.inv, t.sub, t.ilvl, t.req, t.quality, t.classes, t.races, t.unique, t.stats, t.sources =
@@ -123,16 +143,18 @@ local function item(id)
 end
 G.Item = item
 
--- Items by inventory type, filled once.
-local byInv
+-- Items by inventory type, filled once per list: Classic's, or The Burning Crusade's (DataTBC.lua).
+local byInvOf = {}
 local function itemsByInv()
-	if byInv then return byInv end
-	byInv = {}
-	for id in pairs(G.items) do
+	local phase = (P.phase == 1 and G.itemsTBC) and 1 or 0
+	if byInvOf[phase] then return byInvOf[phase] end
+	local byInv = {}
+	for id in pairs(phase == 1 and G.itemsTBC or G.items) do
 		local t = item(id)
 		byInv[t.inv] = byInv[t.inv] or {}
 		table.insert(byInv[t.inv], t)
 	end
+	byInvOf[phase] = byInv
 	return byInv
 end
 
@@ -263,7 +285,7 @@ end
 -----------------------------------------
 -- the player
 
-local P = {}  -- this render's player: class, race, level, stage, profile, owned
+P = {}  -- this render's player: class, race, level, stage, profile, owned
 G.player = P
 
 local function weaponPart(rowKey) return (rowKey == "OH" and "odps") or (rowKey == "RANGED" and "rdps") or "dps" end
@@ -380,7 +402,7 @@ function G.LearnInstances()
 		for _, inst in ipairs(list) do
 			local need, players
 			for _, v in ipairs(inst.variants or {}) do
-				if (v.expansion or 0) == 0 then
+				if (v.expansion or 0) <= 1 then
 					need = need and math.min(need, v.reqState or 0) or (v.reqState or 0)
 					players = math.max(players or 0, v.players or 0)
 				end
@@ -409,6 +431,23 @@ function G.IsRaid(g)
 	return g.raid or (G.Players(g) or 5) > 5
 end
 
+-- Aldor or Scryers: a player picks one, and the other's gear isn't theirs. Read from their reputations: the side
+-- they stand better with once they differ; nil before they've chosen (both shown).
+G.ALDOR, G.SCRYERS = 932, 934
+function G.ShattrathSide()
+	if not (GetNumFactions and GetFactionInfo) then return nil end
+	local aldor, scryers
+	for i = 1, GetNumFactions() do
+		local name, _, standing = GetFactionInfo(i)
+		if name == "The Aldor" then aldor = standing elseif name == "The Scryers" then scryers = standing end
+	end
+	if not aldor or not scryers or aldor == scryers then return nil end
+	return aldor > scryers and G.ALDOR or G.SCRYERS
+end
+local function otherSide(rep)
+	return P.shattrath and (rep == G.ALDOR or rep == G.SCRYERS) and rep ~= P.shattrath
+end
+
 -- One way to get an item: { kind, inst, chance, who, quest, stage, tier, order, open, why, ... }
 local function readSource(s)
 	local kind = s[1]
@@ -419,7 +458,8 @@ local function readSource(s)
 		if not g then return nil end
 		src.stage = G.InstanceStage(src.inst)
 		src.raid = G.IsRaid(g)
-		src.tier = src.raid and (TIER_RAID + (G.RAID_ORDER[src.inst] or 0)) or TIER_DUNGEON
+		src.heroic = g.heroic
+		src.tier = src.raid and (TIER_RAID + (G.RAID_ORDER[src.inst] or 0)) or (g.heroic and TIER_HEROIC or TIER_DUNGEON)
 	elseif kind == "Q" then
 		src.quest, src.who, src.inst, src.stage, src.races, src.qlevel = s[2], s[3], s[4] ~= 0 and s[4] or nil, s[5], s[6], s[7]
 		-- the chain as your faction starts it: { first quest, title, quest givers, all trainers, quests in it }
@@ -433,6 +473,9 @@ local function readSource(s)
 		src.hard = s[14] == 1
 		-- an Alterac Valley quest: a battleground's worth of time
 		src.bg = s[14] == 2
+		-- The Burning Crusade's: the reputation it needs
+		src.rep, src.rank = s[15], s[16]
+		if otherSide(src.rep) then return nil end
 		if src.races ~= 0 and band(src.races, P.raceBit) == 0 then return nil end
 		local classes = s[11] or 0
 		if classes ~= 0 and band(classes, G.CLASS_BIT[P.class] or 0) == 0 then return nil end
@@ -443,7 +486,7 @@ local function readSource(s)
 			src.tier = src.raid and (TIER_RAID + (G.RAID_ORDER[src.inst] or 0)) or TIER_DUNGEON
 		else
 			-- an Alterac Valley quest goes with the PvP gear, not with the easy quests out in the world
-			src.tier = src.bg and (TIER_RAID + 8) or TIER_EASY
+			src.tier = src.bg and tierAfterRaids(8) or TIER_EASY
 		end
 	elseif kind == "W" then
 		-- a world drop: { "W", best chance, lowest level, highest level of the mobs, 1 when it binds on equip,
@@ -454,7 +497,7 @@ local function readSource(s)
 	elseif kind == "B" then
 		-- a world boss: { "B", who, where, chance, stage }: a 40-player raid out in the world, days between spawns
 		src.who, src.zone, src.chance, src.stage = s[2], s[3], s[4], s[5]
-		src.raid, src.tier = true, TIER_RAID + 9
+		src.raid, src.tier = true, tierAfterRaids(9)
 	elseif kind == "T" then
 		-- raid trash: { "T", instance, best chance per kill, 1 when it binds on equip }
 		src.inst, src.chance, src.boe = s[2], s[3], s[4] == 1
@@ -470,10 +513,16 @@ local function readSource(s)
 		local side = (s[9] == 1 and "Alliance") or (s[9] == 2 and "Horde") or nil
 		if side and side ~= P.faction then return nil end
 		if (s[8] or 0) > 0 and P.stage >= s[8] then return nil end
-		src.stage, src.tier = s[7] or 0, TIER_RAID + 8
+		-- The Burning Crusade's: arena points, personal rating, arena season (0: honor gear)
+		src.arena, src.rating, src.season = s[10] or 0, s[11] or 0, s[12] or 0
+		if src.season ~= 0 and src.season ~= G.ARENA_SEASON then return nil end
+		src.stage, src.tier = s[7] or 0, tierAfterRaids(8)
 	elseif kind == "V" then
 		src.who, src.price, src.rep, src.rank, src.stage = s[2], s[3], s[4], s[5], s[6]
-		src.tier = TIER_EASY
+		if otherSide(src.rep) then return nil end
+		-- Badges of Justice (The Burning Crusade): heroics' worth of them
+		src.badges = s[7]
+		src.tier = src.badges and TIER_HEROIC or TIER_EASY
 	elseif kind == "X" then
 		-- crafted: { "X", "Crafted: Alchemy", profession, skill, stage, "where the recipe comes from", its instance,
 		-- 1 when it binds on pickup (only a crafter with the skill can have it) }
@@ -510,10 +559,14 @@ G.Rung = rung
 
 -- How hard a source is: 1 easy, 2 medium, 3 hard.
 function G.Difficulty(src)
-	if src.kind == "Q" then return src.hard and 3 or ((src.inst or src.bg) and 2 or 1) end
-	if src.kind == "V" then return (src.rank or 0) >= 6 and 3 or ((src.rank or 0) >= 5 and 2 or 1) end
+	if src.kind == "Q" and not src.rep then return src.hard and 3 or ((src.inst or src.bg) and 2 or 1) end
+	if src.kind == "V" or (src.kind == "Q" and src.rep) then
+		-- The Burning Crusade's reputations take longer to reach: Revered and Badges of Justice are Medium, Exalted Hard
+		if P.phase == 1 then return ((src.rank or 0) >= 7 and 3) or (((src.rank or 0) >= 6 or src.badges) and 2) or 1 end
+		return (src.rank or 0) >= 6 and 3 or ((src.rank or 0) >= 5 and 2 or 1)
+	end
 	-- PvP: battlegrounds' worth of honor; Hard for rank 12 (General, Marshal) and up, or Revered and up
-	if src.kind == "P" then return ((src.prank or 0) >= 16 or (src.rank or 0) >= 6) and 3 or 2 end
+	if src.kind == "P" then return ((src.prank or 0) >= 16 or (src.rank or 0) >= 6 or (src.arena or 0) > 0) and 3 or 2 end
 	if src.kind == "X" then return src.raid and 3 or 2 end
 	local c = src.chance or 0
 	-- a world drop: by how long it takes, at about two kills a minute (half an hour or less is easy)
@@ -528,6 +581,8 @@ function G.Difficulty(src)
 		if c >= G.EASY then return 2 end
 		return 3
 	end
+	-- a heroic dungeon: Medium (the key takes Revered), Hard for a rare drop
+	if src.heroic then return c >= G.MEDIUM and 2 or 3 end
 	if c >= G.EASY then return 1 end
 	if c >= G.MEDIUM then return 2 end
 	return 3
@@ -556,10 +611,11 @@ end
 
 local curatedValue = {}
 local function curatedFor(profileKey)
-	if curatedValue[profileKey] then return curatedValue[profileKey] end
+	local key = (P.phase == 1 and "tbc:" or "") .. profileKey
+	if curatedValue[key] then return curatedValue[key] end
 	local map = {}
-	for _, e in ipairs((G.curated or {})[profileKey] or {}) do map[e[1]] = e[2] or true end
-	curatedValue[profileKey] = map
+	for _, e in ipairs(((P.phase == 1 and G.curatedTBC or G.curated) or {})[profileKey] or {}) do map[e[1]] = e[2] or true end
+	curatedValue[key] = map
 	return map
 end
 
@@ -595,6 +651,295 @@ local function casterWeapon(stats)
 	return caster and not fighting
 end
 
+-----------------------------------------
+-- gems (The Burning Crusade)
+
+-- Socket colours (bits, as DataTBC.lua's sockets) and the gem lists' names for them.
+local SOCKET_LIST = { [2] = "red", [4] = "yellow", [8] = "blue", [1] = "meta" }
+G.SOCKET_LIST = SOCKET_LIST
+-- each socket colour's icon, as in the item's own tooltip
+local SOCKET_ICONS = { [1] = "Meta", [2] = "Red", [4] = "Yellow", [8] = "Blue" }
+function G.SocketIcon(col)
+	return "Interface\\ItemSocketingFrame\\UI-EmptySocket-" .. (SOCKET_ICONS[col] or "Prismatic")
+end
+
+-- Why a gem isn't one you can get yet, briefly: "(Jewelcrafting 350)", "(stage 12)"; nil when you can.
+local SKILL_NAMES = { [755] = "Jewelcrafting" }
+function G.GemNote(id)
+	local info = G.gemInfo and G.gemInfo[id]
+	if info and info.skill and (P.skills[info.skill] or 0) < (info.rank or 0) then
+		return "(" .. (SKILL_NAMES[info.skill] or "a profession") .. " " .. info.rank .. ")"
+	end
+	local x = G.extraItems and G.extraItems[id]
+	local stage
+	for _, s in ipairs(x and x[4] or {}) do
+		local src = readSource(s)
+		if src and src.open then return nil end
+		if src and src.stage and (not stage or src.stage < stage) then stage = src.stage end
+	end
+	return stage and stage > (P.stage or 0) and ("(stage " .. stage .. ")") or nil
+end
+
+local function gemOpen(id)
+	local x = G.extraItems and G.extraItems[id]
+	for _, s in ipairs(x and x[4] or {}) do
+		local src = readSource(s)
+		if src and src.open then return true end
+	end
+	return false
+end
+
+-- The gem a spec puts in each colour of socket, its worth, and the best of them for any socket: the first of
+-- its list that's open at your stage, or the first in a preview (a Cheaper pair's cheaper gem isn't the pick).
+local function pickGems(profileKey, weights)
+	local lists = G.gems and G.gems[profileKey]
+	if not lists then return nil end
+	-- what a gem's worth: counting the caps your gear's already reached (Enhance.lua), as enchants do
+	local room = G.CapRoom and G.CapWorth and G.CapRoom()
+	local function worth(stats) return room and G.CapWorth(stats, room) or G.Score(stats, weights) end
+	-- id: the gem for each colour; cheap: its Cheaper partner (for items you'll replace); worth: every gem's worth
+	local pick = { id = {}, cheap = {}, value = {}, worth = {}, best = 0, bestId = nil }
+	for bit, col in pairs(SOCKET_LIST) do
+		local first, chosen
+		-- the first open in the list's order (a Cheaper pair: the better gem, then the cheaper one); a gem that
+		-- needs a profession (Wrath's Dragon's Eyes: Jewelcrafting) only with it
+		for _, e in ipairs(lists[col] or {}) do
+			local info = G.gemInfo[e[1]]
+			if info and (not info.skill or (P.skills[info.skill] or 0) >= (info.rank or 0)) then
+				first = first or e[1]
+				if not P.preview and gemOpen(e[1]) then chosen = e[1]; break end
+			end
+		end
+		chosen = chosen or first
+		if chosen then
+			pick.cheap[bit] = chosen
+			for _, e in ipairs(lists[col] or {}) do
+				if e[4] == chosen and G.gemInfo[e[1]] then pick.cheap[bit] = e[1] end
+			end
+			for _, id in ipairs({ chosen, pick.cheap[bit] }) do pick.worth[id] = worth(G.gemInfo[id][3]) end
+			pick.id[bit], pick.value[bit] = chosen, worth(G.gemInfo[chosen][3])
+			if bit ~= 1 and pick.value[bit] > pick.best then pick.best, pick.bestId, pick.bestBit = pick.value[bit], chosen, bit end
+		end
+	end
+	return pick
+end
+G.PickGems = pickGems
+
+-- What an item's sockets add, filled with the spec's gems: each with its colour's gem and the socket bonus, or
+-- every one with the best gem when the bonus isn't worth matching. The meta gem counts unless the list's gems
+-- don't meet its requirement (P.metaOff). Also which way won, for showing the gems.
+function G.GemFill(t, weights)
+	local sk = P.gems and G.sockets and G.sockets[t.id]
+	if not sk then return 0, nil end
+	local matched, any = 0, 0
+	for _, col in ipairs(sk) do
+		if col == 1 then
+			local v = P.metaOff and 0 or (P.gems.value[1] or 0)
+			matched, any = matched + v, any + v
+		else
+			matched = matched + (P.gems.value[col] or 0)
+			any = any + P.gems.best
+		end
+	end
+	local bonus = G.enchantStats and G.enchantStats[sk.bonus]
+	matched = matched + (bonus and G.Score(bonus, weights) or 0)
+	if matched >= any then return matched, true end
+	return any, false
+end
+
+-- Meta gem requirements: { colour (2 red, 3 yellow, 4 blue), comparator (5: at least count, 3: more than the other
+-- colour), other colour, count }. Met by colour counts (bits), or the colour (bit) still needed.
+local CONDITION_BIT = { [2] = 2, [3] = 4, [4] = 8 }
+G.CONDITION_BIT = CONDITION_BIT
+local function conditionMet(m, count)
+	local have = count[CONDITION_BIT[m[1]] or 0] or 0
+	return not ((m[2] == 5 and have < m[4]) or (m[2] == 3 and have <= (count[CONDITION_BIT[m[3]] or 0] or 0)))
+end
+local function metaNeeds(meta, count)
+	for _, m in ipairs(meta) do
+		if not conditionMet(m, count) then return CONDITION_BIT[m[1]] end
+	end
+	return nil
+end
+G.MetaConditionMet = conditionMet
+
+-- The gems for some items' sockets: { { id =, best = } ... } -> plan[i][k] = gem, met (nil: no meta gem among them).
+-- Each item as its worth counts it (its colour's gems and the bonus, or the best gem in every socket); the best
+-- gems in a best-in-slot item, the cheaper of each pair in one you'll replace. With a meta gem among them whose
+-- requirement isn't met, gems that give the colours it needs go in where they cost least (socket bonuses
+-- counted), until it is or nothing's left to swap. balance = false: no swapping (one item on its own).
+function G.GemPlan(list, balance)
+	local pick = P.gems
+	if not pick then return {}, nil end
+	local plan, metaAt = {}, false
+	local function itemWorth(i, gems)
+		local sk, total, all = G.sockets[list[i].id], 0, true
+		for k, col in ipairs(sk) do
+			local id = gems[k]
+			if col ~= 1 then
+				total = total + (id and pick.worth[id] or 0)
+				if not (id and band(G.gemInfo[id][1], col) ~= 0) then all = false end
+			end
+		end
+		local bonus = all and G.enchantStats and G.enchantStats[sk.bonus]
+		return total + (bonus and G.Score(bonus, P.profile.weights) or 0)
+	end
+	for i, it in ipairs(list) do
+		local sk = G.sockets and G.sockets[it.id]
+		plan[i] = {}
+		if sk then
+			local ids = it.best and pick.id or pick.cheap
+			local _, matched = G.GemFill({ id = it.id }, P.profile.weights)
+			local anyGem = it.best and pick.bestId or pick.cheap[pick.bestBit or 0] or pick.bestId
+			for k, col in ipairs(sk) do
+				if col == 1 then
+					plan[i][k], metaAt = pick.id[1], true
+				else
+					plan[i][k] = matched and ids[col] or anyGem
+				end
+			end
+		end
+	end
+	local meta = metaAt and pick.id[1] and G.gemInfo[pick.id[1]] and G.gemInfo[pick.id[1]].meta
+	if not meta then return plan, metaAt and true or nil end
+	-- coloured gems by colour bit, with some sockets swapped (swap["i:k"] = gem)
+	local function counts(swap)
+		local count = { [2] = 0, [4] = 0, [8] = 0 }
+		for i in ipairs(list) do
+			local sk = G.sockets[list[i].id]
+			for k, col in ipairs(sk or {}) do
+				local id = swap and swap[i .. ":" .. k] or plan[i][k]
+				if col ~= 1 and id then
+					for b in pairs(count) do
+						if band(G.gemInfo[id][1], b) ~= 0 then count[b] = count[b] + 1 end
+					end
+				end
+			end
+		end
+		return count
+	end
+	local now = counts()
+	if not metaNeeds(meta, now) then return plan, true end
+	if balance == false then return plan, false end
+	-- the colours still missing, and how many: only gems giving one of them are worth swapping in, and no more
+	-- swaps than that (plus one, for a swap that also costs a colour)
+	local missing, short = {}, 0
+	for _, m in ipairs(meta) do
+		local b = CONDITION_BIT[m[1]] or 0
+		local gap = m[2] == 5 and (m[4] - (now[b] or 0)) or (m[2] == 3 and ((now[CONDITION_BIT[m[3]] or 0] or 0) + 1 - (now[b] or 0)) or 0)
+		if gap > 0 then missing[b], short = true, short + gap end
+	end
+	-- Every set of swaps (one per socket, up to four) to another of the item's gems; the cheapest that meets the
+	-- requirement wins, each item's worth counted with all its swaps (so socket bonuses lost or gained count).
+	-- the moves: one socket to a gem giving a missing colour, or a whole item to its matching gems (its socket
+	-- bonus in one move); each move is { i = item, set = { [socket] = gem } }
+	local function gives(g)
+		for b in pairs(missing) do
+			if band(G.gemInfo[g][1], b) ~= 0 then return true end
+		end
+		return false
+	end
+	local cands = {}
+	for i, it in ipairs(list) do
+		local ids = it.best and pick.id or pick.cheap
+		local sk = G.sockets[it.id] or {}
+		local match, differs = {}, false
+		for k, col in ipairs(sk) do
+			if col ~= 1 then
+				local seen = {}
+				for _, bit in ipairs({ 2, 4, 8 }) do
+					local g = ids[bit]
+					if g and g ~= plan[i][k] and not seen[g] and gives(g) then
+						seen[g] = true
+						table.insert(cands, { i = i, set = { [k] = g } })
+					end
+				end
+				match[k] = ids[col]
+				if ids[col] and ids[col] ~= plan[i][k] then differs = true end
+			end
+		end
+		if differs then table.insert(cands, { i = i, set = match }) end
+	end
+	local base = {}
+	for i in ipairs(list) do base[i] = itemWorth(i, plan[i]) end
+	-- the counts as swaps go in and out (one gem's colours off, the other's on), so each combination is cheap
+	local count = counts()
+	local function shift(id, by)
+		local bits = G.gemInfo[id][1]
+		for b in pairs(count) do
+			if band(bits, b) ~= 0 then count[b] = count[b] + by end
+		end
+	end
+	local swapAt, chosen = {}, {}
+	for i in ipairs(list) do swapAt[i] = {} end
+	local bestCost, bestSet
+	local function cost()
+		local touched, total = {}, 0
+		for _, c in ipairs(chosen) do touched[c.i] = true end
+		for i in pairs(touched) do
+			local trial = {}
+			for k, v in pairs(plan[i]) do trial[k] = swapAt[i][k] or v end
+			total = total + base[i] - itemWorth(i, trial)
+		end
+		return total
+	end
+	local MAX_SWAPS = math.min(3, short + 1)
+	local function search(from)
+		if #chosen > 0 and not metaNeeds(meta, count) then
+			local c = cost()
+			if not bestCost or c < bestCost then
+				bestCost, bestSet = c, {}
+				for n, x in ipairs(chosen) do bestSet[n] = x end
+			end
+		end
+		if #chosen == MAX_SWAPS then return end
+		for n = from, #cands do
+			local c = cands[n]
+			local free = true
+			for k in pairs(c.set) do
+				if swapAt[c.i][k] then free = false end
+			end
+			if free then
+				for k, g in pairs(c.set) do
+					swapAt[c.i][k] = g
+					if plan[c.i][k] then shift(plan[c.i][k], -1) end
+					shift(g, 1)
+				end
+				chosen[#chosen + 1] = c
+				search(n + 1)
+				chosen[#chosen] = nil
+				for k, g in pairs(c.set) do
+					shift(g, -1)
+					if plan[c.i][k] then shift(plan[c.i][k], 1) end
+					swapAt[c.i][k] = nil
+				end
+			end
+		end
+	end
+	search(1)
+	if not bestSet then return plan, false end
+	for _, c in ipairs(bestSet) do
+		for k, g in pairs(c.set) do plan[c.i][k] = g end
+	end
+	return plan, true
+end
+
+-- The best in slot's items (each row's last step), for its gem plan.
+local function bisItems(rows)
+	local list = {}
+	for _, r in ipairs(rows) do
+		local c = r.steps and r.steps[#r.steps]
+		if c and G.sockets and G.sockets[c.item.id] then table.insert(list, { id = c.item.id, best = true, row = r.row.key }) end
+	end
+	return list
+end
+
+-- Does the best in slot's gem plan switch its meta gem on (or has it none)?
+local function metaMet(rows)
+	local _, met = G.GemPlan(bisItems(rows))
+	return met ~= false
+end
+
 local function candidate(t, prof, rowKey, curated)
 	if t.prof and (P.skills[t.prof] or 0) < (t.profRank or 0) then return nil end
 	if (rowKey == "MH" or rowKey == "OH") and (prof.role == "Melee damage" or prof.role == "Tank")
@@ -619,7 +964,10 @@ local function candidate(t, prof, rowKey, curated)
 		end
 	end
 	if #srcs == 0 then return nil end
-	local value = G.Score(t.stats, prof.weights, weaponPart(rowKey)) * gripCost(prof, t.inv == 17)
+	-- (the second pass's weights, with hit worth less, for the items picked by their stats; hand-picked ones
+	-- keep theirs, so the guides' best in slot stays)
+	local listWeights = (P.scaledWeights and not curated[t.id]) and P.scaledWeights or prof.weights
+	local value = (G.Score(t.stats, listWeights, weaponPart(rowKey)) + G.GemFill(t, listWeights)) * gripCost(prof, t.inv == 17)
 	local pick = curated[t.id]
 	if pick then
 		-- a hand-picked weapon's worth is for the main hand; in the off hand, as much less as off-hand damage is
@@ -700,7 +1048,10 @@ local function ownedFor(row, prof, curated)
 	for _, slot in ipairs(row.slots) do
 		local w = P.worn[slot]
 		if w then
-			local value = G.Score(w.stats, prof.weights, part) * gripCost(prof, w.twoHand)
+			-- (with its sockets filled as a candidate's would be)
+			local weights = P.scaledWeights or prof.weights
+			local value = (G.Score(w.stats, weights, part) + (w.item and G.GemFill(w.item, weights) or 0))
+				* gripCost(prof, w.twoHand)
 			-- valued as the same item would be in the list
 			local pick = curated[w.id]
 			if pick then
@@ -763,43 +1114,7 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 		end
 	end
 
-	-- The way up through what you can get now: each tier's best when it beats the step before (in
-	-- dungeons, an easier drop first when the best is a rare one; in a raid, an easier item first when the best
-	-- is a legendary-class chain, Thunderfury's).
-	local tiers, order = {}, {}
-	for _, c in ipairs(pool) do
-		if c.open or c.skillLocked then
-			if not tiers[c.tier] then tiers[c.tier] = {}; table.insert(order, c.tier) end
-			table.insert(tiers[c.tier], c)
-		end
-	end
-	table.sort(order)
-	local steps, prev = {}, owned.value
-	local function better(v) return v > prev * (#steps == 0 and MIN_GAIN or STEP_GAIN) + 0.5 end
-	for _, tier in ipairs(order) do
-		local list = tiers[tier]
-		table.sort(list, byValue)
-		local best = list[1]
-		if better(best.value) then
-			local hardAt = (tier == TIER_DUNGEON and 2) or (best.src.hard and 3) or nil
-			if hardAt and G.Difficulty(best.src) >= hardAt then
-				for _, c in ipairs(list) do
-					if c ~= best and G.Difficulty(c.src) < hardAt and better(c.value) and c.value * STEP_GAIN < best.value then
-						table.insert(steps, c)
-						prev = c.value
-						break
-					end
-				end
-			end
-			table.insert(steps, best)
-			prev = best.value
-		end
-	end
-	-- A first step worth less than half the next isn't worth the detour, unless the next is Hard to get (a rare
-	-- world drop: Totem of Rage before Totem of the Storm).
-	if #steps >= 2 and steps[1].value < steps[2].value * 0.5 and G.Difficulty(steps[2].src) < 3 then
-		table.remove(steps, 1)
-	end
+	local prev = owned.value
 
 	-- What opens after that, soonest first: by progression stage, then level, then raid order.
 	local locked = {}
@@ -813,7 +1128,11 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 		if a.value ~= b.value then return a.value > b.value end
 		return a.item.id < b.item.id
 	end)
+	-- (better than the best you can get now)
 	local chain, prevL = {}, prev
+	for _, c in ipairs(pool) do
+		if (c.open or c.skillLocked) and c.value > prevL then prevL = c.value end
+	end
 	for _, c in ipairs(locked) do
 		if c.value > prevL * STEP_GAIN + 0.5 then
 			table.insert(chain, c)
@@ -829,24 +1148,42 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 
 	-- Shown: what to get now (the easy way in and the best you can get), then what opens next (one: you
 	-- can't get it yet anyway), then the best in slot; three at most.
-	-- The second is the best you can get, unless the first is from a dungeon and a small raid has a step: then
-	-- that one, so the way up goes dungeon, small raid, big raid (each disappears once you have it).
-	local second = steps[#steps]
-	-- a legendary-class chain, a world boss or Hard PvP gear (a high rank, Revered) last: the easier step before it
-	-- is shown as what to aim for, and the big ask after it as a row of its own
+	-- The second is the best you can get now, however little it beats the step before (the steps above only
+	-- decide the easy way in).
+	-- a legendary-class chain, a world boss or Hard PvP gear (a high rank, Revered): the best of the rest is
+	-- shown as what to aim for, and the big ask after it as a row of its own
 	local function bigAsk(src) return src.hard or src.kind == "B" or (src.kind == "P" and G.Difficulty(src) == 3) end
-	local extra
-	if #steps >= 3 and bigAsk(second.src) then extra = second; second = steps[#steps - 1] end
-	if #steps >= 2 and rung(steps[1]) == 0 then
-		for i = 2, #steps do
-			if rung(steps[i]) == 1 then second = steps[i]; break end
+	local second, extra
+	for _, c in ipairs(pool) do
+		if c.open or c.skillLocked then
+			if bigAsk(c.src) then
+				if not extra or c.value > extra.value then extra = c end
+			elseif not second or c.value > second.value then
+				second = c
+			end
 		end
 	end
-	if extra == second then extra = nil end
+	if extra and second and extra.value <= second.value then extra = nil end
+	if not second then second, extra = extra, nil end
+	-- The first: the best of the easiest upgrades between what you wear and the best you can get now (Easy,
+	-- else Medium, else Hard), when it's easier to get than that best (once you have it, the next takes its place).
+	local first
+	if second then
+		local top = G.Difficulty(second.src)
+		local band
+		for _, c in ipairs(pool) do
+			if (c.open or c.skillLocked) and c ~= second and c ~= extra and c.value < second.value then
+				local d = G.Difficulty(c.src)
+				if d < top and (not band or d < band or (d == band and c.value > first.value)) then
+					first, band = c, d
+				end
+			end
+		end
+	end
 	local most = SHOWN + (extra and 1 or 0)
 	local shown = {}
-	if #steps >= 1 then table.insert(shown, steps[1]) end
-	if #steps >= 2 then table.insert(shown, second) end
+	if first then table.insert(shown, first) end
+	if second then table.insert(shown, second) end
 	if extra then table.insert(shown, extra) end
 	for _, c in ipairs(chain) do
 		if #shown < most - 1 and c ~= final then table.insert(shown, c) end
@@ -877,7 +1214,7 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 
 	return {
 		row = row, owned = owned, steps = shown, upgrades = upgrades, final = final,
-		best = final == nil, openSteps = #steps, candidates = cands, ohRef = row.key == "MH" and ohRef or nil,
+		best = final == nil, openSteps = (first and 1 or 0) + (second and 1 or 0) + (extra and 1 or 0), candidates = cands, ohRef = row.key == "MH" and ohRef or nil,
 	}
 end
 
@@ -897,25 +1234,26 @@ function G.BuildPairRow(row, prof, profileKey)
 	end
 	table.sort(pool, byValue)
 
-	-- the two best in slot, and the two best you can get now, one step up the way at a time: the best without
-	-- raiding first (a dungeon or quest ring), then a better one from a small raid, else the best of all. With
-	-- nothing left without raiding, the small raid's comes first and the best of all second.
-	local finals, now = {}, {}
-	local best = {}
+	-- the two best in slot; the two best you can get now (you wear two), and before them the best of the easiest
+	-- ones (Easy, else Medium, else Hard) when it's easier to get than both
+	local finals, now, top = {}, {}, {}
 	for _, c in ipairs(pool) do
 		if #finals < 2 then table.insert(finals, c) end
-		local k = c.open and rung(c)
-		if k and not best[k] then best[k] = c end
+		if c.open and #top < 2 then table.insert(top, c) end
 	end
-	local first = best[0] or best[1]
-	if first then
-		table.insert(now, first)
-		local up = best[1]
-		if first == best[0] and up and up.value > first.value then table.insert(now, up) end
+	local first, band
+	if #top > 0 then
+		local d0 = G.Difficulty(top[1].src)
+		if top[2] then d0 = math.min(d0, G.Difficulty(top[2].src)) end
+		for _, c in ipairs(pool) do
+			if c.open and c ~= top[1] and c ~= top[2] then
+				local d = G.Difficulty(c.src)
+				if d < d0 and (not band or d < band) then first, band = c, d end
+			end
+		end
 	end
-	for _, c in ipairs(pool) do
-		if c.open and #now < 2 and c ~= first then table.insert(now, c) end
-	end
+	if first then table.insert(now, first) end
+	for _, c in ipairs(top) do table.insert(now, c) end
 	local isFinal = {}
 	for _, c in ipairs(finals) do isFinal[c] = true end
 
@@ -943,12 +1281,14 @@ function G.BuildPairRow(row, prof, profileKey)
 		if nextLocked and not c.open and c.stage <= nextLocked.stage then nextLocked = nil end
 	end
 
-	local shown = {}
-	for _, c in ipairs(now) do
-		if not isFinal[c] then table.insert(shown, c) end
-	end
+	-- what you can get now first (a best in slot you can get among them, still as best in slot), then what
+	-- opens next, then the best in slot still to open
+	local shown, inShown = {}, {}
+	for _, c in ipairs(now) do table.insert(shown, c); inShown[c] = true end
 	if nextLocked then table.insert(shown, nextLocked) end
-	for _, c in ipairs(finals) do table.insert(shown, c) end
+	for _, c in ipairs(finals) do
+		if not inShown[c] then table.insert(shown, c) end
+	end
 
 	local wearing = {}
 	for _, o in ipairs(owned.all) do wearing[o.id] = true end
@@ -1045,6 +1385,10 @@ function G.Build(choice, stage)
 	P.faction = UnitFactionGroup and UnitFactionGroup("player") or "Alliance"
 	P.realLevel = UnitLevel("player")
 	local phase = G.Phase(P.realLevel)
+	P.phase = phase
+	P.shattrath = phase == 1 and G.ShattrathSide() or nil
+	P.metaOff, G.metaRetry = G.metaRetry or false, nil
+	P.hitScale, G.hitRetry = G.hitRetry, nil
 	P.preview = P.realLevel < G.READY[phase]
 	-- A preview is the list as it will be at the level cap.
 	P.level = P.preview and G.CAP[phase] or P.realLevel
@@ -1083,7 +1427,19 @@ function G.Build(choice, stage)
 	end
 	local prof = G.profiles[profileKey]
 	if not prof then return nil, "class" end
+	-- The Burning Crusade's list weighs stats at level 70's ratings
+	if phase == 1 and prof.weightsTBC then prof = setmetatable({ weights = prof.weightsTBC }, { __index = prof }) end
 	P.profileKey, P.profile, P.treeIndex = profileKey, prof, treeIndex
+	P.gems = phase == 1 and pickGems(profileKey, prof.weights) or nil
+	-- the second pass (P.hitScale): hit worth less, for the items picked by their stats
+	P.scaledWeights = nil
+	if P.hitScale then
+		P.scaledWeights = {}
+		for k, x in pairs(prof.weights) do P.scaledWeights[k] = x end
+		for _, k in ipairs(P.hitScale.keys) do
+			if P.scaledWeights[k] then P.scaledWeights[k] = P.scaledWeights[k] * P.hitScale.scale end
+		end
+	end
 
 	-- The off-hand you'd pair with a one-hander: yours, or the best you can get.
 	local ohRef = 0
@@ -1243,8 +1599,43 @@ function G.Build(choice, stage)
 				or "No dungeon or raid open to you, near your level, has an upgrade for you right now."
 		end
 	end
+	-- a meta gem whose requirement the list's gems don't meet is worth nothing: the list again without it
+	-- more hit than the cap: the list again, with hit worth what it adds on average (once)
+	if phase == 1 and not P.hitScale and G.HitScale then
+		local scale, keys = G.HitScale({ rows = rows })
+		if scale then
+			G.hitRetry = { scale = scale, keys = keys }
+			return G.Build(choice, stage)
+		end
+	end
+	if P.gems and not P.metaOff and not metaMet(rows) then
+		G.metaRetry, G.hitRetry = true, P.hitScale
+		return G.Build(choice, stage)
+	end
+	-- the gems to put in: for the best in slot (its tooltips), and for what you wear (the slots' socket icons),
+	-- each by item; best gems in a best-in-slot item, the cheaper ones in what you'll replace
+	local bisGems, bisMet, wornGems, wornMet = {}, nil, {}, nil
+	if P.gems then
+		local list = bisItems(rows)
+		local plan
+		plan, bisMet = G.GemPlan(list)
+		for i, it in ipairs(list) do bisGems[it.id] = plan[i] end
+		local worn = {}
+		for _, r in ipairs(rows) do
+			local last = r.steps and r.steps[#r.steps]
+			for _, o in ipairs(r.owned and r.owned.all or {}) do
+				if o.id and G.sockets and G.sockets[o.id] then
+					table.insert(worn, { id = o.id, best = (r.best or (last and last.item.id == o.id)) and true or false })
+				end
+			end
+		end
+		plan, wornMet = G.GemPlan(worn)
+		for i, it in ipairs(worn) do wornGems[it.id] = plan[i] end
+	end
 	return {
 		profileKey = profileKey, profile = prof, treeName = treeName, treeIndex = treeIndex, group = which, active = active, groups = groups,
+		gems = P.gems, metaOff = P.metaOff, shattrath = P.shattrath,
+		bisGems = bisGems, bisMet = bisMet, wornGems = wornGems, wornMet = wornMet, hitScale = P.hitScale,
 		rows = rows, dungeons = dungeons, raids = raids, class = class, adviceNote = adviceNote,
 		preview = P.preview, readyLevel = G.READY[phase], cap = G.CAP[phase], phase = phase,
 		worn = P.worn, bags = P.bags, level = P.realLevel,

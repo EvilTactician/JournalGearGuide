@@ -1,4 +1,5 @@
-"""Writes JournalGearGuide's Classic data (Data.lua) and spec profiles (Profiles.lua)."""
+"""Writes JournalGearGuide's Classic data (Data.lua) and spec profiles (Profiles.lua); with "tbc", The Burning
+Crusade's data instead (DataTBC.lua, from extract_tbc.py's sources_tbc.pkl and curated_tbc.py)."""
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.environ.get("GEARBIS_BUILD", os.path.join(HERE, "build"))
@@ -6,11 +7,17 @@ import pickle, sys, collections, math
 sys.path.insert(0, HERE)
 from sqlload import Table  # noqa
 from profiles import PROFILES, BY_TREE, CLASS_BIT, WEAPON_SKILL, ARMOR_SKILL
-from curated import CURATED, CRAFTED, CURATED_NOTES, BOSS_NOTES
+TBC = sys.argv[1:2] == ["tbc"]
+if TBC:
+    from curated_tbc import CURATED, CRAFTED, CURATED_NOTES, BOSS_NOTES
+else:
+    from curated import CURATED, CRAFTED, CURATED_NOTES, BOSS_NOTES
 from crafts import PROFESSIONS
+# The highest item level a list takes, and below which an item's too weak to keep
+MAX_ILVL, MIN_ILVL = (164, 80) if TBC else (92, 50)
 
 db = pickle.load(open(os.path.join(BUILD, "db.pkl"), "rb"))
-SRC = pickle.load(open(os.path.join(BUILD, "sources.pkl"), "rb"))
+SRC = pickle.load(open(os.path.join(BUILD, "sources_tbc.pkl" if TBC else "sources.pkl"), "rb"))
 items = {r["entry"]: r for r in db["item_template"].rows}
 sources, INSTANCES = SRC["sources"], SRC["instances"]
 byname = collections.defaultdict(list)
@@ -182,7 +189,10 @@ def group_keys(srcs):
         elif s["k"] == "Q":
             keys.add(s["i"] if s["i"] else "E")
         elif s["k"] in ("P", "B"):
-            keys.add(s["k"] + (s.get("n") if s["k"] == "B" else str(s.get("prank", 0) // 4)))
+            # (an arena season's gear and the honor gear apart, in The Burning Crusade)
+            keys.add(s["k"] + (s.get("n") if s["k"] == "B" else str(s.get("prank", 0) // 4) + ("S%d" % s.get("season", 0) if TBC else "")))
+        elif s["k"] == "V" and s.get("badges"):
+            keys.add("J")
         else:
             keys.add("E")
     return keys
@@ -200,7 +210,7 @@ for prof, lst in CURATED.items():
         for i in ([name] if isinstance(name, int) else byname.get(name, [])):
             it = items[i]
             iname = it["name"]
-            if it["ItemLevel"] > 92 or not (usable_mask(it) & pcls):
+            if it["ItemLevel"] > MAX_ILVL or not (usable_mask(it) & pcls):
                 continue
             if not sources.get(i) and iname not in CRAFTED:
                 continue
@@ -222,7 +232,7 @@ for pk, prof in PROFILES.items():
         it = items[i]
         if it["InventoryType"] not in SLOT_OF:
             continue  # consumables, enchants and recipes: extras.py's
-        if it["RequiredLevel"] < 40 and it["ItemLevel"] < 50:
+        if (it["RequiredLevel"] < 40 or TBC) and it["ItemLevel"] < MIN_ILVL:
             continue
         if not (usable_mask(it) & pcls):
             continue
@@ -235,7 +245,7 @@ for pk, prof in PROFILES.items():
         else:
             parts = [slot]
         for part in parts:
-            sc = score(st, prof["w"], {"MH": "dps", "OH": "odps", "RANGED": "rdps"}.get(part, "dps"))
+            sc = score(st, (prof.get("wtbc") or prof["w"]) if TBC else prof["w"], {"MH": "dps", "OH": "odps", "RANGED": "rdps"}.get(part, "dps"))
             if sc <= 0:
                 continue
             for g in group_keys(srcs):
@@ -311,6 +321,10 @@ def recipe_way(skill, rank, sid, recipe, label=None, bop=False):
             where = "recipe from the quest %s" % s["n"]
             stage = max(stage, s["st"])
             break
+        if s["k"] == "T":
+            where = "recipe drops from trash in %s" % INSTANCES[s["i"]][0]
+            stage, inst = max(stage, s["st"]), s["i"]
+            break
     else:
         if recipe:
             where = "from a recipe"
@@ -340,10 +354,13 @@ def src_lua(i, crafted=True):
             prof = s.get("prof")
             # ..., classes, profession, its skill, 1 for a legendary-class chain (rare raid drops: Hard), 2 for an
             # Alterac Valley quest (a battleground: Medium)
+            # The Burning Crusade's add the reputation it needs: ..., 0, 0, 0, faction, standing
+            tail = ((", %d, %d" % (prof[0], prof[1])) if prof else (", 0, 0" if (s.get("hard") or s.get("bg")) else "")) + \
+                (", 1" if s.get("hard") else (", 2" if s.get("bg") else ""))
+            if s.get("rep") and s.get("rlvl"):
+                tail = ", 0, 0, 0, %d, %d" % (s["rep"], s["rlvl"])
             out.append("{ \"Q\", %d, %s, %d, %d, %d, %d, %d, %s, %s, %d%s }" % (s["q"], lstr(s["n"]), s["i"] or 0, s["st"], s["races"] or 0,
-                       s["lvl"] or 0, s["need"], ch(s["chains"]["A"]), ch(s["chains"]["H"]), s["classes"] or 0,
-                       ((", %d, %d" % (prof[0], prof[1])) if prof else (", 0, 0" if (s.get("hard") or s.get("bg")) else "")) +
-                       (", 1" if s.get("hard") else (", 2" if s.get("bg") else ""))))
+                       s["lvl"] or 0, s["need"], ch(s["chains"]["A"]), ch(s["chains"]["H"]), s["classes"] or 0, tail))
         elif s["k"] == "W":
             # { "W", best chance from ordinary mobs, their lowest and highest level, 1 when it binds on equip,
             #   rare spawns with a better chance, their best chance }
@@ -361,11 +378,15 @@ def src_lua(i, crafted=True):
             #   faction, its standing, stage it's sold from, stage it's no longer sold at (0: never),
             #   vendor's side (1 Alliance, 2 Horde, 0 either) }
             name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
-            out.append("{ \"P\", %s, %d, %d, %d, %d, %d, %d, %d }" % (lstr(name), s["honor"], s["prank"], s["rep"], s["rank"],
-                                                                   s["st"], s["end"], s.get("side", 0)))
+            # The Burning Crusade's add: arena points, personal rating needed, arena season (0: honor gear)
+            out.append("{ \"P\", %s, %d, %d, %d, %d, %d, %d, %d%s }" % (lstr(name), s["honor"], s["prank"], s["rep"], s["rank"],
+                                                                   s["st"], s["end"], s.get("side", 0),
+                                                                   (", %d, %d, %d" % (s["arena"], s["rating"], s["season"])) if TBC else ""))
         elif s["k"] == "V":
             name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
-            out.append("{ \"V\", %s, %d, %d, %d, %d }" % (lstr(name), s["price"] or 0, s["rep"] or 0, s["rank"] or 0, s["st"]))
+            # ..., Badges of Justice (The Burning Crusade)
+            out.append("{ \"V\", %s, %d, %d, %d, %d%s }" % (lstr(name), s["price"] or 0, s["rep"] or 0, s["rank"] or 0, s["st"],
+                                                            (", %d" % s["badges"]) if s.get("badges") else ""))
     if items[i]["name"] in CRAFTED:
         way = next(iter(early_crafts.made_by(i)), None)
         if way:
@@ -376,40 +397,93 @@ def src_lua(i, crafted=True):
     elif crafted:
         for s in sources.get(i, []):
             if s["k"] == "X":
-                out.append(recipe_way(s["skill"], s["rank"], s["spell"], s["recipe"]))
+                # (The Burning Crusade's Bind on Pickup crafts: only for a crafter; Classic's go through CRAFTED)
+                out.append(recipe_way(s["skill"], s["rank"], s["spell"], s["recipe"], bop=TBC and items[i].get("bonding") == 1))
                 break
     return "{ " + ", ".join(out) + " }"
 
 
+def merge_open(name):
+    """A table of id-keyed entries: Classic's own, or The Burning Crusade's merged into Classic's."""
+    return "for k, v in pairs({" if TBC else "G.%s = {" % name
+
+
+def merge_close(name):
+    # (an entry Classic already has stays Classic's: Thistle Tea is the same item in both)
+    return "}) do if G.%s[k] == nil then G.%s[k] = v end end" % (name, name) if TBC else "}"
+
+
+# The Burning Crusade's factions, for its reputation gear and heroic keys (Engine.lua has Classic's)
+TBC_FACTIONS = {922: "Tranquillien", 932: "The Aldor", 933: "The Consortium", 934: "The Scryers", 935: "The Sha'tar",
+                941: "The Mag'har", 942: "Cenarion Expedition", 946: "Honor Hold", 947: "Thrallmar", 967: "The Violet Eye",
+                970: "Sporeggar", 978: "Kurenai", 989: "Keepers of Time", 990: "The Scale of the Sands", 1011: "Lower City",
+                1012: "Ashtongue Deathsworn", 1015: "Netherwing", 1031: "Sha'tari Skyguard", 1038: "Ogri'la",
+                1077: "Shattered Sun Offensive"}
 L = []
-L.append("-- Classic gear for JournalGearGuide, generated from the realm's world database (AzerothCore with")
-L.append("-- mod-individual-progression's Classic item and loot changes). Don't edit by hand: Curated.lua and Profiles.lua")
-L.append("-- are the files to change.")
-L.append("--")
-L.append("--   instances[key] = { name, raid, players, stage (progression stage that opens it), level, map }")
-L.append("--   items[id] = { name, inventory type, class*100+subclass, item level, required level, quality,")
-L.append("--                 classes (bit mask of classes that can use it), races (bit mask, 0 = all), unique,")
-L.append("--                 stats = { ... }, sources = { ... } }")
-L.append("--   a source:  { \"D\", instance, chance (all its bosses together), \"who\" }   a drop")
-L.append("--              { \"C\", instance, chance, \"chest\" }                         a chest")
-L.append("--              { \"Q\", quest, \"title\", instance it needs or 0, stage, races, quest level, level needed,")
-L.append("--                     Alliance chain, Horde chain, classes (bit mask, 0 = all) }")
-L.append("--                a chain: { first quest, \"its title\", quest givers, 1 if they're all trainers, quests in it }")
-L.append("--              { \"V\", \"vendor\", price in copper, faction, standing, stage }")
-L.append("--              { \"X\", \"how it's made\", profession, skill }")
-L.append("--   profession gear (Engineering goggles) adds: profession and skill needed to wear it, after sources")
-L.append("")
-L.append("JournalGearGuide = JournalGearGuide or {}")
-L.append("local G = JournalGearGuide")
-L.append("")
-L.append("G.instances = {")
+if TBC:
+    L.append("-- The Burning Crusade's gear for JournalGearGuide, generated from the realm's world database (tools/extract_tbc.py,")
+    L.append("-- tools/gen.py tbc). Don't edit by hand. Loaded after Engine.lua and Extras.lua: instances, tokens, notes and")
+    L.append("-- the enchants' and items' details go into the Classic tables (their ids don't overlap); the items, hand-picked")
+    L.append("-- lists, enchant choices, gems and consumables are the TBC list's own (itemsTBC, curatedTBC, ...).")
+    L.append("--   items and sources as in Data.lua, plus: V ..., Badges of Justice; P ..., arena points, personal rating,")
+    L.append("--   arena season (0: honor gear); Q ..., 0, 0, 0, faction, standing (the reputation it needs)")
+    L.append("--   heroic instances: heroic = true, keys = { Alliance's key, Horde's key } (0: none), quest = quest it needs")
+    L.append("--   sockets[id] = { colour, ... (1 meta, 2 red, 4 yellow, 8 blue), bonus = enchant }")
+    L.append("")
+    L.append("local G = JournalGearGuide")
+    L.append("if not (G and G.instances and G.enchantStats) then return end")
+    L.append("")
+    for f in sorted(TBC_FACTIONS):
+        L.append("G.FACTIONS[%d] = %s" % (f, lstr(TBC_FACTIONS[f])))
+    L.append("")
+    HEROICS = SRC.get("heroic", {})
+    for k in sorted(INSTANCES):
+        name, raid, players, stage, level = INSTANCES[k]
+        extra = ""
+        if k in HEROICS:
+            h = HEROICS[k]
+            extra = ", heroic = true, keys = { %d, %d }, quest = %d" % (h["keys"][0], h["keys"][1], h["quest"])
+        L.append("G.instances[%d] = { name = %s, raid = %s, players = %d, stage = %d, level = %d, map = %d%s }" % (
+            k, lstr(name), "true" if raid else "false", players, stage, level, k % 10000, extra))
+    L.append("")
+    L.append("-- heroic keys: keyItems[id] = { name, faction, standing }")
+    L.append("G.keyItems = {")
+    for kid in sorted({x for h in HEROICS.values() for x in h["keys"] if x}):
+        it = items[kid]
+        L.append("\t[%d] = { %s, %d, %d }," % (kid, lstr(it["name"]), it["RequiredReputationFaction"], it["RequiredReputationRank"]))
+    L.append("}")
+    L.append("")
+    L.append("G.itemsTBC = {")
+CL = [] if TBC else L
+CL.append("-- Classic gear for JournalGearGuide, generated from the realm's world database (AzerothCore with")
+CL.append("-- mod-individual-progression's Classic item and loot changes). Don't edit by hand: Curated.lua and Profiles.lua")
+CL.append("-- are the files to change.")
+CL.append("--")
+CL.append("--   instances[key] = { name, raid, players, stage (progression stage that opens it), level, map }")
+CL.append("--   items[id] = { name, inventory type, class*100+subclass, item level, required level, quality,")
+CL.append("--                 classes (bit mask of classes that can use it), races (bit mask, 0 = all), unique,")
+CL.append("--                 stats = { ... }, sources = { ... } }")
+CL.append("--   a source:  { \"D\", instance, chance (all its bosses together), \"who\" }   a drop")
+CL.append("--              { \"C\", instance, chance, \"chest\" }                         a chest")
+CL.append("--              { \"Q\", quest, \"title\", instance it needs or 0, stage, races, quest level, level needed,")
+CL.append("--                     Alliance chain, Horde chain, classes (bit mask, 0 = all) }")
+CL.append("--                a chain: { first quest, \"its title\", quest givers, 1 if they're all trainers, quests in it }")
+CL.append("--              { \"V\", \"vendor\", price in copper, faction, standing, stage }")
+CL.append("--              { \"X\", \"how it's made\", profession, skill }")
+CL.append("--   profession gear (Engineering goggles) adds: profession and skill needed to wear it, after sources")
+CL.append("")
+CL.append("JournalGearGuide = JournalGearGuide or {}")
+CL.append("local G = JournalGearGuide")
+CL.append("")
+CL.append("G.instances = {")
 for k in sorted(INSTANCES):
     name, raid, players, stage, level = INSTANCES[k]
-    L.append("\t[%d] = { name = %s, raid = %s, players = %d, stage = %d, level = %d, map = %d }," % (
+    CL.append("\t[%d] = { name = %s, raid = %s, players = %d, stage = %d, level = %d, map = %d }," % (
         k, lstr(name), "true" if raid else "false", players, stage, level, 229 if k == 2291 else k))
-L.append("}")
-L.append("")
-L.append("G.items = {")
+CL.append("}")
+CL.append("")
+if not TBC:
+    L.append("G.items = {")
 for i in sorted(keep):
     it = items[i]
     races = it["AllowableRace"] if it["AllowableRace"] not in (-1, 0) and (it["AllowableRace"] & 0x2FF) != 0x2FF else 0
@@ -420,10 +494,22 @@ for i in sorted(keep):
         it["Quality"], usable_mask(it), races, uniq, ltable(stats(it)), src_lua(i), prof))
 L.append("}")
 L.append("")
+SOCKET_BONUSES = set()
+if TBC:
+    L.append("G.sockets = {")
+    for i in sorted(keep):
+        it = items[i]
+        cols = [it.get("socketColor_%d" % k) or 0 for k in (1, 2, 3)]
+        cols = [c for c in cols if c]
+        if cols:
+            SOCKET_BONUSES.add(it.get("socketBonus") or 0)
+            L.append("\t[%d] = { %s, bonus = %d }," % (i, ", ".join(str(c) for c in cols), it.get("socketBonus") or 0))
+    L.append("}")
+    L.append("")
 # Things to know about a boss before you go: the Ring of Law from the data, summoned bosses by hand. (Classic's
 # rare spawns are ordinary spawns in the realm's data, so they get no note: they're always there.)
 L.append("-- A boss to know about: sourceNotes[name] = { short tag for the source line, a sentence for the tooltip }.")
-L.append("G.sourceNotes = {")
+L.append(merge_open("sourceNotes"))
 _notes = {}
 for i in keep:
     for s in sources.get(i, []):
@@ -442,17 +528,74 @@ for n in sorted({s["n"] for i in keep for s in sources.get(i, []) if s["k"] == "
         print("summoned boss with no note:", n, file=sys.stderr)
 for n in sorted(_notes):
     L.append("\t[%s] = { %s, %s }," % (lstr(n), lstr(_notes[n][0]), lstr(_notes[n][1])))
-L.append("}")
+L.append(merge_close("sourceNotes"))
 L.append("")
 # Gear you use, with only so many uses (Manual Crowd Pummeler's 3).
 L.append("-- Gear with only so many uses: charges[id] = uses.")
-L.append("G.charges = {")
+# vendors and world bosses by name -> their creature, for flagging them on the map (the Journal's pointer):
+# the spawned one, a vendor for vendors
+_ctpl = {r["entry"]: r for r in db["creature_template"].rows}
+_spawned = {r["id1"] for r in db["creature"].rows}
+_by_name = collections.defaultdict(list)
+for e, c in _ctpl.items():
+    if e in _spawned:
+        _by_name[c["name"]].append(e)
+_npc_names = {}
+for i in sorted(set(keep) | set(SRC.get("extra", []))):
+    for s in SRC["sources"].get(i, []):
+        if s["k"] in ("V", "P", "B") and s.get("n"):
+            _npc_names[s["n"]] = s["k"]
+# ... and the zone they stand in: the smallest world map zone whose bounds hold their spawn
+def _world_map_zones():
+    import struct
+    d = open(os.path.join(BUILD, "dbc", "WorldMapArea.dbc"), "rb").read()
+    n, rs = struct.unpack("<I", d[4:8])[0], struct.unpack("<I", d[12:16])[0]
+    out = []
+    for k in range(n):
+        r = d[20 + k * rs:20 + (k + 1) * rs]
+        _, m, area = struct.unpack("<3I", r[:12])
+        left, right, top, bottom = struct.unpack("<4f", r[16:32])
+        if area:
+            out.append((m, area, right, left, bottom, top))
+    return out
+
+
+_ZONES = _world_map_zones()
+_AREA_NAMES = dbc_load(os.path.join(BUILD, "dbc", "AreaTable.dbc"))
+_spawn_at = {}
+for r in db["creature"].rows:
+    _spawn_at.setdefault(r["id1"], (r["map"], r.get("position_x") or 0, r.get("position_y") or 0))
+
+
+def npc_zone(e):
+    """(zone name, x, y): where on that zone's world map (0-1 across, 0-1 down), 0, 0 when there's no map."""
+    m, x, y = _spawn_at.get(e, (None, 0, 0))
+    fits = [(abs((z[3] - z[2]) * (z[5] - z[4])), z) for z in _ZONES if z[0] == m and z[2] <= y <= z[3] and z[4] <= x <= z[5]]
+    if not fits:
+        # (inside an instance: its name)
+        return next((v[0] for k, v in INSTANCES.items() if k == m), ""), 0, 0
+    z = min(fits)[1]
+    _, area, right, left, bottom, top = z
+    row = _AREA_NAMES[0].get(area)
+    return (_AREA_NAMES[1](row[11]) if row else ""), round((left - y) / (left - right), 3), round((top - x) / (top - bottom), 3)
+
+
+L.append("-- npcs[name] = { creature, zone, x, y }: vendors and world bosses, flagged on the zone's world map when clicked")
+L.append(merge_open("npcs"))
+for n in sorted(_npc_names):
+    es = sorted(_by_name.get(n, []), key=lambda e: (not (_ctpl[e].get("npcflag") or 0) & 128, e)) if _npc_names[n] != "B" else sorted(_by_name.get(n, []))
+    if es:
+        zone, zx, zy = npc_zone(es[0])
+        L.append("\t[%s] = { %d, %s, %s, %s }," % (lstr(n), es[0], lstr(zone), zx, zy))
+L.append(merge_close("npcs"))
+L.append("")
+L.append(merge_open("charges"))
 for i in sorted(keep):
     it = items[i]
     ch = it.get("spellcharges_1") or 0
     if it.get("spelltrigger_1") == 0 and ch > 0:
         L.append("\t[%d] = %d, -- %s" % (i, ch, it["name"]))
-L.append("}")
+L.append(merge_close("charges"))
 L.append("")
 L.append("-- Raid drops you hand in for an item (tier tokens, Head of Onyxia): token = { items it can become }.")
 tokens = collections.defaultdict(set)
@@ -461,11 +604,15 @@ for i in keep:
         if s["k"] == "Q":
             for tk in s.get("tokens", []):
                 tokens[tk].add(i)
-L.append("G.tokens = {")
+for tk, its in SRC.get("tokens", {}).items():
+    tokens[tk] |= {i for i in its if i in keep}
+L.append(merge_open("tokens"))
 for tk in sorted(tokens):
-    L.append("\t[%d] = { %s }, -- %s" % (tk, ", ".join(str(x) for x in sorted(tokens[tk])), items[tk]["name"] if tk in items else "?"))
-L.append("}")
-open(os.path.join(HERE, "..", "JournalGearGuide", "Data.lua"), "w").write("\n".join(L) + "\n")
+    if tokens[tk]:
+        L.append("\t[%d] = { %s }, -- %s" % (tk, ", ".join(str(x) for x in sorted(tokens[tk])), items[tk]["name"] if tk in items else "?"))
+L.append(merge_close("tokens"))
+if not TBC:
+    open(os.path.join(HERE, "..", "JournalGearGuide", "Data.lua"), "w").write("\n".join(L) + "\n")
 
 # ---------------------------------------------------------------- Profiles.lua
 P = []
@@ -499,7 +646,7 @@ for k, p in PROFILES.items():
                                                 for h, v in sorted(p["speed"].items()))
     P.append("\t%s = { class = %s, name = %s, role = %s, weapons = %s, ranged = %s%s," % (
         k, lstr(p["cls"]), lstr(p["name"]), lstr(p["role"]), lstr(p["weapons"]), lstr(p["ranged"]), extra))
-    P.append("\t\tweights = %s }," % ltable(p["w"]))
+    P.append("\t\tweights = %s%s }," % (ltable(p["w"]), (",\n\t\tweightsTBC = %s" % ltable(p["wtbc"])) if p.get("wtbc") else ""))
 P.append("}")
 P.append("")
 P.append("-- The profile for each talent tree (1, 2, 3), by class.")
@@ -507,7 +654,8 @@ P.append("G.byTree = {")
 for c, lst in BY_TREE.items():
     P.append("\t%s = { %s }," % (c, ", ".join(lstr(x) for x in lst)))
 P.append("}")
-open(os.path.join(HERE, "..", "JournalGearGuide", "Profiles.lua"), "w").write("\n".join(P) + "\n")
+if not TBC:
+    open(os.path.join(HERE, "..", "JournalGearGuide", "Profiles.lua"), "w").write("\n".join(P) + "\n")
 
 # ---------------------------------------------------------------- Curated.lua
 C = []
@@ -518,7 +666,7 @@ C.append("-- the item must also be in Data.lua.")
 C.append("")
 C.append("local G = JournalGearGuide")
 C.append("")
-C.append("G.curated = {")
+C.append("G.curatedTBC = {" if TBC else "G.curated = {")
 for prof, lst in curated.items():
     C.append("\t%s = {" % prof)
     for i, v in lst:
@@ -527,18 +675,28 @@ for prof, lst in curated.items():
 C.append("}")
 C.append("")
 C.append("-- A line for a hand-picked item's tooltip: optional extras and odd ways to get them.")
-C.append("G.curatedNotes = {")
+C.append(merge_open("curatedNotes"))
 for name, note in CURATED_NOTES.items():
     for i in byname.get(name, []):
         if i in curated_ids:
             C.append("\t[%d] = %s, -- %s" % (i, lstr(note), name))
-C.append("}")
-open(os.path.join(HERE, "..", "JournalGearGuide", "Curated.lua"), "w").write("\n".join(C) + "\n")
+C.append(merge_close("curatedNotes"))
+if TBC:
+    # the classes with a TBC list: the others still say it's for a later version
+    C.append("")
+    C.append("G.tbcReady = { %s }" % ", ".join("%s = true" % c for c in sorted({PROFILES[k]["cls"] for k in curated})))
+    L.extend(C[C.index("local G = JournalGearGuide") + 2:])
+else:
+    open(os.path.join(HERE, "..", "JournalGearGuide", "Curated.lua"), "w").write("\n".join(C) + "\n")
 print("done", file=sys.stderr)
 
 # ---------------------------------------------------------------- Extras.lua: enchants, glyphs, consumables
 from crafts import Crafts, CLASSIC_CAP
-from curated import GLYPHS, CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES, consumable_options, Cheaper
+from curated import GLYPHS, consumable_options, Cheaper
+if TBC:
+    from curated_tbc import CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES, GEMS
+else:
+    from curated import CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES
 crafts = early_crafts
 ENCH, ench_str, _ = dbc_load(os.path.join(BUILD, "dbc", "SpellItemEnchantment.dbc"))
 GLYPH_PROPS = dbc_load(os.path.join(BUILD, "dbc", "GlyphProperties.dbc"))[0]
@@ -607,8 +765,9 @@ known = set()
 # enchants an enchanter puts on (the realm's Classic recipes, up to Artisan)
 for e in sorted(crafts.enchants):
     # Classic's own recipes: The Burning Crusade and Wrath added a few at 300 and below
-    ways = [w for w in crafts.enchanted_by(e) if w[0] == 333 and w[1] <= CLASSIC_CAP and w[2] < CLASSIC_SPELL
-            and (not w[3] or w[3] < CLASSIC_ID)]
+    # (The Burning Crusade's list: up to Master, Classic's own enchants included)
+    ways = [w for w in crafts.enchanted_by(e) if w[0] == 333 and (w[1] <= 375 if TBC else (w[1] <= CLASSIC_CAP and w[2] < CLASSIC_SPELL
+            and (not w[3] or w[3] < CLASSIC_ID)))]
     if not ways or e not in ENCH:
         continue
     known.add(e)
@@ -636,25 +795,28 @@ for i in sorted(EXTRA):
             e, i, max(ENCH[e][37], it["RequiredLevel"] or 0), classes, weapon_mask(sid)))
 
 X = []
-X.append("-- Enchants, glyphs and consumables for JournalGearGuide, generated from the realm's world database and the")
-X.append("-- client's DBC files (tools/gen.py). Don't edit by hand: tools/curated.py has the hand-picked lists.")
-X.append("--")
-X.append("--   enchants[slot] = { { e = enchant, spell = enchanting spell or item = the item that puts it on,")
-X.append("--     sub = the weapon types it fits (subclass bits; 0 for any),")
-X.append("--                        level = level needed, classes = bit mask (0 = all), ways = { source, ... } } }")
-X.append("--                    slots: armor slots, SHIELD, WEAPON (any weapon), TWOHAND (two-handers) and RANGED (bows, guns)")
-X.append("--   enchantStats[enchant] = { stats } (wdmg = weapon damage), with proc = value by profile for procs")
-X.append("--   extraItems[id] = { name, quality, required level, sources } (sources as in Data.lua)")
-X.append("--   enchantNames[enchant] = \"what it gives\"")
-X.append("--   glyphs[profile] = { major = { { item, glyph spell, Inscription skill, stage, level, \"talent\", \"name\" } },")
-X.append("--                       minor = { ... } }, best first")
-X.append("--   consumables[profile] = { { item, \"note\", later option, cheaper choice for item } }")
-X.append("--   elixirs[item] = 1 battle elixir, 2 guardian elixir, 3 both (a flask): one of each at a time")
-X.append("--   professionConsumables[profession] = { { item, skill needed to use it, \"what it's for\" } }")
-X.append("")
-X.append("local G = JournalGearGuide")
-X.append("")
-X.append("G.enchants = {")
+XH = [] if TBC else X
+XH.append("-- Enchants, glyphs and consumables for JournalGearGuide, generated from the realm's world database and the")
+XH.append("-- client's DBC files (tools/gen.py). Don't edit by hand: tools/curated.py has the hand-picked lists.")
+XH.append("--")
+XH.append("--   enchants[slot] = { { e = enchant, spell = enchanting spell or item = the item that puts it on,")
+XH.append("--     sub = the weapon types it fits (subclass bits; 0 for any),")
+XH.append("--                        level = level needed, classes = bit mask (0 = all), ways = { source, ... } } }")
+XH.append("--                    slots: armor slots, SHIELD, WEAPON (any weapon), TWOHAND (two-handers) and RANGED (bows, guns)")
+XH.append("--   enchantStats[enchant] = { stats } (wdmg = weapon damage), with proc = value by profile for procs")
+XH.append("--   extraItems[id] = { name, quality, required level, sources } (sources as in Data.lua)")
+XH.append("--   enchantNames[enchant] = \"what it gives\"")
+XH.append("--   glyphs[profile] = { major = { { item, glyph spell, Inscription skill, stage, level, \"talent\", \"name\" } },")
+XH.append("--                       minor = { ... } }, best first")
+XH.append("--   consumables[profile] = { { item, \"note\", later option, cheaper choice for item } }")
+XH.append("--   elixirs[item] = 1 battle elixir, 2 guardian elixir, 3 both (a flask): one of each at a time")
+XH.append("--   professionConsumables[profession] = { { item, skill needed to use it, \"what it's for\" } }")
+XH.append("")
+XH.append("local G = JournalGearGuide")
+XH.append("")
+if TBC:
+    X.append("")
+X.append("G.enchantsTBC = {" if TBC else "G.enchants = {")
 for slot in sorted(options):
     X.append("\t%s = {" % slot)
     for o in options[slot]:
@@ -662,31 +824,35 @@ for slot in sorted(options):
     X.append("\t},")
 X.append("}")
 X.append("")
-X.append("G.enchantStats = {")
+for b in sorted(SOCKET_BONUSES):
+    if b in ENCH:
+        known.add(b)
+X.append(merge_open("enchantStats"))
 for e in sorted(known):
     st, proc = enchant_stats(e)
     st = {k: (round(v, 1) if v != int(v) else int(v)) for k, v in st.items() if v}
     if proc and proc in ENCHANT_PROCS:
         st["proc"] = 1
     X.append("\t[%d] = %s, -- %s" % (e, ltable(st), ench_str(ENCH[e][14])))
-X.append("}")
+X.append(merge_close("enchantStats"))
 X.append("")
-X.append("G.enchantNames = {")
+X.append(merge_open("enchantNames"))
 for e in sorted(known):
     X.append("\t[%d] = %s," % (e, lstr(ench_str(ENCH[e][14]))))
-X.append("}")
+X.append(merge_close("enchantNames"))
 X.append("")
-X.append("G.enchantProcs = {")
+X.append(merge_open("enchantProcs"))
 for e in sorted(known):
     proc = enchant_stats(e)[1]
     if proc in ENCHANT_PROCS:
         X.append("\t[%d] = %s, -- %s" % (e, ltable(ENCHANT_PROCS[proc]), proc))
-X.append("}")
+X.append(merge_close("enchantProcs"))
 
-# glyphs
+# glyphs (Classic's file only: they're the level 80 builds', whatever the list)
+_glyph_mark = len(X)
 X.append("")
 X.append("G.glyphs = {")
-for prof, kinds in GLYPHS.items():
+for prof, kinds in ({} if TBC else GLYPHS).items():
     X.append("\t%s = {" % prof)
     for kind in ("major", "minor"):
         rows = []
@@ -713,13 +879,16 @@ for prof, kinds in GLYPHS.items():
     X.append("\t},")
 X.append("}")
 
+if TBC:
+    del X[_glyph_mark:]
+
 # consumables: flasks and elixirs first (still best first among them), then the rest in the list's order
 _groups = collections.defaultdict(int)
 for r in db["spell_group"].rows:
     if r["id"] in (1, 2):
         _groups[r["spell_id"]] |= r["id"]
 X.append("")
-X.append("G.consumables = {")
+X.append("G.consumablesTBC = {" if TBC else "G.consumables = {")
 for prof, lst in CONSUMABLES.items():
     X.append("\t%s = {" % prof)
     rows = []
@@ -748,15 +917,15 @@ X.append("}")
 
 
 X.append("")
-X.append("G.elixirs = {")
+X.append(merge_open("elixirs"))
 _cons = {o[0] for lst in CONSUMABLES.values() for e in lst for o in consumable_options(e)}
 for i in sorted(extra_items):
     g = _groups.get(items[i].get("spellid_1") or 0)
     if g and items[i]["name"] in _cons:
         X.append("\t[%d] = %d, -- %s" % (i, g, items[i]["name"]))
-X.append("}")
+X.append(merge_close("elixirs"))
 X.append("")
-X.append("G.professionConsumables = {")
+X.append("G.professionConsumablesTBC = {" if TBC else "G.professionConsumables = {")
 for prof, lst in PROFESSION_CONSUMABLES.items():
     skill = next(k for k, v in PROFESSIONS.items() if v == prof)
     X.append("\t[%d] = { -- %s" % (skill, prof))
@@ -771,6 +940,72 @@ for prof, lst in PROFESSION_CONSUMABLES.items():
 X.append("}")
 
 
+# gems (The Burning Crusade): what each one gives and its colour, and the picks for each spec
+GEM_PROPS = dbc_load(os.path.join(BUILD, "dbc", "GemProperties.dbc"))[0] if TBC else {}
+
+
+def meta_conditions(e):
+    """A meta gem's requirement as { colour, comparator, other colour, count } rows (colours 2 red, 3 yellow, 4 blue;
+    comparator 5: at least count of colour, 3: more of colour than of other colour)."""
+    import struct
+    cid = ENCH[e][34] if e in ENCH else 0
+    if not cid:
+        return []
+    d = open(os.path.join(BUILD, "dbc", "SpellItemEnchantmentCondition.dbc"), "rb").read()
+    n = struct.unpack("<I", d[4:8])[0]
+    for k in range(n):
+        r = d[20 + k * 64:20 + (k + 1) * 64]
+        if struct.unpack("<I", r[:4])[0] == cid:
+            color, comp, cc, rt = list(r[4:9]), list(r[29:34]), list(r[34:39]), struct.unpack("<5I", r[39:59])
+            return [(color[j], comp[j], cc[j], rt[j]) for j in range(5) if color[j]]
+    return []
+
+
+if TBC:
+    X.append("")
+    X.append("-- gemInfo[id] = { colour bits it matches (1 meta, 2 red, 4 yellow, 8 blue), enchant, stats, meta = { { colour,")
+    X.append("--   comparator, other colour, count } } }; gems[profile] = { red = { entries }, yellow, blue, meta }, entries")
+    X.append("--   as the consumables' ({ id, note, later option, cheaper choice for })")
+    gem_ids = set()
+    X.append("G.gems = {")
+    for prof, cols in GEMS.items():
+        X.append("\t%s = {" % prof)
+        for col in ("red", "yellow", "blue", "meta"):
+            X.append("\t\t%s = {" % col)
+            for entry in cols.get(col, []):
+                opts = []
+                for name, note in consumable_options(entry):
+                    ids = [i for i in byname.get(name, []) if i in EXTRA]
+                    if not ids:
+                        print("gem not found:", name, file=sys.stderr)
+                        continue
+                    opts.append((ids[0], note, name))
+                    gem_ids.add(ids[0])
+                pair = isinstance(entry, Cheaper) and len(opts) == 2
+                for k, (i, note, name) in enumerate(opts):
+                    if pair and k:
+                        X.append("\t\t\t{ %d, %s, false, %d }, -- %s" % (i, lstr(note), opts[0][0], name))
+                    else:
+                        X.append("\t\t\t{ %d, %s%s }, -- %s" % (i, lstr(note), ", true" if k else "", name))
+            X.append("\t\t},")
+        X.append("\t},")
+    X.append("}")
+    X.append("G.gemInfo = {")
+    for i in sorted(gem_ids):
+        gp = GEM_PROPS.get(items[i].get("GemProperties") or 0)
+        if not gp:
+            continue
+        e = gp[1]
+        st, _ = enchant_stats(e)
+        st = {k: (round(v, 1) if v != int(v) else int(v)) for k, v in st.items() if v}
+        meta = meta_conditions(e)
+        extra_items.add(i)
+        need = (", skill = %d, rank = %d" % (items[i]["RequiredSkill"], items[i]["RequiredSkillRank"])) if items[i].get("RequiredSkill") else ""
+        X.append("\t[%d] = { %d, %d, %s%s%s }, -- %s" % (i, gp[4], e, ltable(st),
+                 (", meta = { %s }" % ", ".join("{ %d, %d, %d, %d }" % m for m in meta)) if meta else "", need, items[i]["name"]))
+    X.append("}")
+
+
 def extra_src_lua(i):
     out = [src_lua(i, False)[2:-2]]
     for s in sources.get(i, []):
@@ -781,12 +1016,13 @@ def extra_src_lua(i):
 
 
 X.append("")
-X.append("G.extraItems = {")
+X.append(merge_open("extraItems"))
 for i in sorted(extra_items):
     it = items[i]
     X.append("\t[%d] = { %s, %d, %d, %s }," % (i, lstr(it["name"]), it["Quality"], it["RequiredLevel"] or 0, extra_src_lua(i)))
-X.append("}")
+X.append(merge_close("extraItems"))
 
+_talent_mark = len(X)
 # level 80 talent builds for DragonUI (tools/talentbuilds.py): per tree, { tier, column, rank }
 from talentbuilds import all_builds
 X.append("")
@@ -806,5 +1042,10 @@ X.append("G.talentHit = {")
 for cls, rows in sorted(talent_hit().items()):
     X.append("\t%s = { %s }," % (cls, ", ".join("{ %d, %d, %d, %d, %d, %s }" % (r[:5] + (lstr(r[5]),)) for r in rows)))
 X.append("}")
-open(os.path.join(HERE, "..", "JournalGearGuide", "Extras.lua"), "w").write("\n".join(X) + "\n")
+if TBC:
+    del X[_talent_mark:]
+    L.extend(X)
+    open(os.path.join(HERE, "..", "JournalGearGuide", "DataTBC.lua"), "w").write("\n".join(L) + "\n")
+else:
+    open(os.path.join(HERE, "..", "JournalGearGuide", "Extras.lua"), "w").write("\n".join(X) + "\n")
 print("extras: %d enchants, %d items" % (len(known), len(extra_items)), file=sys.stderr)

@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.0.0
+# Journal: Gear Guide 1.1.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.0.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.1.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -12,11 +12,18 @@ running [mod-individual-progression](https://github.com/Grimfeather/mod-individu
 
 </div>
 
+> [!NOTE]
+> **Classic** (levels 1 to 60) is complete for every class, though it may still change as the rest of the
+> addon grows. **The Burning Crusade** (61 to 70) is in beta: only **Rogue** has a list so far, with the other
+> classes following one at a time. **Wrath of the Lich King** follows once The Burning Crusade is done.
+
 It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows the steps
 from what you're wearing to its best in slot:
 
-- **Now**: what you can get now. Where there is one, an easy item comes first (a quest reward, a crafted
-  piece, or a dungeon drop that comes often), then the best you can get. When that best is a big ask (a world
+- **Now**: what you can get now. Where there is one, an easier item comes first (the best of the Easy
+  upgrades, else of the Medium ones, when the best you can get is harder), then the best you can get. Every
+  upgrade counts, however small: once you have the easier one, the next takes its place, and an item's
+  tooltip says when it's an upgrade. When that best is a big ask (a world
   boss, Hard PvP gear, a legendary quest chain), the easier step before it comes first and the big ask gets a
   row of its own after it, so a slot can show four.
 - **Next**: the one upgrade that opens next, such as the next raid at your progression stage.
@@ -140,7 +147,8 @@ A slot's header shows what you wear there and how many upgrades you can get now,
 when the rest are locked, or **Best in Slot until The Burning Crusade** when nothing beats it.
 
 **Rings and trinkets** come in twos and are mostly unique, so their header shows both you wear, and their
-list can have up to five steps: two you can get now, the one that opens next, and the two best in slot.
+list can have up to six steps: an easier one, the two best you can get now (a best in slot you can get among
+them), the one that opens next, and the two best in slot.
 They're compared with the weaker of the two you wear, so an upgrade over either counts.
 
 ## Which list you see
@@ -200,8 +208,8 @@ Each list covers levelling through its expansion and that expansion's level cap.
 
 | Your level | List |
 | --- | --- |
-| up to 60 | Classic (this version) |
-| 61 to 70 | The Burning Crusade (a later update) |
+| up to 60 | Classic |
+| 61 to 70 | The Burning Crusade (beta: Rogue so far) |
 | 71 to 80 | Wrath of the Lich King (a later update) |
 
 Reaching 61 means you've moved on to Outland (mod-individual-progression keeps you at 60 until then), so
@@ -259,7 +267,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.0.0** (now) | The full Classic version: hand-picked lists, talent builds, glyphs and consumables for every Classic class (Rogue, Priest, Druid, Warlock, Mage, Warrior, Paladin, Hunter and Shaman), with world bosses and PvP gear. |
+| **1.1.0** (now) | The Burning Crusade in beta, with Rogue's list for levels 61 to 70 (Assassination and Combat), checked against the meta guides for every phase. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 
 <details><summary>Click to read more</summary>
@@ -285,6 +293,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 0.8.1 to 0.8.3-alpha | Shaman: hand-picked lists, totems, glyphs and consumables for Elemental, Enhancement and Restoration, Enhancement dual wielding with the Dual Wield talent, and talent builds for all three. Atiesh only for the class its quest is for. Totem of the Storm (a world drop); hand-picked raid trash drops (Nightslayer Bracelets, Neretzek); the better way to fill your hands last as best in slot, the other as Alt when close. World drops name rare spawns apart from the mobs that make up the odds, and a cheaper step stays before a Hard one. |
 | 0.9.0-alpha | Shaman finished. |
 | 0.9.1 to 0.9.4-alpha | World bosses (Azuregos, Lord Kazzak, the Emerald dragons), PvP gear (battleground quartermasters with their reputation and honor, Alterac Valley's quests, the PvP rank gear with your rank, from your own side's vendors only and not the officers' halls' quartermasters, which the module only shows from The Burning Crusade on), big asks in a row of their own after the easier step, and equal values breaking the same way every time. |
+| 1.0.0 | The full Classic version: hand-picked lists, talent builds, glyphs and consumables for every Classic class (Rogue, Priest, Druid, Warlock, Mage, Warrior, Paladin, Hunter and Shaman), with world bosses and PvP gear. |
+| 1.0.1 to 1.0.12-alpha | The Burning Crusade, first steps: Rogue's list for levels 61 to 70, checked against the meta guides for every phase (heroic dungeons, Badge of Justice and reputation gear, arena and honor gear, gems for each socket), Bind on Pickup crafts only for crafters and Sunwell Plateau's patterns at its stage, stat caps judged on what you wear, with their breakdown (hit past the cap at half its worth for dual-wielders, and a list that steers away from surplus hit), gem plans that switch your meta gem on (cheaper gems in items you'll replace), the gems for what you wear on each slot, vendors flagged on your map, and a Gear Guide button in DragonUI's micro menu; every list (Classic too) now shows the best you can get, with the best of the easier upgrades before it, and counts every upgrade, however small. |
 
 </details>
 

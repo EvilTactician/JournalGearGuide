@@ -15,7 +15,7 @@ TABLES = ["item_template", "creature_template", "creature", "creature_loot_templ
           "skinning_loot_template"]
 # Columns we never need (saves memory on the big tables)
 KEEP = {
-    "creature": {"guid", "id1", "map"},
+    "creature": {"guid", "id1", "map", "position_x", "position_y"},
     "gameobject": {"guid", "id", "map"},
 }
 
