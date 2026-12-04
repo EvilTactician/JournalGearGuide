@@ -57,7 +57,7 @@ def map_of(key):
 
 # Bosses a script brings in rather than the realm spawning them: (entry, instance). Karazhan's Opera is one of
 # three plays a week: each play's loot counts a third.
-SUMMONED = {16152: 532, 17533: 532, 17534: 532, 17521: 532, 18168: 532,
+SUMMONED = {16152: 532, 17533: 532, 17534: 532, 17521: 532, 18168: 532, 21217: 548,
             17767: 534, 17808: 534, 17888: 534, 17842: 534, 23420: 564,
             24892: 580, 25038: 580, 25840: 580, 25315: 580,
             17879: 269, 17880: 269, 17881: 269, 17848: 560, 17862: 560, 18096: 560, 20912: 552, 17537: 543, 17536: 543, 18478: 558}
@@ -169,10 +169,17 @@ TBC_LEVEL = (58, 70)
 TBC_ILVL = (80, 164)
 
 
+def tbc_item(e):
+    """The Burning Crusade's: its ids, and the gear its crafting skills (past 300) make with ids before them
+    (Frozen Shadoweave, Primal Mooncloth, Spellfire, Eternium Runed Blade)."""
+    return e >= TBC_ID or any(300 < rank <= TBC_CAP for _, rank, _, _ in crafts.made_by(e))
+
+
 def tbc_gear(e):
     it = items.get(e)
-    return (it is not None and e >= TBC_ID and it["InventoryType"] in EQUIP and it["Quality"] >= 2
-            and TBC_ILVL[0] <= it["ItemLevel"] <= TBC_ILVL[1] and (it["RequiredLevel"] or 0) <= TBC_LEVEL[1])
+    return (it is not None and it["InventoryType"] in EQUIP and it["Quality"] >= 2
+            and TBC_ILVL[0] <= it["ItemLevel"] <= TBC_ILVL[1] and (it["RequiredLevel"] or 0) <= TBC_LEVEL[1]
+            and tbc_item(e))
 
 
 from crafts import Crafts
@@ -204,8 +211,8 @@ consumable_names = {o[0] for lst in list(CONSUMABLES.values()) + list(PROFESSION
                     for e in lst for o in consumable_options(e)}
 curated_names = {e if isinstance(e, str) else e[0] for lst in CURATED.values() for e in lst}
 gem_names = {o[0] for g in GEMS.values() for lst in g.values() for e in lst for o in consumable_options(e)}
-curated_ids = {i for i, it in items.items() if i >= TBC_ID and (it["name"] in curated_names or i in curated_names)
-               and it["InventoryType"] in EQUIP}
+curated_ids = {i for i, it in items.items() if (it["name"] in curated_names or i in curated_names)
+               and it["InventoryType"] in EQUIP and tbc_item(i)}
 # (the hand-picked consumables and gems by name: some of The Burning Crusade's have ids below its first gear)
 EXTRA = {i for i, it in items.items() if not it["name"].startswith(("Monster", "Test", "Deprecated"))
          and ((i >= TBC_ID and (enchant_item(it) or profession_gear(it) or gem(it)))

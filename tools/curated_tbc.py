@@ -54,9 +54,134 @@ ROGUE_DAGGERS_TBC = ["The Night Blade", "Feltooth Eviscerator", "Vileblade of th
            "Malchazeen", "Merciless Gladiator's Shanker", "Merciless Gladiator's Shiv", "Messenger of Fate", "Shard of Azzinoth",
            "Fang of Vashj", "Crux of the Apocalypse", "Fang of Kalecgos", "Shiv of Exsanguination", "Blade of Savagery"]
 
+PRIEST_SHADOW_TBC = [
+    # (values: the Absolution pieces the guides wear for the four-piece bonus, Black Temple's and then Sunwell's,
+    # and the picks they rank above pieces with more hit, which the stats overrate once the list is past the cap)
+    # head
+    "Spellstrike Hood", "Evoker's Helmet of Second Sight", "Hood of Oblivion", "Mana-Etched Crown", "Soul-Collar of the Incarnate",
+    "Collar of Cho'gall", "Hood of the Avatar", "Cowl of the Grand Engineer", "Hood of Hexing", "Cowl of the Illidari High Lord",
+    ("Hood of Absolution", 158), "Helm of Arcane Purity", ("Dark Conjuror's Collar", 170),
+    # shoulders
+    "Spaulders of Oblivion", "Frozen Shadoweave Shoulders", "Soul-Mantle of the Incarnate", "Illidari Shoulderpads",
+    "Wings of the Avatar", "Mantle of Ill Intent", "Blood-cursed Shoulderpads", "Hatefury Mantle", "Mantle of Nimble Thought",
+    ("Shoulderpads of Absolution", 132), "Shoulderpads of Knowledge's Pursuit", "Amice of the Convoker",
+    # chest
+    "Auchenai Anchorite's Robe", "Robe of Oblivion", "Robe of the Crimson Order", "Frozen Shadoweave Robe", "Shroud of the Incarnate",
+    "Robe of Hateful Echoes", "Shroud of the Avatar", "Vestments of the Sea-Witch", "Robe of Departed Spirits",
+    "Robe of the Shadow Council", "Robes of Rhonin", ("Shroud of Absolution", 156), "Sunfire Robe", "Robes of Ghostly Hatred",
+    ("Fel Conquerer Raiments", 182),
+    # wrist
+    "Bracers of Havok", "Mindstorm Wristbands", "Focused Mana Bindings", "Cuffs of Devastation", "Bracers of Nimble Thought",
+    "Bracers of Absolution",
+    # hands
+    "Tempest's Touch", "Anger-Spark Gloves", "Soul-Eater's Handwraps", "Handwraps of Flowing Thought", "Handguards of the Avatar",
+    "Studious Wraps", "Handguards of Absolution", "Sunfire Handwraps", "Gloves of Tyri's Power", "Handguards of Defiled Worlds",
+    # waist
+    "Glyph-Lined Sash", "Girdle of Ruination", "Belt of Divine Inspiration", "Cord of Screaming Terrors", "Belt of Blasting",
+    "Anetheron's Noose", ("Waistwrap of Infinity", 124), ("Cord of Absolution", 128),
+    # legs
+    "Breeches of the Occultist", "Kirin Tor Master's Trousers", "Spellstrike Pants", "Trial-Fire Trousers",
+    "Leggings of the Seventh Circle", "Leggings of the Avatar", "Trousers of the Astromancer", "Pantaloons of Arcane Annihilation",
+    "Leggings of Absolution", "Leggings of Devastation", "Leggings of Channeled Elements", "Pantaloons of Growing Strife",
+    "Leggings of Calamity",
+    # feet
+    "Sigil-Laced Boots", "Shattrath Jumpers", "Frozen Shadoweave Boots", "Ruby Slippers", "Boots of Foretelling",
+    "Velvet Boots of the Guardian", "Boots of the Shifting Nightmare", "Footpads of Madness", "Slippers of the Seacaller",
+    "Treads of Absolution",
+    # neck
+    "Natasha's Ember Necklace", "Brooch of Heightened Potential", "Pendant of Dominance", "Eye of the Night", "Ritssyn's Lost Pendant",
+    "The Sun King's Talisman", "Translucent Spellthread Necklace", "Loop of Cursed Bones", "Pendant of Sunfire",
+    "Amulet of Unfettered Magics",
+    # back
+    "Cloak of the Black Void", "Shadow-Cloak of Dalaran", "Ruby Drape of the Mysticant", "Royal Cloak of the Sunstriders",
+    "Cloak of the Illidari Council", "Shadowcaster's Drape", "Shroud of the Highborne", "Nethervoid Cloak", "Tattered Cape of Antonidas",
+    # rings
+    "Evoker's Mark of the Redemption", "Seer's Signet", "Cobalt Band of Tyrigosa", "Band of Dominion", "Ring of Recurrence",
+    "Band of Crimson Fury", "Violet Signet of the Archmage", "Band of Al'ar", "Ring of Endless Coils", "Band of the Eternal Sage",
+    "Mana Attuned Band", "Ring of Captured Storms", "Blessed Band of Karabor", ("Ring of Ancient Knowledge", 95), "Loop of Forged Power",
+    ("Ring of Omnipotence", 100),
+    # trinkets (use and proc effects the stats don't show: values)
+    ("Icon of the Silver Crescent", 72), ("Quagmirran's Eye", 66), "Eye of Magtheridon", ("Timbal's Focusing Crystal", 75),
+    ("The Skull of Gul'dan", 104), ("Hex Shrunken Head", 106), ("Shifting Naaru Sliver", 112),
+    # main hand
+    "Starlight Dagger", "Sky Breaker", "Gavel of Unearthed Secrets", "Eternium Runed Blade", "Nathrezim Mindblade",
+    "Talon of the Tempest", "Wub's Cursed Hexblade", "Amani Punisher", "Amani Divining Staff", "Hammer of Judgement",
+    "The Maelstrom's Fury", ("Zhar'doom, Greatstaff of the Devourer", 380), "Scryer's Blade of Focus", "Grand Magister's Staff of Torrents",
+    "Reign of Misery", ("Sunflare", 345),  # with Heart of the Pit, over the staves
+    # off hand
+    "The Saga of Terokk", "Orb of the Soul-Eater", "Fetish of the Primal Gods", "Blind-Seers Icon", "Chronicle of Dark Secrets",
+    ("Heart of the Pit", 90),
+    # wand
+    "Wand of the Seer", "The Black Stalk", "Wand of the Forgotten Star", "Carved Witch Doctor's Stick", "Wand of Prismatic Focus",
+    "Wand of the Demonsoul",
+]
+PRIEST_HEAL_TBC = [
+    # head
+    "Hallowed Crown", "Watcher's Cowl", "Whitemend Hood", "Cowl of Naaru Blessings", "Light-Collar of the Incarnate", "Crown of the Sun",
+    "Cowl of the Avatar", "Cowl of Benevolence", "Cowl of Absolution", "Cowl of Light's Purity",
+    # shoulders
+    "Hallowed Pauldrons", "Pauldrons of Sufferance", "Vestia's Pauldrons of Inner Grace", "Primal Mooncloth Shoulders",
+    "Light-Mantle of the Incarnate", "Pauldrons of the Solace-Giver", "Mantle of the Avatar", "Amice of Brilliant Light",
+    "Swiftheal Mantle", "Mantle of Absolution", "Amice of the Convoker", "Shawl of Wonderment",
+    # chest
+    "Hallowed Garments", "Raiments of Divine Authority", "Shroud of Spiritual Purity", "Primal Mooncloth Robe", "Masquerade Gown",
+    "Robes of the Incarnate", "Vestments of the Avatar", "Robes of Heavenly Purpose", "Vestments of Absolution",
+    "Robe of Eternal Light", "Robes of Faltered Light",
+    # wrist
+    "Shattrath Wraps", "Light Scribe Bands", "Bindings of the Timewalker", "Bands of the Benevolent", "Bands of Indwelling",
+    "Wraps of Purification", "Wristguards of Tranquil Thought", "Wristbands of Divine Influence", "Swiftheal Wraps",
+    "Bracers of Martyrdom", "Cuffs of Absolution",
+    # hands
+    "Gloves of Penitence", "Prismatic Mittens of Mending", "Hallowed Handwraps", "Bloody Surgeon's Mitts", "Handwraps of the Incarnate",
+    "Gloves of Saintly Blessings", "Gloves of the Avatar", "Light-Blessed Bonds", "Gloves of Unfailing Faith", "Gloves of Absolution",
+    "Hands of Eternal Light", "Handguards of the Dawn",
+    # waist
+    "Cord of Belief", "Cord of Sanctification", "Primal Mooncloth Belt", "Cincture of Will", "Belt of the Long Road",
+    "Angelista's Sash", "Belt of Divine Guidance", "Belt of Absolution",
+    # legs
+    "Lifegiver Britches", "Kamaei's Cerulean Skirt", "Whitemend Pants", "Pontiff's Pantaloons of Prophecy", "Pontifex Kilt",
+    "Pantaloons of Repentance", "Gilded Trousers of Benediction", "Breeches of the Avatar", "Achromic Trousers of the Naaru",
+    "Breeches of Absolution", "Leggings of Eternity", "Adorned Supernal Legwraps", "Pantaloons of Calming Strife",
+    # feet
+    "Curate's Boots", "Jeweled Boots of Sanctification", "Slippers of Serenity", "Boots of the Pious", "Boots of the Incorrupt",
+    "Boots of the Long Road", "Soul-Strider Boots", "Two-toed Sandals", "Archbishop's Slippers", "Boots of the Divine Light",
+    "Slippers of Dutiful Mending", "Boots of Absolution",
+    # neck
+    "Natasha's Guardian Cord", "Necklace of Eternal Hope", "Necklace of Resplendent Hope", "Karja's Medallion",
+    "Shining Chain of the Afterworld", "Emberspur Talisman", "Teeth of Gruul", "Archaic Charm of Presence", "Lord Sanguinar's Claim",
+    "Nadina's Pendant of Purity", "Brooch of Nature's Mercy", "Amulet of Flowing Life",
+    # back
+    "Avian Cloak of Feathers", "Bishop's Cloak", "White Remedy Cape", "Lifegiving Cloak", "Light-Touched Stole of Altruism",
+    "Red Riding Hood's Cloak", "Stainless Cloak of the Pure Hearted", "Sunshower Light Cloak", "Cloak of Ancient Rituals",
+    "Shroud of Forgiveness", "Shroud of the Final Stand", "Shroud of the Highborne", "Shroud of Redeemed Souls",
+    # rings
+    "Celestial Jewel Ring", "Spiritualist's Mark of the Sha'tar", "Band of Halos", "Ring of Convalescence", "Ancestral Band",
+    "Ring of Fabled Hope", "Naaru Lightwarden's Band", "Ring of Flowing Light", "Jade Ring of the Everliving",
+    "Violet Signet of the Grand Restorer", "Phoenix-Ring of Rebirth", "Coral Band of the Revived", "Signet of the Quiet Forest",
+    "Ring of Calming Waves", "Blessed Band of Karabor", "Band of Lucent Beams", "Ring of Harmonic Beauty", "Ring of Flowing Life",
+    # trinkets (use and proc effects the stats don't show: values)
+    "Scarab of the Infinite Cycle", ("Bangle of Endless Blessings", 45), "Lower City Prayerbook", "Auslese's Light Channeler",
+    "Oshu'gun Relic", ("Essence of the Martyr", 90), ("Ribbon of Sacrifice", 60), ("Eye of Gruul", 66),
+    ("Earring of Soulful Meditation", 58), ("Memento of Tyrande", 85), ("Redeemer's Alchemist Stone", 72),
+    # main hand
+    "Hammer of the Penitent", "Gavel of Pure Light", "Shockwave Truncheon", "Hand of Eternity", "Shard of the Virtuous",
+    "Gladiator's Salvation", "Light's Justice", "Exodar Life-Staff", "Crystalheart Pulse-Staff", "Ethereum Life-Staff",
+    "Merciless Gladiator's Salvation", "Lightfathom Scepter", "Dark Blessing", "Hammer of Atonement", "Apostle of Argus",
+    "Staff of Immaculate Recovery", "Vengeful Gladiator's Salvation", "Crystal Spire of Karabor", "Brutal Gladiator's Salvation",
+    "Archon's Gavel", "Hammer of Sanctification",
+    # off hand
+    "Lordaeron Medical Guide", "Faol's Signet of Cleansing", "Tears of Heaven", ("Windcaller's Orb", 54), "Aran's Soothing Sapphire",
+    "Talisman of the Sun King", "Voodoo Shaker", "Touch of Inspiration", "Scepter of Purification", "Book of Highborne Hymns",
+    # wand
+    "Calming Spore Reed", "Rejuvenating Scepter", "Soul-Wand of the Aldor", "Blue Diamond Witchwand", "Luminescent Rod of the Naaru",
+    "Carved Witch Doctor's Stick", "Naaru-Blessed Life Rod", "Wand of Cleansing Light",
+]
+
 CURATED = {
     "ROGUE_SWORDS": ROGUE_COMMON_TBC + ROGUE_SWORDS_TBC,
     "ROGUE_DAGGERS": ROGUE_COMMON_TBC + ROGUE_DAGGERS_TBC,
+    "PRIEST_HEAL": PRIEST_HEAL_TBC,
+    "PRIEST_SHADOW": PRIEST_SHADOW_TBC,
 }
 
 # Gems, by spec profile: per socket colour (red, yellow, blue, meta), a list best first, each entry as in the
@@ -69,7 +194,21 @@ ROGUE_GEMS = {
     "blue": [Cheaper("Shifting Shadowsong Amethyst", "Shifting Nightseye"), "Shifting Shadow Draenite"],
     "meta": ["Relentless Earthstorm Diamond"],
 }
-GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS}
+PRIEST_HEAL_GEMS = {
+    "red": [Cheaper("Teardrop Crimson Spinel", "Teardrop Living Ruby"), "Teardrop Blood Garnet"],
+    "yellow": [Cheaper("Luminous Pyrestone", "Luminous Noble Topaz"), "Luminous Flame Spessarite"],
+    "blue": [Cheaper("Royal Shadowsong Amethyst", "Royal Nightseye"), "Royal Shadow Draenite"],
+    "meta": ["Insightful Earthstorm Diamond"],
+}
+# Shadow's hit cap is higher here (3.3.5's talents give less hit): the yellow gem brings hit
+PRIEST_SHADOW_GEMS = {
+    "red": [Cheaper("Runed Crimson Spinel", "Runed Living Ruby"), "Runed Blood Garnet"],
+    "yellow": [Cheaper("Veiled Pyrestone", "Veiled Noble Topaz"), "Veiled Flame Spessarite"],
+    "blue": [Cheaper("Glowing Shadowsong Amethyst", "Glowing Nightseye"), "Glowing Shadow Draenite"],
+    "meta": ["Chaotic Skyfire Diamond"],
+}
+GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS,
+        "PRIEST_HEAL": PRIEST_HEAL_GEMS, "PRIEST_SHADOW": PRIEST_SHADOW_GEMS}
 
 ROGUE_CONSUMABLES_TBC = [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"), "Spicy Hot Talbuk",
                          "Haste Potion", "Super Healing Potion", "Thistle Tea"]
@@ -78,11 +217,21 @@ CONSUMABLES = {
     + ROGUE_CONSUMABLES_TBC,
     "ROGUE_DAGGERS": [("Instant Poison VII", "Put it on your main hand."), ("Deadly Poison VII", "Put it on your off hand, the faster dagger.")]
     + ROGUE_CONSUMABLES_TBC,
+    "PRIEST_HEAL": [Cheaper("Flask of Mighty Restoration", "Elixir of Healing Power"),
+                    ("Elixir of Major Mageblood", "With Elixir of Healing Power, in place of the flask."),
+                    ("Superior Mana Oil", "Put it on your weapon."), "Golden Fish Sticks", "Super Mana Potion",
+                    ("Dark Rune", "Costs some health.")],
+    "PRIEST_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
+                      ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
+                      ("Superior Wizard Oil", "Put it on your weapon."), "Crunchy Serpent", "Destruction Potion",
+                      "Super Mana Potion"],
 }
 PROFESSION_CONSUMABLES = {}
 CRAFTED = {}
 CURATED_NOTES = {}
 BOSS_NOTES = {
+    "The Lurker Below": ("summoned", "Fished up from the Strange Pool on the platforms in Serpentshrine Cavern's middle: "
+                                     "someone with Fishing casts into it until he bites."),
     "Yor": ("summoned", "Heroic Mana-Tombs only: freed from Nexus-Prince Shaffar's stasis chamber with Shaffar's Stasis "
                         "Chamber Key (a Consortium quest at Revered, from Image of Commander Ameer) or The Eye of "
                         "Haramad (at Exalted)."),
