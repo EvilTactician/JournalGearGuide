@@ -94,24 +94,55 @@ local function zoneOf(who)
 end
 
 -- When the Darkmoon Faire is in town (where a Darkmoon deck is handed in): read from the in-game Calendar's holidays,
--- whose dates the realm sends, without opening it or changing the month it shows. The Calendar marks the days the
--- Faire is open (not the days it's being built), and its holiday icon names where.
+-- whose dates the realm sends. The Calendar only fills in the days of the month it shows, so this shows this month and
+-- the next two for a moment and goes straight back to the month it was on. It marks the days the Faire is open (not
+-- the days it's being built), and its holiday icon names where.
 local FAIRE_PLACES = { Elwynn = "Elwynn Forest", Mulgore = "Mulgore", Terokkar = "Terokkar Forest" }
 local WEEKDAYS = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" }
 local MONTHS = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
 	"November", "December" }
 local calendarAsked
-local function faireOn(offset, day)
-	for i = 1, (CalendarGetNumDayEvents(offset, day) or 0) do
-		local _, _, _, calendarType, _, _, texture = CalendarGetDayEvent(offset, day, i)
+local function faireOn(day)
+	for i = 1, (CalendarGetNumDayEvents(0, day) or 0) do
+		local _, _, _, calendarType, _, _, texture = CalendarGetDayEvent(0, day, i)
 		local where = calendarType == "HOLIDAY" and type(texture) == "string" and texture:match("DarkmoonFaire(%a+)")
 		if where then return FAIRE_PLACES[where] or where end
 	end
 end
+-- "Sunday 6th December"
+local function dayName(firstWeekday, d, m)
+	local th = (d % 10 == 1 and d ~= 11) and "st" or (d % 10 == 2 and d ~= 12) and "nd"
+		or (d % 10 == 3 and d ~= 13) and "rd" or "th"
+	return WEEKDAYS[(firstWeekday + d - 2) % 7 + 1] .. " " .. d .. th .. " " .. MONTHS[m]
+end
+-- today, then the rest of this month and the next two: where it's in town first, from and until when
+local function faireDates(month, day, year)
+	local where, fromNow, from, last
+	for n = 0, 2 do
+		local m, y = (month + n - 1) % 12 + 1, year + math.floor((month + n - 1) / 12)
+		CalendarSetAbsMonth(m, y)
+		local _, _, numDays, firstWeekday = CalendarGetMonth(0)
+		if not numDays then break end
+		for d = (n == 0) and day or 1, numDays do
+			local here = faireOn(d)
+			if where then
+				if here ~= where then return where, fromNow, from, last end
+				last = dayName(firstWeekday, d, m)
+			elseif here then
+				where, fromNow, from = here, n == 0 and d == day, dayName(firstWeekday, d, m)
+				last = from
+			end
+		end
+	end
+	return where, fromNow, from, last
+end
 function G.FaireText()
 	local text = "The deck can only be handed in while the Darkmoon Faire is in town."
 	local later = text .. " See the in-game Calendar for when it's next in town."
-	if not (CalendarGetDate and CalendarGetMonth and CalendarGetNumDayEvents and CalendarGetDayEvent) then return later end
+	if not (CalendarGetDate and CalendarGetMonth and CalendarSetAbsMonth and CalendarGetNumDayEvents
+		and CalendarGetDayEvent) then
+		return later
+	end
 	-- the realm sends the Calendar's dates when it's asked for them (once)
 	if not calendarAsked and OpenCalendar then
 		calendarAsked = true
@@ -120,30 +151,11 @@ function G.FaireText()
 	local _, month, day, year = CalendarGetDate()
 	local shownMonth, shownYear = CalendarGetMonth(0)
 	if not (month and shownMonth) then return later end
-	local offset = (year - shownYear) * 12 + (month - shownMonth)
-	local function dayName(off, d)
-		local m, _, _, firstWeekday = CalendarGetMonth(off)
-		return WEEKDAYS[(firstWeekday + d - 2) % 7 + 1] .. " " .. d .. " " .. MONTHS[m]
-	end
-	-- today, then the next hundred days: the first days it's in town, and where
-	local where, fromNow, fromOff, fromDay, lastOff, lastDay
-	local off, d = offset, day
-	for n = 0, 100 do
-		local _, _, numDays = CalendarGetMonth(off)
-		if not numDays then break end
-		if d > numDays then off, d = off + 1, 1 end
-		local here = faireOn(off, d)
-		if where then
-			if here ~= where then break end
-			lastOff, lastDay = off, d
-		elseif here then
-			where, fromNow, fromOff, fromDay, lastOff, lastDay = here, n == 0, off, d, off, d
-		end
-		d = d + 1
-	end
-	if not where then return later end
-	if fromNow then return text .. " It's in " .. where .. " now, until " .. dayName(lastOff, lastDay) .. "." end
-	return text .. " It's next in " .. where .. ", from " .. dayName(fromOff, fromDay) .. "."
+	local ok, where, fromNow, from, last = pcall(faireDates, month, day, year)
+	CalendarSetAbsMonth(shownMonth, shownYear)
+	if not (ok and where) then return later end
+	if fromNow then return text .. " It's in " .. where .. " now, until " .. last .. "." end
+	return text .. " It's next in " .. where .. ", from " .. from .. "."
 end
 
 -- How to get it, in one line.
