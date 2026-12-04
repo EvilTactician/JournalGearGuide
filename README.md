@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.4.0
+# Journal: Gear Guide 1.4.1-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.4.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.4.1--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -268,7 +268,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.4.0** (now) | The Burning Crusade's Paladin lists for levels 61 to 70 (Holy, Protection and Retribution), checked against the meta guides for every phase. |
+| **1.4.1-alpha** (now) | Where to go next shows Karazhan and Zul'Aman, the 10-player raids, beside the best 25-player raid. |
+| 1.4.0 | The Burning Crusade's Paladin lists for levels 61 to 70 (Holy, Protection and Retribution), checked against the meta guides for every phase. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 
 <details><summary>Click to read more</summary>

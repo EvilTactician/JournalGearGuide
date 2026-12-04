@@ -547,9 +547,10 @@ end
 
 -- How far up the way to gear a candidate is: 0 without raiding (quests, dungeons, crafts, vendors), 1 a small
 -- raid, the usual last stop before the big raids, 2 a big raid. The small raids are named, not found by group
--- size: in Classic only Upper Blackrock Spire. The Burning Crusade and Wrath lists choose their own (Karazhan
--- comes before the big raids; in Wrath every raid has a 10-player size, so none counts as a stop on the way).
-G.SMALL_RAIDS = { [2291] = true }
+-- size: Upper Blackrock Spire in Classic, Karazhan and Zul'Aman (the 10-player raids) in The Burning Crusade, so
+-- Where to go next shows them beside the best big raid ("list": only while your list has something from it). In
+-- Wrath every raid has a 10-player size, so none counts as a stop on the way.
+G.SMALL_RAIDS = { [2291] = true, [532] = "list", [568] = "list" }
 local function rung(c)
 	if (c.tier or 0) < TIER_RAID then return 0 end
 	if c.src and c.src.inst and G.SMALL_RAIDS[c.src.inst] then return 1 end
