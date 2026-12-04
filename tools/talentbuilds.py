@@ -189,7 +189,8 @@ def talent_hit():
     """Talents that add spell hit, by class: [(tree, tier, column, % per rank, school mask, kind)], tier and column
     from 1 like the client's. kind: "all" for spell hit the client may already count (GetSpellHitModifier),
     "school" for hit with some schools only (Suppression, Elemental Precision; the client doesn't count these),
-    "tree" for hit with one tree's spells (Shadow Focus, Arcane Focus): it counts only for that tree's spec."""
+    "tree" for hit with one tree's spells (Shadow Focus, Arcane Focus): it counts only for that tree's spec.
+    A debuff a talent puts on the target (Misery) counts as "school" for every school."""
     from dbc import i32
     S, _, _ = load(os.path.join(BUILD, "dbc", "Spell.dbc"))
     T, _, _ = load(os.path.join(BUILD, "dbc", "Talent.dbc"))
@@ -208,6 +209,9 @@ def talent_hit():
                 kind = "school"
             elif aura in (107, 108) and misc == 16:
                 kind, misc = "tree", 126
+            elif aura == 42 and S.get(sp[116 + e]) and S[sp[116 + e]][95] == 186:
+                # a debuff on the target: more hit against it with every spell, which the client doesn't count (Misery)
+                kind, misc, per = "school", 126, i32(S[sp[116 + e]][80]) + 1
             if kind and per > 0:
                 out.setdefault(CLASS[tab[20]], []).append((tab[22] + 1, t[2] + 1, t[3] + 1, per, misc, kind))
     return out

@@ -9,6 +9,10 @@ HEALER = dict(sp=1.0, heal=1.0, mp5=1.5, crit=0.4, scrit=0.4, haste=0.4, shaste=
 # The Burning Crusade's lists (wtbc): ratings per point at level 70, where each is worth less than at 60 and haste
 # and expertise matter more; resilience is PvP-only and worth nothing here.
 MELEE_TBC = dict(ap=1.0, hit=1.4, mhit=1.4, crit=1.1, mcrit=1.1, haste=1.3, mhaste=1.3, arp=0.25, exp=1.5, sta=0.1)
+# The realm's rules are 3.3.5's: The Burning Crusade's +healing and +damage items give spell power, and haste
+# speeds casts and channels but not damage over time.
+CASTER_TBC = dict(sp=1.0, dmg=1.0, hit=1.3, shit=1.3, crit=0.6, scrit=0.6, haste=0.7, shaste=0.7, sta=0.1, spen=0.1)
+HEALER_TBC = dict(sp=1.0, heal=1.0, mp5=1.2, crit=0.5, scrit=0.5, haste=0.6, shaste=0.6, sta=0.05)
 TANK = dict(sta=1.0, armor=0.06, **{"def": 1.2}, dodge=1.0, parry=0.9, block=0.5, bv=0.3, hit=0.3, mhit=0.3, exp=0.4)
 
 
@@ -66,9 +70,11 @@ PROFILES = {
     "HUNTER_SV": dict(cls="HUNTER", name="Survival", role="Ranged damage", weapons="hunter", ranged="ranged",
                       speed={"ranged": (2.8, 0.05, "slow")}, w=w(HUNTER_W, agi=1.9)),
     "PRIEST_HEAL": dict(cls="PRIEST", name="Holy & Discipline", role="Healer", weapons="caster", ranged="wand",
-                        w=w(HEALER, spi=0.6, int=0.5)),
+                        w=w(HEALER, spi=0.6, int=0.5), wtbc=w(HEALER_TBC, spi=0.6, int=0.6)),
+    # Twisted Faith turns some spirit into spell power
     "PRIEST_SHADOW": dict(cls="PRIEST", name="Shadow", role="Spell damage", weapons="caster", ranged="wand",
-                          w=w(CASTER, int=0.3, spi=0.15, mp5=0.3, sta=0.15, shadow=1.0)),
+                          w=w(CASTER, int=0.3, spi=0.15, mp5=0.3, sta=0.15, shadow=1.0),
+                          wtbc=w(CASTER_TBC, int=0.3, spi=0.25, mp5=0.3, shadow=1.0)),
     "SHAMAN_ELE": dict(cls="SHAMAN", name="Elemental", role="Spell damage", weapons="caster", ranged="relic",
                        w=w(CASTER, int=0.4, mp5=0.6, crit=0.8, scrit=0.8, nature=1.0, fire=0.3, frost=0.3)),
     "SHAMAN_ENH": dict(cls="SHAMAN", name="Enhancement", role="Melee damage", weapons="2h", ranged="relic",
