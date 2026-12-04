@@ -563,6 +563,7 @@ local function build(panel)
 			-- elixirs: one battle and one guardian at a time; a flask counts as both. The list is best first, so one
 			-- that clashes with an earlier one is that one's cheaper stand-in.
 			local kind = G.elixirs and G.elixirs[c.id]
+			local covered = {}  -- (what this says of a pair, the best-and-cheaper lines below don't say again)
 			if kind then
 				local before, after, seen = {}, {}, false
 				for _, o in ipairs(self.list or {}) do
@@ -571,6 +572,7 @@ local function build(panel)
 					else
 						local ok = o.id and G.elixirs[o.id]
 						if ok and G.band(ok, kind) ~= 0 then
+							covered[o.id] = true
 							table.insert(seen and after or before, (GetItemInfo(o.id)) or o.name or "?")
 						end
 					end
@@ -595,11 +597,11 @@ local function build(panel)
 				return (GetItemInfo(id)) or "?"
 			end
 			if c.cheaperOf then
-				GameTooltip:AddLine("The cheaper choice: use it when you can't get " .. nameOf(c.cheaperOf) .. ".",
-					1, 0.6, 0.2, true)
+				if not covered[c.cheaperOf] then GameTooltip:AddLine("The cheaper choice: use it when you can't get " .. nameOf(c.cheaperOf) .. ".",
+					1, 0.6, 0.2, true) end
 			else
 				for _, o in ipairs(self.list or {}) do
-					if o.cheaperOf == c.id then
+					if o.cheaperOf == c.id and not covered[o.id] then
 						GameTooltip:AddLine("The best choice, but it takes effort. " .. nameOf(o.id) .. " is the cheaper choice.",
 							0.25, 1, 0.25, true)
 					end
