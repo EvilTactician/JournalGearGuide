@@ -340,9 +340,9 @@ Nothing needs installing on the server beyond those two modules.
 
 Please note that for a normal user, this is never necessary. This is only for people who have a heavily customised server and want to generate a version of this addon which takes into account all the custom items on their server. If you have a standard AzerothCore server with mod-individual-progression, the addon works as it is now.
 
-`tools/` builds `Data.lua`, `Extras.lua`, `Profiles.lua` and `Curated.lua` from AzerothCore's world database and
-mod-individual-progression's SQL. If you regenerate, edit `profiles.py` and `curated.py` there rather than
-the Lua copies. You need Python 3 and:
+`tools/` builds `Data.lua`, `Extras.lua`, `Profiles.lua`, `Curated.lua` and `DataTBC.lua` (The Burning Crusade)
+from AzerothCore's world database and mod-individual-progression's SQL. If you regenerate, edit `profiles.py`,
+`curated.py` and `curated_tbc.py` there rather than the Lua copies. You need Python 3 and:
 
 - the `data/sql/base/db_world` folder of [azerothcore-wotlk](https://github.com/azerothcore/azerothcore-wotlk)
   (set `GEARBIS_AC` to it)
@@ -351,10 +351,12 @@ the Lua copies. You need Python 3 and:
   client-data release
 
 ```
-for f in Spell AreaTable SpellItemEnchantment SkillLine SkillLineAbility GlyphProperties Talent TalentTab ItemExtendedCost FactionTemplate; do python3 tools/rangezip.py $f.dbc; done
+for f in Spell AreaTable SpellItemEnchantment SpellItemEnchantmentCondition SkillLine SkillLineAbility GlyphProperties GemProperties Talent TalentTab ItemExtendedCost FactionTemplate WorldMapArea; do python3 tools/rangezip.py $f.dbc; done
 python3 tools/sqlload.py     # a few minutes: loads the tables and applies the module's changes
 python3 tools/extract.py     # where every item comes from
 python3 tools/gen.py         # writes the Lua files into JournalGearGuide/
+python3 tools/extract_tbc.py # The Burning Crusade's sources
+python3 tools/gen.py tbc     # writes DataTBC.lua
 ```
 
 ## Things to know
