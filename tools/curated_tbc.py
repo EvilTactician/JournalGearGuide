@@ -42,6 +42,7 @@ ROGUE_COMMON_TBC = [
     ("Bloodlust Brooch", 80), ("Hourglass of the Unraveller", 75), ("Abacus of Violent Odds", 70),
     ("Icon of Unyielding Courage", 65), ("Dragonspine Trophy", 130), ("Warp-Spring Coil", 120), ("Tsunami Talisman", 100),
     ("Berserker's Call", 110), ("Madness of the Betrayer", 108), ("Shard of Contempt", 105), ("Blackened Naaru Sliver", 135),
+    ("Darkmoon Card: Madness", 64),  # not in the guides' lists: under their trinkets (a Darkmoon deck: Hard)
     # ranged
     "Sunfury Bow of the Phoenix", "Serpent Spine Longbow", "Bristleblitz Striker", "Arcanite Steam-Pistol", "Twisted Blades of Zarak",
     "Ancient Amani Longbow",
@@ -103,6 +104,7 @@ PRIEST_SHADOW_TBC = [
     # trinkets (use and proc effects the stats don't show: values)
     ("Icon of the Silver Crescent", 72), ("Quagmirran's Eye", 66), "Eye of Magtheridon", ("Timbal's Focusing Crystal", 75),
     ("The Skull of Gul'dan", 104), ("Hex Shrunken Head", 106), ("Shifting Naaru Sliver", 112),
+    ("Darkmoon Card: Crusade", 103),  # the guides' pick from pre-raid to Sunwell (a Darkmoon deck: Hard)
     # main hand
     "Starlight Dagger", "Sky Breaker", "Gavel of Unearthed Secrets", "Eternium Runed Blade", "Nathrezim Mindblade",
     "Talon of the Tempest", "Wub's Cursed Hexblade", "Amani Punisher", "Amani Divining Staff", "Hammer of Judgement",
@@ -299,7 +301,7 @@ PALADIN_PROT_TBC = [
     ("Ring of the Stalwart Protector", 120),
     # trinkets
     "Figurine of the Colossus", "Adamantine Figurine", "Eye of Magtheridon", "Icon of the Silver Crescent", "Shadowmoon Insignia",
-    "Commendation of Kael'thas",
+    "Commendation of Kael'thas", ("Darkmoon Card: Vengeance", 100),  # the guides' pick in most phases (a Darkmoon deck: Hard)
     # weapons, shields, libram
     "Gavel of Unearthed Secrets", "Bloodmaw Magus-Blade", "Merciless Gladiator's Gavel", "Tempest of Chaos", "Brutal Gladiator's Gavel",
     "Azure-Shield of Coldarra", "Aldori Legacy Defender", "Merciless Gladiator's Barrier", "Bulwark of Azzinoth",
@@ -328,7 +330,7 @@ PALADIN_RET_TBC = [
     "Hard Khorium Band",
     # trinkets (use and proc effects the stats don't show: values)
     ("Abacus of Violent Odds", 90), ("Bloodlust Brooch", 100), ("Dragonspine Trophy", 115), "Berserker's Call", ("Shard of Contempt", 125),
-    ("Blackened Naaru Sliver", 120),
+    ("Blackened Naaru Sliver", 120), ("Darkmoon Card: Madness", 85),  # not in the guides' lists: under their trinkets (Hard)
     # two-handers, libram
     "Lionheart Champion", "Torch of the Damned", "Apolyon, the Soul-Render", ("Libram of Avengement", 30),  # a libram is worth its effect
 ]

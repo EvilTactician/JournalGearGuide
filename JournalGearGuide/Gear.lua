@@ -93,6 +93,59 @@ local function zoneOf(who)
 	return (n and n[2] ~= "") and (" in " .. n[2]) or ""
 end
 
+-- When the Darkmoon Faire is in town (where a Darkmoon deck is handed in): read from the in-game Calendar's holidays,
+-- whose dates the realm sends, without opening it or changing the month it shows. The Calendar marks the days the
+-- Faire is open (not the days it's being built), and its holiday icon names where.
+local FAIRE_PLACES = { Elwynn = "Elwynn Forest", Mulgore = "Mulgore", Terokkar = "Terokkar Forest" }
+local WEEKDAYS = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" }
+local MONTHS = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+	"November", "December" }
+local calendarAsked
+local function faireOn(offset, day)
+	for i = 1, (CalendarGetNumDayEvents(offset, day) or 0) do
+		local _, _, _, calendarType, _, _, texture = CalendarGetDayEvent(offset, day, i)
+		local where = calendarType == "HOLIDAY" and type(texture) == "string" and texture:match("DarkmoonFaire(%a+)")
+		if where then return FAIRE_PLACES[where] or where end
+	end
+end
+function G.FaireText()
+	local text = "The deck can only be handed in while the Darkmoon Faire is in town."
+	local later = text .. " See the in-game Calendar for when it's next in town."
+	if not (CalendarGetDate and CalendarGetMonth and CalendarGetNumDayEvents and CalendarGetDayEvent) then return later end
+	-- the realm sends the Calendar's dates when it's asked for them (once)
+	if not calendarAsked and OpenCalendar then
+		calendarAsked = true
+		OpenCalendar()
+	end
+	local _, month, day, year = CalendarGetDate()
+	local shownMonth, shownYear = CalendarGetMonth(0)
+	if not (month and shownMonth) then return later end
+	local offset = (year - shownYear) * 12 + (month - shownMonth)
+	local function dayName(off, d)
+		local m, _, _, firstWeekday = CalendarGetMonth(off)
+		return WEEKDAYS[(firstWeekday + d - 2) % 7 + 1] .. " " .. d .. " " .. MONTHS[m]
+	end
+	-- today, then the next hundred days: the first days it's in town, and where
+	local where, fromNow, fromOff, fromDay, lastOff, lastDay
+	local off, d = offset, day
+	for n = 0, 100 do
+		local _, _, numDays = CalendarGetMonth(off)
+		if not numDays then break end
+		if d > numDays then off, d = off + 1, 1 end
+		local here = faireOn(off, d)
+		if where then
+			if here ~= where then break end
+			lastOff, lastDay = off, d
+		elseif here then
+			where, fromNow, fromOff, fromDay, lastOff, lastDay = here, n == 0, off, d, off, d
+		end
+		d = d + 1
+	end
+	if not where then return later end
+	if fromNow then return text .. " It's in " .. where .. " now, until " .. dayName(lastOff, lastDay) .. "." end
+	return text .. " It's next in " .. where .. ", from " .. dayName(fromOff, fromDay) .. "."
+end
+
 -- How to get it, in one line.
 function G.SourceText(src)
 	local g = src.inst and G.instances[src.inst]
@@ -100,6 +153,12 @@ function G.SourceText(src)
 		-- a boss to know about first (summoned, or one of several that take turns): its tag
 		local note = G.sourceNotes and G.sourceNotes[src.who]
 		return src.who .. " in " .. place(g) .. hint(runs(src.chance)) .. heroicNeeds(g) .. (note and hint(note[1]) or "")
+	elseif src.kind == "Q" and src.faire then
+		-- a Darkmoon deck (The Burning Crusade's): its quest starts from the deck
+		local suit = src.who:match("^Darkmoon (%a+) Deck$")
+		return "Quest: " .. src.who .. hint("hand the deck in at the Darkmoon Faire")
+			.. hint("combine the eight " .. (suit and (suit .. " ") or "") .. "cards: Aces drop from dungeon bosses, "
+				.. "the rest from Outland's mobs, or buy them at the Auction House")
 	elseif src.kind == "Q" then
 		local t = (src.chain or 1) > 1 and ("Quest chain starting with " .. src.startName) or ("Quest: " .. src.who)
 		if src.bg then
@@ -936,6 +995,7 @@ local function build(panel)
 				GameTooltip:AddLine("It's a quest chain: start with " .. e.src.startName .. " and work through it to "
 					.. e.src.who .. ".", 0.8, 0.8, 0.8, true)
 			end
+			if e.src.faire then GameTooltip:AddLine(G.FaireText(), 1, 0.82, 0, true) end
 			if e.src.kind == "Q" and e.src.trainer then
 				GameTooltip:AddLine("Your class trainer in any capital city gives you the first quest.", 0.8, 0.8, 0.8, true)
 			elseif e.src.kind == "Q" and (e.src.givers or 1) > 1 and not e.src.inst then

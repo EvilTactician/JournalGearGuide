@@ -599,7 +599,6 @@ G.itemsTBC = {
 	[28033] = { "Epoch-Mender", 17, 210, 112, 68, 3, 1493, 0, 0, { int = 35, mp5 = 15, sp = 121, speed = 2.4, sta = 37, wdps = 59.9 }, { { "D", 10269, 0.167, "Temporus" }, { "D", 269, 0.167, "Temporus" } } },
 	[28034] = { "Hourglass of the Unraveller", 12, 400, 112, 68, 3, 1503, 0, 0, { crit = 32 }, { { "D", 10269, 0.167, "Temporus" }, { "D", 269, 0.167, "Temporus" } } },
 	[28041] = { "Bladefist's Breadth", 12, 400, 88, 0, 3, 1503, 0, 1, { crit = 26 }, { { "Q", 10136, "Cruel's Intentions", 0, 8, 690, 63, 58, { 10133, "Mission: Kill the Messenger", 0, 0, 3 }, { 9407, "Through the Dark Portal", 1, 0, 14 }, 0 }, { "Q", 10400, "Overlord", 0, 8, 1101, 63, 58, { 10395, "The Dark Missive", 0, 0, 2 }, { 10398, "Return to Honor Hold", 0, 0, 2 }, 0 } } },
-	[28042] = { "Regal Protectorate", 12, 400, 88, 0, 3, 1503, 0, 1, { def = 26 }, { { "Q", 10136, "Cruel's Intentions", 0, 8, 690, 63, 58, { 10133, "Mission: Kill the Messenger", 0, 0, 3 }, { 9407, "Through the Dark Portal", 1, 0, 14 }, 0 }, { "Q", 10400, "Overlord", 0, 8, 1101, 63, 58, { 10395, "The Dark Missive", 0, 0, 2 }, { 10398, "Return to Honor Hold", 0, 0, 2 }, 0 } } },
 	[28075] = { "Destroyers' Mantle", 3, 401, 91, 0, 3, 1503, 0, 0, { armor = 94, int = 12, scrit = 9, sp = 35, spi = 8, sta = 12 }, { { "Q", 10351, "Natural Remedies", 0, 8, 0, 63, 61, { 10134, "Crimson Crystal Clue", 0, 0, 3 }, { 10134, "Crimson Crystal Clue", 0, 0, 3 }, 0 } } },
 	[28121] = { "Icon of Unyielding Courage", 12, 400, 115, 70, 3, 1503, 0, 0, { hit = 30 }, { { "D", 10542, 0.167, "Keli'dan the Breaker" } } },
 	[28124] = { "Liar's Cord", 6, 402, 115, 70, 3, 1103, 0, 0, { ap = 34, armor = 164, crit = 18, sta = 24 }, { { "D", 10547, 0.167, "Rokmar the Crackler" } } },
@@ -1682,6 +1681,8 @@ G.itemsTBC = {
 	[30233] = { "Nordrassil Headpiece", 1, 402, 133, 70, 4, 1024, 0, 0, { armor = 341, int = 28, scrit = 25, shit = 10, sp = 54, spi = 24, sta = 35 }, { { "D", 548, 0.667, "Lady Vashj (Helm of the Vanquished Defender)" } } },
 	[30234] = { "Nordrassil Wrath-Kilt", 7, 402, 133, 70, 4, 1024, 0, 0, { armor = 367, int = 36, mp5 = 9, scrit = 26, sp = 54, spi = 26, sta = 37 }, { { "D", 548, 0.667, "Fathom-Lord Karathress (Leggings of the Vanquished Defender)" } } },
 	[30235] = { "Nordrassil Wrath-Mantle", 3, 402, 133, 70, 4, 1024, 0, 0, { armor = 314, int = 27, shit = 15, sp = 41, spi = 16, sta = 26 }, { { "D", 550, 0.667, "Void Reaver (Pauldrons of the Vanquished Defender)" } } },
+	[30256] = { "Pants of the Naaru", 7, 401, 109, 0, 3, 1503, 0, 0, { armor = 130, int = 22, sp = 41, spi = 25, sta = 27 }, { { "Q", 10280, "Special Delivery to Shattrath City", 0, 8, 0, 70, 67, { 10263, "Assisting the Consortium", 1, 0, 11 }, { 10263, "Assisting the Consortium", 1, 0, 11 }, 0 } } },
+	[30257] = { "Shattrath Leggings", 7, 402, 109, 0, 3, 1103, 0, 0, { agi = 25, armor = 243, exp = 22, sta = 27, str = 35 }, { { "Q", 10280, "Special Delivery to Shattrath City", 0, 8, 0, 70, 67, { 10263, "Assisting the Consortium", 1, 0, 11 }, { 10263, "Assisting the Consortium", 1, 0, 11 }, 0 } } },
 	[30268] = { "Heap Leggings", 7, 401, 108, 0, 2, 1503, 0, 0, { armor = 117, int = 14, shit = 15, sp = 28, spi = 25, sta = 21 }, { { "Q", 10309, "It's a Fel Reaver, But with Heart", 0, 8, 0, 68, 67, { 10309, "It's a Fel Reaver, But with Heart", 1, 0, 1 }, { 10309, "It's a Fel Reaver, But with Heart", 1, 0, 1 }, 0 } } },
 	[30269] = { "Warp-Raider's Eyepatch", 1, 402, 108, 0, 2, 1103, 0, 0, { agi = 24, armor = 203, dodge = 14, hit = 15, sta = 21, str = 25 }, { { "Q", 10309, "It's a Fel Reaver, But with Heart", 0, 8, 0, 68, 67, { 10309, "It's a Fel Reaver, But with Heart", 1, 0, 1 }, { 10309, "It's a Fel Reaver, But with Heart", 1, 0, 1 }, 0 } } },
 	[30272] = { "Eco-Dome Leggings", 7, 402, 111, 0, 2, 1103, 0, 0, { agi = 23, ap = 46, armor = 225, hit = 18, sta = 34 }, { { "Q", 10267, "Rightful Repossession", 0, 8, 0, 69, 67, { 10263, "Assisting the Consortium", 1, 0, 6 }, { 10263, "Assisting the Consortium", 1, 0, 6 }, 0 } } },
@@ -1857,7 +1858,6 @@ G.itemsTBC = {
 	[30942] = { "Manimal's Cinch", 6, 402, 114, 0, 2, 1103, 0, 0, { agi = 12, armor = 348, sta = 24, str = 23 }, { { "Q", 10481, "Enraged Spirits of Air", 0, 8, 0, 70, 68, { 10680, "The Hand of Gul'dan", 1, 0, 4 }, { 10681, "The Hand of Gul'dan", 1, 0, 4 }, 0 } } },
 	[30943] = { "Verdant Gloves", 10, 402, 109, 0, 3, 1103, 0, 0, { agi = 14, armor = 393, sta = 27, str = 26 }, { { "Q", 10708, "Akama's Promise", 0, 8, 0, 70, 68, { 10568, "Tablets of Baa'ri", 1, 0, 10 }, { 10568, "Tablets of Baa'ri", 1, 0, 10 }, 0 }, { "Q", 11052, "Akama's Promise", 0, 8, 0, 70, 68, { 11052, "Akama's Promise", 0, 0, 1 }, { 11052, "Akama's Promise", 0, 0, 1 }, 0 } } },
 	[30944] = { "Umberhowl's Collar", 9, 402, 109, 0, 3, 1103, 0, 0, { agi = 10, armor = 281, sta = 22, str = 20 }, { { "Q", 10579, "The Cipher of Damnation - The Third Fragment Recovered", 0, 8, 0, 70, 68, { 10680, "The Hand of Gul'dan", 1, 0, 16 }, { 10681, "The Hand of Gul'dan", 1, 0, 16 }, 0 } } },
-	[30948] = { "Sunfury Legguards", 7, 403, 109, 0, 3, 71, 0, 0, { agi = 25, ap = 90, armor = 542, int = 12, mp5 = 6 }, { { "Q", 10651, "Varedis Must Be Stopped", 0, 8, 0, 70, 68, { 10641, "Against the Legion", 1, 0, 5 }, { 10641, "Against the Legion", 1, 0, 5 }, 0, 0, 0, 0, 932, 5 }, { "Q", 10692, "Varedis Must Be Stopped", 0, 8, 0, 70, 68, { 10641, "Against the Legion", 1, 0, 5 }, { 10641, "Against the Legion", 1, 0, 5 }, 0, 0, 0, 0, 934, 5 } } },
 	[30957] = { "Oronok's Old Leggings", 7, 403, 114, 0, 2, 71, 0, 0, { armor = 514, int = 16, scrit = 21, sp = 46 }, { { "Q", 10541, "The Cipher of Damnation - The Second Fragment Recovered", 0, 8, 0, 70, 68, { 10680, "The Hand of Gul'dan", 1, 0, 13 }, { 10681, "The Hand of Gul'dan", 1, 0, 13 }, 0 } } },
 	[30964] = { "Skybreaker's Pauldrons", 3, 404, 114, 0, 2, 3, 0, 0, { agi = 21, armor = 787, sta = 31, str = 21 }, { { "Q", 10481, "Enraged Spirits of Air", 0, 8, 0, 70, 68, { 10680, "The Hand of Gul'dan", 1, 0, 4 }, { 10681, "The Hand of Gul'dan", 1, 0, 4 }, 0 } } },
 	[30969] = { "Onslaught Gauntlets", 10, 404, 146, 70, 4, 1, 0, 0, { agi = 30, armor = 1141, arp = 13, sta = 49, str = 41 }, { { "D", 534, 0.667, "Azgalor (Gloves of the Forgotten Protector)" } } },
@@ -2086,6 +2086,9 @@ G.itemsTBC = {
 	[31749] = { "A'dal's Recovery Necklace", 2, 400, 115, 0, 3, 1503, 0, 0, { sp = 27 }, { { "Q", 10882, "Harbinger of Doom", 550, 9, 0, 70, 67, { 10263, "Assisting the Consortium", 1, 0, 13 }, { 10263, "Assisting the Consortium", 1, 0, 13 }, 0 } } },
 	[31793] = { "Ruuan Weald Wristguards", 9, 402, 108, 0, 2, 1103, 0, 0, { agi = 11, armor = 109, sta = 12, str = 21 }, { { "Q", 10821, "You're Fired!", 0, 8, 0, 68, 65, { 10810, "Damaged Mask", 0, 0, 5 }, { 10810, "Damaged Mask", 0, 0, 5 }, 0 } } },
 	[31797] = { "Elekk Hide Spaulders", 3, 402, 99, 0, 2, 1103, 0, 0, { armor = 173, int = 12, scrit = 28, sp = 25, spi = 16 }, { { "Q", 10915, "The Fallen Exarch", 0, 8, 0, 65, 63, { 10913, "An Improper Burial", 1, 0, 3 }, { 10913, "An Improper Burial", 1, 0, 3 }, 0 } } },
+	[31856] = { "Darkmoon Card: Crusade", 12, 400, 100, 70, 4, 1503, 0, 1, {  }, { { "Q", 10938, "Darkmoon Blessings Deck", 0, 8, 0, 70, 70, { 10938, "Darkmoon Blessings Deck", 0, 0, 1 }, { 10938, "Darkmoon Blessings Deck", 0, 0, 1 }, 0, 0, 0, 3 } } },
+	[31858] = { "Darkmoon Card: Vengeance", 12, 400, 100, 70, 4, 1503, 0, 1, { sta = 51 }, { { "Q", 10940, "Darkmoon Furies Deck", 0, 8, 0, 70, 70, { 10940, "Darkmoon Furies Deck", 0, 0, 1 }, { 10940, "Darkmoon Furies Deck", 0, 0, 1 }, 0, 0, 0, 3 } } },
+	[31859] = { "Darkmoon Card: Madness", 12, 400, 100, 70, 4, 1503, 0, 1, { sta = 51 }, { { "Q", 10941, "Darkmoon Lunacy Deck", 0, 8, 0, 70, 70, { 10941, "Darkmoon Lunacy Deck", 0, 0, 1 }, { 10941, "Darkmoon Lunacy Deck", 0, 0, 1 }, 0, 0, 0, 3 } } },
 	[31919] = { "Nexus-Prince's Ring of Balance", 11, 400, 100, 70, 4, 1503, 0, 0, { agi = 19, sta = 30, str = 20 }, { { "D", 10557, 0.167, "Yor" } } },
 	[31920] = { "Shaffar's Band of Brutality", 11, 400, 100, 70, 4, 1503, 0, 0, { ap = 40, crit = 20, hit = 19 }, { { "D", 10557, 0.167, "Yor" } } },
 	[31921] = { "Yor's Collapsing Band", 11, 400, 100, 70, 4, 1503, 0, 0, { int = 20, sp = 23, spi = 19 }, { { "D", 10557, 0.167, "Yor" } } },
@@ -3269,7 +3272,6 @@ G.itemsTBC = {
 	[35330] = { "Dreadweave Leggings", 7, 401, 115, 70, 3, 256, 0, 0, { armor = 136, int = 22, sp = 39, sta = 49 }, { { "V", "Almaador <Sha'tari Quartermaster>", 175195, 935, 5, 8 } } },
 	[35347] = { "Evoker's Silk Trousers", 7, 401, 115, 70, 3, 128, 0, 0, { armor = 136, int = 22, scrit = 22, sp = 33, sta = 42 }, { { "V", "Fedryen Swiftspear <Cenarion Expedition Quartermaster>", 173242, 942, 5, 8 } } },
 	[35359] = { "Dragonhide Spaulders", 3, 402, 115, 70, 3, 1024, 0, 0, { agi = 17, armor = 249, int = 14, sp = 9, sta = 24, str = 17 }, { { "V", "Almaador <Sha'tari Quartermaster>", 169689, 935, 5, 8 } } },
-	[35363] = { "Kodohide Legguards", 7, 402, 115, 70, 3, 1024, 0, 0, { armor = 306, int = 28, mp5 = 10, sp = 34, sta = 33 }, { { "V", "Alurmi <Keepers of Time Quartermaster>", 213276, 989, 5, 8 } } },
 	[35373] = { "Wyrmhide Legguards", 7, 402, 115, 70, 3, 1024, 0, 0, { armor = 306, int = 22, mp5 = 10, sp = 39, sta = 33 }, { { "V", "Nakodu <Lower City Quartermaster>", 221369, 1011, 5, 8 } } },
 	[35581] = { "Rocket Boots Xtreme Lite", 8, 401, 112, 0, 3, 1503, 0, 0, { armor = 105, sp = 47 }, { { "X", "Crafted: Engineering", 202, 355, 8, "recipe drops from Mechano-Lord Capacitus in The Mechanar or Mechano-Lord Capacitus in The Mechanar (Heroic)", 554 } }, 202, 330 },
 	[35693] = { "Figurine - Empyrean Tortoise", 12, 400, 125, 70, 4, 1503, 0, 1, { def = 42 }, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Eldara Dawnrunner (Revered)", 0, 1 } } },
@@ -4937,6 +4939,7 @@ G.curatedTBC = {
 		{ 32483, 104 }, -- The Skull of Gul'dan
 		{ 33829, 106 }, -- Hex Shrunken Head
 		{ 34429, 112 }, -- Shifting Naaru Sliver
+		{ 31856, 103 }, -- Darkmoon Card: Crusade
 		{ 27543 }, -- Starlight Dagger
 		{ 23554 }, -- Eternium Runed Blade
 		{ 28770 }, -- Nathrezim Mindblade
@@ -5121,6 +5124,7 @@ G.curatedTBC = {
 		{ 32483, 104 }, -- The Skull of Gul'dan
 		{ 33829, 106 }, -- Hex Shrunken Head
 		{ 34429, 112 }, -- Shifting Naaru Sliver
+		{ 31856, 103 }, -- Darkmoon Card: Crusade
 		{ 27543 }, -- Starlight Dagger
 		{ 23554 }, -- Eternium Runed Blade
 		{ 28770 }, -- Nathrezim Mindblade
@@ -5305,6 +5309,7 @@ G.curatedTBC = {
 		{ 32483, 104 }, -- The Skull of Gul'dan
 		{ 33829, 106 }, -- Hex Shrunken Head
 		{ 34429, 112 }, -- Shifting Naaru Sliver
+		{ 31856, 103 }, -- Darkmoon Card: Crusade
 		{ 27543 }, -- Starlight Dagger
 		{ 23554 }, -- Eternium Runed Blade
 		{ 28770 }, -- Nathrezim Mindblade
@@ -5574,6 +5579,7 @@ G.curatedTBC = {
 		{ 29370 }, -- Icon of the Silver Crescent
 		{ 32501 }, -- Shadowmoon Insignia
 		{ 34473 }, -- Commendation of Kael'thas
+		{ 31858, 100 }, -- Darkmoon Card: Vengeance
 		{ 30832 }, -- Gavel of Unearthed Secrets
 		{ 28802 }, -- Bloodmaw Magus-Blade
 		{ 32963 }, -- Merciless Gladiator's Gavel
@@ -5646,6 +5652,7 @@ G.curatedTBC = {
 		{ 33831 }, -- Berserker's Call
 		{ 34472, 125 }, -- Shard of Contempt
 		{ 34427, 120 }, -- Blackened Naaru Sliver
+		{ 31859, 85 }, -- Darkmoon Card: Madness
 		{ 28429 }, -- Lionheart Champion
 		{ 32332 }, -- Torch of the Damned
 		{ 34247 }, -- Apolyon, the Soul-Render
@@ -5745,6 +5752,7 @@ G.curatedTBC = {
 		{ 32505, 108 }, -- Madness of the Betrayer
 		{ 34472, 105 }, -- Shard of Contempt
 		{ 34427, 135 }, -- Blackened Naaru Sliver
+		{ 31859, 64 }, -- Darkmoon Card: Madness
 		{ 28772 }, -- Sunfury Bow of the Phoenix
 		{ 30105 }, -- Serpent Spine Longbow
 		{ 30906 }, -- Bristleblitz Striker
@@ -5862,6 +5870,7 @@ G.curatedTBC = {
 		{ 32505, 108 }, -- Madness of the Betrayer
 		{ 34472, 105 }, -- Shard of Contempt
 		{ 34427, 135 }, -- Blackened Naaru Sliver
+		{ 31859, 64 }, -- Darkmoon Card: Madness
 		{ 28772 }, -- Sunfury Bow of the Phoenix
 		{ 30105 }, -- Serpent Spine Longbow
 		{ 30906 }, -- Bristleblitz Striker
@@ -6199,6 +6208,7 @@ G.curatedTBC = {
 		{ 32483, 104 }, -- The Skull of Gul'dan
 		{ 33829, 106 }, -- Hex Shrunken Head
 		{ 34429, 112 }, -- Shifting Naaru Sliver
+		{ 31856, 103 }, -- Darkmoon Card: Crusade
 		{ 27543 }, -- Starlight Dagger
 		{ 27937 }, -- Sky Breaker
 		{ 30832 }, -- Gavel of Unearthed Secrets

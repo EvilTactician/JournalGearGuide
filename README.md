@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.4.1-alpha
+# Journal: Gear Guide 1.4.2-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.4.1--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.4.2--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -234,8 +234,10 @@ different stage for a raid on your realm, the tab uses the realm's.
   (with drop chances, all of an instance's bosses counted together), quest rewards and vendors. Quest
   rewards follow the module's stage gating (Dungeon Set 2 opens at stage 3, the Scourge Invasion at 6, and
   so on). Rewards for raid tokens, such as the tier 2.5 and 3 sets and Head of Onyxia's rewards, count as
-  part of that raid. Rewards behind the Darkmoon Faire are left out, and so is anything only a world event
-  brings (the Darkmoon Faire's vendors, the Scourge Invasion's bosses).
+  part of that raid. Classic's rewards behind the Darkmoon Faire are left out, and so is anything only a world
+  event brings (the Darkmoon Faire's vendors, the Scourge Invasion's bosses). The Burning Crusade's Darkmoon
+  cards (Crusade, Vengeance, Madness) are on the lists that hand-pick them, as Hard: their tooltip says when
+  the Faire is next in town, from the in-game Calendar.
 - **World bosses and PvP** count too, all as bigger asks than a dungeon or raid step at the same point:
   Azuregos, Lord Kazzak and the four Emerald dragons (from Blackwing Lair's stage, as the module phases them
   in), always Hard; gear bought with honor from the battlegrounds' quartermasters, with the reputation it
@@ -268,7 +270,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.4.1-alpha** (now) | Where to go next shows Karazhan and Zul'Aman, the 10-player raids, beside the best 25-player raid. |
+| **1.4.1 to 1.4.2-alpha** (now) | Where to go next shows Karazhan and Zul'Aman, the 10-player raids, beside the best 25-player raid. Shattrath City's quest rewards; Darkmoon Card: Crusade (Shadow Priest, Mage), Vengeance (Protection Paladin) and Madness (Rogue, Retribution) from their decks, counted as Hard, with when the Darkmoon Faire is next in town from the Calendar. |
 | 1.4.0 | The Burning Crusade's Paladin lists for levels 61 to 70 (Holy, Protection and Retribution), checked against the meta guides for every phase. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 

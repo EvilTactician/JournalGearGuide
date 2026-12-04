@@ -470,7 +470,9 @@ local function readSource(s)
 		-- a quest that needs something only a profession gets (a hide skinned from a boss)
 		src.prof, src.profRank = s[12] ~= 0 and s[12] or nil, s[13]
 		-- a legendary-class chain (Thunderfury, Quel'Serrar): rare raid drops, many runs
-		src.hard = s[14] == 1
+		-- or a Darkmoon deck (The Burning Crusade's): eight cards, handed in only while the Faire's in town
+		src.faire = s[14] == 3
+		src.hard = s[14] == 1 or src.faire
 		-- an Alterac Valley quest: a battleground's worth of time
 		src.bg = s[14] == 2
 		-- The Burning Crusade's: the reputation it needs
@@ -963,6 +965,8 @@ local function candidate(t, prof, rowKey, curated)
 				craftLock = "Needs " .. (G.PROFESSIONS[skill] or "the profession") .. " " .. rank
 			end
 		end
+		-- a Darkmoon card's worth is its effect, not its stats: only on the lists that hand-pick it
+		if s.faire and not curated[t.id] then table.remove(srcs, i) end
 	end
 	if #srcs == 0 then return nil end
 	-- (the second pass's weights, with hit worth less, for the items picked by their stats; hand-picked ones
