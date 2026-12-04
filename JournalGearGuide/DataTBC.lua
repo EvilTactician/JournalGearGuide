@@ -99,12 +99,15 @@ G.itemsTBC = {
 	[21875] = { "Primal Mooncloth Robe", 20, 401, 120, 70, 4, 1503, 0, 1, { armor = 202, int = 20, mp5 = 13, sp = 64, spi = 20 }, { { "X", "Crafted: Tailoring", 197, 375, 8, "recipe sold by Nasmara Moonsong", 0, 1 } } },
 	[23517] = { "Felsteel Gloves", 10, 404, 114, 70, 3, 3, 0, 0, { armor = 943, def = 25, sta = 27 }, { { "X", "Crafted: Blacksmithing", 164, 360, 8, "recipe drops from Auchenai Monk in Auchenai Crypts (Heroic) or Auchenai Monk in Auchenai Crypts", 10558 } } },
 	[23518] = { "Felsteel Leggings", 7, 404, 114, 70, 3, 3, 0, 0, { armor = 1257, def = 33, sta = 39 }, { { "X", "Crafted: Blacksmithing", 164, 360, 8, "recipe drops from Unchained Doombringer in The Arcatraz or Unchained Doombringer in The Arcatraz (Heroic)", 552 } } },
+	[23521] = { "Ragesteel Helm", 1, 404, 115, 70, 3, 3, 0, 0, { armor = 946, crit = 37, str = 45 }, { { "X", "Crafted: Blacksmithing", 164, 365, 8, "from a recipe", 0 } } },
+	[23522] = { "Ragesteel Breastplate", 5, 404, 115, 70, 3, 3, 0, 0, { armor = 1164, crit = 29, str = 50 }, { { "X", "Crafted: Blacksmithing", 164, 370, 8, "from a recipe", 0 } } },
 	[23523] = { "Khorium Pants", 7, 404, 114, 70, 3, 3, 0, 0, { armor = 1010, int = 28, mp5 = 14, sp = 33, sta = 42 }, { { "X", "Crafted: Blacksmithing", 164, 360, 8, "from a recipe", 0 } } },
 	[23525] = { "Khorium Boots", 8, 404, 115, 70, 3, 3, 0, 0, { armor = 800, int = 21, mp5 = 10, sp = 26, sta = 31 }, { { "X", "Crafted: Blacksmithing", 164, 365, 8, "from a recipe", 0 } } },
 	[23532] = { "Gauntlets of the Iron Tower", 10, 404, 105, 70, 4, 3, 0, 0, { armor = 831, def = 20, sta = 30 }, { { "X", "Crafted: Blacksmithing", 164, 365, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[23535] = { "Helm of the Stalwart Defender", 1, 404, 105, 70, 4, 3, 0, 0, { armor = 1366, def = 23, sta = 47 }, { { "X", "Crafted: Blacksmithing", 164, 365, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[23537] = { "Black Felsteel Bracers", 9, 404, 105, 70, 4, 3, 0, 0, { armor = 581, crit = 22, sta = 15, str = 26 }, { { "X", "Crafted: Blacksmithing", 164, 365, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[23538] = { "Bracers of the Green Fortress", 9, 404, 105, 70, 4, 3, 0, 0, { armor = 581, def = 17, dodge = 10, sta = 39 }, { { "X", "Crafted: Blacksmithing", 164, 365, 9, "recipe drops from trash in Zul'Aman", 568 } } },
+	[23539] = { "Blessed Bracers", 9, 404, 105, 70, 4, 3, 0, 0, { armor = 581, int = 14, scrit = 18, sp = 30, sta = 12 }, { { "X", "Crafted: Blacksmithing", 164, 365, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[23540] = { "Felsteel Longblade", 13, 207, 105, 70, 4, 399, 0, 0, { agi = 26, speed = 2.2, sta = 15, wdps = 83.4 }, { { "X", "Crafted: Blacksmithing", 164, 365, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[23541] = { "Khorium Champion", 17, 208, 105, 70, 4, 7, 0, 0, { hit = 37, speed = 3.3, str = 50, wdps = 108.5 }, { { "X", "Crafted: Blacksmithing", 164, 365, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[23542] = { "Fel Edged Battleaxe", 13, 200, 105, 70, 4, 71, 0, 0, { crit = 21, hit = 14, speed = 2.2, wdps = 83.4 }, { { "X", "Crafted: Blacksmithing", 164, 365, 9, "recipe drops from trash in Zul'Aman", 568 } } },
@@ -231,6 +234,7 @@ G.itemsTBC = {
 	[25634] = { "Oshu'gun Relic", 12, 400, 105, 0, 2, 1503, 0, 0, { sp = 28 }, { { "Q", 9900, "Gava'xi", 0, 8, 0, 67, 65, { 9900, "Gava'xi", 1, 0, 1 }, { 9900, "Gava'xi", 1, 0, 1 }, 0 } } },
 	[25637] = { "Ethereal Sash", 6, 401, 105, 0, 2, 1503, 0, 0, { armor = 73, int = 19, shit = 18, sp = 15, spi = 12, sta = 19 }, { { "Q", 9900, "Gava'xi", 0, 8, 0, 67, 65, { 9900, "Gava'xi", 1, 0, 1 }, { 9900, "Gava'xi", 1, 0, 1 }, 0 } } },
 	[25640] = { "Nesingwary Safari Stick", 26, 219, 103, 0, 3, 400, 0, 0, { scrit = 12, sp = 14, speed = 1.8, wdps = 113.1 }, { { "Q", 9852, "The Ultimate Bloodsport", 0, 8, 0, 68, 64, { 9789, "Clefthoof Mastery", 1, 0, 4 }, { 9789, "Clefthoof Mastery", 1, 0, 4 }, 0 } } },
+	[25644] = { "Blessed Book of Nagrand", 28, 407, 103, 0, 3, 2, 0, 1, {  }, { { "Q", 9852, "The Ultimate Bloodsport", 0, 8, 0, 68, 64, { 9789, "Clefthoof Mastery", 1, 0, 4 }, { 9789, "Clefthoof Mastery", 1, 0, 4 }, 0 } } },
 	[25680] = { "Stylin' Purple Hat", 1, 402, 112, 69, 3, 1103, 0, 0, { agi = 48, armor = 232, sta = 45 }, { { "X", "Crafted: Leatherworking", 165, 350, 8, "recipe drops from Blackheart the Inciter in Shadow Labyrinth (Heroic) or Blackheart the Inciter in Shadow Labyrinth", 10555 } } },
 	[25685] = { "Fel Leather Gloves", 10, 402, 106, 67, 3, 1103, 0, 0, { ap = 36, armor = 169, crit = 24, hit = 17 }, { { "X", "Crafted: Leatherworking", 165, 340, 8, "recipe sold by Karaaz (Friendly)", 0 } } },
 	[25686] = { "Fel Leather Boots", 8, 402, 112, 69, 3, 1103, 0, 0, { ap = 36, armor = 196, crit = 17, hit = 25 }, { { "X", "Crafted: Leatherworking", 165, 350, 8, "recipe sold by Karaaz (Honored)", 0 } } },
@@ -368,6 +372,7 @@ G.itemsTBC = {
 	[27477] = { "Faol's Signet of Cleansing", 23, 400, 115, 70, 3, 1503, 0, 0, { mp5 = 9, sp = 32 }, { { "D", 10543, 0.167, "Omor the Unscarred" } } },
 	[27478] = { "Girdle of the Blasted Reaches", 6, 403, 115, 70, 3, 71, 0, 0, { agi = 16, ap = 30, armor = 367, int = 20, sta = 22 }, { { "D", 10543, 0.167, "Omor the Unscarred" } } },
 	[27483] = { "Moon-Touched Bands", 9, 402, 115, 70, 3, 1103, 0, 0, { armor = 128, int = 20, sp = 21, spi = 12, sta = 17 }, { { "D", 10542, 0.2, "The Maker" } } },
+	[27484] = { "Libram of Avengement", 28, 407, 115, 70, 3, 2, 0, 1, {  }, { { "D", 10542, 0.2, "The Maker" } } },
 	[27485] = { "Embroidered Cape of Mysteries", 16, 401, 115, 70, 3, 1503, 0, 0, { armor = 78, int = 20, sp = 25, sta = 18 }, { { "D", 10542, 0.2, "The Maker" } } },
 	[27487] = { "Bloodlord Legplates", 7, 404, 115, 70, 3, 3, 0, 0, { armor = 1019, crit = 11, sta = 27, str = 38 }, { { "D", 10542, 0.2, "The Maker" } } },
 	[27488] = { "Mage-Collar of the Firestorm", 1, 401, 115, 70, 3, 1503, 0, 0, { armor = 127, int = 33, scrit = 23, sp = 39, sta = 32 }, { { "D", 10542, 0.2, "The Maker" } } },
@@ -869,6 +874,7 @@ G.itemsTBC = {
 	[28589] = { "Beastmaw Pauldrons", 3, 403, 115, 70, 4, 71, 0, 0, { agi = 24, ap = 46, armor = 609, int = 23, mp5 = 10, sta = 22 }, { { "D", 532, 0.158, "Romulo and Julianne (Opera, one play in three), The Big Bad Wolf (Opera, one play in three), The Crone (Opera, one play in three)" } } },
 	[28590] = { "Ribbon of Sacrifice", 12, 400, 115, 70, 4, 1503, 0, 1, { sp = 39 }, { { "D", 532, 0.158, "Romulo and Julianne (Opera, one play in three), The Big Bad Wolf (Opera, one play in three), The Crone (Opera, one play in three)" } } },
 	[28591] = { "Earthsoul Leggings", 7, 402, 115, 70, 4, 1103, 0, 0, { armor = 319, int = 30, sp = 43, spi = 24, sta = 25 }, { { "D", 532, 0.158, "Romulo and Julianne (Opera, one play in three), The Big Bad Wolf (Opera, one play in three), The Crone (Opera, one play in three)" } } },
+	[28592] = { "Libram of Souls Redeemed", 28, 407, 115, 70, 4, 2, 0, 1, {  }, { { "D", 532, 0.158, "Romulo and Julianne (Opera, one play in three), The Big Bad Wolf (Opera, one play in three), The Crone (Opera, one play in three)" } } },
 	[28593] = { "Eternium Greathelm", 1, 404, 115, 70, 4, 3, 0, 0, { armor = 1178, def = 34, sta = 48, str = 31 }, { { "D", 532, 0.158, "Romulo and Julianne (Opera, one play in three), The Big Bad Wolf (Opera, one play in three), The Crone (Opera, one play in three)" } } },
 	[28594] = { "Trial-Fire Trousers", 7, 401, 115, 70, 4, 1503, 0, 0, { armor = 170, int = 40, sp = 49, sta = 42 }, { { "D", 532, 0.158, "Romulo and Julianne (Opera, one play in three), The Big Bad Wolf (Opera, one play in three), The Crone (Opera, one play in three)" } } },
 	[28597] = { "Panzar'Thar Breastplate", 5, 404, 115, 70, 4, 3, 0, 0, { armor = 1450, block = 24, bv = 78, def = 26, sta = 51 }, { { "D", 532, 0.083, "Nightbane" } } },
@@ -908,9 +914,6 @@ G.itemsTBC = {
 	[28638] = { "General's Mail Bracers", 9, 403, 113, 70, 4, 71, 0, 0, { armor = 349, int = 12, scrit = 14, sp = 20, sta = 22 }, { { "P", "Lady Palanseer <Armor Quartermaster>", 13000, 0, 0, 0, 8, 13, 2, 0, 0, 1 } } },
 	[28639] = { "General's Mail Girdle", 6, 403, 123, 70, 4, 71, 0, 0, { armor = 487, int = 23, scrit = 24, sp = 28, sta = 34 }, { { "P", "Lady Palanseer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 2, 0, 0, 1 } } },
 	[28640] = { "General's Mail Sabatons", 8, 403, 123, 70, 4, 71, 0, 0, { armor = 595, int = 23, scrit = 24, sp = 28, sta = 34 }, { { "P", "Lady Palanseer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 2, 0, 0, 1 } } },
-	[28641] = { "General's Lamellar Belt", 6, 404, 123, 70, 4, 3, 0, 0, { armor = 870, int = 23, scrit = 23, sp = 28, sta = 34 }, { { "P", "Lady Palanseer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 2, 0, 0, 1 } } },
-	[28642] = { "General's Lamellar Greaves", 8, 404, 123, 70, 4, 3, 0, 0, { armor = 1063, int = 23, scrit = 23, sp = 28, sta = 34 }, { { "P", "Lady Palanseer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 2, 0, 0, 1 } } },
-	[28643] = { "General's Lamellar Bracers", 9, 404, 113, 70, 4, 3, 0, 0, { armor = 624, int = 12, scrit = 14, sp = 20, sta = 22 }, { { "P", "Lady Palanseer <Armor Quartermaster>", 13000, 0, 0, 0, 8, 13, 2, 0, 0, 1 } } },
 	[28644] = { "General's Scaled Belt", 6, 404, 123, 70, 4, 3, 0, 0, { armor = 870, crit = 16, int = 23, sta = 33, str = 36 }, { { "P", "Lady Palanseer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 2, 0, 0, 1 } } },
 	[28645] = { "General's Scaled Greaves", 8, 404, 123, 70, 4, 3, 0, 0, { armor = 1063, crit = 16, int = 23, sta = 33, str = 36 }, { { "P", "Lady Palanseer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 2, 0, 0, 1 } } },
 	[28646] = { "General's Scaled Bracers", 9, 404, 113, 70, 4, 3, 0, 0, { armor = 624, crit = 7, int = 11, sta = 22, str = 26 }, { { "P", "Lady Palanseer <Armor Quartermaster>", 13000, 0, 0, 0, 8, 13, 2, 0, 0, 1 } } },
@@ -936,7 +939,6 @@ G.itemsTBC = {
 	[28673] = { "Tirisfal Wand of Ascendancy", 26, 219, 115, 70, 4, 400, 0, 0, { int = 9, shit = 11, sp = 15, speed = 1.5, sta = 10, wdps = 161 }, { { "D", 532, 0.083, "Shade of Aran" } } },
 	[28674] = { "Saberclaw Talisman", 2, 400, 115, 70, 4, 1503, 0, 0, { agi = 21, ap = 46, sta = 33 }, { { "D", 532, 0.083, "Shade of Aran" } } },
 	[28675] = { "Shermanar Great-Ring", 11, 400, 115, 70, 4, 1503, 0, 1, { armor = 223, def = 23, sta = 36 }, { { "D", 532, 0.083, "Shade of Aran" } } },
-	[28679] = { "Grand Marshal's Lamellar Chestpiece", 5, 404, 115, 70, 3, 2, 0, 0, { armor = 1164, int = 12, scrit = 21, sp = 9, sta = 48 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 15000, 0, 0, 0, 8, 13, 1, 0, 0, 1 }, { "P", "Lieutenant Tristia <Armor Quartermaster>", 15000, 0, 0, 0, 8, 13, 1, 0, 0, 2 }, { "P", "Captain Dirgehammer <Armor Quartermaster>", 15000, 0, 0, 0, 8, 13, 1, 0, 0, 3 }, { "P", "Captain Dirgehammer <Armor Quartermaster>", 15000, 0, 0, 0, 8, 13, 1, 0, 0, 4 } } },
 	[28680] = { "Grand Marshal's Lamellar Gauntlets", 10, 404, 115, 70, 3, 2, 0, 0, { armor = 728, int = 13, scrit = 19, sp = 21, sta = 36 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 9000, 0, 0, 0, 8, 13, 1, 0, 0, 1 }, { "P", "Lieutenant Tristia <Armor Quartermaster>", 9000, 0, 0, 0, 8, 13, 1, 0, 0, 2 }, { "P", "Captain Dirgehammer <Armor Quartermaster>", 9000, 0, 0, 0, 8, 13, 1, 0, 0, 3 }, { "P", "Captain Dirgehammer <Armor Quartermaster>", 9000, 0, 0, 0, 8, 13, 1, 0, 0, 4 } } },
 	[28681] = { "Grand Marshal's Lamellar Helm", 1, 404, 115, 70, 3, 2, 0, 0, { armor = 946, int = 11, scrit = 20, sp = 19, sta = 44 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 14000, 0, 0, 0, 8, 13, 1, 0, 0, 1 }, { "P", "Lieutenant Tristia <Armor Quartermaster>", 14000, 0, 0, 0, 8, 13, 1, 0, 0, 2 }, { "P", "Captain Dirgehammer <Armor Quartermaster>", 14000, 0, 0, 0, 8, 13, 1, 0, 0, 3 }, { "P", "Captain Dirgehammer <Armor Quartermaster>", 14000, 0, 0, 0, 8, 13, 1, 0, 0, 4 } } },
 	[28683] = { "Grand Marshal's Lamellar Shoulders", 3, 404, 115, 70, 3, 2, 0, 0, { armor = 873, int = 12, scrit = 15, sp = 12, sta = 36 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 9000, 0, 0, 0, 8, 13, 1, 0, 0, 1 }, { "P", "Lieutenant Tristia <Armor Quartermaster>", 9000, 0, 0, 0, 8, 13, 1, 0, 0, 2 }, { "P", "Captain Dirgehammer <Armor Quartermaster>", 9000, 0, 0, 0, 8, 13, 1, 0, 0, 3 }, { "P", "Captain Dirgehammer <Armor Quartermaster>", 9000, 0, 0, 0, 8, 13, 1, 0, 0, 4 } } },
@@ -1155,9 +1157,7 @@ G.itemsTBC = {
 	[28980] = { "Marshal's Dreadweave Belt", 6, 401, 123, 70, 4, 1503, 0, 0, { armor = 117, int = 27, sp = 32, sta = 39 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 1, 0, 0, 1 } } },
 	[28981] = { "Marshal's Dreadweave Cuffs", 9, 401, 113, 70, 4, 1503, 0, 0, { armor = 84, int = 14, sp = 22, sta = 25 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 13000, 0, 0, 0, 8, 13, 1, 0, 0, 1 } } },
 	[28982] = { "Marshal's Dreadweave Stalkers", 8, 401, 123, 70, 4, 1503, 0, 0, { armor = 142, int = 27, sp = 32, sta = 40 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 1, 0, 0, 1 } } },
-	[28983] = { "Marshal's Lamellar Belt", 6, 404, 123, 70, 4, 3, 0, 0, { armor = 870, int = 23, scrit = 23, sp = 28, sta = 34 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 1, 0, 0, 1 } } },
 	[28984] = { "Marshal's Lamellar Bracers", 9, 404, 113, 70, 4, 3, 0, 0, { armor = 624, int = 12, scrit = 14, sp = 20, sta = 22 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 13000, 0, 0, 0, 8, 13, 1, 0, 0, 1 } } },
-	[28985] = { "Marshal's Lamellar Greaves", 8, 404, 123, 70, 4, 3, 0, 0, { armor = 1063, int = 23, scrit = 23, sp = 28, sta = 34 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 1, 0, 0, 1 } } },
 	[28986] = { "Marshal's Leather Belt", 6, 402, 123, 70, 4, 1103, 0, 0, { agi = 27, ap = 30, armor = 219, crit = 15, sta = 39 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 1, 0, 0, 1 } } },
 	[28987] = { "Marshal's Leather Boots", 8, 402, 123, 70, 4, 1103, 0, 0, { agi = 27, ap = 30, armor = 267, crit = 15, sta = 39 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 18000, 0, 0, 0, 8, 13, 1, 0, 0, 1 } } },
 	[28988] = { "Marshal's Leather Bracers", 9, 402, 113, 70, 4, 1103, 0, 0, { agi = 19, ap = 16, armor = 157, crit = 7, sta = 25 }, { { "P", "Captain Dirgehammer <Armor Quartermaster>", 13000, 0, 0, 0, 8, 13, 1, 0, 0, 1 } } },
@@ -1375,6 +1375,7 @@ G.itemsTBC = {
 	[29315] = { "Gloves of Penitence", 10, 401, 97, 0, 3, 1503, 0, 0, { armor = 83, int = 20, sp = 25, spi = 18, sta = 18 }, { { "Q", 10253, "Levixus the Soul Caller", 0, 8, 0, 67, 64, { 10227, "I See Dead Draenei", 1, 0, 6 }, { 10227, "I See Dead Draenei", 1, 0, 6 }, 0 } } },
 	[29316] = { "Warchief's Mantle", 3, 404, 103, 0, 3, 3, 0, 0, { armor = 786, parry = 18, sta = 27, str = 23 }, { { "Q", 10285, "Return to Andormu", 0, 8, 0, 68, 66, { 10279, "To The Master's Lair", 1, 0, 6 }, { 10279, "To The Master's Lair", 1, 0, 6 }, 0 } } },
 	[29317] = { "Tempest's Touch", 10, 401, 103, 0, 3, 1503, 0, 0, { armor = 88, int = 20, sp = 27, spen = 10, spi = 6, sta = 10 }, { { "Q", 10285, "Return to Andormu", 0, 8, 0, 68, 66, { 10279, "To The Master's Lair", 1, 0, 6 }, { 10279, "To The Master's Lair", 1, 0, 6 }, 0 } } },
+	[29323] = { "Andormu's Tear", 11, 400, 115, 0, 3, 1503, 0, 0, { block = 15, def = 10, dodge = 26 }, { { "Q", 10298, "Hero of the Brood", 0, 8, 0, 70, 66, { 10279, "To The Master's Lair", 1, 0, 9 }, { 10279, "To The Master's Lair", 1, 0, 9 }, 0 } } },
 	[29325] = { "Flesh Beast's Metal Greaves", 8, 404, 97, 0, 3, 3, 0, 0, { armor = 680, def = 18, dodge = 28, sta = 25 }, { { "Q", 10218, "Someone Else's Hard Work Pays Off", 557, 8, 0, 66, 64, { 10216, "Safety Is Job One", 1, 0, 2 }, { 10216, "Safety Is Job One", 1, 0, 2 }, 0 } } },
 	[29326] = { "Consortium Mantle of Phasing", 3, 403, 97, 0, 3, 71, 0, 0, { ap = 46, armor = 416, crit = 21, mp5 = 11 }, { { "Q", 10218, "Someone Else's Hard Work Pays Off", 557, 8, 0, 66, 64, { 10216, "Safety Is Job One", 1, 0, 2 }, { 10216, "Safety Is Job One", 1, 0, 2 }, 0 } } },
 	[29327] = { "Cryo-mitts", 10, 402, 97, 0, 3, 1103, 0, 0, { armor = 156, int = 22, sp = 30, spi = 16 }, { { "Q", 10218, "Someone Else's Hard Work Pays Off", 557, 8, 0, 66, 64, { 10216, "Safety Is Job One", 1, 0, 2 }, { 10216, "Safety Is Job One", 1, 0, 2 }, 0 } } },
@@ -1425,6 +1426,7 @@ G.itemsTBC = {
 	[29385] = { "Farstrider Defender's Cloak", 16, 401, 110, 70, 4, 1503, 0, 0, { armor = 267, bv = 75, sta = 30 }, { { "V", "G'eras", 0, 0, 0, 8, 25 } } },
 	[29386] = { "Necklace of the Juggernaut", 2, 400, 110, 70, 4, 1503, 0, 0, { agi = 19, def = 22, sta = 33 }, { { "V", "G'eras", 0, 0, 0, 8, 25 } } },
 	[29387] = { "Gnomeregan Auto-Blocker 600", 12, 400, 110, 70, 4, 1503, 0, 1, { bv = 117 }, { { "V", "G'eras", 0, 0, 0, 8, 41 } } },
+	[29388] = { "Libram of Repentance", 28, 407, 110, 70, 4, 2, 0, 1, {  }, { { "V", "G'eras", 0, 0, 0, 8, 15 } } },
 	[29458] = { "Aegis of the Vindicator", 14, 406, 125, 70, 4, 67, 0, 0, { armor = 5279, bv = 137, int = 21, mp5 = 14, sp = 28 }, { { "D", 544, 0.167, "Magtheridon" } } },
 	[29463] = { "Amber Bands of the Aggressor", 9, 404, 110, 70, 4, 3, 0, 0, { agi = 18, armor = 608, def = 15, sta = 25, str = 22 }, { { "D", 10545, 0.25, "Warlord Kalithresh" } } },
 	[29502] = { "Cobrascale Hood", 1, 402, 105, 70, 4, 1103, 0, 0, { agi = 37, ap = 74, armor = 271, hit = 18, sta = 42 }, { { "X", "Crafted: Leatherworking", 165, 365, 9, "recipe drops from trash in Zul'Aman", 568 } } },
@@ -1434,6 +1436,7 @@ G.itemsTBC = {
 	[29509] = { "Windstrike Gloves", 10, 403, 105, 70, 4, 71, 0, 0, { agi = 18, armor = 465, hit = 17, sta = 25, str = 36 }, { { "X", "Crafted: Leatherworking", 165, 365, 12, "recipe drops from Kael'thas Sunstrider in Magisters' Terrace (Heroic) or Kael'thas Sunstrider in Magisters' Terrace", 10585 } } },
 	[29511] = { "Netherdrake Gloves", 10, 403, 105, 70, 4, 71, 0, 0, { agi = 26, ap = 50, armor = 465, int = 23, sta = 24 }, { { "X", "Crafted: Leatherworking", 165, 365, 12, "recipe drops from Kael'thas Sunstrider in Magisters' Terrace (Heroic) or Kael'thas Sunstrider in Magisters' Terrace", 10585 } } },
 	[29514] = { "Thick Netherscale Breastplate", 5, 403, 105, 70, 4, 71, 0, 0, { agi = 36, ap = 76, armor = 744, int = 25, sta = 36 }, { { "X", "Crafted: Leatherworking", 165, 365, 9, "recipe drops from trash in Zul'Aman", 568 } } },
+	[29519] = { "Netherstrike Breastplate", 5, 403, 120, 70, 4, 71, 0, 0, { armor = 846, int = 23, mp5 = 10, scrit = 32, sp = 37, sta = 34 }, { { "X", "Crafted: Leatherworking", 165, 375, 8, "from a trainer", 0, 1 } } },
 	[29520] = { "Netherstrike Belt", 6, 403, 115, 70, 4, 71, 0, 0, { armor = 457, int = 17, mp5 = 11, scrit = 16, sp = 30, sta = 10 }, { { "X", "Crafted: Leatherworking", 165, 375, 8, "from a trainer", 0, 1 } } },
 	[29521] = { "Netherstrike Bracers", 9, 403, 115, 70, 4, 71, 0, 0, { armor = 355, int = 13, mp5 = 8, scrit = 17, sp = 20, sta = 13 }, { { "X", "Crafted: Leatherworking", 165, 375, 8, "from a trainer", 0, 1 } } },
 	[29522] = { "Windhawk Hauberk", 5, 402, 120, 70, 4, 1103, 0, 0, { armor = 379, int = 29, scrit = 19, sp = 54, spi = 29, sta = 28 }, { { "X", "Crafted: Leatherworking", 165, 375, 8, "from a trainer", 0, 1 } } },
@@ -1477,6 +1480,7 @@ G.itemsTBC = {
 	[29974] = { "Living Crystal Breastplate", 5, 402, 100, 65, 3, 1103, 0, 0, { armor = 255, int = 23, sp = 58, spi = 17, sta = 25 }, { { "X", "Crafted: Leatherworking", 165, 330, 8, "from a trainer", 0, 1 } } },
 	[29976] = { "Worldstorm Gauntlets", 10, 403, 128, 70, 4, 71, 0, 0, { armor = 562, int = 22, mp5 = 11, scrit = 15, sp = 39, sta = 21 }, { { "D", 550, 0.2, "High Astromancer Solarian" } } },
 	[29977] = { "Star-Soul Breeches", 7, 401, 128, 70, 4, 1503, 0, 0, { armor = 188, int = 27, sp = 54, spi = 52, sta = 27 }, { { "D", 550, 0.2, "High Astromancer Solarian" } } },
+	[29980] = { "Midrealm Leggings", 7, 404, 114, 0, 2, 3, 0, 0, { armor = 918, crit = 21, hit = 10, sta = 16, str = 39 }, { { "Q", 10310, "Sabotage the Warp-Gate!", 0, 8, 0, 70, 68, { 10311, "Drijya Needs Your Help", 1, 0, 2 }, { 10311, "Drijya Needs Your Help", 1, 0, 2 }, 0 } } },
 	[29981] = { "Ethereum Life-Staff", 17, 210, 134, 70, 4, 1493, 0, 0, { int = 44, sp = 221, speed = 3.2, spi = 62, sta = 52, wdps = 70.3 }, { { "D", 550, 0.25, "High Astromancer Solarian" } } },
 	[29982] = { "Wand of the Forgotten Star", 26, 219, 134, 70, 4, 400, 0, 0, { scrit = 14, shit = 11, sp = 23, speed = 1.5, wdps = 177.3 }, { { "D", 550, 0.2, "High Astromancer Solarian" } } },
 	[29983] = { "Fel-Steel Warhelm", 1, 404, 128, 70, 4, 3, 0, 0, { armor = 1306, crit = 44, hit = 30, sta = 46, str = 46 }, { { "D", 550, 0.143, "Void Reaver" } } },
@@ -1735,6 +1739,8 @@ G.itemsTBC = {
 	[30626] = { "Sextant of Unstable Currents", 12, 400, 128, 70, 4, 1503, 0, 1, { scrit = 40 }, { { "D", 548, 0.167, "Fathom-Lord Karathress" } } },
 	[30627] = { "Tsunami Talisman", 12, 400, 128, 70, 4, 1503, 0, 1, { crit = 38, hit = 10 }, { { "D", 548, 0.167, "Leotheras the Blind" } } },
 	[30629] = { "Scarab of Displacement", 12, 400, 128, 70, 4, 1503, 0, 1, { def = 42 }, { { "D", 548, 0.25, "Hydross the Unstable" } } },
+	[30641] = { "Boots of Elusion", 8, 404, 115, 70, 4, 3, 0, 0, { armor = 997, def = 23, dodge = 38, sta = 34 }, { { "T", 532, 0.002, 0 } } },
+	[30644] = { "Grips of Deftness", 10, 402, 115, 70, 4, 1103, 0, 0, { agi = 29, ap = 60, armor = 228, exp = 15, sta = 34 }, { { "T", 532, 0.002, 0 } } },
 	[30665] = { "Earring of Soulful Meditation", 12, 400, 128, 70, 4, 16, 0, 1, { sp = 35 }, { { "D", 548, 0.2, "The Lurker Below" } } },
 	[30666] = { "Ritssyn's Lost Pendant", 2, 400, 115, 70, 4, 1503, 0, 0, { shadow = 51, sta = 24 }, { { "T", 532, 0.002, 0 } } },
 	[30673] = { "Inferno Waist Cord", 6, 401, 115, 70, 4, 1503, 0, 0, { armor = 109, fire = 59, int = 18, scrit = 24 }, { { "T", 532, 0.002, 0 } } },
@@ -1954,6 +1960,7 @@ G.itemsTBC = {
 	[31078] = { "Protector's Mark of the Redemption", 11, 400, 109, 0, 3, 1503, 0, 0, { bv = 30, def = 25, sta = 22 }, { { "Q", 10769, "Dissension Amongst the Ranks...", 0, 8, 690, 70, 68, { 10769, "Dissension Amongst the Ranks...", 1, 0, 1 }, { 10750, "The Path of Conquest", 1, 0, 5 }, 0 }, { "Q", 10776, "Dissension Amongst the Ranks...", 0, 8, 1101, 70, 68, { 10772, "The Path of Conquest", 1, 0, 5 }, { 10776, "Dissension Amongst the Ranks...", 1, 0, 1 }, 0 } } },
 	[31080] = { "Mercurial Stone", 12, 400, 105, 65, 2, 1503, 0, 0, { hit = 27, sta = 27 }, { { "X", "Crafted: Alchemy", 171, 325, 8, "from a trainer", 0 } } },
 	[31104] = { "Evoker's Helmet of Second Sight", 1, 401, 109, 0, 3, 1503, 0, 0, { armor = 120, int = 15, scrit = 24, sp = 35, spi = 8, sta = 12 }, { { "Q", 10639, "Teron Gorefiend, I am...", 0, 8, 690, 70, 67, { 10639, "Teron Gorefiend, I am...", 1, 0, 1 }, { 10639, "Teron Gorefiend, I am...", 1, 0, 1 }, 0 }, { "Q", 10645, "Teron Gorefiend, I am...", 0, 8, 1101, 70, 67, { 10645, "Teron Gorefiend, I am...", 1, 0, 1 }, { 10645, "Teron Gorefiend, I am...", 1, 0, 1 }, 0 } } },
+	[31105] = { "Overlord's Helmet of Second Sight", 1, 404, 109, 0, 3, 3, 0, 0, { armor = 898, crit = 24, hit = 13, sta = 22, str = 29 }, { { "Q", 10639, "Teron Gorefiend, I am...", 0, 8, 690, 70, 67, { 10639, "Teron Gorefiend, I am...", 1, 0, 1 }, { 10639, "Teron Gorefiend, I am...", 1, 0, 1 }, 0 }, { "Q", 10645, "Teron Gorefiend, I am...", 0, 8, 1101, 70, 67, { 10645, "Teron Gorefiend, I am...", 1, 0, 1 }, { 10645, "Teron Gorefiend, I am...", 1, 0, 1 }, 0 } } },
 	[31109] = { "Stealther's Helmet of Second Sight", 1, 402, 109, 0, 3, 1103, 0, 0, { agi = 24, ap = 60, armor = 226, hit = 13, sta = 18 }, { { "Q", 10639, "Teron Gorefiend, I am...", 0, 8, 690, 70, 67, { 10639, "Teron Gorefiend, I am...", 1, 0, 1 }, { 10639, "Teron Gorefiend, I am...", 1, 0, 1 }, 0 }, { "Q", 10645, "Teron Gorefiend, I am...", 0, 8, 1101, 70, 67, { 10645, "Teron Gorefiend, I am...", 1, 0, 1 }, { 10645, "Teron Gorefiend, I am...", 1, 0, 1 }, 0 } } },
 	[31111] = { "Uvuros Hide Gloves", 10, 401, 114, 0, 2, 1503, 0, 0, { armor = 88, int = 12, sp = 35, spi = 11, sta = 16 }, { { "Q", 10647, "Wanted: Uvuros, Scourge of Shadowmoon", 0, 8, 690, 70, 67, { 10647, "Wanted: Uvuros, Scourge of Shadowmoon", 1, 0, 1 }, { 10647, "Wanted: Uvuros, Scourge of Shadowmoon", 1, 0, 1 }, 0 }, { "Q", 10648, "Wanted: Uvuros, Scourge of Shadowmoon", 0, 8, 1101, 70, 67, { 10648, "Wanted: Uvuros, Scourge of Shadowmoon", 1, 0, 1 }, { 10648, "Wanted: Uvuros, Scourge of Shadowmoon", 1, 0, 1 }, 0 } } },
 	[31282] = { "Shroud of Spiritual Purity", 20, 401, 106, 67, 3, 1503, 0, 0, { armor = 144, int = 30, sp = 36, spi = 32 }, { { "W", 7.1e-05, 64, 71, 1 } } },
@@ -2079,7 +2086,6 @@ G.itemsTBC = {
 	[31749] = { "A'dal's Recovery Necklace", 2, 400, 115, 0, 3, 1503, 0, 0, { sp = 27 }, { { "Q", 10882, "Harbinger of Doom", 550, 9, 0, 70, 67, { 10263, "Assisting the Consortium", 1, 0, 13 }, { 10263, "Assisting the Consortium", 1, 0, 13 }, 0 } } },
 	[31793] = { "Ruuan Weald Wristguards", 9, 402, 108, 0, 2, 1103, 0, 0, { agi = 11, armor = 109, sta = 12, str = 21 }, { { "Q", 10821, "You're Fired!", 0, 8, 0, 68, 65, { 10810, "Damaged Mask", 0, 0, 5 }, { 10810, "Damaged Mask", 0, 0, 5 }, 0 } } },
 	[31797] = { "Elekk Hide Spaulders", 3, 402, 99, 0, 2, 1103, 0, 0, { armor = 173, int = 12, scrit = 28, sp = 25, spi = 16 }, { { "Q", 10915, "The Fallen Exarch", 0, 8, 0, 65, 63, { 10913, "An Improper Burial", 1, 0, 3 }, { 10913, "An Improper Burial", 1, 0, 3 }, 0 } } },
-	[31823] = { "Book of Many Blessings", 23, 400, 102, 0, 2, 1503, 0, 0, { int = 18, mp5 = 9 }, { { "Q", 10921, "Terokkarantula", 0, 8, 0, 65, 63, { 10920, "For the Fallen", 1, 0, 2 }, { 10920, "For the Fallen", 1, 0, 2 }, 0 } } },
 	[31919] = { "Nexus-Prince's Ring of Balance", 11, 400, 100, 70, 4, 1503, 0, 0, { agi = 19, sta = 30, str = 20 }, { { "D", 10557, 0.167, "Yor" } } },
 	[31920] = { "Shaffar's Band of Brutality", 11, 400, 100, 70, 4, 1503, 0, 0, { ap = 40, crit = 20, hit = 19 }, { { "D", 10557, 0.167, "Yor" } } },
 	[31921] = { "Yor's Collapsing Band", 11, 400, 100, 70, 4, 1503, 0, 0, { int = 20, sp = 23, spi = 19 }, { { "D", 10557, 0.167, "Yor" } } },
@@ -2447,12 +2453,12 @@ G.itemsTBC = {
 	[33067] = { "Veteran's Pendant of Conquest", 2, 400, 128, 70, 4, 1503, 0, 1, { int = 12, scrit = 18, sp = 21, sta = 27 }, { { "P", "Lieutenant Tristia <Armor Quartermaster>", 16000, 0, 0, 0, 8, 13, 1, 0, 0, 2 }, { "P", "Sergeant Kien <Armor Quartermaster>", 16000, 0, 0, 0, 8, 13, 2, 0, 0, 2 } } },
 	[33068] = { "Veteran's Pendant of Salvation", 2, 400, 128, 70, 4, 1503, 0, 1, { int = 13, mp5 = 6, sp = 23, sta = 30 }, { { "P", "Lieutenant Tristia <Armor Quartermaster>", 16000, 0, 0, 0, 8, 13, 1, 0, 0, 2 }, { "P", "Sergeant Kien <Armor Quartermaster>", 16000, 0, 0, 0, 8, 13, 2, 0, 0, 2 } } },
 	[33122] = { "Cloak of Darkness", 16, 401, 120, 70, 4, 1503, 0, 0, { armor = 101, mcrit = 24, sta = 25, str = 23 }, { { "X", "Crafted: Leatherworking", 165, 360, 8, "recipe sold by Apprentice Darius (Exalted)", 0 } } },
+	[33173] = { "Ragesteel Shoulders", 3, 404, 115, 70, 3, 3, 0, 0, { armor = 873, crit = 17, hit = 9, sta = 12, str = 32 }, { { "X", "Crafted: Blacksmithing", 164, 365, 8, "from a recipe", 0 } } },
 	[33191] = { "Jungle Stompers", 8, 404, 128, 70, 4, 3, 0, 0, { armor = 1105, block = 28, bv = 84, def = 20, sta = 43 }, { { "D", 568, 0.143, "Nalorakk" } } },
 	[33192] = { "Carved Witch Doctor's Stick", 26, 219, 132, 70, 4, 400, 0, 0, { int = 15, sp = 18, speed = 1.5, sta = 9, wdps = 175.7 }, { { "V", "G'eras", 0, 0, 0, 11, 25 } } },
 	[33203] = { "Robes of Heavenly Purpose", 20, 401, 128, 70, 4, 1503, 0, 0, { armor = 215, int = 23, sp = 54, spi = 45, sta = 21 }, { { "D", 568, 0.143, "Nalorakk" } } },
 	[33204] = { "Shadowprowler's Chestguard", 5, 402, 105, 70, 4, 1103, 0, 0, { agi = 40, armor = 333, hit = 8, sta = 12, str = 32 }, { { "X", "Crafted: Leatherworking", 165, 365, 8, "recipe sold by Apprentice Darius (Revered)", 0 } } },
 	[33206] = { "Pauldrons of Primal Fury", 3, 403, 128, 70, 4, 71, 0, 0, { agi = 28, ap = 58, armor = 675, hit = 20, sta = 30 }, { { "D", 568, 0.143, "Nalorakk" } } },
-	[33207] = { "Implacable Guardian Sabatons", 8, 404, 128, 70, 4, 3, 0, 0, { armor = 1105, int = 22, mp5 = 13, sp = 40, sta = 21 }, { { "V", "G'eras", 0, 0, 0, 11, 60 } } },
 	[33211] = { "Bladeangel's Money Belt", 6, 402, 128, 70, 4, 1103, 0, 0, { agi = 25, ap = 58, armor = 227, arp = 11, crit = 21, sta = 27 }, { { "D", 568, 0.143, "Nalorakk" } } },
 	[33214] = { "Akil'zon's Talonblade", 13, 207, 132, 70, 4, 399, 0, 0, { ap = 52, haste = 18, speed = 1.5, sta = 25, wdps = 95.7 }, { { "D", 568, 0.143, "Akil'zon" } } },
 	[33215] = { "Bloodstained Elven Battlevest", 5, 404, 128, 70, 4, 3, 0, 0, { armor = 1607, arp = 23, crit = 35, sta = 69, str = 46 }, { { "D", 568, 0.143, "Akil'zon" } } },
@@ -2749,6 +2755,7 @@ G.itemsTBC = {
 	[33973] = { "Pauldrons of Tribal Fury", 3, 402, 128, 70, 4, 1103, 0, 0, { armor = 303, int = 23, shit = 26, sp = 39, sta = 21 }, { { "V", "G'eras", 0, 0, 0, 11, 60 } } },
 	[33974] = { "Grasp of the Moonkin", 10, 402, 128, 70, 4, 1103, 0, 0, { armor = 252, int = 30, shaste = 25, sp = 40, sta = 28 }, { { "V", "G'eras", 0, 0, 0, 11, 60 } } },
 	[34009] = { "Hammer of Judgement", 21, 204, 141, 70, 4, 1115, 0, 0, { int = 22, shit = 22, sp = 236, speed = 1.8, sta = 33, wdps = 41.3 }, { { "T", 534, 0.001, 0 } } },
+	[34010] = { "Pepe's Shroud of Pacification", 16, 401, 141, 70, 4, 1503, 0, 0, { armor = 118, dodge = 30, hit = 25, sta = 45 }, { { "T", 534, 0.001, 0 } } },
 	[34011] = { "Illidari Runeshield", 14, 406, 141, 70, 4, 67, 0, 0, { armor = 5930, bv = 160, int = 27, sp = 34, sta = 45 }, { { "D", 564, 0.006, "Promenade Sentinel" } } },
 	[34012] = { "Shroud of the Final Stand", 16, 401, 141, 70, 4, 1503, 0, 0, { armor = 118, int = 22, mp5 = 14, sp = 34, sta = 24 }, { { "D", 564, 0.006, "Promenade Sentinel" } } },
 	[34014] = { "Vengeful Gladiator's Waraxe", 17, 201, 146, 70, 4, 4, 0, 0, { ap = 92, arp = 14, crit = 46, hit = 15, speed = 3, sta = 62, wdps = 134 }, { { "P", "Leeni \"Smiley\" Smalls <Arena Vendor>", 0, 0, 0, 0, 8, 13, 0, 1000, 0, 3 }, { "P", "Leeni \"Smiley\" Smalls <Arena Vendor>", 0, 0, 0, 0, 8, 13, 0, 1000, 0, 4 } } },
@@ -3550,10 +3557,8 @@ G.sockets = {
 	[28627] = { 8, 4, bonus = 2859 },
 	[28628] = { 2, 4, 4, bonus = 2856 },
 	[28638] = { 4, bonus = 2867 },
-	[28643] = { 4, bonus = 2867 },
 	[28646] = { 4, bonus = 2867 },
 	[28657] = { 4, bonus = 2925 },
-	[28679] = { 2, 2, 4, bonus = 2951 },
 	[28681] = { 1, 2, bonus = 2878 },
 	[28683] = { 2, 4, bonus = 2859 },
 	[28685] = { 1, 2, bonus = 2878 },
@@ -3715,6 +3720,7 @@ G.sockets = {
 	[29343] = { 4, 4, 2, bonus = 2889 },
 	[29344] = { 4, 4, 4, bonus = 2869 },
 	[29345] = { 2, 2, 2, bonus = 2890 },
+	[29519] = { 8, 4, 8, bonus = 2889 },
 	[29520] = { 8, 4, bonus = 2875 },
 	[29521] = { 4, bonus = 3153 },
 	[29522] = { 8, 4, 8, bonus = 2889 },
@@ -3962,6 +3968,7 @@ G.sockets = {
 	[31069] = { 8, 8, bonus = 2974 },
 	[31070] = { 4, 8, bonus = 2900 },
 	[31104] = { 8, 8, 4, bonus = 2889 },
+	[31105] = { 8, 4, 4, bonus = 2927 },
 	[31109] = { 2, 8, 4, bonus = 2936 },
 	[31376] = { 1, 4, bonus = 2878 },
 	[31378] = { 2, 4, bonus = 2859 },
@@ -4123,12 +4130,12 @@ G.sockets = {
 	[33067] = { 4, bonus = 3164 },
 	[33068] = { 4, bonus = 3164 },
 	[33122] = { 8, bonus = 2885 },
+	[33173] = { 4, 4, bonus = 3205 },
 	[33191] = { 8, bonus = 2975 },
 	[33192] = { 8, bonus = 3153 },
 	[33203] = { 4, 8, 8, bonus = 2872 },
 	[33204] = { 2, 8, 4, bonus = 2877 },
 	[33206] = { 4, 2, bonus = 2895 },
-	[33207] = { 8, 8, bonus = 2863 },
 	[33211] = { 8, bonus = 3114 },
 	[33216] = { 2, 8, 4, bonus = 2865 },
 	[33222] = { 8, 2, bonus = 2860 },
@@ -4681,6 +4688,7 @@ for k, v in pairs({
 	["Neii"] = { 16767, "The Exodar", 0.647, 0.685 },
 	["Noko Moonwhisper"] = { 20915, "Blade's Edge Mountains", 0.623, 0.404 },
 	["Noraani"] = { 18006, "Zangarmarsh", 0.676, 0.479 },
+	["Nula the Butcher"] = { 20097, "Zangarmarsh", 0.476, 0.957 },
 	["Ogir"] = { 19014, "Nagrand", 0.553, 0.695 },
 	["Okuno"] = { 23159, "Black Temple", 0, 0 },
 	["Ontuvo"] = { 27666, "Shattrath City", 0.486, 0.409 },
@@ -4714,6 +4722,7 @@ for k, v in pairs({
 	["Timothy Daniels"] = { 18019, "Zangarmarsh", 0.412, 0.287 },
 	["Trader Narasu"] = { 20240, "Nagrand", 0.545, 0.751 },
 	["Tynnus Venomsprout"] = { 5169, "Ironforge", 0.53, 0.137 },
+	["Uriku"] = { 20096, "Nagrand", 0.562, 0.733 },
 	["Vaean"] = { 4228, "Darnassus", 0.586, 0.147 },
 	["Vanteg"] = { 19013, "Zangarmarsh", 0.441, 0.958 },
 	["Viggz Shinesparked"] = { 19661, "Shattrath City", 0.65, 0.698 },
@@ -5369,6 +5378,279 @@ G.curatedTBC = {
 		{ 32527 }, -- Ring of Ancient Knowledge
 		{ 34230 }, -- Ring of Omnipotence
 	},
+	PALADIN_HOLY = {
+		{ 32084 }, -- Helmet of the Steadfast Champion
+		{ 30728 }, -- Fathom-Helm of the Deeps
+		{ 29061 }, -- Justicar Diadem
+		{ 30136 }, -- Crystalforge Greathelm
+		{ 30988 }, -- Lightbringer Greathelm
+		{ 34243 }, -- Helm of Burning Righteousness
+		{ 34339 }, -- Cowl of Light's Purity
+		{ 27775 }, -- Hallowed Pauldrons
+		{ 28666 }, -- Pauldrons of the Justice-Seeker
+		{ 29064 }, -- Justicar Pauldrons
+		{ 30138 }, -- Crystalforge Pauldrons
+		{ 30996 }, -- Lightbringer Pauldrons
+		{ 34193 }, -- Spaulders of the Thalassian Savior
+		{ 28230 }, -- Hallowed Garments
+		{ 29522 }, -- Windhawk Hauberk
+		{ 21875 }, -- Primal Mooncloth Robe
+		{ 29519 }, -- Netherstrike Breastplate
+		{ 28662 }, -- Breastplate of the Lightbinder
+		{ 29062 }, -- Justicar Chestpiece
+		{ 30134 }, -- Crystalforge Chestpiece
+		{ 30992 }, -- Lightbringer Chestpiece
+		{ 34379 }, -- Sunblessed Breastplate
+		{ 23539 }, -- Blessed Bracers
+		{ 28512 }, -- Bracers of Justice
+		{ 30862 }, -- Blessed Adamantite Bracers
+		{ 34432 }, -- Lightbringer Bracers
+		{ 27457 }, -- Life Bearer's Gauntlets
+		{ 28505 }, -- Gauntlets of Renewed Hope
+		{ 30135 }, -- Crystalforge Gloves
+		{ 30112 }, -- Glorious Gauntlets of Crestfall
+		{ 30983 }, -- Lightbringer Gloves
+		{ 34380 }, -- Sunblessed Gauntlets
+		{ 29524 }, -- Windhawk Belt
+		{ 28799 }, -- Belt of Divine Inspiration
+		{ 30897 }, -- Girdle of Hope
+		{ 34487 }, -- Lightbringer Belt
+		{ 30541 }, -- Stormsong Kilt
+		{ 30727 }, -- Gilded Trousers of Benediction
+		{ 30137 }, -- Crystalforge Leggings
+		{ 30994 }, -- Lightbringer Leggings
+		{ 34383 }, -- Kilt of Spiritual Reconstruction
+		{ 27411 }, -- Slippers of Serenity
+		{ 30737 }, -- Gold-Leaf Wildboots
+		{ 32243 }, -- Pearl Inlaid Boots
+		{ 34559 }, -- Lightbringer Treads
+		{ 34430, 92 }, -- Glimmering Naaru Sliver
+		{ 29267 }, -- Light-Bearer's Faith Shield
+		{ 29458 }, -- Aegis of the Vindicator
+		{ 32255, 85 }, -- Felstone Bulwark
+		{ 25644, 15 }, -- Blessed Book of Nagrand
+		{ 28592, 22 }, -- Libram of Souls Redeemed
+		{ 31691 }, -- Natasha's Guardian Cord
+		{ 29374 }, -- Necklace of Eternal Hope
+		{ 28233 }, -- Necklace of Resplendent Hope
+		{ 30377 }, -- Karja's Medallion
+		{ 28731 }, -- Shining Chain of the Afterworld
+		{ 28609 }, -- Emberspur Talisman
+		{ 28822 }, -- Teeth of Gruul
+		{ 30726 }, -- Archaic Charm of Presence
+		{ 30018 }, -- Lord Sanguinar's Claim
+		{ 32370 }, -- Nadina's Pendant of Purity
+		{ 33281 }, -- Brooch of Nature's Mercy
+		{ 34360 }, -- Amulet of Flowing Life
+		{ 27946 }, -- Avian Cloak of Feathers
+		{ 29375 }, -- Bishop's Cloak
+		{ 24254 }, -- White Remedy Cape
+		{ 31329 }, -- Lifegiving Cloak
+		{ 29354 }, -- Light-Touched Stole of Altruism
+		{ 28582 }, -- Red Riding Hood's Cloak
+		{ 28765 }, -- Stainless Cloak of the Pure Hearted
+		{ 29989 }, -- Sunshower Light Cloak
+		{ 33592 }, -- Cloak of Ancient Rituals
+		{ 32337 }, -- Shroud of Forgiveness
+		{ 34012 }, -- Shroud of the Final Stand
+		{ 32524 }, -- Shroud of the Highborne
+		{ 34205 }, -- Shroud of Redeemed Souls
+		{ 29814 }, -- Celestial Jewel Ring
+		{ 31383 }, -- Spiritualist's Mark of the Sha'tar
+		{ 29373 }, -- Band of Halos
+		{ 29169 }, -- Ring of Convalescence
+		{ 29168 }, -- Ancestral Band
+		{ 27780 }, -- Ring of Fabled Hope
+		{ 28790 }, -- Naaru Lightwarden's Band
+		{ 30736 }, -- Ring of Flowing Light
+		{ 28763 }, -- Jade Ring of the Everliving
+		{ 29290 }, -- Violet Signet of the Grand Restorer
+		{ 29920 }, -- Phoenix-Ring of Rebirth
+		{ 30110 }, -- Coral Band of the Revived
+		{ 33498 }, -- Signet of the Quiet Forest
+		{ 32238 }, -- Ring of Calming Waves
+		{ 32528 }, -- Blessed Band of Karabor
+		{ 34166 }, -- Band of Lucent Beams
+		{ 35733 }, -- Ring of Harmonic Beauty
+		{ 34363 }, -- Ring of Flowing Life
+		{ 28190 }, -- Scarab of the Infinite Cycle
+		{ 28370, 45 }, -- Bangle of Endless Blessings
+		{ 30841 }, -- Lower City Prayerbook
+		{ 24390 }, -- Auslese's Light Channeler
+		{ 25634 }, -- Oshu'gun Relic
+		{ 29376, 90 }, -- Essence of the Martyr
+		{ 28590, 60 }, -- Ribbon of Sacrifice
+		{ 28823, 66 }, -- Eye of Gruul
+		{ 32496, 85 }, -- Memento of Tyrande
+		{ 35750, 72 }, -- Redeemer's Alchemist Stone
+		{ 28257 }, -- Hammer of the Penitent
+		{ 29175 }, -- Gavel of Pure Light
+		{ 29353 }, -- Shockwave Truncheon
+		{ 23556 }, -- Hand of Eternity
+		{ 28522 }, -- Shard of the Virtuous
+		{ 32451 }, -- Gladiator's Salvation
+		{ 28771 }, -- Light's Justice
+		{ 32964 }, -- Merciless Gladiator's Salvation
+		{ 30108 }, -- Lightfathom Scepter
+		{ 33468 }, -- Dark Blessing
+		{ 30918 }, -- Hammer of Atonement
+		{ 33743 }, -- Vengeful Gladiator's Salvation
+		{ 32500 }, -- Crystal Spire of Karabor
+		{ 35082 }, -- Brutal Gladiator's Salvation
+		{ 34199 }, -- Archon's Gavel
+		{ 34335 }, -- Hammer of Sanctification
+		{ 28213 }, -- Lordaeron Medical Guide
+		{ 27477 }, -- Faol's Signet of Cleansing
+		{ 29274 }, -- Tears of Heaven
+		{ 29170, 54 }, -- Windcaller's Orb
+		{ 28728 }, -- Aran's Soothing Sapphire
+		{ 29923 }, -- Talisman of the Sun King
+		{ 33325 }, -- Voodoo Shaker
+		{ 32350 }, -- Touch of Inspiration
+		{ 30911 }, -- Scepter of Purification
+		{ 34206 }, -- Book of Highborne Hymns
+	},
+	PALADIN_PROT = {
+		{ 32083 }, -- Faceguard of Determination
+		{ 29068 }, -- Justicar Faceguard
+		{ 30125 }, -- Crystalforge Faceguard
+		{ 32521 }, -- Faceplate of the Impenetrable
+		{ 34401 }, -- Helm of Uther's Resolve
+		{ 27739 }, -- Spaulders of the Righteous
+		{ 29070 }, -- Justicar Shoulderguards
+		{ 30998 }, -- Lightbringer Shoulderguards
+		{ 34389 }, -- Spaulders of the Thalassian Defender
+		{ 28262 }, -- Jade-Skull Breastplate
+		{ 29066 }, -- Justicar Chestguard
+		{ 30991 }, -- Lightbringer Chestguard
+		{ 34216 }, -- Heroic Judicator's Chestguard
+		{ 29252 }, -- Bracers of Dignity
+		{ 23538 }, -- Bracers of the Green Fortress
+		{ 32515 }, -- Wristguards of Determination
+		{ 32279 }, -- The Seeker's Wristguards
+		{ 34433 }, -- Lightbringer Wristguards
+		{ 27535 }, -- Gauntlets of the Righteous
+		{ 28518 }, -- Iron Gauntlets of the Maiden
+		{ 30124 }, -- Crystalforge Handguards
+		{ 30985 }, -- Lightbringer Handguards
+		{ 29253 }, -- Girdle of Valorous Deeds
+		{ 28566 }, -- Crimson Girdle of the Indomitable
+		{ 30034 }, -- Belt of the Guardian
+		{ 32342 }, -- Girdle of Mighty Resolve
+		{ 34488 }, -- Lightbringer Waistguard
+		{ 29184 }, -- Timewarden's Leggings
+		{ 29069 }, -- Justicar Legguards
+		{ 30126 }, -- Crystalforge Legguards
+		{ 30995 }, -- Lightbringer Legguards
+		{ 34382 }, -- Judicator's Legguards
+		{ 29254 }, -- Boots of the Righteous Path
+		{ 30641 }, -- Boots of Elusion
+		{ 30033 }, -- Boots of the Protector
+		{ 32245 }, -- Tide-stomper's Greaves
+		{ 34560 }, -- Lightbringer Stompers
+		{ 29386 }, -- Necklace of the Juggernaut
+		{ 28516 }, -- Barbed Choker of Discipline
+		{ 30007 }, -- The Darkener's Grasp
+		{ 32362 }, -- Pendant of Titans
+		{ 34178 }, -- Collar of the Pit Lord
+		{ 27804 }, -- Devilshark Cape
+		{ 28660 }, -- Gilded Thorium Cloak
+		{ 29925 }, -- Phoenix-Wing Cloak
+		{ 34010 }, -- Pepe's Shroud of Pacification
+		{ 33593 }, -- Slikk's Cloak of Placation
+		{ 34190 }, -- Crimson Paragon's Cover
+		{ 29323 }, -- Andormu's Tear
+		{ 28407 }, -- Elementium Band of the Sentry
+		{ 29279 }, -- Violet Signet of the Great Protector
+		{ 28792 }, -- A'dal's Signet of Defense
+		{ 33054 }, -- The Seal of Danzalar
+		{ 30083 }, -- Ring of Sundered Souls
+		{ 32261 }, -- Band of the Abyssal Lord
+		{ 34213 }, -- Ring of Hardened Resolve
+		{ 34888, 120 }, -- Ring of the Stalwart Protector
+		{ 27529 }, -- Figurine of the Colossus
+		{ 27891 }, -- Adamantine Figurine
+		{ 28789 }, -- Eye of Magtheridon
+		{ 29370 }, -- Icon of the Silver Crescent
+		{ 32501 }, -- Shadowmoon Insignia
+		{ 34473 }, -- Commendation of Kael'thas
+		{ 30832 }, -- Gavel of Unearthed Secrets
+		{ 28802 }, -- Bloodmaw Magus-Blade
+		{ 32963 }, -- Merciless Gladiator's Gavel
+		{ 30910 }, -- Tempest of Chaos
+		{ 35014 }, -- Brutal Gladiator's Gavel
+		{ 29266 }, -- Azure-Shield of Coldarra
+		{ 28825 }, -- Aldori Legacy Defender
+		{ 33313 }, -- Merciless Gladiator's Barrier
+		{ 32375 }, -- Bulwark of Azzinoth
+		{ 34185 }, -- Sword Breaker's Bulwark
+		{ 29388, 18 }, -- Libram of Repentance
+	},
+	PALADIN_RET = {
+		{ 28224 }, -- Wastewalker Helm
+		{ 28182 }, -- Helm of the Claw
+		{ 32087 }, -- Mask of the Deceiver
+		{ 31105 }, -- Overlord's Helmet of Second Sight
+		{ 29073 }, -- Justicar Crown
+		{ 30131 }, -- Crystalforge War-Helm
+		{ 30989 }, -- Lightbringer War-Helm
+		{ 32373 }, -- Helm of the Illidari Shatterer
+		{ 32235 }, -- Cursed Vision of Sargeras
+		{ 34244 }, -- Duplicitous Guise
+		{ 33173 }, -- Ragesteel Shoulders
+		{ 30740 }, -- Ripfiend Shoulderplates
+		{ 29075 }, -- Justicar Shoulderplates
+		{ 30133 }, -- Crystalforge Shoulderbraces
+		{ 30997 }, -- Lightbringer Shoulderbraces
+		{ 30055 }, -- Shoulderpads of the Stranger
+		{ 34388 }, -- Pauldrons of Berserking
+		{ 24396 }, -- Vest of Vengeance
+		{ 23522 }, -- Ragesteel Breastplate
+		{ 30730 }, -- Terrorweave Tunic
+		{ 29071 }, -- Justicar Breastplate
+		{ 30129 }, -- Crystalforge Breastplate
+		{ 30990 }, -- Lightbringer Breastplate
+		{ 34397 }, -- Bladed Chaos Tunic
+		{ 28795 }, -- Bladespire Warbands
+		{ 23537 }, -- Black Felsteel Bracers
+		{ 32574 }, -- Bindings of Lightning Reflexes
+		{ 34431 }, -- Lightbringer Bands
+		{ 30341 }, -- Flesh Handler's Gauntlets
+		{ 30644 }, -- Grips of Deftness
+		{ 29947 }, -- Gloves of the Searing Grip
+		{ 34370 }, -- Gloves of Immortal Dusk
+		{ 27985 }, -- Deathforge Girdle
+		{ 28779 }, -- Girdle of the Endless Pit
+		{ 30106 }, -- Belt of One-Hundred Deaths
+		{ 34485 }, -- Lightbringer Girdle
+		{ 30900 }, -- Bow-stitched Leggings
+		{ 34180 }, -- Felfury Legplates
+		{ 28608 }, -- Ironstriders of Urgency
+		{ 32366 }, -- Shadowmaster's Boots
+		{ 34561 }, -- Lightbringer Boots
+		{ 29381 }, -- Choker of Vile Intent
+		{ 32260 }, -- Choker of Endless Nightmares
+		{ 34177, 135 }, -- Clutch of Demise
+		{ 24259 }, -- Vengeance Wrap
+		{ 32323 }, -- Shadowmoon Destroyer's Drape
+		{ 34241 }, -- Cloak of Unforgivable Sin
+		{ 30834 }, -- Shapeshifter's Signet
+		{ 29177 }, -- A'dal's Command
+		{ 28757 }, -- Ring of a Thousand Marks
+		{ 32526 }, -- Band of Devastation
+		{ 34189, 125 }, -- Band of Ruinous Delight
+		{ 34361 }, -- Hard Khorium Band
+		{ 28288, 90 }, -- Abacus of Violent Odds
+		{ 29383, 100 }, -- Bloodlust Brooch
+		{ 28830, 115 }, -- Dragonspine Trophy
+		{ 33831 }, -- Berserker's Call
+		{ 34472, 125 }, -- Shard of Contempt
+		{ 34427, 120 }, -- Blackened Naaru Sliver
+		{ 28429 }, -- Lionheart Champion
+		{ 32332 }, -- Torch of the Damned
+		{ 34247 }, -- Apolyon, the Soul-Render
+		{ 27484, 30 }, -- Libram of Avengement
+	},
 	ROGUE_SWORDS = {
 		{ 28182 }, -- Helm of the Claw
 		{ 28224 }, -- Wastewalker Helm
@@ -5952,7 +6234,7 @@ G.curatedTBC = {
 for k, v in pairs({
 }) do if G.curatedNotes[k] == nil then G.curatedNotes[k] = v end end
 
-G.tbcReady = { MAGE = true, PRIEST = true, ROGUE = true }
+G.tbcReady = { MAGE = true, PALADIN = true, PRIEST = true, ROGUE = true }
 
 G.enchantsTBC = {
 	BACK = {
@@ -6842,6 +7124,20 @@ G.consumablesTBC = {
 		{ 22839, "" }, -- Destruction Potion
 		{ 22832, "" }, -- Super Mana Potion
 	},
+	PALADIN_PROT = {
+		{ 22851, "" }, -- Flask of Fortification
+		{ 22834, "", false, 22851 }, -- Elixir of Major Defense
+		{ 22522, "Put it on your weapon." }, -- Superior Wizard Oil
+		{ 33052, "" }, -- Fisherman's Feast
+		{ 22849, "" }, -- Ironshield Potion
+	},
+	PALADIN_RET = {
+		{ 22854, "" }, -- Flask of Relentless Assault
+		{ 22824, "", false, 22854 }, -- Elixir of Major Strength
+		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
+		{ 27658, "" }, -- Roasted Clefthoof
+		{ 22838, "" }, -- Haste Potion
+	},
 	PRIEST_SHADOW = {
 		{ 22866, "" }, -- Flask of Pure Death
 		{ 22835, "", false, 22866 }, -- Elixir of Major Shadow Power
@@ -6851,15 +7147,27 @@ G.consumablesTBC = {
 		{ 22839, "" }, -- Destruction Potion
 		{ 22832, "" }, -- Super Mana Potion
 	},
+	PALADIN_HOLY = {
+		{ 22853, "" }, -- Flask of Mighty Restoration
+		{ 22825, "", false, 22853 }, -- Elixir of Healing Power
+		{ 22840, "With Elixir of Healing Power, in place of the flask." }, -- Elixir of Major Mageblood
+		{ 22521, "Put it on your weapon." }, -- Superior Mana Oil
+		{ 27666, "" }, -- Golden Fish Sticks
+		{ 22832, "" }, -- Super Mana Potion
+		{ 20520, "Costs some health." }, -- Dark Rune
+	},
 }
 
 for k, v in pairs({
+	[22824] = 1, -- Elixir of Major Strength
 	[22825] = 1, -- Elixir of Healing Power
 	[22827] = 1, -- Elixir of Major Frost Power
 	[22831] = 1, -- Elixir of Major Agility
 	[22833] = 1, -- Elixir of Major Firepower
+	[22834] = 2, -- Elixir of Major Defense
 	[22835] = 1, -- Elixir of Major Shadow Power
 	[22840] = 2, -- Elixir of Major Mageblood
+	[22851] = 3, -- Flask of Fortification
 	[22853] = 3, -- Flask of Mighty Restoration
 	[22854] = 3, -- Flask of Relentless Assault
 	[22861] = 3, -- Flask of Blinding Light
@@ -7015,33 +7323,113 @@ G.gems = {
 			{ 34220, "" }, -- Chaotic Skyfire Diamond
 		},
 	},
+	PALADIN_HOLY = {
+		red = {
+			{ 32195, "" }, -- Teardrop Crimson Spinel
+			{ 24029, "", false, 32195 }, -- Teardrop Living Ruby
+			{ 23094, "" }, -- Teardrop Blood Garnet
+		},
+		yellow = {
+			{ 32204, "" }, -- Brilliant Lionseye
+			{ 24047, "", false, 32204 }, -- Brilliant Dawnstone
+			{ 23113, "" }, -- Brilliant Golden Draenite
+		},
+		blue = {
+			{ 32216, "" }, -- Royal Shadowsong Amethyst
+			{ 24057, "", false, 32216 }, -- Royal Nightseye
+			{ 23109, "" }, -- Royal Shadow Draenite
+		},
+		meta = {
+			{ 25901, "" }, -- Insightful Earthstorm Diamond
+		},
+	},
+	PALADIN_PROT = {
+		red = {
+			{ 32198, "" }, -- Subtle Crimson Spinel
+			{ 24032, "", false, 32198 }, -- Subtle Living Ruby
+		},
+		yellow = {
+			{ 32208, "" }, -- Thick Lionseye
+			{ 24052, "", false, 32208 }, -- Thick Dawnstone
+			{ 23115, "" }, -- Thick Golden Draenite
+		},
+		blue = {
+			{ 32200, "" }, -- Solid Empyrean Sapphire
+			{ 24033, "", false, 32200 }, -- Solid Star of Elune
+			{ 23118, "" }, -- Solid Azure Moonstone
+		},
+		meta = {
+			{ 25896, "" }, -- Powerful Earthstorm Diamond
+		},
+	},
+	PALADIN_RET = {
+		red = {
+			{ 32193, "" }, -- Bold Crimson Spinel
+			{ 24027, "", false, 32193 }, -- Bold Living Ruby
+			{ 23095, "" }, -- Bold Blood Garnet
+		},
+		yellow = {
+			{ 32217, "" }, -- Inscribed Pyrestone
+			{ 24058, "", false, 32217 }, -- Inscribed Noble Topaz
+			{ 23098, "" }, -- Inscribed Flame Spessarite
+		},
+		blue = {
+			{ 32211, "" }, -- Sovereign Shadowsong Amethyst
+			{ 24054, "", false, 32211 }, -- Sovereign Nightseye
+			{ 23111, "" }, -- Sovereign Shadow Draenite
+		},
+		meta = {
+			{ 32409, "" }, -- Relentless Earthstorm Diamond
+		},
+	},
 }
 G.gemInfo = {
 	[23094] = { 2, 2690, { sp = 7 } }, -- Teardrop Blood Garnet
+	[23095] = { 2, 2691, { str = 6 } }, -- Bold Blood Garnet
 	[23096] = { 2, 2692, { sp = 7 } }, -- Runed Blood Garnet
 	[23097] = { 2, 2693, { agi = 6 } }, -- Delicate Blood Garnet
+	[23098] = { 6, 2752, { crit = 3, str = 3 } }, -- Inscribed Flame Spessarite
 	[23099] = { 6, 2705, { int = 3, sp = 4 } }, -- Luminous Flame Spessarite
 	[23100] = { 6, 2755, { agi = 3, hit = 3 } }, -- Glinting Flame Spessarite
 	[23108] = { 10, 2708, { sp = 4, sta = 4 } }, -- Glowing Shadow Draenite
 	[23109] = { 10, 2709, { mp5 = 2, sp = 4 } }, -- Royal Shadow Draenite
 	[23110] = { 10, 2710, { agi = 3, sta = 4 } }, -- Shifting Shadow Draenite
+	[23111] = { 10, 2711, { sta = 4, str = 3 } }, -- Sovereign Shadow Draenite
+	[23113] = { 4, 2694, { int = 6 } }, -- Brilliant Golden Draenite
+	[23115] = { 4, 2696, { def = 6 } }, -- Thick Golden Draenite
+	[23118] = { 8, 2698, { sta = 9 } }, -- Solid Azure Moonstone
+	[24027] = { 2, 2725, { str = 8 } }, -- Bold Living Ruby
 	[24028] = { 2, 2726, { agi = 8 } }, -- Delicate Living Ruby
 	[24029] = { 2, 2727, { sp = 9 } }, -- Teardrop Living Ruby
 	[24030] = { 2, 2728, { sp = 9 } }, -- Runed Living Ruby
+	[24032] = { 2, 2730, { dodge = 8 } }, -- Subtle Living Ruby
+	[24033] = { 8, 2731, { sta = 12 } }, -- Solid Star of Elune
+	[24047] = { 4, 2734, { int = 8 } }, -- Brilliant Dawnstone
+	[24052] = { 4, 2737, { def = 8 } }, -- Thick Dawnstone
+	[24054] = { 10, 2738, { sta = 6, str = 4 } }, -- Sovereign Nightseye
 	[24055] = { 10, 2739, { agi = 4, sta = 6 } }, -- Shifting Nightseye
 	[24056] = { 10, 2740, { sp = 5, sta = 6 } }, -- Glowing Nightseye
 	[24057] = { 10, 2741, { mp5 = 2, sp = 5 } }, -- Royal Nightseye
+	[24058] = { 6, 2753, { crit = 4, str = 4 } }, -- Inscribed Noble Topaz
 	[24060] = { 6, 2742, { int = 4, sp = 5 } }, -- Luminous Noble Topaz
 	[24061] = { 6, 2756, { agi = 4, hit = 4 } }, -- Glinting Noble Topaz
+	[25896] = { 1, 2831, { sta = 18 }, meta = { { 4, 5, 0, 3 } } }, -- Powerful Earthstorm Diamond
 	[25901] = { 1, 2835, { int = 12 }, meta = { { 2, 5, 0, 2 }, { 3, 5, 0, 2 }, { 4, 5, 0, 2 } } }, -- Insightful Earthstorm Diamond
 	[31866] = { 6, 3110, { hit = 3, sp = 4 } }, -- Veiled Flame Spessarite
 	[31867] = { 6, 3111, { hit = 4, sp = 5 } }, -- Veiled Noble Topaz
+	[32193] = { 2, 3115, { str = 10 } }, -- Bold Crimson Spinel
 	[32194] = { 2, 3116, { agi = 10 } }, -- Delicate Crimson Spinel
 	[32195] = { 2, 3117, { sp = 12 } }, -- Teardrop Crimson Spinel
 	[32196] = { 2, 3118, { sp = 12 } }, -- Runed Crimson Spinel
+	[32198] = { 2, 3120, { dodge = 10 } }, -- Subtle Crimson Spinel
+	[32200] = { 8, 3122, { sta = 15 } }, -- Solid Empyrean Sapphire
+	[32204] = { 4, 3126, { int = 10 } }, -- Brilliant Lionseye
+	[32208] = { 4, 3130, { def = 10 } }, -- Thick Lionseye
+	[32211] = { 10, 3133, { sta = 7, str = 5 } }, -- Sovereign Shadowsong Amethyst
 	[32212] = { 10, 3134, { agi = 5, sta = 7 } }, -- Shifting Shadowsong Amethyst
 	[32215] = { 10, 3137, { sp = 6, sta = 7 } }, -- Glowing Shadowsong Amethyst
 	[32216] = { 10, 3138, { mp5 = 3, sp = 6 } }, -- Royal Shadowsong Amethyst
+	[32217] = { 6, 3139, { crit = 5, str = 5 } }, -- Inscribed Pyrestone
 	[32219] = { 6, 3141, { int = 5, sp = 6 } }, -- Luminous Pyrestone
 	[32220] = { 6, 3142, { agi = 5, hit = 5 } }, -- Glinting Pyrestone
 	[32221] = { 6, 3143, { hit = 5, sp = 6 } }, -- Veiled Pyrestone
@@ -7056,37 +7444,55 @@ for k, v in pairs({
 	[22054] = { "Deadly Poison VII", 1, 70, { { "V", "Jasper Fel <Shady Dealer>", 600, 0, 0, 8 }, { "V", "Sloan McCoy <Poison Supplier>", 600, 0, 0, 8 }, { "V", "Samor Festivus <Shady Dealer>", 600, 0, 0, 8 }, { "V", "Sly Garrett <Shady Goods>", 600, 0, 0, 8 }, { "V", "Gerald Crawley <Poison Supplier>", 600, 0, 0, 8 }, { "V", "Malissa <Poison Supplier>", 600, 0, 0, 8 }, { "V", "Rekkul <Poison Vendor>", 600, 0, 0, 8 }, { "V", "Hula'mahi <Reagents and Herbs>", 600, 0, 0, 8 }, { "V", "Jaysin Lanyda <Poisons & Reagents>", 600, 0, 0, 8 }, { "V", "Patrice Dwyer <Poison Supplies>", 600, 0, 0, 8 }, { "V", "Kyrai <Poison Vendor>", 600, 0, 0, 8 }, { "V", "Fahran Silentblade <Tools & Supplies>", 600, 0, 0, 8 }, { "V", "Ezekiel Graves <Poison Vendor>", 600, 0, 0, 8 }, { "V", "Tynnus Venomsprout <Shady Dealer>", 600, 0, 0, 8 }, { "V", "Smudge Thunderwood <Poison Vendor>", 600, 0, 0, 8 }, { "V", "Khur Hornstriker <Reagent Vendor>", 600, 0, 0, 8 }, { "V", "Eralan <Poison Supplies>", 600, 0, 0, 8 }, { "V", "Apothecary Antonivich <Master Alchemy Trainer>", 600, 0, 0, 8 }, { "V", "Darlia <Poison Supplies>", 600, 0, 0, 8 }, { "V", "Magus Zabraxis <Reagents>", 600, 0, 0, 8 }, { "V", "Noraani <Reagent Merchant>", 600, 0, 0, 8 }, { "V", "Timothy Daniels <The Specialist>", 600, 0, 0, 8 }, { "V", "Alchemist Gribble <Master Alchemy Trainer>", 600, 0, 0, 8 }, { "V", "Vanteg <Reagents & Poison Supplies>", 600, 0, 0, 8 }, { "V", "Ogir <Reagents & Poison Supplies>", 600, 0, 0, 8 }, { "V", "Karokka <Poison Supplies>", 600, 0, 0, 8 }, { "V", "Mahir Redstroke <Dagger Vendor>", 600, 0, 0, 8 }, { "V", "\"Slim\" <Shady Dealer>", 600, 0, 0, 8 }, { "V", "Bortega <Reagents & Poison Supplies>", 600, 0, 0, 8 }, { "V", "Dealer Dunar <General Provisioner>", 600, 0, 0, 8 }, { "V", "Noko Moonwhisper <Reagents>", 600, 0, 0, 8 }, { "V", "Dealer Tariq <Shady Dealer>", 600, 0, 0, 8 }, { "V", "Sab'aoth <Reagents & Poison Supplies>", 600, 0, 0, 8 }, { "V", "Rumpus <Reagents & Poison Supplies>", 600, 0, 0, 8 }, { "V", "Mortog Steamhead", 600, 0, 0, 8 }, { "V", "Sereth Duskbringer <Poison Supplier>", 600, 0, 0, 12 }, { "V", "Miles Sidney <Poison Supplies>", 600, 0, 0, 8 } } },
 	[22521] = { "Superior Mana Oil", 1, 52, { { "X", "Crafted: Enchanting", 333, 310, 8, "recipe sold by Lyna", 0 } } },
 	[22522] = { "Superior Wizard Oil", 1, 58, { { "X", "Crafted: Enchanting", 333, 340, 8, "recipe sold by Lyna", 0 } } },
+	[22824] = { "Elixir of Major Strength", 1, 50, { { "X", "Crafted: Alchemy", 171, 305, 8, "from a trainer", 0 } } },
 	[22825] = { "Elixir of Healing Power", 1, 50, { { "X", "Crafted: Alchemy", 171, 310, 8, "from a trainer", 0 } } },
 	[22827] = { "Elixir of Major Frost Power", 1, 50, { { "X", "Crafted: Alchemy", 171, 320, 8, "recipe sold by Haalrun", 0 } } },
 	[22829] = { "Super Healing Potion", 1, 55, { { "D", 568, 0.247, "Amani'shi Berserker, Amani'shi Handler, Amani'shi Flame Caster and others" }, { "D", 560, 0.04, "Lordaeron Sentry, Lordaeron Watchman" }, { "D", 10560, 0.04, "Lordaeron Sentry, Lordaeron Watchman" }, { "D", 580, 0.277, "Sunblade Vindicator, Sunblade Dusk Priest, Sunblade Dawn Priest and others" }, { "D", 10547, 0.247, "Coilfang Observer, Coilfang Collaborator, Wastewalker Slave and others" }, { "D", 565, 0.04, "Lair Brute, Gronn-Priest" }, { "D", 552, 0.232, "Arcatraz Warder, Arcatraz Defender, Negaton Warp-Master and others" }, { "D", 10552, 0.232, "Arcatraz Warder, Arcatraz Defender, Negaton Warp-Master and others" }, { "D", 10557, 0.115, "Ethereal Scavenger, Ethereal Crypt Raider, Ethereal Sorcerer and others" }, { "D", 557, 0.069, "Ethereal Darkcaster, Ethereal Theurgist, Ethereal Spellbinder and others" }, { "D", 10558, 0.15, "Auchenai Soulpriest, Auchenai Vindicator, Angered Skeleton and others" }, { "D", 558, 0.15, "Auchenai Soulpriest, Auchenai Vindicator, Angered Skeleton and others" }, { "D", 10585, 0.2, "Sunblade Mage Guard, Sunblade Blood Knight, Sunblade Magister and others" }, { "D", 585, 0.2, "Sunblade Mage Guard, Sunblade Blood Knight, Sunblade Magister and others" }, { "D", 532, 0.422, "Spectral Apprentice, Phantom Attendant, Spectral Servant and others" }, { "D", 10542, 0.216, "Laughing Skull Rogue, Laughing Skull Enforcer, Shadowmoon Technician and others" }, { "D", 10546, 0.132, "Wrathfin Myrmidon, Murkblood Tribesman, Wrathfin Sentry and others" }, { "D", 556, 0.167, "Sethekk Initiate, Time-Lost Scryer, Time-Lost Shadowmage and others" }, { "D", 10556, 0.167, "Sethekk Initiate, Time-Lost Scryer, Time-Lost Shadowmage and others" }, { "D", 554, 0.167, "Bloodwarder Slayer, Mechanar Crusher, Bloodwarder Centurion and others" }, { "D", 10554, 0.167, "Bloodwarder Slayer, Mechanar Crusher, Bloodwarder Centurion and others" }, { "D", 534, 0.059, "Ghoul, Abomination, Shadowy Necromancer" }, { "D", 545, 0.02, "Dreghood Slave" }, { "D", 10545, 0.02, "Dreghood Slave" }, { "D", 10555, 0.247, "Cabal Cultist, Cabal Acolyte, Cabal Deathsworn and others" }, { "D", 555, 0.247, "Cabal Cultist, Cabal Acolyte, Cabal Deathsworn and others" }, { "D", 553, 0.263, "Bloodwarder Protector, Bloodwarder Falconer, Bloodwarder Steward and others" }, { "D", 10553, 0.263, "Bloodwarder Protector, Bloodwarder Falconer, Bloodwarder Steward and others" }, { "D", 564, 0.623, "Coilskar Wrangler, Coilskar General, Coilskar Soothsayer and others" }, { "D", 540, 0.306, "Shattered Hand Heathen, Shattered Hand Legionnaire, Shattered Hand Sentry and others" }, { "D", 10540, 0.306, "Shattered Hand Heathen, Shattered Hand Legionnaire, Shattered Hand Sentry and others" }, { "D", 548, 0.277, "Coilfang Beast-Tamer, Coilfang Hate-Screamer, Vashj'ir Honor Guard and others" }, { "D", 550, 0.292, "Bloodwarder Marshal, Bloodwarder Squire, Star Scryer and others" }, { "D", 10543, 0.184, "Bonechewer Hungerer, Bonechewer Ravener, Bleeding Hollow Darkcaster and others" }, { "Q", 9970, "The Ring of Blood: Rokdar the Sundered Lord", 0, 8, 0, 67, 65, { 9962, "The Ring of Blood: Brokentoe", 1, 0, 3 }, { 9962, "The Ring of Blood: Brokentoe", 1, 0, 3 }, 0 }, { "Q", 9972, "The Ring of Blood: Skra'gath", 0, 8, 0, 67, 65, { 9962, "The Ring of Blood: Brokentoe", 1, 0, 4 }, { 9962, "The Ring of Blood: Brokentoe", 1, 0, 4 }, 0 }, { "Q", 9986, "Stymying the Arakkoa", 0, 8, 1101, 64, 62, { 9986, "Stymying the Arakkoa", 1, 0, 1 }, { 9986, "Stymying the Arakkoa", 1, 0, 1 }, 0 }, { "Q", 9987, "Stymying the Arakkoa", 0, 8, 690, 64, 62, { 9987, "Stymying the Arakkoa", 1, 0, 1 }, { 9987, "Stymying the Arakkoa", 1, 0, 1 }, 0 }, { "Q", 10847, "The Eyes of Skettis", 0, 8, 0, 62, 62, { 10863, "Secrets of the Arakkoa", 1, 0, 2 }, { 10862, "Surrender to the Horde", 1, 0, 2 }, 0 }, { "V", "Dealer Sadaqat <Potent Potables>", 20000, 0, 0, 8 }, { "X", "Crafted: Alchemy", 171, 325, 8, "from a trainer", 0 } } },
 	[22831] = { "Elixir of Major Agility", 1, 55, { { "Q", 11093, "Hungry Nether Rays", 0, 8, 0, 70, 70, { 11093, "Hungry Nether Rays", 1, 0, 1 }, { 11093, "Hungry Nether Rays", 1, 0, 1 }, 0 }, { "X", "Crafted: Alchemy", 171, 330, 8, "recipe sold by Quartermaster Urgronn (Honored)", 0 } } },
 	[22832] = { "Super Mana Potion", 1, 55, { { "D", 568, 0.13, "Amani'shi Berserker, Amani'shi Handler, Amani'shi Flame Caster and others" }, { "D", 560, 0.02, "Lordaeron Sentry, Lordaeron Watchman" }, { "D", 10560, 0.02, "Lordaeron Sentry, Lordaeron Watchman" }, { "D", 580, 0.147, "Sunblade Vindicator, Sunblade Dusk Priest, Sunblade Dawn Priest and others" }, { "D", 10547, 0.13, "Coilfang Observer, Coilfang Collaborator, Wastewalker Slave and others" }, { "D", 565, 0.02, "Lair Brute, Gronn-Priest" }, { "D", 552, 0.121, "Arcatraz Warder, Arcatraz Defender, Negaton Warp-Master and others" }, { "D", 10552, 0.121, "Arcatraz Warder, Arcatraz Defender, Negaton Warp-Master and others" }, { "D", 10557, 0.058, "Ethereal Scavenger, Ethereal Crypt Raider, Ethereal Sorcerer and others" }, { "D", 557, 0.034, "Ethereal Darkcaster, Ethereal Theurgist, Ethereal Spellbinder and others" }, { "D", 10558, 0.077, "Auchenai Soulpriest, Auchenai Vindicator, Angered Skeleton and others" }, { "D", 558, 0.077, "Auchenai Soulpriest, Auchenai Vindicator, Angered Skeleton and others" }, { "D", 10585, 0.104, "Sunblade Mage Guard, Sunblade Blood Knight, Sunblade Magister and others" }, { "D", 585, 0.104, "Sunblade Mage Guard, Sunblade Blood Knight, Sunblade Magister and others" }, { "D", 532, 0.236, "Spectral Apprentice, Phantom Attendant, Spectral Servant and others" }, { "D", 10542, 0.113, "Laughing Skull Rogue, Laughing Skull Enforcer, Shadowmoon Technician and others" }, { "D", 10546, 0.067, "Wrathfin Myrmidon, Murkblood Tribesman, Wrathfin Sentry and others" }, { "D", 556, 0.086, "Sethekk Initiate, Time-Lost Scryer, Time-Lost Shadowmage and others" }, { "D", 10556, 0.086, "Sethekk Initiate, Time-Lost Scryer, Time-Lost Shadowmage and others" }, { "D", 554, 0.086, "Bloodwarder Slayer, Mechanar Crusher, Bloodwarder Centurion and others" }, { "D", 10554, 0.086, "Bloodwarder Slayer, Mechanar Crusher, Bloodwarder Centurion and others" }, { "D", 534, 0.029, "Ghoul, Abomination, Shadowy Necromancer" }, { "D", 545, 0.01, "Dreghood Slave" }, { "D", 10545, 0.01, "Dreghood Slave" }, { "D", 10555, 0.13, "Cabal Cultist, Cabal Acolyte, Cabal Deathsworn and others" }, { "D", 555, 0.13, "Cabal Cultist, Cabal Acolyte, Cabal Deathsworn and others" }, { "D", 553, 0.139, "Bloodwarder Protector, Bloodwarder Falconer, Bloodwarder Steward and others" }, { "D", 10553, 0.139, "Bloodwarder Protector, Bloodwarder Falconer, Bloodwarder Steward and others" }, { "D", 564, 0.38, "Coilskar Wrangler, Coilskar General, Coilskar Soothsayer and others" }, { "D", 540, 0.164, "Shattered Hand Heathen, Shattered Hand Legionnaire, Shattered Hand Sentry and others" }, { "D", 10540, 0.164, "Shattered Hand Heathen, Shattered Hand Legionnaire, Shattered Hand Sentry and others" }, { "D", 548, 0.147, "Coilfang Beast-Tamer, Coilfang Hate-Screamer, Vashj'ir Honor Guard and others" }, { "D", 550, 0.156, "Bloodwarder Marshal, Bloodwarder Squire, Star Scryer and others" }, { "D", 10543, 0.095, "Bonechewer Hungerer, Bonechewer Ravener, Bleeding Hollow Darkcaster and others" }, { "Q", 9970, "The Ring of Blood: Rokdar the Sundered Lord", 0, 8, 0, 67, 65, { 9962, "The Ring of Blood: Brokentoe", 1, 0, 3 }, { 9962, "The Ring of Blood: Brokentoe", 1, 0, 3 }, 0 }, { "Q", 9972, "The Ring of Blood: Skra'gath", 0, 8, 0, 67, 65, { 9962, "The Ring of Blood: Brokentoe", 1, 0, 4 }, { 9962, "The Ring of Blood: Brokentoe", 1, 0, 4 }, 0 }, { "Q", 9986, "Stymying the Arakkoa", 0, 8, 1101, 64, 62, { 9986, "Stymying the Arakkoa", 1, 0, 1 }, { 9986, "Stymying the Arakkoa", 1, 0, 1 }, 0 }, { "Q", 9987, "Stymying the Arakkoa", 0, 8, 690, 64, 62, { 9987, "Stymying the Arakkoa", 1, 0, 1 }, { 9987, "Stymying the Arakkoa", 1, 0, 1 }, 0 }, { "Q", 10847, "The Eyes of Skettis", 0, 8, 0, 62, 62, { 10863, "Secrets of the Arakkoa", 1, 0, 2 }, { 10862, "Surrender to the Horde", 1, 0, 2 }, 0 }, { "V", "Dealer Sadaqat <Potent Potables>", 20000, 0, 0, 8 }, { "X", "Crafted: Alchemy", 171, 340, 8, "recipe sold by Haalrun", 0 } } },
 	[22833] = { "Elixir of Major Firepower", 1, 50, { { "X", "Crafted: Alchemy", 171, 345, 8, "recipe sold by Quartermaster Enuril (Revered)", 0 } } },
+	[22834] = { "Elixir of Major Defense", 1, 55, { { "X", "Crafted: Alchemy", 171, 345, 8, "recipe sold by Haalrun", 0 } } },
 	[22835] = { "Elixir of Major Shadow Power", 1, 60, { { "X", "Crafted: Alchemy", 171, 350, 8, "recipe sold by Nakodu (Revered)", 0 } } },
 	[22838] = { "Haste Potion", 1, 60, { { "X", "Crafted: Alchemy", 171, 350, 12, "recipe drops from Kael'thas Sunstrider in Magisters' Terrace (Heroic) or Kael'thas Sunstrider in Magisters' Terrace", 10585 } } },
 	[22839] = { "Destruction Potion", 1, 60, { { "X", "Crafted: Alchemy", 171, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[22840] = { "Elixir of Major Mageblood", 1, 60, { { "X", "Crafted: Alchemy", 171, 355, 9, "recipe drops from trash in Zul'Aman", 568 } } },
+	[22849] = { "Ironshield Potion", 1, 60, { { "X", "Crafted: Alchemy", 171, 365, 8, "recipe drops from Captain Skarloc in Old Hillsbrad Foothills or Captain Skarloc in Old Hillsbrad Foothills (Heroic)", 560 } } },
+	[22851] = { "Flask of Fortification", 1, 65, {  } },
 	[22853] = { "Flask of Mighty Restoration", 1, 65, {  } },
 	[22854] = { "Flask of Relentless Assault", 1, 65, {  } },
 	[22861] = { "Flask of Blinding Light", 1, 65, {  } },
 	[22866] = { "Flask of Pure Death", 1, 65, {  } },
 	[23094] = { "Teardrop Blood Garnet", 2, 0, { { "X", "Crafted: Jewelcrafting", 755, 300, 8, "recipe sold by Kalaen", 0 } } },
+	[23095] = { "Bold Blood Garnet", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 305, 8, "recipe sold by Kalaen", 0 } } },
 	[23096] = { "Runed Blood Garnet", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 315, 8, "recipe sold by Quartermaster Enuril (Friendly)", 0 } } },
 	[23097] = { "Delicate Blood Garnet", 2, 0, { { "X", "Crafted: Jewelcrafting", 755, 325, 8, "recipe sold by Karaaz (Honored)", 0 } } },
+	[23098] = { "Inscribed Flame Spessarite", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 300, 8, "recipe sold by Kalaen", 0 } } },
 	[23099] = { "Luminous Flame Spessarite", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 305, 8, "recipe sold by Karaaz (Friendly)", 0 } } },
 	[23100] = { "Glinting Flame Spessarite", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 315, 8, "recipe sold by Kalaen", 0 } } },
 	[23108] = { "Glowing Shadow Draenite", 2, 0, { { "X", "Crafted: Jewelcrafting", 755, 300, 8, "recipe sold by Kalaen", 0 } } },
 	[23109] = { "Royal Shadow Draenite", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 305, 8, "recipe sold by Quartermaster Endarin (Honored)", 0 } } },
 	[23110] = { "Shifting Shadow Draenite", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 315, 8, "recipe sold by Karaaz (Friendly)", 0 } } },
+	[23111] = { "Sovereign Shadow Draenite", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 325, 8, "from a recipe", 0 } } },
+	[23113] = { "Brilliant Golden Draenite", 2, 0, { { "X", "Crafted: Jewelcrafting", 755, 300, 8, "recipe sold by Kalaen", 0 } } },
+	[23115] = { "Thick Golden Draenite", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 315, 8, "recipe sold by Karaaz (Honored)", 0 } } },
+	[23118] = { "Solid Azure Moonstone", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 300, 8, "recipe sold by Kalaen", 0 } } },
+	[23529] = { "Adamantite Sharpening Stone", 2, 60, { { "X", "Crafted: Blacksmithing", 164, 350, 8, "recipe sold by Fedryen Swiftspear (Honored)", 0 } } },
 	[23764] = { "Adamantite Scope", 2, 55, { { "X", "Crafted: Engineering", 202, 335, 8, "recipe sold by Daggle Ironshaper", 0 } } },
 	[23765] = { "Khorium Scope", 3, 55, { { "X", "Crafted: Engineering", 202, 360, 8, "from a recipe", 0 } } },
 	[23766] = { "Stabilized Eternium Scope", 3, 60, { { "X", "Crafted: Engineering", 202, 375, 8, "recipe drops from Attumen the Huntsman in Karazhan", 532 } } },
+	[24027] = { "Bold Living Ruby", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[24028] = { "Delicate Living Ruby", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[24029] = { "Teardrop Living Ruby", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[24030] = { "Runed Living Ruby", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 12, "recipe drops from Kael'thas Sunstrider in Magisters' Terrace (Heroic) or Kael'thas Sunstrider in Magisters' Terrace", 10585 } } },
+	[24032] = { "Subtle Living Ruby", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
+	[24033] = { "Solid Star of Elune", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 12, "recipe drops from Kael'thas Sunstrider in Magisters' Terrace (Heroic) or Kael'thas Sunstrider in Magisters' Terrace", 10585 } } },
+	[24047] = { "Brilliant Dawnstone", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
+	[24052] = { "Thick Dawnstone", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
+	[24054] = { "Sovereign Nightseye", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[24055] = { "Shifting Nightseye", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[24056] = { "Glowing Nightseye", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[24057] = { "Royal Nightseye", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
+	[24058] = { "Inscribed Noble Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[24060] = { "Luminous Noble Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[24061] = { "Glinting Noble Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[24273] = { "Mystic Spellthread", 3, 60, { { "X", "Crafted: Tailoring", 197, 335, 8, "recipe sold by Quartermaster Enuril (Honored)", 0 } } },
@@ -7096,8 +7502,10 @@ for k, v in pairs({
 	[25650] = { "Knothide Armor Kit", 1, 50, { { "X", "Crafted: Leatherworking", 165, 300, 0, "from a trainer", 0 } } },
 	[25651] = { "Vindicator's Armor Kit", 1, 55, { { "X", "Crafted: Leatherworking", 165, 325, 8, "recipe sold by Quartermaster Endarin (Revered)", 0 } } },
 	[25652] = { "Magister's Armor Kit", 1, 55, { { "X", "Crafted: Leatherworking", 165, 325, 8, "recipe sold by Quartermaster Enuril (Revered)", 0 } } },
+	[25896] = { "Powerful Earthstorm Diamond", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 365, 8, "recipe sold by Ythyar (Honored)", 0 } } },
 	[25901] = { "Insightful Earthstorm Diamond", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 365, 8, "recipe sold by Almaador (Friendly)", 0 } } },
 	[27657] = { "Blackened Basilisk", 1, 55, { { "X", "Crafted: Cooking", 185, 315, 8, "recipe sold by Innkeeper Grilka", 0 } } },
+	[27658] = { "Roasted Clefthoof", 1, 55, { { "X", "Crafted: Cooking", 185, 325, 8, "recipe sold by Uriku", 0 } } },
 	[27666] = { "Golden Fish Sticks", 1, 55, { { "X", "Crafted: Cooking", 185, 325, 8, "recipe sold by Rungor", 0 } } },
 	[28103] = { "Adept's Elixir", 1, 50, { { "Q", 9903, "The Biggest of Them All", 0, 8, 690, 64, 62, { 9903, "The Biggest of Them All", 1, 1, 1 }, { 9845, "Angling to Beat the Competition", 1, 1, 2 }, 0 }, { "Q", 9905, "Maktu's Revenge", 0, 8, 0, 64, 62, { 9834, "Natural Armor", 1, 0, 2 }, { 9905, "Maktu's Revenge", 1, 0, 1 }, 0 }, { "Q", 11093, "Hungry Nether Rays", 0, 8, 0, 70, 70, { 11093, "Hungry Nether Rays", 1, 0, 1 }, { 11093, "Hungry Nether Rays", 1, 0, 1 }, 0 }, { "X", "Crafted: Alchemy", 171, 300, 0, "from a trainer", 0 } } },
 	[29186] = { "Arcanum of the Defender", 2, 70, { { "V", "Alurmi <Keepers of Time Quartermaster>", 1000000, 989, 6, 8 } } },
@@ -7127,16 +7535,24 @@ for k, v in pairs({
 	[31866] = { "Veiled Flame Spessarite", 2, 0, { { "X", "Crafted: Jewelcrafting", 755, 325, 8, "from a recipe", 0 } } },
 	[31867] = { "Veiled Noble Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[32067] = { "Elixir of Draenic Wisdom", 1, 50, { { "X", "Crafted: Alchemy", 171, 320, 8, "from a trainer", 0 } } },
+	[32193] = { "Bold Crimson Spinel", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Friendly)", 0 } } },
 	[32194] = { "Delicate Crimson Spinel", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Friendly)", 0 } } },
 	[32195] = { "Teardrop Crimson Spinel", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Friendly)", 0 } } },
 	[32196] = { "Runed Crimson Spinel", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Friendly)", 0 } } },
+	[32198] = { "Subtle Crimson Spinel", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Friendly)", 0 } } },
+	[32200] = { "Solid Empyrean Sapphire", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Friendly)", 0 } } },
+	[32204] = { "Brilliant Lionseye", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Friendly)", 0 } } },
+	[32208] = { "Thick Lionseye", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Friendly)", 0 } } },
+	[32211] = { "Sovereign Shadowsong Amethyst", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Exalted)", 0 } } },
 	[32212] = { "Shifting Shadowsong Amethyst", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Exalted)", 0 } } },
 	[32215] = { "Glowing Shadowsong Amethyst", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Honored)", 0 } } },
 	[32216] = { "Royal Shadowsong Amethyst", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Revered)", 0 } } },
+	[32217] = { "Inscribed Pyrestone", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Exalted)", 0 } } },
 	[32219] = { "Luminous Pyrestone", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Honored)", 0 } } },
 	[32220] = { "Glinting Pyrestone", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Honored)", 0 } } },
 	[32221] = { "Veiled Pyrestone", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 375, 12, "recipe sold by Ontuvo (Exalted)", 0 } } },
 	[32409] = { "Relentless Earthstorm Diamond", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 365, 8, "recipe sold by Karaaz (Exalted)", 0 } } },
+	[33052] = { "Fisherman's Feast", 1, 65, { { "X", "Crafted: Cooking", 185, 350, 8, "from a trainer", 0 } } },
 	[33185] = { "Adamantite Weapon Chain", 2, 0, { { "X", "Crafted: Blacksmithing", 164, 335, 12, "recipe drops from Kael'thas Sunstrider in Magisters' Terrace (Heroic) or Kael'thas Sunstrider in Magisters' Terrace", 10585 } } },
 	[33872] = { "Spicy Hot Talbuk", 1, 65, { { "X", "Crafted: Cooking", 185, 325, 8, "from a recipe", 0 } } },
 	[34207] = { "Glove Reinforcements", 2, 60, { { "X", "Crafted: Leatherworking", 165, 350, 8, "from a trainer", 0 } } },
