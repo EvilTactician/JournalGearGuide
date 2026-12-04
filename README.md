@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.2.1-alpha
+# Journal: Gear Guide 1.3.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.2.1--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.3.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -14,8 +14,9 @@ running [mod-individual-progression](https://github.com/Grimfeather/mod-individu
 
 > [!NOTE]
 > **Classic** (levels 1 to 60) is complete for every class, though it may still change as the rest of the
-> addon grows. **The Burning Crusade** (61 to 70) is in beta: **Rogue** and **Priest** have lists so far, with the
-> other classes following one at a time. **Wrath of the Lich King** follows once The Burning Crusade is done.
+> addon grows. **The Burning Crusade** (61 to 70) is in beta: **Rogue**, **Priest** and **Mage** have lists so
+> far, with the other classes following one at a time. **Wrath of the Lich King** follows once The Burning
+> Crusade is done.
 
 It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows the steps
 from what you're wearing to its best in slot:
@@ -209,7 +210,7 @@ Each list covers levelling through its expansion and that expansion's level cap.
 | Your level | List |
 | --- | --- |
 | up to 60 | Classic |
-| 61 to 70 | The Burning Crusade (beta: Rogue and Priest so far) |
+| 61 to 70 | The Burning Crusade (beta: Rogue, Priest and Mage so far) |
 | 71 to 80 | Wrath of the Lich King (a later update) |
 
 Reaching 61 means you've moved on to Outland (mod-individual-progression keeps you at 60 until then), so
@@ -267,8 +268,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.2.1-alpha** (now) | Mage's lists for levels 61 to 70 (Arcane, Fire and Frost), checked against the meta guides' sets for every phase: Fire with Tempest's four-piece, Arcane and Frost keeping Tirisfal's two-piece. |
-| 1.2.0 | The Burning Crusade's Priest lists for levels 61 to 70 (Holy and Discipline, and Shadow), checked against the meta guides for every phase. |
+| **1.3.0** (now) | The Burning Crusade's Mage lists for levels 61 to 70 (Arcane, Fire and Frost), checked against the meta guides for every phase. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 
 <details><summary>Click to read more</summary>
@@ -298,6 +298,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 1.0.1 to 1.0.12-alpha | The Burning Crusade, first steps: Rogue's list for levels 61 to 70, checked against the meta guides for every phase (heroic dungeons, Badge of Justice and reputation gear, arena and honor gear, gems for each socket), Bind on Pickup crafts only for crafters and Sunwell Plateau's patterns at its stage, stat caps judged on what you wear, with their breakdown (hit past the cap at half its worth for dual-wielders, and a list that steers away from surplus hit), gem plans that switch your meta gem on (cheaper gems in items you'll replace), the gems for what you wear on each slot, vendors flagged on your map, and a Gear Guide button in DragonUI's micro menu; every list (Classic too) now shows the best you can get, with the best of the easier upgrades before it, and counts every upgrade, however small. |
 | 1.1.0 | The Burning Crusade in beta, with Rogue's list for levels 61 to 70 (Assassination and Combat), checked against the meta guides for every phase. |
 | 1.1.1 to 1.1.2-alpha | Priest's lists for levels 61 to 70 (Holy and Discipline, and Shadow), checked against the meta guides for every phase, with 3.3.5's spell power and Shadow's higher hit cap; The Lurker Below's loot, and The Burning Crusade's crafts from before its first item (Frozen Shadoweave, Primal Mooncloth, Spellfire, Eternium Runed Blade); Misery's spell hit counted toward the cap. |
+| 1.2.0 | The Burning Crusade's Priest lists for levels 61 to 70 (Holy and Discipline, and Shadow), checked against the meta guides for every phase. |
+| 1.2.1-alpha | Mage's lists for levels 61 to 70 (Arcane, Fire and Frost), checked against the meta guides' sets for every phase: Fire with Tempest's four-piece, Arcane and Frost keeping Tirisfal's two-piece. |
 
 </details>
 
