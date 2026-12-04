@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.3.1-alpha
+# Journal: Gear Guide 1.3.2-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.3.1--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.3.2--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -268,7 +268,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.3.1-alpha** (now) | Paladin's lists for levels 61 to 70 (Holy, Protection and Retribution), checked against the meta guides' sets for every phase, with 3.3.5's rules: Holy's intellect, and a Protection list that values strength and avoidance over spell damage. |
+| **1.3.1 to 1.3.2-alpha** (now) | Paladin's lists for levels 61 to 70 (Holy, Protection and Retribution), checked against the meta guides' sets for every phase, with 3.3.5's rules: Holy's intellect, and a Protection list that values strength and avoidance over spell damage; librams worth their effect. |
 | 1.3.0 | The Burning Crusade's Mage lists for levels 61 to 70 (Arcane, Fire and Frost), checked against the meta guides for every phase. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 

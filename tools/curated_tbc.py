@@ -271,7 +271,8 @@ PALADIN_HOLY_TBC = [
     ("Glimmering Naaru Sliver", 92),
     # shields, libram
     "Light-Bearer's Faith Shield", "Aegis of the Vindicator", ("Felstone Bulwark", 85),
-    "Blessed Book of Nagrand", "Libram of Souls Redeemed",
+    # librams are worth their effect (no stats): values
+    ("Blessed Book of Nagrand", 15), ("Libram of Souls Redeemed", 22),
 ] + _HEAL_SHARED
 PALADIN_PROT_TBC = [
     # head, shoulders, chest
@@ -302,7 +303,7 @@ PALADIN_PROT_TBC = [
     # weapons, shields, libram
     "Gavel of Unearthed Secrets", "Bloodmaw Magus-Blade", "Merciless Gladiator's Gavel", "Tempest of Chaos", "Brutal Gladiator's Gavel",
     "Azure-Shield of Coldarra", "Aldori Legacy Defender", "Merciless Gladiator's Barrier", "Bulwark of Azzinoth",
-    "Sword Breaker's Bulwark", "Libram of Repentance",
+    "Sword Breaker's Bulwark", ("Libram of Repentance", 18),  # a libram is worth its effect
 ]
 PALADIN_RET_TBC = [
     # head, shoulders, chest
@@ -329,7 +330,7 @@ PALADIN_RET_TBC = [
     ("Abacus of Violent Odds", 90), ("Bloodlust Brooch", 100), ("Dragonspine Trophy", 115), "Berserker's Call", ("Shard of Contempt", 125),
     ("Blackened Naaru Sliver", 120),
     # two-handers, libram
-    "Lionheart Champion", "Torch of the Damned", "Apolyon, the Soul-Render", "Libram of Avengement",
+    "Lionheart Champion", "Torch of the Damned", "Apolyon, the Soul-Render", ("Libram of Avengement", 30),  # a libram is worth its effect
 ]
 
 CURATED = {

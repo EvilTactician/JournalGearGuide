@@ -5428,8 +5428,8 @@ G.curatedTBC = {
 		{ 29267 }, -- Light-Bearer's Faith Shield
 		{ 29458 }, -- Aegis of the Vindicator
 		{ 32255, 85 }, -- Felstone Bulwark
-		{ 25644 }, -- Blessed Book of Nagrand
-		{ 28592 }, -- Libram of Souls Redeemed
+		{ 25644, 15 }, -- Blessed Book of Nagrand
+		{ 28592, 22 }, -- Libram of Souls Redeemed
 		{ 31691 }, -- Natasha's Guardian Cord
 		{ 29374 }, -- Necklace of Eternal Hope
 		{ 28233 }, -- Necklace of Resplendent Hope
@@ -5584,7 +5584,7 @@ G.curatedTBC = {
 		{ 33313 }, -- Merciless Gladiator's Barrier
 		{ 32375 }, -- Bulwark of Azzinoth
 		{ 34185 }, -- Sword Breaker's Bulwark
-		{ 29388 }, -- Libram of Repentance
+		{ 29388, 18 }, -- Libram of Repentance
 	},
 	PALADIN_RET = {
 		{ 28224 }, -- Wastewalker Helm
@@ -5649,7 +5649,7 @@ G.curatedTBC = {
 		{ 28429 }, -- Lionheart Champion
 		{ 32332 }, -- Torch of the Damned
 		{ 34247 }, -- Apolyon, the Soul-Render
-		{ 27484 }, -- Libram of Avengement
+		{ 27484, 30 }, -- Libram of Avengement
 	},
 	ROGUE_SWORDS = {
 		{ 28182 }, -- Helm of the Claw
