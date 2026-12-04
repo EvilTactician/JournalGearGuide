@@ -177,7 +177,52 @@ PRIEST_HEAL_TBC = [
     "Carved Witch Doctor's Stick", "Naaru-Blessed Life Rod", "Wand of Cleansing Light",
 ]
 
+def _name(e):
+    return e if isinstance(e, str) else e[0]
+
+
+# Mage: Shadow's caster cloth, jewellery and weapons (the same guides' picks), without the Priest's tier sets, maces and the
+# values that only Fire's guides share with Shadow's (set apart below), plus the Mage's own pieces.
+_PRIEST_ONLY = {n for n in map(_name, PRIEST_SHADOW_TBC) if n.endswith(("of the Incarnate", "of the Avatar", "of Absolution"))
+                or n.startswith(("Soul-Collar", "Soul-Mantle", "Wings of the Avatar"))}
+_FIRE_ONLY = {"Fel Conquerer Raiments", "Ring of Ancient Knowledge", "Ring of Omnipotence"}
+_MACES = {"Sky Breaker", "Gavel of Unearthed Secrets", "Amani Punisher", "Hammer of Judgement", "Reign of Misery"}
+# Mage weights like Chronicle of Dark Secrets more than Shadow's: Sunflare with Heart of the Pit needs more to stay ahead
+_MAGE_VALUES = {"Sunflare": 360, "Heart of the Pit": 100}
+MAGE_COMMON_TBC = [(_name(e), _MAGE_VALUES[_name(e)]) if _name(e) in _MAGE_VALUES else e for e in PRIEST_SHADOW_TBC
+                   if _name(e) not in _PRIEST_ONLY | _FIRE_ONLY | _MACES] + [
+    # head, shoulders, chest
+    "Incanter's Cowl", "Collar of the Aldor", "Mana-Etched Spaulders", "Mantle of Three Terrors", "Pauldrons of the Aldor",
+    "Robe of the Elder Scribes", "Spellfire Robe", "Vestments of the Aldor", "Robes of Tirisfal",
+    # wrist, hands, waist, legs, feet
+    "Bands of Negation", "Crimson Bracers of Gloom", "Bands of Nefarious Deeds", "Bracers of the Tempest",
+    "Spellfire Gloves", "Gloves of the Aldor", "Gloves of Tirisfal", "Gloves of the Tempest",
+    "Inferno Waist Cord", "Spellfire Belt",
+    "Legwraps of the Aldor", "Leggings of Tirisfal", "Leggings of the Tempest",
+    "Boots of Blasting", "Boots of the Tempest",
+    # neck, rings
+    "Brooch of Unquenchable Fury", "Adornment of Stolen Souls",
+    # trinkets (use and proc effects the stats don't show: values)
+    ("The Lightning Capacitor", 70), ("Sextant of Unstable Currents", 85), ("Serpent-Coil Braid", 90),
+    ("Ashtongue Talisman of Insight", 95),
+    # weapons, off hands, wands
+    "Bloodmaw Magus-Blade", "The Nexus Key", "Fang of the Leviathan", "Tempest of Chaos",
+    "Flametongue Seal", "Jewel of Infinite Possibilities", "Talisman of Kalecgos", "Fathomstone",
+    "Tirisfal Wand of Ascendancy", "Eredar Wand of Obliteration",
+]
+# (values: Fire's guides wear Tempest's four-piece from Black Temple on, like Shadow's Absolution; Arcane's and
+# Frost's keep Tirisfal's cowl and mantle for its two-piece, with Tempest's bracers, belt and boots)
+MAGE_FIRE_TBC = [("Cowl of the Tempest", 169), ("Mantle of the Tempest", 140), ("Robes of the Tempest", 165),
+                 ("Fel Conquerer Raiments", 182), ("Belt of the Tempest", 128), ("Ring of Ancient Knowledge", 95),
+                 ("Ring of Omnipotence", 100), "Cowl of Tirisfal", "Mantle of Tirisfal"]
+MAGE_TIRISFAL_TBC = [("Cowl of Tirisfal", 175), ("Mantle of Tirisfal", 140), ("Belt of the Tempest", 128),
+                     "Cowl of the Tempest", "Mantle of the Tempest", "Robes of the Tempest", "Fel Conquerer Raiments",
+                     "Ring of Ancient Knowledge", "Ring of Omnipotence"]
+
 CURATED = {
+    "MAGE_ARCANE": MAGE_COMMON_TBC + MAGE_TIRISFAL_TBC,
+    "MAGE_FIRE": MAGE_COMMON_TBC + MAGE_FIRE_TBC,
+    "MAGE_FROST": MAGE_COMMON_TBC + MAGE_TIRISFAL_TBC,
     "ROGUE_SWORDS": ROGUE_COMMON_TBC + ROGUE_SWORDS_TBC,
     "ROGUE_DAGGERS": ROGUE_COMMON_TBC + ROGUE_DAGGERS_TBC,
     "PRIEST_HEAL": PRIEST_HEAL_TBC,
@@ -208,7 +253,9 @@ PRIEST_SHADOW_GEMS = {
     "meta": ["Chaotic Skyfire Diamond"],
 }
 GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS,
-        "PRIEST_HEAL": PRIEST_HEAL_GEMS, "PRIEST_SHADOW": PRIEST_SHADOW_GEMS}
+        "PRIEST_HEAL": PRIEST_HEAL_GEMS, "PRIEST_SHADOW": PRIEST_SHADOW_GEMS,
+        # the same as Shadow's: spell power, hit while short of the cap, and Chaotic Skyfire Diamond
+        "MAGE_ARCANE": PRIEST_SHADOW_GEMS, "MAGE_FIRE": PRIEST_SHADOW_GEMS, "MAGE_FROST": PRIEST_SHADOW_GEMS}
 
 ROGUE_CONSUMABLES_TBC = [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"), "Spicy Hot Talbuk",
                          "Haste Potion", "Super Healing Potion", "Thistle Tea"]
@@ -221,6 +268,18 @@ CONSUMABLES = {
                     ("Elixir of Major Mageblood", "With Elixir of Healing Power, in place of the flask."),
                     ("Superior Mana Oil", "Put it on your weapon."), "Golden Fish Sticks", "Super Mana Potion",
                     ("Dark Rune", "Costs some health.")],
+    "MAGE_ARCANE": [Cheaper("Flask of Blinding Light", "Adept's Elixir"),
+                    ("Elixir of Draenic Wisdom", "With Adept's Elixir, in place of the flask."),
+                    ("Superior Wizard Oil", "Put it on your weapon."), "Blackened Basilisk", "Destruction Potion",
+                    "Super Mana Potion"],
+    "MAGE_FIRE": [Cheaper("Flask of Pure Death", "Elixir of Major Firepower"),
+                  ("Elixir of Draenic Wisdom", "With Elixir of Major Firepower, in place of the flask."),
+                  ("Superior Wizard Oil", "Put it on your weapon."), "Blackened Basilisk", "Destruction Potion",
+                  "Super Mana Potion"],
+    "MAGE_FROST": [Cheaper("Flask of Pure Death", "Elixir of Major Frost Power"),
+                   ("Elixir of Draenic Wisdom", "With Elixir of Major Frost Power, in place of the flask."),
+                   ("Superior Wizard Oil", "Put it on your weapon."), "Blackened Basilisk", "Destruction Potion",
+                   "Super Mana Potion"],
     "PRIEST_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
                       ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
                       ("Superior Wizard Oil", "Put it on your weapon."), "Crunchy Serpent", "Destruction Potion",

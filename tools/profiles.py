@@ -90,11 +90,14 @@ PROFILES = {
     # and Molten Armor's glyph turns spirit into crit. Fire (Fireball or Frostfire Bolt, Living Bomb, Pyroblast)
     # leans on crit through Ignite and Hot Streak; Frost (Frostbolt) on crit through Shatter.
     "MAGE_ARCANE": dict(cls="MAGE", name="Arcane", role="Spell damage", weapons="caster", ranged="wand",
-                        w=w(CASTER, int=0.5, spi=0.3, crit=0.6, scrit=0.6, arcane=1.0)),
+                        w=w(CASTER, int=0.5, spi=0.3, crit=0.6, scrit=0.6, arcane=1.0),
+                        wtbc=w(CASTER_TBC, int=0.5, spi=0.3, mp5=0.3, haste=0.8, shaste=0.8, arcane=1.0)),
     "MAGE_FIRE": dict(cls="MAGE", name="Fire", role="Spell damage", weapons="caster", ranged="wand",
-                      w=w(CASTER, int=0.3, spi=0.2, crit=0.9, scrit=0.9, fire=1.0)),
+                      w=w(CASTER, int=0.3, spi=0.2, crit=0.9, scrit=0.9, fire=1.0),
+                      wtbc=w(CASTER_TBC, int=0.3, spi=0.1, mp5=0.2, crit=0.9, scrit=0.9, haste=0.8, shaste=0.8, fire=1.0)),
     "MAGE_FROST": dict(cls="MAGE", name="Frost", role="Spell damage", weapons="caster", ranged="wand",
-                       w=w(CASTER, int=0.3, spi=0.2, crit=0.7, scrit=0.7, frost=1.0)),
+                       w=w(CASTER, int=0.3, spi=0.2, crit=0.7, scrit=0.7, frost=1.0),
+                       wtbc=w(CASTER_TBC, int=0.3, spi=0.1, mp5=0.2, haste=0.8, shaste=0.8, frost=1.0)),
     # Affliction and Demonology cast shadow (Corruption, Shadow Bolt); Destruction fire (Incinerate, Immolate,
     # Conflagrate). Spirit turns into spell power through Life Tap's glyph and Fel Armor.
     "WARLOCK_SHADOW": dict(cls="WARLOCK", name="Affliction & Demonology", role="Spell damage", weapons="caster",
