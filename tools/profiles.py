@@ -13,6 +13,9 @@ MELEE_TBC = dict(ap=1.0, hit=1.4, mhit=1.4, crit=1.1, mcrit=1.1, haste=1.3, mhas
 # speeds casts and channels but not damage over time.
 CASTER_TBC = dict(sp=1.0, dmg=1.0, hit=1.3, shit=1.3, crit=0.6, scrit=0.6, haste=0.7, shaste=0.7, sta=0.1, spen=0.1)
 HEALER_TBC = dict(sp=1.0, heal=1.0, mp5=1.2, crit=0.5, scrit=0.5, haste=0.6, shaste=0.6, sta=0.05)
+# tanks: defense counts only up to the cap (490 skill at 70)
+TANK_TBC = dict(sta=1.0, armor=0.06, **{"def": 1.3}, dodge=1.0, parry=0.9, block=0.5, bv=0.4, hit=0.4, mhit=0.4,
+                exp=0.5, agi=0.5, str=0.4)
 TANK = dict(sta=1.0, armor=0.06, **{"def": 1.2}, dodge=1.0, parry=0.9, block=0.5, bv=0.3, hit=0.3, mhit=0.3, exp=0.4)
 
 
@@ -56,11 +59,16 @@ PROFILES = {
     "WARRIOR_PROT": dict(cls="WARRIOR", name="Protection", role="Tank", weapons="tank", ranged="ranged",
                          w=w(TANK, str=0.4, agi=0.6, ap=0.1, dps=2, rdps=0.1)),
     "PALADIN_HOLY": dict(cls="PALADIN", name="Holy", role="Healer", weapons="caster", onehand=True, ranged="relic",
-                         w=w(HEALER, int=0.9, spi=0.15)),
+                         w=w(HEALER, int=0.9, spi=0.15),
+                         # Holy Guidance turns intellect into spell power; Illumination refunds mana on crits
+                         wtbc=w(HEALER_TBC, int=1.0, mp5=1.0, crit=0.6, scrit=0.6, haste=0.5, shaste=0.5, spi=0.1)),
     "PALADIN_PROT": dict(cls="PALADIN", name="Protection", role="Tank", weapons="tank", ranged="relic",
-                         w=w(TANK, sp=0.4, dmg=0.4, str=0.3, agi=0.4, int=0.1, dps=2)),
+                         w=w(TANK, sp=0.4, dmg=0.4, str=0.3, agi=0.4, int=0.1, dps=2),
+                         # Touched by the Light turns strength into spell power, so spell damage gear counts for less
+                         wtbc=w(TANK_TBC, sp=0.3, dmg=0.3, int=0.1, dps=2)),
     "PALADIN_RET": dict(cls="PALADIN", name="Retribution", role="Melee damage", weapons="2h", ranged="relic",
-                        w=w(MELEE, str=2.0, agi=1.0, int=0.2, sp=0.2, dps=12)),
+                        w=w(MELEE, str=2.0, agi=1.0, int=0.2, sp=0.2, dps=12),
+                        wtbc=w(MELEE_TBC, str=2.2, agi=0.8, int=0.1, sp=0.2, dps=9)),
     # Hunters: one gear base, a list per spec for its glyphs and talents. Steady, Aimed and Multi-Shot hit for a
     # whole swing of the ranged weapon, so a slow one, slightly. Survival's talents turn agility into attack power.
     "HUNTER_BM": dict(cls="HUNTER", name="Beast Mastery", role="Ranged damage", weapons="hunter", ranged="ranged",

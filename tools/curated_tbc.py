@@ -219,10 +219,126 @@ MAGE_TIRISFAL_TBC = [("Cowl of Tirisfal", 175), ("Mantle of Tirisfal", 140), ("B
                      "Cowl of the Tempest", "Mantle of the Tempest", "Robes of the Tempest", "Fel Conquerer Raiments",
                      "Ring of Ancient Knowledge", "Ring of Omnipotence"]
 
+# Paladin. Holy: its own plate (and the mail, leather and cloth its guides pick), then Holy Priest's checked
+# jewellery, cloaks, trinkets and one-handers (staves and daggers fall away: a Paladin can't use them).
+_HEAL_SHARED = [e for e in PRIEST_HEAL_TBC if _name(e) in {
+    # neck, back, rings
+    "Natasha's Guardian Cord", "Necklace of Eternal Hope", "Necklace of Resplendent Hope", "Karja's Medallion",
+    "Shining Chain of the Afterworld", "Emberspur Talisman", "Teeth of Gruul", "Archaic Charm of Presence", "Lord Sanguinar's Claim",
+    "Nadina's Pendant of Purity", "Brooch of Nature's Mercy", "Amulet of Flowing Life",
+    "Avian Cloak of Feathers", "Bishop's Cloak", "White Remedy Cape", "Lifegiving Cloak", "Light-Touched Stole of Altruism",
+    "Red Riding Hood's Cloak", "Stainless Cloak of the Pure Hearted", "Sunshower Light Cloak", "Cloak of Ancient Rituals",
+    "Shroud of Forgiveness", "Shroud of the Final Stand", "Shroud of the Highborne", "Shroud of Redeemed Souls",
+    "Celestial Jewel Ring", "Spiritualist's Mark of the Sha'tar", "Band of Halos", "Ring of Convalescence", "Ancestral Band",
+    "Ring of Fabled Hope", "Naaru Lightwarden's Band", "Ring of Flowing Light", "Jade Ring of the Everliving",
+    "Violet Signet of the Grand Restorer", "Phoenix-Ring of Rebirth", "Coral Band of the Revived", "Signet of the Quiet Forest",
+    "Ring of Calming Waves", "Blessed Band of Karabor", "Band of Lucent Beams", "Ring of Harmonic Beauty", "Ring of Flowing Life",
+    # trinkets
+    "Scarab of the Infinite Cycle", "Bangle of Endless Blessings", "Lower City Prayerbook", "Auslese's Light Channeler",
+    "Oshu'gun Relic", "Essence of the Martyr", "Ribbon of Sacrifice", "Eye of Gruul",
+    "Memento of Tyrande", "Redeemer's Alchemist Stone",
+    # one-handers, off hands
+    "Hammer of the Penitent", "Gavel of Pure Light", "Shockwave Truncheon", "Hand of Eternity", "Shard of the Virtuous",
+    "Gladiator's Salvation", "Light's Justice", "Merciless Gladiator's Salvation", "Lightfathom Scepter", "Dark Blessing",
+    "Hammer of Atonement", "Vengeful Gladiator's Salvation", "Crystal Spire of Karabor", "Brutal Gladiator's Salvation",
+    "Archon's Gavel", "Hammer of Sanctification",
+    "Lordaeron Medical Guide", "Faol's Signet of Cleansing", "Tears of Heaven", "Windcaller's Orb", "Aran's Soothing Sapphire",
+    "Talisman of the Sun King", "Voodoo Shaker", "Touch of Inspiration", "Scepter of Purification", "Book of Highborne Hymns",
+}]
+PALADIN_HOLY_TBC = [
+    # head
+    "Helmet of the Steadfast Champion", "Fathom-Helm of the Deeps", "Justicar Diadem", "Crystalforge Greathelm",
+    "Lightbringer Greathelm", "Helm of Burning Righteousness", "Cowl of Light's Purity",
+    # shoulders
+    "Hallowed Pauldrons", "Pauldrons of the Justice-Seeker", "Justicar Pauldrons", "Crystalforge Pauldrons",
+    "Lightbringer Pauldrons", "Spaulders of the Thalassian Savior",
+    # chest
+    "Hallowed Garments", "Windhawk Hauberk", "Primal Mooncloth Robe", "Netherstrike Breastplate", "Breastplate of the Lightbinder",
+    "Justicar Chestpiece", "Crystalforge Chestpiece", "Lightbringer Chestpiece", "Sunblessed Breastplate",
+    # wrist
+    "Blessed Bracers", "Bracers of Justice", "Blessed Adamantite Bracers", "Lightbringer Bracers",
+    # hands
+    "Life Bearer's Gauntlets", "Gauntlets of Renewed Hope", "Crystalforge Gloves", "Glorious Gauntlets of Crestfall",
+    "Lightbringer Gloves", "Sunblessed Gauntlets",
+    # waist
+    "Windhawk Belt", "Belt of Divine Inspiration", "Girdle of Hope", "Lightbringer Belt",
+    # legs
+    "Stormsong Kilt", "Gilded Trousers of Benediction", "Crystalforge Leggings", "Lightbringer Leggings",
+    "Kilt of Spiritual Reconstruction",
+    # feet
+    "Slippers of Serenity", "Gold-Leaf Wildboots", "Pearl Inlaid Boots", "Lightbringer Treads",
+    # trinket (Sunwell's mana trinket, the guides' pick with Memento of Tyrande)
+    ("Glimmering Naaru Sliver", 92),
+    # shields, libram
+    "Light-Bearer's Faith Shield", "Aegis of the Vindicator", ("Felstone Bulwark", 85),
+    "Blessed Book of Nagrand", "Libram of Souls Redeemed",
+] + _HEAL_SHARED
+PALADIN_PROT_TBC = [
+    # head, shoulders, chest
+    "Faceguard of Determination", "Justicar Faceguard", "Crystalforge Faceguard", "Faceplate of the Impenetrable",
+    "Helm of Uther's Resolve",
+    "Spaulders of the Righteous", "Justicar Shoulderguards", "Lightbringer Shoulderguards", "Spaulders of the Thalassian Defender",
+    "Jade-Skull Breastplate", "Justicar Chestguard", "Lightbringer Chestguard", "Heroic Judicator's Chestguard",
+    # wrist, hands, waist
+    "Bracers of Dignity", "Bracers of the Green Fortress", "Wristguards of Determination", "The Seeker's Wristguards",
+    "Lightbringer Wristguards",
+    "Gauntlets of the Righteous", "Iron Gauntlets of the Maiden", "Crystalforge Handguards", "Lightbringer Handguards",
+    "Girdle of Valorous Deeds", "Crimson Girdle of the Indomitable", "Belt of the Guardian", "Girdle of Mighty Resolve",
+    "Lightbringer Waistguard",
+    # legs, feet
+    "Timewarden's Leggings", "Justicar Legguards", "Crystalforge Legguards", "Lightbringer Legguards", "Judicator's Legguards",
+    "Boots of the Righteous Path", "Boots of Elusion", "Boots of the Protector", "Tide-stomper's Greaves", "Lightbringer Stompers",
+    # neck, back
+    "Necklace of the Juggernaut", "Barbed Choker of Discipline", "The Darkener's Grasp", "Pendant of Titans", "Collar of the Pit Lord",
+    "Devilshark Cape", "Gilded Thorium Cloak", "Phoenix-Wing Cloak", "Pepe's Shroud of Pacification", "Slikk's Cloak of Placation",
+    "Crimson Paragon's Cover",
+    # rings
+    "Andormu's Tear", "Elementium Band of the Sentry", "Violet Signet of the Great Protector", "A'dal's Signet of Defense",
+    "The Seal of Danzalar", "Ring of Sundered Souls", "Band of the Abyssal Lord", "Ring of Hardened Resolve",
+    ("Ring of the Stalwart Protector", 120),
+    # trinkets
+    "Figurine of the Colossus", "Adamantine Figurine", "Eye of Magtheridon", "Icon of the Silver Crescent", "Shadowmoon Insignia",
+    "Commendation of Kael'thas",
+    # weapons, shields, libram
+    "Gavel of Unearthed Secrets", "Bloodmaw Magus-Blade", "Merciless Gladiator's Gavel", "Tempest of Chaos", "Brutal Gladiator's Gavel",
+    "Azure-Shield of Coldarra", "Aldori Legacy Defender", "Merciless Gladiator's Barrier", "Bulwark of Azzinoth",
+    "Sword Breaker's Bulwark", "Libram of Repentance",
+]
+PALADIN_RET_TBC = [
+    # head, shoulders, chest
+    "Wastewalker Helm", "Helm of the Claw", "Mask of the Deceiver", "Overlord's Helmet of Second Sight", "Justicar Crown",
+    "Crystalforge War-Helm", "Lightbringer War-Helm", "Helm of the Illidari Shatterer", "Cursed Vision of Sargeras",
+    "Duplicitous Guise",
+    "Ragesteel Shoulders", "Ripfiend Shoulderplates", "Justicar Shoulderplates", "Crystalforge Shoulderbraces",
+    "Lightbringer Shoulderbraces", "Shoulderpads of the Stranger", "Pauldrons of Berserking",
+    "Vest of Vengeance", "Ragesteel Breastplate", "Terrorweave Tunic", "Justicar Breastplate", "Crystalforge Breastplate",
+    "Lightbringer Breastplate", "Bladed Chaos Tunic",
+    # wrist, hands, waist
+    "Bladespire Warbands", "Black Felsteel Bracers", "Bindings of Lightning Reflexes", "Lightbringer Bands",
+    "Flesh Handler's Gauntlets", "Grips of Deftness", "Gloves of the Searing Grip", "Gloves of Immortal Dusk",
+    "Deathforge Girdle", "Girdle of the Endless Pit", "Belt of One-Hundred Deaths", "Lightbringer Girdle",
+    # legs, feet
+    "Bow-stitched Leggings", "Felfury Legplates",
+    "Ironstriders of Urgency", "Shadowmaster's Boots", "Lightbringer Boots",
+    # neck, back, rings
+    "Choker of Vile Intent", "Choker of Endless Nightmares", ("Clutch of Demise", 135),
+    "Vengeance Wrap", "Shadowmoon Destroyer's Drape", "Cloak of Unforgivable Sin",
+    "Shapeshifter's Signet", "A'dal's Command", "Ring of a Thousand Marks", "Band of Devastation", ("Band of Ruinous Delight", 125),
+    "Hard Khorium Band",
+    # trinkets (use and proc effects the stats don't show: values)
+    ("Abacus of Violent Odds", 90), ("Bloodlust Brooch", 100), ("Dragonspine Trophy", 115), "Berserker's Call", ("Shard of Contempt", 125),
+    ("Blackened Naaru Sliver", 120),
+    # two-handers, libram
+    "Lionheart Champion", "Torch of the Damned", "Apolyon, the Soul-Render", "Libram of Avengement",
+]
+
 CURATED = {
     "MAGE_ARCANE": MAGE_COMMON_TBC + MAGE_TIRISFAL_TBC,
     "MAGE_FIRE": MAGE_COMMON_TBC + MAGE_FIRE_TBC,
     "MAGE_FROST": MAGE_COMMON_TBC + MAGE_TIRISFAL_TBC,
+    "PALADIN_HOLY": PALADIN_HOLY_TBC,
+    "PALADIN_PROT": PALADIN_PROT_TBC,
+    "PALADIN_RET": PALADIN_RET_TBC,
     "ROGUE_SWORDS": ROGUE_COMMON_TBC + ROGUE_SWORDS_TBC,
     "ROGUE_DAGGERS": ROGUE_COMMON_TBC + ROGUE_DAGGERS_TBC,
     "PRIEST_HEAL": PRIEST_HEAL_TBC,
@@ -255,7 +371,22 @@ PRIEST_SHADOW_GEMS = {
 GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS,
         "PRIEST_HEAL": PRIEST_HEAL_GEMS, "PRIEST_SHADOW": PRIEST_SHADOW_GEMS,
         # the same as Shadow's: spell power, hit while short of the cap, and Chaotic Skyfire Diamond
-        "MAGE_ARCANE": PRIEST_SHADOW_GEMS, "MAGE_FIRE": PRIEST_SHADOW_GEMS, "MAGE_FROST": PRIEST_SHADOW_GEMS}
+        "MAGE_ARCANE": PRIEST_SHADOW_GEMS, "MAGE_FIRE": PRIEST_SHADOW_GEMS, "MAGE_FROST": PRIEST_SHADOW_GEMS,
+        "PALADIN_HOLY": {
+            "red": [Cheaper("Teardrop Crimson Spinel", "Teardrop Living Ruby"), "Teardrop Blood Garnet"],
+            "yellow": [Cheaper("Brilliant Lionseye", "Brilliant Dawnstone"), "Brilliant Golden Draenite"],
+            "blue": [Cheaper("Royal Shadowsong Amethyst", "Royal Nightseye"), "Royal Shadow Draenite"],
+            "meta": ["Insightful Earthstorm Diamond"]},
+        "PALADIN_PROT": {
+            "red": [Cheaper("Subtle Crimson Spinel", "Subtle Living Ruby")],
+            "yellow": [Cheaper("Thick Lionseye", "Thick Dawnstone"), "Thick Golden Draenite"],
+            "blue": [Cheaper("Solid Empyrean Sapphire", "Solid Star of Elune"), "Solid Azure Moonstone"],
+            "meta": ["Powerful Earthstorm Diamond"]},
+        "PALADIN_RET": {
+            "red": [Cheaper("Bold Crimson Spinel", "Bold Living Ruby"), "Bold Blood Garnet"],
+            "yellow": [Cheaper("Inscribed Pyrestone", "Inscribed Noble Topaz"), "Inscribed Flame Spessarite"],
+            "blue": [Cheaper("Sovereign Shadowsong Amethyst", "Sovereign Nightseye"), "Sovereign Shadow Draenite"],
+            "meta": ["Relentless Earthstorm Diamond"]}}
 
 ROGUE_CONSUMABLES_TBC = [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"), "Spicy Hot Talbuk",
                          "Haste Potion", "Super Healing Potion", "Thistle Tea"]
@@ -280,11 +411,16 @@ CONSUMABLES = {
                    ("Elixir of Draenic Wisdom", "With Elixir of Major Frost Power, in place of the flask."),
                    ("Superior Wizard Oil", "Put it on your weapon."), "Blackened Basilisk", "Destruction Potion",
                    "Super Mana Potion"],
+    "PALADIN_PROT": [Cheaper("Flask of Fortification", "Elixir of Major Defense"),
+                     ("Superior Wizard Oil", "Put it on your weapon."), "Fisherman's Feast", "Ironshield Potion"],
+    "PALADIN_RET": [Cheaper("Flask of Relentless Assault", "Elixir of Major Strength"),
+                    ("Adamantite Sharpening Stone", "Put it on your weapon."), "Roasted Clefthoof", "Haste Potion"],
     "PRIEST_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
                       ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
                       ("Superior Wizard Oil", "Put it on your weapon."), "Crunchy Serpent", "Destruction Potion",
                       "Super Mana Potion"],
 }
+CONSUMABLES["PALADIN_HOLY"] = CONSUMABLES["PRIEST_HEAL"]
 PROFESSION_CONSUMABLES = {}
 CRAFTED = {}
 CURATED_NOTES = {}
