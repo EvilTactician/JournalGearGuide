@@ -386,7 +386,14 @@ function G.ConsumablesFor()
 	local out, taken = {}, false
 	for _, t in ipairs(list) do
 		if not t[3] then taken = false end
-		if not taken then
+		if t[1] < 0 then
+			-- a spell of your own (a Shaman's weapon imbue): known when it's in your spellbook (looked up by name)
+			local id = -t[1]
+			local name = GetSpellInfo and GetSpellInfo(id)
+			table.insert(out, { spell = id, note = t[2] ~= "" and t[2] or nil, sources = {}, name = name, count = 0,
+				known = name and GetSpellInfo(name) ~= nil })
+			taken = true
+		elseif not taken then
 			local x = G.extraItems[t[1]]
 			local srcs, first = {}, nil
 			for _, s in ipairs(x and x[4] or {}) do

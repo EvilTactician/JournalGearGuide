@@ -630,6 +630,22 @@ local function build(panel)
 			local c = self.entry
 			if not c then return end
 			if c.skill then return professionTooltip(self, c) end
+			if c.spell then
+				-- a spell of your own: nothing to carry
+				GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
+				GameTooltip:SetHyperlink("spell:" .. c.spell)
+				if c.note then GameTooltip:AddLine(c.note, 0.5, 0.85, 1, true) end
+				GameTooltip:AddLine("Your own spell, in place of an oil or a sharpening stone.", 1, 0.82, 0, true)
+				if c.known then
+					GameTooltip:AddLine("You know it.", 0.25, 1, 0.25)
+				else
+					GameTooltip:AddLine("You don't know it yet: your class trainer teaches it.", 1, 0.4, 0.4, true)
+				end
+				GameTooltip:AddLine(" ")
+				GameTooltip:AddLine("Shift-click links it in chat.", 0.5, 0.85, 1, true)
+				GameTooltip:Show()
+				return
+			end
 			J.ShowItemTooltip(self, c.id)
 			if c.note then GameTooltip:AddLine(c.note, 0.5, 0.85, 1, true) end
 			-- elixirs: one battle and one guardian at a time; a flask counts as both. The list is best first, so one
@@ -702,7 +718,10 @@ local function build(panel)
 		end)
 		b:SetScript("OnLeave", function () GameTooltip:Hide() end)
 		b:SetScript("OnClick", function (self)
-			if self.entry and self.entry.id then J.HandleItemClick(self.entry.id, GetItemInfo(self.entry.id)) end
+			if self.entry and self.entry.spell then
+				local link = GetSpellLink and GetSpellLink(self.entry.spell)
+				if link and IsModifiedClick("CHATLINK") and ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
+			elseif self.entry and self.entry.id then J.HandleItemClick(self.entry.id, GetItemInfo(self.entry.id)) end
 		end)
 		consumableIcons[i] = b
 		return b
@@ -1265,7 +1284,8 @@ local function build(panel)
 		for i, c in ipairs(list) do
 			local b = consumableIcon(i)
 			b.entry, b.list = c, list
-			b.icon:SetTexture(c.skill and PROFESSION_ICONS[c.skill] or (GetItemIcon and GetItemIcon(c.id) or J.ItemIcon(c.id)))
+			b.icon:SetTexture(c.skill and PROFESSION_ICONS[c.skill] or (c.spell and select(3, GetSpellInfo(c.spell)))
+				or (GetItemIcon and GetItemIcon(c.id) or J.ItemIcon(c.id)))
 			b:Show()
 		end
 		for i = #list + 1, #consumableIcons do consumableIcons[i]:Hide() end
