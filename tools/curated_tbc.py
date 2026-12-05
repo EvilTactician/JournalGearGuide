@@ -231,9 +231,8 @@ _MAGE_ONLY = {"Collar of the Aldor", "Pauldrons of the Aldor", "Vestments of the
 _WARLOCK_VALUES = {"Zhar'doom, Greatstaff of the Devourer": 420}
 WARLOCK_TBC = [(_name(e), _WARLOCK_VALUES[_name(e)]) if _name(e) in _WARLOCK_VALUES else e
                for e in MAGE_COMMON_TBC if _name(e) not in _MAGE_ONLY] + [
-    # head (the Engineering goggles: only for an engineer)
+    # head
     "Mana-Binders Cowl", ("Voidheart Crown", 120), "Uni-Mind Headdress", "Hood of the Corruptor", ("Hood of the Malefic", 152),
-    "Destruction Holo-gogs", "Annihilator Holo-Gogs",
     # shoulders, chest
     ("Voidheart Mantle", 95), "Mantle of the Elven Kings", "Mantle of the Corruptor", ("Mantle of the Malefic", 130),
     "Shawl of Wonderment", "Voidheart Robe", "Robe of the Corruptor", "Robe of the Malefic",
@@ -376,6 +375,24 @@ CURATED = {
     "WARLOCK_SHADOW": WARLOCK_TBC,
     "WARLOCK_FIRE": WARLOCK_TBC,
 }
+# Profession-only gear (Bind on Pickup: only for someone with the profession): Engineering's goggles and
+# Jewelcrafting's figurines, whose use effects the stats don't show (values, under each list's guide trinkets)
+_CASTER_PROF = ["Destruction Holo-gogs", "Annihilator Holo-Gogs", ("Figurine - Living Ruby Serpent", 68),
+                ("Figurine - Crimson Serpent", 98)]
+_HEALER_PROF = [("Figurine - Talasite Owl", 55), ("Figurine - Seaspray Albatross", 75)]
+PROFESSION_TBC = {
+    "ROGUE": ["Deathblow X11 Goggles", "Quad Deathblow X44 Goggles", ("Figurine - Nightseye Panther", 72),
+              ("Figurine - Shadowsong Panther", 105)],
+    "PRIEST_SHADOW": _CASTER_PROF, "MAGE": _CASTER_PROF, "WARLOCK": _CASTER_PROF,
+    "PRIEST_HEAL": ["Powerheal 4000 Lens", "Powerheal 9000 Lens"] + _HEALER_PROF,
+    "PALADIN_HOLY": ["Justicebringer 2000 Specs", "Justicebringer 3000 Specs"] + _HEALER_PROF,
+    "PALADIN_PROT": ["Tankatronic Goggles", "Hard Khorium Goggles", ("Figurine - Dawnstone Crab", 50),
+                     ("Figurine - Empyrean Tortoise", 70)],
+    "PALADIN_RET": ["Furious Gizmatic Goggles", "Mayhem Projection Goggles", ("Figurine - Felsteel Boar", 60),
+                    ("Figurine - Khorium Boar", 85)],
+}
+for _k in CURATED:
+    CURATED[_k] = CURATED[_k] + PROFESSION_TBC.get(_k, PROFESSION_TBC.get(_k.split("_")[0], []))
 
 # Gems, by spec profile: per socket colour (red, yellow, blue, meta), a list best first, each entry as in the
 # consumables (a name, (name, note), a list of alternatives where the first open one shows, or a Cheaper pair).
@@ -421,6 +438,9 @@ GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS,
             "blue": [Cheaper("Sovereign Shadowsong Amethyst", "Sovereign Nightseye"), "Sovereign Shadow Draenite"],
             "meta": ["Relentless Earthstorm Diamond"]}}
 
+# a trinket worn only for the pull: its use empowers your demon, then your usual trinkets go back on
+_BLACK_BOOK = ("The Black Book", "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, "
+               "then put your usual trinkets back on.")
 ROGUE_CONSUMABLES_TBC = [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"), "Spicy Hot Talbuk",
                          "Haste Potion", "Super Healing Potion", "Thistle Tea"]
 CONSUMABLES = {
@@ -456,11 +476,11 @@ CONSUMABLES = {
     "WARLOCK_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
                        ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
                        ("Master Spellstone", "Make it with Create Spellstone and put it on your weapon."),
-                       "Blackened Basilisk", "Destruction Potion", "Super Mana Potion"],
+                       "Blackened Basilisk", "Destruction Potion", "Super Mana Potion", _BLACK_BOOK],
     "WARLOCK_FIRE": [Cheaper("Flask of Pure Death", "Elixir of Major Firepower"),
                      ("Elixir of Draenic Wisdom", "With Elixir of Major Firepower, in place of the flask."),
                      ("Master Firestone", "Make it with Create Firestone and put it on your weapon."),
-                     "Blackened Basilisk", "Destruction Potion", "Super Mana Potion"],
+                     "Blackened Basilisk", "Destruction Potion", "Super Mana Potion", _BLACK_BOOK],
 }
 CONSUMABLES["PALADIN_HOLY"] = CONSUMABLES["PRIEST_HEAL"]
 PROFESSION_CONSUMABLES = {}

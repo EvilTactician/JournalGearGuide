@@ -2305,6 +2305,7 @@ G.itemsTBC = {
 	[32452] = { "Gladiator's Reprieve", 23, 400, 123, 70, 4, 1503, 0, 0, { int = 14, sp = 19, sta = 21 }, { { "P", "Vixton Pinchwhistle <Arena Vendor>", 0, 0, 0, 0, 8, 13, 0, 1875, 0, 1 }, { "P", "Vixton Pinchwhistle <Arena Vendor>", 0, 0, 0, 0, 8, 13, 0, 978, 0, 2 } } },
 	[32461] = { "Furious Gizmatic Goggles", 1, 404, 127, 62, 4, 3, 0, 0, { armor = 1296, crit = 38, hit = 13, sta = 28, str = 48 }, { { "X", "Crafted: Engineering", 202, 350, 8, "from a trainer", 0, 1 } }, 202, 350 },
 	[32471] = { "Shard of Azzinoth", 13, 215, 151, 70, 4, 1501, 0, 1, { ap = 64, speed = 1.9, wdps = 106.1 }, { { "D", 564, 0.167, "Illidan Stormrage" } } },
+	[32472] = { "Justicebringer 2000 Specs", 1, 404, 127, 62, 4, 3, 0, 0, { armor = 1296, int = 13, scrit = 39, sp = 54, sta = 29 }, { { "X", "Crafted: Engineering", 202, 350, 8, "from a trainer", 0, 1 } }, 202, 350 },
 	[32473] = { "Tankatronic Goggles", 1, 404, 127, 62, 4, 3, 0, 0, { armor = 1296, def = 38, dodge = 22, hit = 13, sta = 67 }, { { "X", "Crafted: Engineering", 202, 350, 8, "from a trainer", 0, 1 } }, 202, 350 },
 	[32474] = { "Surestrike Goggles v2.0", 1, 403, 127, 62, 4, 71, 0, 0, { ap = 96, armor = 726, crit = 38, hit = 13, sta = 28 }, { { "X", "Crafted: Engineering", 202, 350, 8, "from a trainer", 0, 1 } }, 202, 350 },
 	[32475] = { "Living Replicator Specs", 1, 403, 127, 62, 4, 71, 0, 0, { armor = 726, int = 38, mp5 = 11, sp = 56, sta = 14 }, { { "X", "Crafted: Engineering", 202, 350, 8, "from a trainer", 0, 1 } }, 202, 350 },
@@ -4088,6 +4089,7 @@ G.sockets = {
 	[32373] = { 1, 4, bonus = 2868 },
 	[32376] = { 2, 1, bonus = 2865 },
 	[32461] = { 1, 8, bonus = 2874 },
+	[32472] = { 1, 8, bonus = 2951 },
 	[32473] = { 1, 4, bonus = 2882 },
 	[32474] = { 1, 8, bonus = 2877 },
 	[32475] = { 1, 8, bonus = 2872 },
@@ -5009,6 +5011,10 @@ G.curatedTBC = {
 		{ 34232 }, -- Fel Conquerer Raiments
 		{ 32527 }, -- Ring of Ancient Knowledge
 		{ 34230 }, -- Ring of Omnipotence
+		{ 32494 }, -- Destruction Holo-gogs
+		{ 34847 }, -- Annihilator Holo-Gogs
+		{ 24126, 68 }, -- Figurine - Living Ruby Serpent
+		{ 35700, 98 }, -- Figurine - Crimson Serpent
 	},
 	MAGE_FIRE = {
 		{ 24266 }, -- Spellstrike Hood
@@ -5194,6 +5200,10 @@ G.curatedTBC = {
 		{ 34230, 100 }, -- Ring of Omnipotence
 		{ 30206 }, -- Cowl of Tirisfal
 		{ 30210 }, -- Mantle of Tirisfal
+		{ 32494 }, -- Destruction Holo-gogs
+		{ 34847 }, -- Annihilator Holo-Gogs
+		{ 24126, 68 }, -- Figurine - Living Ruby Serpent
+		{ 35700, 98 }, -- Figurine - Crimson Serpent
 	},
 	MAGE_FROST = {
 		{ 24266 }, -- Spellstrike Hood
@@ -5379,6 +5389,10 @@ G.curatedTBC = {
 		{ 34232 }, -- Fel Conquerer Raiments
 		{ 32527 }, -- Ring of Ancient Knowledge
 		{ 34230 }, -- Ring of Omnipotence
+		{ 32494 }, -- Destruction Holo-gogs
+		{ 34847 }, -- Annihilator Holo-Gogs
+		{ 24126, 68 }, -- Figurine - Living Ruby Serpent
+		{ 35700, 98 }, -- Figurine - Crimson Serpent
 	},
 	PALADIN_HOLY = {
 		{ 32084 }, -- Helmet of the Steadfast Champion
@@ -5511,6 +5525,10 @@ G.curatedTBC = {
 		{ 32350 }, -- Touch of Inspiration
 		{ 30911 }, -- Scepter of Purification
 		{ 34206 }, -- Book of Highborne Hymns
+		{ 32472 }, -- Justicebringer 2000 Specs
+		{ 35185 }, -- Justicebringer 3000 Specs
+		{ 24127, 55 }, -- Figurine - Talasite Owl
+		{ 35703, 75 }, -- Figurine - Seaspray Albatross
 	},
 	PALADIN_PROT = {
 		{ 32083 }, -- Faceguard of Determination
@@ -5588,6 +5606,10 @@ G.curatedTBC = {
 		{ 32375 }, -- Bulwark of Azzinoth
 		{ 34185 }, -- Sword Breaker's Bulwark
 		{ 29388, 18 }, -- Libram of Repentance
+		{ 32473 }, -- Tankatronic Goggles
+		{ 34357 }, -- Hard Khorium Goggles
+		{ 24125, 50 }, -- Figurine - Dawnstone Crab
+		{ 35693, 70 }, -- Figurine - Empyrean Tortoise
 	},
 	PALADIN_RET = {
 		{ 28224 }, -- Wastewalker Helm
@@ -5654,6 +5676,10 @@ G.curatedTBC = {
 		{ 32332 }, -- Torch of the Damned
 		{ 34247 }, -- Apolyon, the Soul-Render
 		{ 27484, 30 }, -- Libram of Avengement
+		{ 32461 }, -- Furious Gizmatic Goggles
+		{ 34354 }, -- Mayhem Projection Goggles
+		{ 24124, 60 }, -- Figurine - Felsteel Boar
+		{ 35694, 85 }, -- Figurine - Khorium Boar
 	},
 	ROGUE_SWORDS = {
 		{ 28182 }, -- Helm of the Claw
@@ -5772,6 +5798,10 @@ G.curatedTBC = {
 		{ 29348 }, -- The Bladefist
 		{ 31332 }, -- Blinkstrike
 		{ 30095 }, -- Fang of the Leviathan
+		{ 32478 }, -- Deathblow X11 Goggles
+		{ 34353 }, -- Quad Deathblow X44 Goggles
+		{ 24128, 72 }, -- Figurine - Nightseye Panther
+		{ 35702, 105 }, -- Figurine - Shadowsong Panther
 	},
 	ROGUE_DAGGERS = {
 		{ 28182 }, -- Helm of the Claw
@@ -5890,6 +5920,10 @@ G.curatedTBC = {
 		{ 34165 }, -- Fang of Kalecgos
 		{ 34197 }, -- Shiv of Exsanguination
 		{ 32369 }, -- Blade of Savagery
+		{ 32478 }, -- Deathblow X11 Goggles
+		{ 34353 }, -- Quad Deathblow X44 Goggles
+		{ 24128, 72 }, -- Figurine - Nightseye Panther
+		{ 35702, 105 }, -- Figurine - Shadowsong Panther
 	},
 	PRIEST_HEAL = {
 		{ 28413 }, -- Hallowed Crown
@@ -6074,6 +6108,10 @@ G.curatedTBC = {
 		{ 33192 }, -- Carved Witch Doctor's Stick
 		{ 32363 }, -- Naaru-Blessed Life Rod
 		{ 34348 }, -- Wand of Cleansing Light
+		{ 32495 }, -- Powerheal 4000 Lens
+		{ 35181 }, -- Powerheal 9000 Lens
+		{ 24127, 55 }, -- Figurine - Talasite Owl
+		{ 35703, 75 }, -- Figurine - Seaspray Albatross
 	},
 	PRIEST_SHADOW = {
 		{ 24266 }, -- Spellstrike Hood
@@ -6234,6 +6272,10 @@ G.curatedTBC = {
 		{ 33192 }, -- Carved Witch Doctor's Stick
 		{ 32343 }, -- Wand of Prismatic Focus
 		{ 34347 }, -- Wand of the Demonsoul
+		{ 32494 }, -- Destruction Holo-gogs
+		{ 34847 }, -- Annihilator Holo-Gogs
+		{ 24126, 68 }, -- Figurine - Living Ruby Serpent
+		{ 35700, 98 }, -- Figurine - Crimson Serpent
 	},
 	WARLOCK_SHADOW = {
 		{ 24266 }, -- Spellstrike Hood
@@ -6401,8 +6443,6 @@ G.curatedTBC = {
 		{ 28744 }, -- Uni-Mind Headdress
 		{ 30212 }, -- Hood of the Corruptor
 		{ 31051, 152 }, -- Hood of the Malefic
-		{ 32494 }, -- Destruction Holo-gogs
-		{ 34847 }, -- Annihilator Holo-Gogs
 		{ 28967, 95 }, -- Voidheart Mantle
 		{ 30024 }, -- Mantle of the Elven Kings
 		{ 30215 }, -- Mantle of the Corruptor
@@ -6430,6 +6470,10 @@ G.curatedTBC = {
 		{ 34230, 100 }, -- Ring of Omnipotence
 		{ 29132 }, -- Scryer's Bloodgem
 		{ 29273 }, -- Khadgar's Knapsack
+		{ 32494 }, -- Destruction Holo-gogs
+		{ 34847 }, -- Annihilator Holo-Gogs
+		{ 24126, 68 }, -- Figurine - Living Ruby Serpent
+		{ 35700, 98 }, -- Figurine - Crimson Serpent
 	},
 	WARLOCK_FIRE = {
 		{ 24266 }, -- Spellstrike Hood
@@ -6597,8 +6641,6 @@ G.curatedTBC = {
 		{ 28744 }, -- Uni-Mind Headdress
 		{ 30212 }, -- Hood of the Corruptor
 		{ 31051, 152 }, -- Hood of the Malefic
-		{ 32494 }, -- Destruction Holo-gogs
-		{ 34847 }, -- Annihilator Holo-Gogs
 		{ 28967, 95 }, -- Voidheart Mantle
 		{ 30024 }, -- Mantle of the Elven Kings
 		{ 30215 }, -- Mantle of the Corruptor
@@ -6626,6 +6668,10 @@ G.curatedTBC = {
 		{ 34230, 100 }, -- Ring of Omnipotence
 		{ 29132 }, -- Scryer's Bloodgem
 		{ 29273 }, -- Khadgar's Knapsack
+		{ 32494 }, -- Destruction Holo-gogs
+		{ 34847 }, -- Annihilator Holo-Gogs
+		{ 24126, 68 }, -- Figurine - Living Ruby Serpent
+		{ 35700, 98 }, -- Figurine - Crimson Serpent
 	},
 }
 
@@ -7554,6 +7600,7 @@ G.consumablesTBC = {
 		{ 27657, "" }, -- Blackened Basilisk
 		{ 22839, "" }, -- Destruction Potion
 		{ 22832, "" }, -- Super Mana Potion
+		{ 19337, "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, then put your usual trinkets back on." }, -- The Black Book
 	},
 	WARLOCK_FIRE = {
 		{ 22866, "" }, -- Flask of Pure Death
@@ -7563,6 +7610,7 @@ G.consumablesTBC = {
 		{ 27657, "" }, -- Blackened Basilisk
 		{ 22839, "" }, -- Destruction Potion
 		{ 22832, "" }, -- Super Mana Potion
+		{ 19337, "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, then put your usual trinkets back on." }, -- The Black Book
 	},
 	PALADIN_HOLY = {
 		{ 22853, "" }, -- Flask of Mighty Restoration
@@ -7896,6 +7944,7 @@ G.gemInfo = {
 
 for k, v in pairs({
 	[7676] = { "Thistle Tea", 1, 5, { { "X", "Crafted: Cooking", 185, 60, 8, "recipe sold by Smudge Thunderwood", 0 } } },
+	[19337] = { "The Black Book", 4, 60, {  } },
 	[20520] = { "Dark Rune", 2, 0, {  } },
 	[21927] = { "Instant Poison VII", 1, 68, { { "V", "Jasper Fel <Shady Dealer>", 500, 0, 0, 8 }, { "V", "Sloan McCoy <Poison Supplier>", 500, 0, 0, 8 }, { "V", "Samor Festivus <Shady Dealer>", 500, 0, 0, 8 }, { "V", "Sly Garrett <Shady Goods>", 500, 0, 0, 8 }, { "V", "Gerald Crawley <Poison Supplier>", 500, 0, 0, 8 }, { "V", "Malissa <Poison Supplier>", 500, 0, 0, 8 }, { "V", "Rekkul <Poison Vendor>", 500, 0, 0, 8 }, { "V", "Hula'mahi <Reagents and Herbs>", 500, 0, 0, 8 }, { "V", "Jaysin Lanyda <Poisons & Reagents>", 500, 0, 0, 8 }, { "V", "Patrice Dwyer <Poison Supplies>", 500, 0, 0, 8 }, { "V", "Kyrai <Poison Vendor>", 500, 0, 0, 8 }, { "V", "Fahran Silentblade <Tools & Supplies>", 500, 0, 0, 8 }, { "V", "Ezekiel Graves <Poison Vendor>", 500, 0, 0, 8 }, { "V", "Tynnus Venomsprout <Shady Dealer>", 500, 0, 0, 8 }, { "V", "Smudge Thunderwood <Poison Vendor>", 500, 0, 0, 8 }, { "V", "Khur Hornstriker <Reagent Vendor>", 500, 0, 0, 8 }, { "V", "Eralan <Poison Supplies>", 500, 0, 0, 8 }, { "V", "Apothecary Antonivich <Master Alchemy Trainer>", 500, 0, 0, 8 }, { "V", "Darlia <Poison Supplies>", 500, 0, 0, 8 }, { "V", "Magus Zabraxis <Reagents>", 500, 0, 0, 8 }, { "V", "Noraani <Reagent Merchant>", 500, 0, 0, 8 }, { "V", "Timothy Daniels <The Specialist>", 500, 0, 0, 8 }, { "V", "Alchemist Gribble <Master Alchemy Trainer>", 500, 0, 0, 8 }, { "V", "Vanteg <Reagents & Poison Supplies>", 500, 0, 0, 8 }, { "V", "Ogir <Reagents & Poison Supplies>", 500, 0, 0, 8 }, { "V", "Karokka <Poison Supplies>", 500, 0, 0, 8 }, { "V", "Mahir Redstroke <Dagger Vendor>", 500, 0, 0, 8 }, { "V", "\"Slim\" <Shady Dealer>", 500, 0, 0, 8 }, { "V", "Bortega <Reagents & Poison Supplies>", 500, 0, 0, 8 }, { "V", "Dealer Dunar <General Provisioner>", 500, 0, 0, 8 }, { "V", "Noko Moonwhisper <Reagents>", 500, 0, 0, 8 }, { "V", "Dealer Tariq <Shady Dealer>", 500, 0, 0, 8 }, { "V", "Sab'aoth <Reagents & Poison Supplies>", 500, 0, 0, 8 }, { "V", "Rumpus <Reagents & Poison Supplies>", 500, 0, 0, 8 }, { "V", "Mortog Steamhead", 500, 0, 0, 8 }, { "V", "Sereth Duskbringer <Poison Supplier>", 500, 0, 0, 12 }, { "V", "Miles Sidney <Poison Supplies>", 500, 0, 0, 8 } } },
 	[22054] = { "Deadly Poison VII", 1, 70, { { "V", "Jasper Fel <Shady Dealer>", 600, 0, 0, 8 }, { "V", "Sloan McCoy <Poison Supplier>", 600, 0, 0, 8 }, { "V", "Samor Festivus <Shady Dealer>", 600, 0, 0, 8 }, { "V", "Sly Garrett <Shady Goods>", 600, 0, 0, 8 }, { "V", "Gerald Crawley <Poison Supplier>", 600, 0, 0, 8 }, { "V", "Malissa <Poison Supplier>", 600, 0, 0, 8 }, { "V", "Rekkul <Poison Vendor>", 600, 0, 0, 8 }, { "V", "Hula'mahi <Reagents and Herbs>", 600, 0, 0, 8 }, { "V", "Jaysin Lanyda <Poisons & Reagents>", 600, 0, 0, 8 }, { "V", "Patrice Dwyer <Poison Supplies>", 600, 0, 0, 8 }, { "V", "Kyrai <Poison Vendor>", 600, 0, 0, 8 }, { "V", "Fahran Silentblade <Tools & Supplies>", 600, 0, 0, 8 }, { "V", "Ezekiel Graves <Poison Vendor>", 600, 0, 0, 8 }, { "V", "Tynnus Venomsprout <Shady Dealer>", 600, 0, 0, 8 }, { "V", "Smudge Thunderwood <Poison Vendor>", 600, 0, 0, 8 }, { "V", "Khur Hornstriker <Reagent Vendor>", 600, 0, 0, 8 }, { "V", "Eralan <Poison Supplies>", 600, 0, 0, 8 }, { "V", "Apothecary Antonivich <Master Alchemy Trainer>", 600, 0, 0, 8 }, { "V", "Darlia <Poison Supplies>", 600, 0, 0, 8 }, { "V", "Magus Zabraxis <Reagents>", 600, 0, 0, 8 }, { "V", "Noraani <Reagent Merchant>", 600, 0, 0, 8 }, { "V", "Timothy Daniels <The Specialist>", 600, 0, 0, 8 }, { "V", "Alchemist Gribble <Master Alchemy Trainer>", 600, 0, 0, 8 }, { "V", "Vanteg <Reagents & Poison Supplies>", 600, 0, 0, 8 }, { "V", "Ogir <Reagents & Poison Supplies>", 600, 0, 0, 8 }, { "V", "Karokka <Poison Supplies>", 600, 0, 0, 8 }, { "V", "Mahir Redstroke <Dagger Vendor>", 600, 0, 0, 8 }, { "V", "\"Slim\" <Shady Dealer>", 600, 0, 0, 8 }, { "V", "Bortega <Reagents & Poison Supplies>", 600, 0, 0, 8 }, { "V", "Dealer Dunar <General Provisioner>", 600, 0, 0, 8 }, { "V", "Noko Moonwhisper <Reagents>", 600, 0, 0, 8 }, { "V", "Dealer Tariq <Shady Dealer>", 600, 0, 0, 8 }, { "V", "Sab'aoth <Reagents & Poison Supplies>", 600, 0, 0, 8 }, { "V", "Rumpus <Reagents & Poison Supplies>", 600, 0, 0, 8 }, { "V", "Mortog Steamhead", 600, 0, 0, 8 }, { "V", "Sereth Duskbringer <Poison Supplier>", 600, 0, 0, 12 }, { "V", "Miles Sidney <Poison Supplies>", 600, 0, 0, 8 } } },
