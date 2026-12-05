@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.4.0
+# Journal: Gear Guide 1.5.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.4.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.5.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -14,9 +14,9 @@ running [mod-individual-progression](https://github.com/Grimfeather/mod-individu
 
 > [!NOTE]
 > **Classic** (levels 1 to 60) is complete for every class, though it may still change as the rest of the
-> addon grows. **The Burning Crusade** (61 to 70) is in beta: **Rogue**, **Priest**, **Mage** and **Paladin** have
-> lists so far, with the other classes following one at a time. **Wrath of the Lich King** follows once The Burning
-> Crusade is done.
+> addon grows. **The Burning Crusade** (61 to 70) is in beta: **Rogue**, **Priest**, **Mage**, **Paladin** and
+> **Warlock** have lists so far, with the other classes following one at a time. **Wrath of the Lich King** follows
+> once The Burning Crusade is done.
 
 It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows the steps
 from what you're wearing to its best in slot:
@@ -210,7 +210,7 @@ Each list covers levelling through its expansion and that expansion's level cap.
 | Your level | List |
 | --- | --- |
 | up to 60 | Classic |
-| 61 to 70 | The Burning Crusade (beta: Rogue, Priest, Mage and Paladin so far) |
+| 61 to 70 | The Burning Crusade (beta: Rogue, Priest, Mage, Paladin and Warlock so far) |
 | 71 to 80 | Wrath of the Lich King (a later update) |
 
 Reaching 61 means you've moved on to Outland (mod-individual-progression keeps you at 60 until then), so
@@ -234,8 +234,10 @@ different stage for a raid on your realm, the tab uses the realm's.
   (with drop chances, all of an instance's bosses counted together), quest rewards and vendors. Quest
   rewards follow the module's stage gating (Dungeon Set 2 opens at stage 3, the Scourge Invasion at 6, and
   so on). Rewards for raid tokens, such as the tier 2.5 and 3 sets and Head of Onyxia's rewards, count as
-  part of that raid. Rewards behind the Darkmoon Faire are left out, and so is anything only a world event
-  brings (the Darkmoon Faire's vendors, the Scourge Invasion's bosses).
+  part of that raid. Classic's rewards behind the Darkmoon Faire are left out, and so is anything only a world
+  event brings (the Darkmoon Faire's vendors, the Scourge Invasion's bosses). The Burning Crusade's Darkmoon
+  cards (Crusade, Vengeance, Madness) are on the lists that hand-pick them, as Hard: their tooltip says when
+  the Faire is next in town, from the in-game Calendar.
 - **World bosses and PvP** count too, all as bigger asks than a dungeon or raid step at the same point:
   Azuregos, Lord Kazzak and the four Emerald dragons (from Blackwing Lair's stage, as the module phases them
   in), always Hard; gear bought with honor from the battlegrounds' quartermasters, with the reputation it
@@ -268,7 +270,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.4.0** (now) | The Burning Crusade's Paladin lists for levels 61 to 70 (Holy, Protection and Retribution), checked against the meta guides for every phase. |
+| **1.5.0** (now) | The Burning Crusade's Warlock lists for levels 61 to 70 (Affliction & Demonology, and Destruction), checked against the meta guides for every phase. Engineering's goggles and Jewelcrafting's figurines on every TBC list; Shattrath City's quest rewards; Darkmoon cards from their decks (Hard), with when the Faire is next in town; Karazhan and Zul'Aman beside the best 25-player raid. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 
 <details><summary>Click to read more</summary>
@@ -302,6 +304,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 1.2.1-alpha | Mage's lists for levels 61 to 70 (Arcane, Fire and Frost), checked against the meta guides' sets for every phase: Fire with Tempest's four-piece, Arcane and Frost keeping Tirisfal's two-piece. |
 | 1.3.0 | The Burning Crusade's Mage lists for levels 61 to 70 (Arcane, Fire and Frost), checked against the meta guides for every phase. |
 | 1.3.1 to 1.3.2-alpha | Paladin's lists for levels 61 to 70 (Holy, Protection and Retribution), checked against the meta guides' sets for every phase, with 3.3.5's rules: Holy's intellect, and a Protection list that values strength and avoidance over spell damage; librams worth their effect. |
+| 1.4.0 | The Burning Crusade's Paladin lists for levels 61 to 70 (Holy, Protection and Retribution), checked against the meta guides for every phase. |
+| 1.4.1 to 1.4.5-alpha | Warlock's lists for The Burning Crusade (Affliction & Demonology, Destruction). Engineering's goggles and Jewelcrafting's figurines on every TBC list, for those with the profession. Where to go next shows Karazhan and Zul'Aman, the 10-player raids, beside the best 25-player raid. Shattrath City's quest rewards; Darkmoon Card: Crusade (Shadow Priest, Mage), Vengeance (Protection Paladin) and Madness (Rogue, Retribution) from their decks, counted as Hard, with when the Darkmoon Faire is next in town from the Calendar. |
 
 </details>
 

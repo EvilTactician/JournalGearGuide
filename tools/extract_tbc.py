@@ -457,7 +457,7 @@ for q in quests.values():
     if not rewards:
         continue
     title = q.get("LogTitle") or ""
-    if (q.get("QuestSortID") or 0) in (-364, -25, 3277, 3358, 3820, 3703):
+    if (q.get("QuestSortID") or 0) in (-364, -25, 3277, 3358, 3820):
         continue  # world events, battlegrounds
     if re.search(r"\bUNUSED\b|\bNYI\b|\[PH\]|<TXT>|<TEST>|\bDEPRECATED\b|\bOLD\b", title, re.I) or not title:
         continue
@@ -500,6 +500,24 @@ for q in quests.values():
                             "need": need, "chains": chains, "tokens": sorted(quest_tokens(q["ID"])) if via in RAIDS else [],
                             "races": (q.get("AllowableRaces") or 0), "classes": classes, "end": end,
                             "hard": False, "bg": False, "rep": rep, "rlvl": rlvl})
+
+# The Darkmoon Faire's decks (Blessings, Storms, Furies, Lunacy): a deck starts its own quest, handed in at the Faire
+# for its trinket. Its eight cards: the Ace from dungeon bosses, the rest from Outland's mobs (rarely: the Auction
+# House is the usual way). Hard, and only while the Faire's in town (the add-on reads when from the Calendar).
+DARKMOON_DECKS = (10938, 10939, 10940, 10941)
+for qid in DARKMOON_DECKS:
+    q = quests.get(qid)
+    if not q:
+        continue
+    title = q.get("LogTitle") or ""
+    for it in [(q.get("RewardItem%d" % i) or 0) for i in range(1, 5)]:
+        if not it or not wanted(it):
+            continue
+        chain = (qid, title, 0, 0, 1)
+        sources[it].append({"k": "Q", "q": qid, "n": title, "lvl": (q.get("QuestLevel") or 0), "i": None, "st": 8,
+                            "prof": None, "need": max(quest_min_level(q), items[it].get("RequiredLevel") or 0),
+                            "chains": {"A": chain, "H": chain}, "tokens": [], "races": 0, "classes": 0, "end": 255,
+                            "hard": False, "bg": False, "faire": True, "rep": 0, "rlvl": 0})
 
 # ---------------------------------------------------------------- vendors
 # Spawns as The Burning Crusade has them: not those mod-individual-progression shows only before it (npc_ipp_pre_tbc)

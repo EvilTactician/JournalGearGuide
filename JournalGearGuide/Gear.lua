@@ -93,6 +93,71 @@ local function zoneOf(who)
 	return (n and n[2] ~= "") and (" in " .. n[2]) or ""
 end
 
+-- When the Darkmoon Faire is in town (where a Darkmoon deck is handed in): read from the in-game Calendar's holidays,
+-- whose dates the realm sends. The Calendar only fills in the days of the month it shows, so this shows this month and
+-- the next two for a moment and goes straight back to the month it was on. It marks the days the Faire is open (not
+-- the days it's being built), and its holiday icon names where.
+local FAIRE_PLACES = { Elwynn = "Elwynn Forest", Mulgore = "Mulgore", Terokkar = "Terokkar Forest" }
+local WEEKDAYS = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" }
+local MONTHS = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+	"November", "December" }
+local calendarAsked
+local function faireOn(day)
+	for i = 1, (CalendarGetNumDayEvents(0, day) or 0) do
+		local _, _, _, calendarType, _, _, texture = CalendarGetDayEvent(0, day, i)
+		local where = calendarType == "HOLIDAY" and type(texture) == "string" and texture:match("DarkmoonFaire(%a+)")
+		if where then return FAIRE_PLACES[where] or where end
+	end
+end
+-- "Sunday 6th December"
+local function dayName(firstWeekday, d, m)
+	local th = (d % 10 == 1 and d ~= 11) and "st" or (d % 10 == 2 and d ~= 12) and "nd"
+		or (d % 10 == 3 and d ~= 13) and "rd" or "th"
+	return WEEKDAYS[(firstWeekday + d - 2) % 7 + 1] .. " " .. d .. th .. " " .. MONTHS[m]
+end
+-- today, then the rest of this month and the next two: where it's in town first, from and until when
+local function faireDates(month, day, year)
+	local where, fromNow, from, last
+	for n = 0, 2 do
+		local m, y = (month + n - 1) % 12 + 1, year + math.floor((month + n - 1) / 12)
+		CalendarSetAbsMonth(m, y)
+		local _, _, numDays, firstWeekday = CalendarGetMonth(0)
+		if not numDays then break end
+		for d = (n == 0) and day or 1, numDays do
+			local here = faireOn(d)
+			if where then
+				if here ~= where then return where, fromNow, from, last end
+				last = dayName(firstWeekday, d, m)
+			elseif here then
+				where, fromNow, from = here, n == 0 and d == day, dayName(firstWeekday, d, m)
+				last = from
+			end
+		end
+	end
+	return where, fromNow, from, last
+end
+function G.FaireText()
+	local text = "The deck can only be handed in while the Darkmoon Faire is in town."
+	local later = text .. " See the in-game Calendar for when it's next in town."
+	if not (CalendarGetDate and CalendarGetMonth and CalendarSetAbsMonth and CalendarGetNumDayEvents
+		and CalendarGetDayEvent) then
+		return later
+	end
+	-- the realm sends the Calendar's dates when it's asked for them (once)
+	if not calendarAsked and OpenCalendar then
+		calendarAsked = true
+		OpenCalendar()
+	end
+	local _, month, day, year = CalendarGetDate()
+	local shownMonth, shownYear = CalendarGetMonth(0)
+	if not (month and shownMonth) then return later end
+	local ok, where, fromNow, from, last = pcall(faireDates, month, day, year)
+	CalendarSetAbsMonth(shownMonth, shownYear)
+	if not (ok and where) then return later end
+	if fromNow then return text .. " It's in " .. where .. " now, until " .. last .. "." end
+	return text .. " It's next in " .. where .. ", from " .. from .. "."
+end
+
 -- How to get it, in one line.
 function G.SourceText(src)
 	local g = src.inst and G.instances[src.inst]
@@ -100,6 +165,12 @@ function G.SourceText(src)
 		-- a boss to know about first (summoned, or one of several that take turns): its tag
 		local note = G.sourceNotes and G.sourceNotes[src.who]
 		return src.who .. " in " .. place(g) .. hint(runs(src.chance)) .. heroicNeeds(g) .. (note and hint(note[1]) or "")
+	elseif src.kind == "Q" and src.faire then
+		-- a Darkmoon deck (The Burning Crusade's): its quest starts from the deck
+		local suit = src.who:match("^Darkmoon (%a+) Deck$")
+		return "Quest: " .. src.who .. hint("hand the deck in at the Darkmoon Faire")
+			.. hint("combine the eight " .. (suit and (suit .. " ") or "") .. "cards: Aces drop from dungeon bosses, "
+				.. "the rest from Outland's mobs, or buy them at the Auction House")
 	elseif src.kind == "Q" then
 		local t = (src.chain or 1) > 1 and ("Quest chain starting with " .. src.startName) or ("Quest: " .. src.who)
 		if src.bg then
@@ -936,6 +1007,7 @@ local function build(panel)
 				GameTooltip:AddLine("It's a quest chain: start with " .. e.src.startName .. " and work through it to "
 					.. e.src.who .. ".", 0.8, 0.8, 0.8, true)
 			end
+			if e.src.faire then GameTooltip:AddLine(G.FaireText(), 1, 0.82, 0, true) end
 			if e.src.kind == "Q" and e.src.trainer then
 				GameTooltip:AddLine("Your class trainer in any capital city gives you the first quest.", 0.8, 0.8, 0.8, true)
 			elseif e.src.kind == "Q" and (e.src.givers or 1) > 1 and not e.src.inst then
@@ -1208,7 +1280,9 @@ local function build(panel)
 		-- a small raid (Upper Blackrock Spire) while it has upgrades for you, then the best big raid
 		local small, big
 		for _, e in ipairs(v.raids) do
-			if G.SMALL_RAIDS[e.inst] then small = small or e else big = big or e end
+			local kind = G.SMALL_RAIDS[e.inst]
+			if not kind then big = big or e
+			elseif kind ~= "list" or e.steps > 0 then small = small or e end
 		end
 		group("|cff40ff40Raid:|r", small or big, small and big)
 		for i = 1, 3 do

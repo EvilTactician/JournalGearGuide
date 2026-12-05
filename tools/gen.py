@@ -353,10 +353,10 @@ def src_lua(i, crafted=True):
             ch = lambda c: "{ %d, %s, %d, %d, %d }" % (c[0], lstr(c[1]), c[2], c[3], c[4])
             prof = s.get("prof")
             # ..., classes, profession, its skill, 1 for a legendary-class chain (rare raid drops: Hard), 2 for an
-            # Alterac Valley quest (a battleground: Medium)
+            # Alterac Valley quest (a battleground: Medium), 3 for a Darkmoon deck (Hard, handed in at the Faire)
             # The Burning Crusade's add the reputation it needs: ..., 0, 0, 0, faction, standing
-            tail = ((", %d, %d" % (prof[0], prof[1])) if prof else (", 0, 0" if (s.get("hard") or s.get("bg")) else "")) + \
-                (", 1" if s.get("hard") else (", 2" if s.get("bg") else ""))
+            tail = ((", %d, %d" % (prof[0], prof[1])) if prof else (", 0, 0" if (s.get("hard") or s.get("bg") or s.get("faire")) else "")) + \
+                (", 1" if s.get("hard") else (", 2" if s.get("bg") else (", 3" if s.get("faire") else "")))
             if s.get("rep") and s.get("rlvl"):
                 tail = ", 0, 0, 0, %d, %d" % (s["rep"], s["rlvl"])
             out.append("{ \"Q\", %d, %s, %d, %d, %d, %d, %d, %s, %s, %d%s }" % (s["q"], lstr(s["n"]), s["i"] or 0, s["st"], s["races"] or 0,
