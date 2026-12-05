@@ -626,9 +626,11 @@ end
 -- How much of a weapon's value its speed keeps in a hand, by the profile's preference: { speed, per second,
 -- "slow" or "fast" }; at most a tenth off.
 -- Best value first; equal values by item id, so a list doesn't change with the order items were read in.
+-- (A candidate has its item; what you wear has only its id: two worn trinkets of no value, a Carrot on a Stick
+-- and a Nifty Stopwatch, tie.)
 local function byValue(a, b)
 	if a.value ~= b.value then return a.value > b.value end
-	return a.item.id < b.item.id
+	return (a.item and a.item.id or a.id) < (b.item and b.item.id or b.id)
 end
 
 local function speedFactor(pref, speed)
