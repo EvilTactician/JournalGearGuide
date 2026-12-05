@@ -8186,7 +8186,7 @@ G.consumablesTBC = {
 		{ 22521, "Put it on your weapon." }, -- Superior Mana Oil
 		{ 27666, "" }, -- Golden Fish Sticks
 		{ 22832, "" }, -- Super Mana Potion
-		{ 20520, "Costs some health." }, -- Dark Rune
+		{ 20520, "Drops in Scholomance (its necromancers and dark summoners). Costs some health." }, -- Dark Rune
 	},
 	MAGE_ARCANE = {
 		{ 22861, "" }, -- Flask of Blinding Light
@@ -8254,7 +8254,7 @@ G.consumablesTBC = {
 		{ 22521, "Put it on your weapon." }, -- Superior Mana Oil
 		{ 27666, "" }, -- Golden Fish Sticks
 		{ 22832, "" }, -- Super Mana Potion
-		{ 20520, "Costs some health." }, -- Dark Rune
+		{ 20520, "Drops in Scholomance (its necromancers and dark summoners). Costs some health." }, -- Dark Rune
 	},
 	DRUID_CAT = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -8296,7 +8296,7 @@ G.consumablesTBC = {
 		{ 22521, "Put it on your weapon." }, -- Superior Mana Oil
 		{ 27666, "" }, -- Golden Fish Sticks
 		{ 22832, "" }, -- Super Mana Potion
-		{ 20520, "Costs some health." }, -- Dark Rune
+		{ 20520, "Drops in Scholomance (its necromancers and dark summoners). Costs some health." }, -- Dark Rune
 	},
 }
 
@@ -8720,11 +8720,11 @@ for k, v in pairs({
 	[22839] = { "Destruction Potion", 1, 60, { { "X", "Crafted: Alchemy", 171, 350, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[22840] = { "Elixir of Major Mageblood", 1, 60, { { "X", "Crafted: Alchemy", 171, 355, 9, "recipe drops from trash in Zul'Aman", 568 } } },
 	[22849] = { "Ironshield Potion", 1, 60, { { "X", "Crafted: Alchemy", 171, 365, 8, "recipe drops from Captain Skarloc in Old Hillsbrad Foothills or Captain Skarloc in Old Hillsbrad Foothills (Heroic)", 560 } } },
-	[22851] = { "Flask of Fortification", 1, 65, {  } },
-	[22853] = { "Flask of Mighty Restoration", 1, 65, {  } },
-	[22854] = { "Flask of Relentless Assault", 1, 65, {  } },
-	[22861] = { "Flask of Blinding Light", 1, 65, {  } },
-	[22866] = { "Flask of Pure Death", 1, 65, {  } },
+	[22851] = { "Flask of Fortification", 1, 65, { { "X", "Crafted: Alchemy", 171, 0, 0, "discovered while crafting", 0 } } },
+	[22853] = { "Flask of Mighty Restoration", 1, 65, { { "X", "Crafted: Alchemy", 171, 0, 0, "discovered while crafting", 0 } } },
+	[22854] = { "Flask of Relentless Assault", 1, 65, { { "X", "Crafted: Alchemy", 171, 0, 0, "discovered while crafting", 0 } } },
+	[22861] = { "Flask of Blinding Light", 1, 65, { { "X", "Crafted: Alchemy", 171, 0, 0, "discovered while crafting", 0 } } },
+	[22866] = { "Flask of Pure Death", 1, 65, { { "X", "Crafted: Alchemy", 171, 0, 0, "discovered while crafting", 0 } } },
 	[23094] = { "Teardrop Blood Garnet", 2, 0, { { "X", "Crafted: Jewelcrafting", 755, 300, 8, "recipe sold by Kalaen", 0 } } },
 	[23095] = { "Bold Blood Garnet", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 305, 8, "recipe sold by Kalaen", 0 } } },
 	[23096] = { "Runed Blood Garnet", 2, 0, { { "V", "Dealer Senzik <Gems & Jewelcrafting Supplies>", 10000, 0, 0, 8 }, { "X", "Crafted: Jewelcrafting", 755, 315, 8, "recipe sold by Quartermaster Enuril (Friendly)", 0 } } },

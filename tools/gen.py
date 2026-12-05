@@ -287,6 +287,10 @@ def stage_of_rank(rank):
     return 0 if rank <= 300 else (8 if rank <= 375 else 13)
 
 
+# crafts a profession finds rather than learns (a chance with each craft)
+DISCOVERED = {r["spellId"] for r in db["skill_discovery_template"].rows if r.get("spellId")}
+
+
 def recipe_way(skill, rank, sid, recipe, label=None, bop=False):
     """{ "X", "Crafted: Alchemy", profession, skill, stage, "where the recipe comes from", the recipe's instance
     (the one that opens first when it drops in more than one), 1 when it binds on pickup }."""
@@ -330,6 +334,8 @@ def recipe_way(skill, rank, sid, recipe, label=None, bop=False):
     else:
         if recipe:
             where = "from a recipe"
+        elif sid in DISCOVERED:
+            where = "discovered while crafting"
     return "{ \"X\", %s, %d, %d, %d, %s, %d%s }" % (lstr(label or ("Crafted: " + PROFESSIONS[skill])), skill, rank, stage,
                                                    lstr(where), inst, ", 1" if bop else "")
 
