@@ -232,13 +232,13 @@ _WARLOCK_VALUES = {"Zhar'doom, Greatstaff of the Devourer": 420}
 WARLOCK_TBC = [(_name(e), _WARLOCK_VALUES[_name(e)]) if _name(e) in _WARLOCK_VALUES else e
                for e in MAGE_COMMON_TBC if _name(e) not in _MAGE_ONLY] + [
     # head
-    "Mana-Binders Cowl", ("Voidheart Crown", 120), "Uni-Mind Headdress", "Hood of the Corruptor", ("Hood of the Malefic", 152),
+    "Mana-Binders Cowl", ("Voidheart Crown", 120), "Uni-Mind Headdress", "Hood of the Corruptor", ("Hood of the Malefic", 165),
     # shoulders, chest
-    ("Voidheart Mantle", 95), "Mantle of the Elven Kings", "Mantle of the Corruptor", ("Mantle of the Malefic", 130),
+    ("Voidheart Mantle", 95), "Mantle of the Elven Kings", "Mantle of the Corruptor", ("Mantle of the Malefic", 138),
     "Shawl of Wonderment", "Voidheart Robe", "Robe of the Corruptor", "Robe of the Malefic",
     # wrist, hands, waist, legs, feet
-    "Bracers of the Malefic", "Manaspark Gloves", ("Voidheart Gloves", 95), "Gloves of the Corruptor", "Gloves of the Malefic",
-    "Belt of the Malefic", "Voidheart Leggings", "Leggings of the Corruptor", ("Leggings of the Malefic", 150),
+    "Bracers of the Malefic", "Manaspark Gloves", ("Voidheart Gloves", 98), "Gloves of the Corruptor", "Gloves of the Malefic",
+    "Belt of the Malefic", "Voidheart Leggings", "Leggings of the Corruptor", ("Leggings of the Malefic", 160),
     "Boots of the Malefic",
     # neck, back, rings
     "Hellfire-Encased Pendant", "Brooch of Nature's Mercy", "Sethekk Oracle Cloak", "Ashyen's Gift",
@@ -246,6 +246,86 @@ WARLOCK_TBC = [(_name(e), _WARLOCK_VALUES[_name(e)]) if _name(e) in _WARLOCK_VAL
     # trinkets, off hands
     "Scryer's Bloodgem", "Khadgar's Knapsack",
 ]
+
+def _merge(*lists):
+    """Lists joined, each name once (the first entry for it stands)."""
+    seen, out = set(), []
+    for lst in lists:
+        for e in lst:
+            if _name(e) not in seen:
+                seen.add(_name(e))
+                out.append(e)
+    return out
+
+
+# Druid. Balance: the caster list (Shadow's, without the Priest's sets; the Mage's added cloth, without its own
+# pieces: the guides' Balance sets wear a lot of cloth), plus Malorne's, Nordrassil's and Thunderheart's Regalia and
+# the leather and idols its guides add. Swords fall away (a Druid can't use them).
+# (values: Malorne's head and shoulders in Phase 1; Nordrassil's four-piece from Serpentshrine Cavern on;
+# Thunderheart's from Black Temple, its head and shoulders giving way in Sunwell; idols: their effects)
+DRUID_BALANCE_TBC = _merge([e for e in PRIEST_SHADOW_TBC if _name(e) not in _PRIEST_ONLY],
+                           [e for e in MAGE_COMMON_TBC if _name(e) not in _MAGE_ONLY], [
+    # head, shoulders, chest
+    ("Antlers of Malorne", 120), ("Nordrassil Headpiece", 160), ("Thunderheart Headguard", 165), "Cover of Ursoc the Mighty",
+    ("Pauldrons of Malorne", 100), ("Nordrassil Wrath-Mantle", 115), ("Thunderheart Shoulderpads", 120), "Spaulders of Devastation",
+    "Chestpiece of Malorne", ("Nordrassil Chestpiece", 160), ("Thunderheart Vest", 185),
+    # wrist, hands, waist, legs, feet
+    "Thunderheart Bands", "Gloves of Malorne", ("Nordrassil Gauntlets", 115), ("Thunderheart Handguards", 140),
+    "Tranquil Moonlight Wraps", "Belt of the Crescent Moon", "Thunderheart Cord", "Britches of Malorne",
+    "Nordrassil Wrath-Kilt", "Thunderheart Pants", "Breeches of Natural Aggression", "Boots of Foretelling",
+    "Naturewarden's Treads", "Thunderheart Footwraps",
+    # back, rings
+    "Sethekk Oracle Cloak", "Brute Cloak of the Ogre-Magi", "Ashyen's Gift", "Sparking Arcanite Ring", "Band of Eternity",
+    ("Ring of Ancient Knowledge", 95), ("Ring of Omnipotence", 100),
+    # trinkets, idols
+    ("Ashtongue Talisman of Equilibrium", 95), ("Ivory Idol of the Moongoddess", 30), ("Idol of the Raven Goddess", 45),
+])
+# Restoration: Holy Priest's healer list (its guides' cloth: Whitemend, Primal Mooncloth), without the Priest's
+# sets, plus Malorne's, Nordrassil's and Thunderheart's Raiment, the leather its guides add, and idols.
+_PRIEST_HEAL_ONLY = {n for n in map(_name, PRIEST_HEAL_TBC)
+                     if n.endswith(("of the Incarnate", "of the Avatar", "of Absolution")) or n.startswith("Hallowed")}
+DRUID_RESTO_TBC = _merge([e for e in PRIEST_HEAL_TBC if _name(e) not in _PRIEST_HEAL_ONLY], [
+    # the tier sets
+    "Crown of Malorne", "Shoulderguards of Malorne", "Chestguard of Malorne", "Handguards of Malorne", "Legguards of Malorne",
+    "Nordrassil Headguard", "Nordrassil Life-Mantle", "Nordrassil Chestguard", "Nordrassil Gloves", "Nordrassil Life-Kilt",
+    "Thunderheart Helmet", "Thunderheart Spaulders", "Thunderheart Tunic", "Thunderheart Bracers", "Thunderheart Gloves",
+    "Thunderheart Belt", "Thunderheart Legguards", "Thunderheart Boots",
+    # leather
+    "Gloves of the Living Touch", "Shoulderpads of Renewed Life", "Botanist's Gloves of Growth", "Gold-Leaf Wildboots",
+    "Leather Gauntlets of the Sun", "Breeches of Natural Splendor",
+    # idols
+    ("Idol of the Emerald Queen", 45), ("Harold's Rejuvenating Broach", 35),
+])
+# Feral: the Rogue's leather, jewellery and trinkets (its weapons are its own), plus Malorne's, Nordrassil's and
+# Thunderheart's Harness, the feral staves and maces, and idols. (values: Malorne's two-piece in Phase 1,
+# Nordrassil's four-piece in Phase 2, Thunderheart's from Black Temple, its bracers, belt and boots in Sunwell; a
+# cat's numbers run high, so these do too). Wolfshead Helm stays out: 3.3.5's Furor
+# gives no free Energy on shifting, so powershifting (and the helm) are gone.
+_FERAL_SETS = ["Stag-Helm of Malorne", ("Mantle of Malorne", 135), ("Breastplate of Malorne", 186), "Gauntlets of Malorne",
+               "Greaves of Malorne", "Nordrassil Headdress", ("Nordrassil Feral-Mantle", 166),
+               ("Nordrassil Chestplate", 212), ("Nordrassil Handgrips", 132), ("Nordrassil Feral-Kilt", 197),
+               "Thunderheart Cover", ("Thunderheart Pauldrons", 197), ("Thunderheart Chestguard", 215),
+               ("Thunderheart Gauntlets", 152), ("Thunderheart Leggings", 205), ("Thunderheart Wristguards", 143),
+               ("Thunderheart Waistguard", 195), ("Thunderheart Treads", 184)]
+_FERAL_WEAPONS = ["Staff of Natural Fury", "Terestian's Stranglestaff", "Earthwarden", "Gladiator's Maul",
+                  "Merciless Gladiator's Maul", "Vengeful Gladiator's Staff", "Pillar of Ferocity", "Stanchion of Primal Instinct"]
+DRUID_CAT_TBC = _merge(ROGUE_COMMON_TBC, _FERAL_SETS, _FERAL_WEAPONS, [
+    "Windslayer Wraps", "Gloves of Dexterous Manipulation", "Clefthoof Hide Leggings", "Vindicator's Dragonhide Bracers",
+    "Cloak of the Craft", "Braided Eternium Chain", "Overseer's Signet", "Shapeshifter's Signet",
+    # idols
+    ("Idol of Feral Shadows", 40), ("Idol of the Wild", 30), ("Everbloom Idol", 50),
+])
+# Bear: the Rogue's pieces without their values (set for damage), the Harness and feral weapons, plus the tank
+# pieces its guides pick (stamina, armor, dodge), and its own values for the tank trinkets and idols
+DRUID_BEAR_TBC = _merge([("Shadowmoon Insignia", 90), ("Bloodlust Brooch", 70), ("Darkmoon Card: Vengeance", 100),
+                         ("Idol of the Raven Goddess", 55), ("Idol of Terror", 45), ("Idol of the Wild", 40)],
+                        [_name(e) for e in ROGUE_COMMON_TBC], _FERAL_SETS, _FERAL_WEAPONS, [
+    "Helm of the Claw", "Vengeful Gladiator's Dragonhide Helm", "Mantle of Perenolde", "Heavy Clefthoof Vest",
+    "Forestheart Bracers", "Insidious Bands", "Flesh Handler's Gauntlets", "Manimal's Cinch", "Heavy Clefthoof Boots",
+    "Bone Chain Necklace", "Brooch of Deftness", "Resolute Cape", "Slikk's Cloak of Placation", "Ring of Unyielding Force",
+    "Violet Signet of the Great Protector", "Ring of Deceitful Intent", "Shapeshifter's Signet",
+    "Moroes' Lucky Pocket Watch", "Adamantine Figurine", "Commendation of Kael'thas",
+])
 
 # Paladin. Holy: its own plate (and the mail, leather and cloth its guides pick), then Holy Priest's checked
 # jewellery, cloaks, trinkets and one-handers (staves and daggers fall away: a Paladin can't use them).
@@ -374,6 +454,10 @@ CURATED = {
     "PRIEST_SHADOW": PRIEST_SHADOW_TBC,
     "WARLOCK_SHADOW": WARLOCK_TBC,
     "WARLOCK_FIRE": WARLOCK_TBC,
+    "DRUID_BALANCE": DRUID_BALANCE_TBC,
+    "DRUID_CAT": DRUID_CAT_TBC,
+    "DRUID_BEAR": DRUID_BEAR_TBC,
+    "DRUID_RESTO": DRUID_RESTO_TBC,
 }
 # Profession-only gear (Bind on Pickup: only for someone with the profession): Engineering's goggles and
 # Jewelcrafting's figurines, whose use effects the stats don't show (values, under each list's guide trinkets)
@@ -390,6 +474,12 @@ PROFESSION_TBC = {
                      ("Figurine - Empyrean Tortoise", 70)],
     "PALADIN_RET": ["Furious Gizmatic Goggles", "Mayhem Projection Goggles", ("Figurine - Felsteel Boar", 60),
                     ("Figurine - Khorium Boar", 85)],
+    "DRUID_BALANCE": ["Magnified Moon Specs", "Hyper-Magnified Moon Specs"] + _CASTER_PROF[2:],
+    "DRUID_RESTO": ["Wonderheal XT40 Shades", "Wonderheal XT68 Shades"] + _HEALER_PROF,
+    "DRUID_CAT": ["Deathblow X11 Goggles", "Quad Deathblow X44 Goggles", ("Figurine - Nightseye Panther", 72),
+                  ("Figurine - Shadowsong Panther", 105)],
+    "DRUID_BEAR": ["Deathblow X11 Goggles", "Quad Deathblow X44 Goggles", ("Figurine - Dawnstone Crab", 50),
+                   ("Figurine - Empyrean Tortoise", 70)],
 }
 for _k in CURATED:
     CURATED[_k] = CURATED[_k] + PROFESSION_TBC.get(_k, PROFESSION_TBC.get(_k.split("_")[0], []))
@@ -422,6 +512,12 @@ GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS,
         # the same as Shadow's: spell power, hit while short of the cap, and Chaotic Skyfire Diamond
         "MAGE_ARCANE": PRIEST_SHADOW_GEMS, "MAGE_FIRE": PRIEST_SHADOW_GEMS, "MAGE_FROST": PRIEST_SHADOW_GEMS,
         "WARLOCK_SHADOW": PRIEST_SHADOW_GEMS, "WARLOCK_FIRE": PRIEST_SHADOW_GEMS,
+        "DRUID_BALANCE": PRIEST_SHADOW_GEMS, "DRUID_RESTO": PRIEST_HEAL_GEMS, "DRUID_CAT": ROGUE_GEMS,
+        "DRUID_BEAR": {
+            "red": [Cheaper("Delicate Crimson Spinel", "Delicate Living Ruby"), "Delicate Blood Garnet"],
+            "yellow": [Cheaper("Glinting Pyrestone", "Glinting Noble Topaz"), "Glinting Flame Spessarite"],
+            "blue": [Cheaper("Solid Empyrean Sapphire", "Solid Star of Elune"), "Solid Azure Moonstone"],
+            "meta": ["Powerful Earthstorm Diamond"]},
         "PALADIN_HOLY": {
             "red": [Cheaper("Teardrop Crimson Spinel", "Teardrop Living Ruby"), "Teardrop Blood Garnet"],
             "yellow": [Cheaper("Brilliant Lionseye", "Brilliant Dawnstone"), "Brilliant Golden Draenite"],
@@ -472,6 +568,17 @@ CONSUMABLES = {
                       ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
                       ("Superior Wizard Oil", "Put it on your weapon."), "Crunchy Serpent", "Destruction Potion",
                       "Super Mana Potion"],
+    "DRUID_BALANCE": [Cheaper("Flask of Blinding Light", "Adept's Elixir"),
+                      ("Elixir of Draenic Wisdom", "With Adept's Elixir, in place of the flask."),
+                      ("Superior Wizard Oil", "Put it on your weapon."), "Blackened Basilisk", "Destruction Potion",
+                      "Super Mana Potion"],
+    "DRUID_RESTO": [Cheaper("Flask of Mighty Restoration", "Elixir of Healing Power"),
+                    ("Elixir of Major Mageblood", "With Elixir of Healing Power, in place of the flask."),
+                    ("Superior Mana Oil", "Put it on your weapon."), "Golden Fish Sticks", "Super Mana Potion",
+                    ("Dark Rune", "Costs some health.")],
+    "DRUID_CAT": [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"), "Spicy Hot Talbuk", "Haste Potion",
+                  "Super Healing Potion"],
+    "DRUID_BEAR": [Cheaper("Flask of Fortification", "Elixir of Major Agility"), "Fisherman's Feast", "Ironshield Potion"],
     # a Warlock's own stone in place of the oil (made with Create Spellstone or Create Firestone)
     "WARLOCK_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
                        ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),

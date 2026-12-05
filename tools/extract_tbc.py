@@ -308,7 +308,11 @@ isle_givers = {r["id1"] for r in R("creature") if r["map"] == OUTLAND and (r.get
 def tbc_quest(q):
     """Outland's and its instances' quests, and the Isle of Quel'Danas'; not Wrath's (Northrend, 571)."""
     zone = q.get("QuestSortID") or 0
-    if (q.get("MinLevel") or 0) > 70 or (q.get("QuestLevel") or 0) > 73 or (q.get("QuestLevel") or 0) < 58:
+    # a quest at -1 takes your level (Vanquish the Raven God): its minimum level stands in
+    level = q.get("QuestLevel") or 0
+    if level == -1:
+        level = q.get("MinLevel") or 0
+    if (q.get("MinLevel") or 0) > 70 or level > 73 or level < 58:
         return False
     if zone > 0 and zone in AREAS:
         return AREAS[zone][1] == OUTLAND or zone in QUEST_ZONE or zone == CAVERNS_OF_TIME

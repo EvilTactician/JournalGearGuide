@@ -185,6 +185,11 @@ def all_builds():
 SCHOOL_BITS = {"holy": 2, "fire": 4, "nature": 8, "frost": 16, "shadow": 32, "arcane": 64}
 
 
+# Talents whose spell hit is a dummy aura (its first rank's spell): Improved Faerie Fire, 1% a rank with every spell
+# against a target with Faerie Fire on it
+DUMMY_HIT = {33600}
+
+
 def talent_hit():
     """Talents that add spell hit, by class: [(tree, tier, column, % per rank, school mask, kind)], tier and column
     from 1 like the client's. kind: "all" for spell hit the client may already count (GetSpellHitModifier),
@@ -212,6 +217,9 @@ def talent_hit():
             elif aura == 42 and S.get(sp[116 + e]) and S[sp[116 + e]][95] == 186:
                 # a debuff on the target: more hit against it with every spell, which the client doesn't count (Misery)
                 kind, misc, per = "school", 126, i32(S[sp[116 + e]][80]) + 1
+            elif aura == 4 and t[4] in DUMMY_HIT:
+                # the same, through a dummy aura the data can't describe (Improved Faerie Fire)
+                kind, misc = "school", 126
             if kind and per > 0:
                 out.setdefault(CLASS[tab[20]], []).append((tab[22] + 1, t[2] + 1, t[3] + 1, per, misc, kind))
     return out

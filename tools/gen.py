@@ -206,19 +206,21 @@ for prof, lst in CURATED.items():
     for e in lst:
         name, value = (e, None) if isinstance(e, str) else e
         # an item id names one item where several share a name (Mark of the Champion: melee and caster)
-        placed = False
+        placed, usable = False, False
         for i in ([name] if isinstance(name, int) else byname.get(name, [])):
             it = items[i]
             iname = it["name"]
             if it["ItemLevel"] > MAX_ILVL or not (usable_mask(it) & pcls):
                 continue
+            usable = True
             if not sources.get(i) and iname not in CRAFTED:
                 continue
             out.append((i, value))
             curated_ids.add(i)
             placed = True
-        if not placed:
-            # say so, rather than drop a hand-picked item quietly
+        if not placed and (usable or not byname.get(name)):
+            # say so, rather than drop a hand-picked item quietly (one the class can't use, from a list it shares,
+            # just falls away)
             print("curated item with no way to get it on the realm (%s): %s" % (prof, name), file=sys.stderr)
     curated[prof] = out
 
