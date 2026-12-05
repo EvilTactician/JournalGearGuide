@@ -232,7 +232,8 @@ function G.SourceText(src)
 		if (src.price or 0) > 0 and J.Money then t = t .. "  " .. J.Money(src.price) end
 		return t
 	elseif src.kind == "X" then
-		local t = src.who .. (src.rank and (" (" .. src.rank .. ")") or "")
+		-- (a discovery any skill can make has no number to show)
+		local t = src.who .. ((src.rank or 0) > 0 and (" (" .. src.rank .. ")") or "")
 		if src.where then t = t .. hint(src.where) end
 		if src.bop then t = t .. hint("binds on pickup: you make it yourself") end
 		return t

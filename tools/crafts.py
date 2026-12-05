@@ -55,7 +55,8 @@ class Crafts:
         for src in (self.trainer, self.recipe_rank, self.discovery):
             if src.get(sid):
                 return src[sid]
-        return None
+        # a discovery that needs no skill of its own (The Burning Crusade's flasks: any Alchemy craft can find them)
+        return self.discovery.get(sid)
 
     def ways(self, spells):
         """[(profession, skill, spell, recipe item or 0)] for those of these spells a profession has."""

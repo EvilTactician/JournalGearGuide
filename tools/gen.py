@@ -206,19 +206,21 @@ for prof, lst in CURATED.items():
     for e in lst:
         name, value = (e, None) if isinstance(e, str) else e
         # an item id names one item where several share a name (Mark of the Champion: melee and caster)
-        placed = False
+        placed, usable = False, False
         for i in ([name] if isinstance(name, int) else byname.get(name, [])):
             it = items[i]
             iname = it["name"]
             if it["ItemLevel"] > MAX_ILVL or not (usable_mask(it) & pcls):
                 continue
+            usable = True
             if not sources.get(i) and iname not in CRAFTED:
                 continue
             out.append((i, value))
             curated_ids.add(i)
             placed = True
-        if not placed:
-            # say so, rather than drop a hand-picked item quietly
+        if not placed and (usable or not byname.get(name)):
+            # say so, rather than drop a hand-picked item quietly (one the class can't use, from a list it shares,
+            # just falls away)
             print("curated item with no way to get it on the realm (%s): %s" % (prof, name), file=sys.stderr)
     curated[prof] = out
 
@@ -285,6 +287,10 @@ def stage_of_rank(rank):
     return 0 if rank <= 300 else (8 if rank <= 375 else 13)
 
 
+# crafts a profession finds rather than learns (a chance with each craft)
+DISCOVERED = {r["spellId"] for r in db["skill_discovery_template"].rows if r.get("spellId")}
+
+
 def recipe_way(skill, rank, sid, recipe, label=None, bop=False):
     """{ "X", "Crafted: Alchemy", profession, skill, stage, "where the recipe comes from", the recipe's instance
     (the one that opens first when it drops in more than one), 1 when it binds on pickup }."""
@@ -328,6 +334,8 @@ def recipe_way(skill, rank, sid, recipe, label=None, bop=False):
     else:
         if recipe:
             where = "from a recipe"
+        elif sid in DISCOVERED:
+            where = "discovered while crafting"
     return "{ \"X\", %s, %d, %d, %d, %s, %d%s }" % (lstr(label or ("Crafted: " + PROFESSIONS[skill])), skill, rank, stage,
                                                    lstr(where), inst, ", 1" if bop else "")
 
