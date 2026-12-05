@@ -84,16 +84,23 @@ PROFILES = {
                           w=w(CASTER, int=0.3, spi=0.15, mp5=0.3, sta=0.15, shadow=1.0),
                           wtbc=w(CASTER_TBC, int=0.3, spi=0.25, mp5=0.3, shadow=1.0)),
     "SHAMAN_ELE": dict(cls="SHAMAN", name="Elemental", role="Spell damage", weapons="caster", ranged="relic",
-                       w=w(CASTER, int=0.4, mp5=0.6, crit=0.8, scrit=0.8, nature=1.0, fire=0.3, frost=0.3)),
+                       w=w(CASTER, int=0.4, mp5=0.6, crit=0.8, scrit=0.8, nature=1.0, fire=0.3, frost=0.3),
+                       # 3.3.5's Elemental: Lightning Bolt (nature), Lava Burst and Flame Shock (fire)
+                       wtbc=w(CASTER_TBC, int=0.35, mp5=0.6, crit=0.8, scrit=0.8, haste=0.8, shaste=0.8, nature=1.0,
+                              fire=0.5, frost=0.3)),
     "SHAMAN_ENH": dict(cls="SHAMAN", name="Enhancement", role="Melee damage", weapons="2h", ranged="relic",
-                       w=w(MELEE, str=2.0, agi=1.3, int=0.2, dps=12)),
+                       w=w(MELEE, str=2.0, agi=1.3, int=0.2, dps=12),
+                       # 3.3.5: part of your attack power becomes spell power (Mental Quickness) for shocks and bolts
+                       wtbc=w(MELEE_TBC, agi=1.3, str=1.1, int=0.3, sp=0.3, dps=12)),
     # with the Dual Wield talent: a one-hander in each hand, and slow ones: Stormstrike counts a dagger's attack
     # power at 1.7 speed, Windfury and Lava Lash hit for a whole swing, so a quick weapon loses up to a fifth
     "SHAMAN_ENH_DW": dict(cls="SHAMAN", name="Enhancement (Dual Wield)", role="Melee damage", weapons="dw",
                           ranged="relic", speed={"mh": (2.6, 0.2, "slow", 0.2), "oh": (2.6, 0.2, "slow", 0.2)},
-                          w=w(MELEE, str=2.0, agi=1.3, int=0.2, dps=10, odps=5)),
+                          w=w(MELEE, str=2.0, agi=1.3, int=0.2, dps=10, odps=5),
+                          wtbc=w(MELEE_TBC, agi=1.3, str=1.1, int=0.3, sp=0.3, dps=9, odps=7)),
     "SHAMAN_RESTO": dict(cls="SHAMAN", name="Restoration", role="Healer", weapons="caster", ranged="relic",
-                         w=w(HEALER, int=0.7, spi=0.2, mp5=1.6)),
+                         w=w(HEALER, int=0.7, spi=0.2, mp5=1.6),
+                         wtbc=w(HEALER_TBC, int=0.7, spi=0.2, mp5=1.2, haste=0.7, shaste=0.7, crit=0.5, scrit=0.5)),
     # Arcane casts arcane (Arcane Blast, Arcane Missiles); Arcane Mind and Mind Mastery make intellect worth more,
     # and Molten Armor's glyph turns spirit into crit. Fire (Fireball or Frostfire Bolt, Living Bomb, Pyroblast)
     # leans on crit through Ignite and Hot Streak; Frost (Frostbolt) on crit through Shatter.

@@ -903,6 +903,10 @@ for prof, lst in CONSUMABLES.items():
     for n, entry in enumerate(lst):
         opts = []
         for name, note in consumable_options(entry):
+            # a spell of your own (a Shaman's weapon imbue): its id, negative
+            if name.startswith("spell:"):
+                opts.append((-int(name[6:]), note, name))
+                continue
             ids = [i for i in byname.get(name, []) if i in EXTRA]
             if not ids:
                 print("consumable not found:", name, file=sys.stderr)
@@ -910,9 +914,9 @@ for prof, lst in CONSUMABLES.items():
             extra_items.add(ids[0])
             opts.append((ids[0], note, name))
         if opts:
-            rows.append((0 if _groups.get(items[opts[0][0]].get("spellid_1") or 0) else 1, n, opts))
+            rows.append((0 if opts[0][0] > 0 and _groups.get(items[opts[0][0]].get("spellid_1") or 0) else 1, n, opts))
     # { id, note, alternative: the entry's later options, shown when the ones before them aren't open yet,
-    #   the item it's the cheaper choice for (a Cheaper pair: both shown) }
+    #   the item it's the cheaper choice for (a Cheaper pair: both shown) }; a negative id is a spell of your own
     for _, n, opts in sorted(rows, key=lambda r: r[0]):
         pair = isinstance(lst[n], Cheaper) and len(opts) == 2
         for k, (i, note, name) in enumerate(opts):
