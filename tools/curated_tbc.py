@@ -221,6 +221,33 @@ MAGE_TIRISFAL_TBC = [("Cowl of Tirisfal", 175), ("Mantle of Tirisfal", 140), ("B
                      "Cowl of the Tempest", "Mantle of the Tempest", "Robes of the Tempest", "Fel Conquerer Raiments",
                      "Ring of Ancient Knowledge", "Ring of Omnipotence"]
 
+# Warlock: the Mage's caster list (Shadow's, without the Priest's sets and maces: the same weapons a Warlock uses),
+# without the Mage's own pieces, plus the Warlock's: Voidheart, Corruptor and Malefic, and the pieces its guides add.
+_MAGE_ONLY = {"Collar of the Aldor", "Pauldrons of the Aldor", "Vestments of the Aldor", "Gloves of the Aldor",
+              "Legwraps of the Aldor", "Robes of Tirisfal", "Gloves of Tirisfal", "Leggings of Tirisfal",
+              "Bracers of the Tempest", "Gloves of the Tempest", "Leggings of the Tempest", "Boots of the Tempest",
+              "Serpent-Coil Braid", "Ashtongue Talisman of Insight"}
+# Zhar'doom over a one-hander with an off hand (the guides' Phase 3 and 4 weapon), until Sunflare
+_WARLOCK_VALUES = {"Zhar'doom, Greatstaff of the Devourer": 420}
+WARLOCK_TBC = [(_name(e), _WARLOCK_VALUES[_name(e)]) if _name(e) in _WARLOCK_VALUES else e
+               for e in MAGE_COMMON_TBC if _name(e) not in _MAGE_ONLY] + [
+    # head (the Engineering goggles: only for an engineer)
+    "Mana-Binders Cowl", ("Voidheart Crown", 120), "Uni-Mind Headdress", "Hood of the Corruptor", ("Hood of the Malefic", 152),
+    "Destruction Holo-gogs", "Annihilator Holo-Gogs",
+    # shoulders, chest
+    ("Voidheart Mantle", 95), "Mantle of the Elven Kings", "Mantle of the Corruptor", ("Mantle of the Malefic", 130),
+    "Shawl of Wonderment", "Voidheart Robe", "Robe of the Corruptor", "Robe of the Malefic",
+    # wrist, hands, waist, legs, feet
+    "Bracers of the Malefic", "Manaspark Gloves", ("Voidheart Gloves", 95), "Gloves of the Corruptor", "Gloves of the Malefic",
+    "Belt of the Malefic", "Voidheart Leggings", "Leggings of the Corruptor", ("Leggings of the Malefic", 150),
+    "Boots of the Malefic",
+    # neck, back, rings
+    "Hellfire-Encased Pendant", "Brooch of Nature's Mercy", "Sethekk Oracle Cloak", "Ashyen's Gift",
+    "Sparking Arcanite Ring", ("Ring of Ancient Knowledge", 95), ("Ring of Omnipotence", 100),
+    # trinkets, off hands
+    "Scryer's Bloodgem", "Khadgar's Knapsack",
+]
+
 # Paladin. Holy: its own plate (and the mail, leather and cloth its guides pick), then Holy Priest's checked
 # jewellery, cloaks, trinkets and one-handers (staves and daggers fall away: a Paladin can't use them).
 _HEAL_SHARED = [e for e in PRIEST_HEAL_TBC if _name(e) in {
@@ -346,6 +373,8 @@ CURATED = {
     "ROGUE_DAGGERS": ROGUE_COMMON_TBC + ROGUE_DAGGERS_TBC,
     "PRIEST_HEAL": PRIEST_HEAL_TBC,
     "PRIEST_SHADOW": PRIEST_SHADOW_TBC,
+    "WARLOCK_SHADOW": WARLOCK_TBC,
+    "WARLOCK_FIRE": WARLOCK_TBC,
 }
 
 # Gems, by spec profile: per socket colour (red, yellow, blue, meta), a list best first, each entry as in the
@@ -375,6 +404,7 @@ GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS,
         "PRIEST_HEAL": PRIEST_HEAL_GEMS, "PRIEST_SHADOW": PRIEST_SHADOW_GEMS,
         # the same as Shadow's: spell power, hit while short of the cap, and Chaotic Skyfire Diamond
         "MAGE_ARCANE": PRIEST_SHADOW_GEMS, "MAGE_FIRE": PRIEST_SHADOW_GEMS, "MAGE_FROST": PRIEST_SHADOW_GEMS,
+        "WARLOCK_SHADOW": PRIEST_SHADOW_GEMS, "WARLOCK_FIRE": PRIEST_SHADOW_GEMS,
         "PALADIN_HOLY": {
             "red": [Cheaper("Teardrop Crimson Spinel", "Teardrop Living Ruby"), "Teardrop Blood Garnet"],
             "yellow": [Cheaper("Brilliant Lionseye", "Brilliant Dawnstone"), "Brilliant Golden Draenite"],
@@ -422,6 +452,15 @@ CONSUMABLES = {
                       ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
                       ("Superior Wizard Oil", "Put it on your weapon."), "Crunchy Serpent", "Destruction Potion",
                       "Super Mana Potion"],
+    # a Warlock's own stone in place of the oil (made with Create Spellstone or Create Firestone)
+    "WARLOCK_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
+                       ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
+                       ("Master Spellstone", "Make it with Create Spellstone and put it on your weapon."),
+                       "Blackened Basilisk", "Destruction Potion", "Super Mana Potion"],
+    "WARLOCK_FIRE": [Cheaper("Flask of Pure Death", "Elixir of Major Firepower"),
+                     ("Elixir of Draenic Wisdom", "With Elixir of Major Firepower, in place of the flask."),
+                     ("Master Firestone", "Make it with Create Firestone and put it on your weapon."),
+                     "Blackened Basilisk", "Destruction Potion", "Super Mana Potion"],
 }
 CONSUMABLES["PALADIN_HOLY"] = CONSUMABLES["PRIEST_HEAL"]
 PROFESSION_CONSUMABLES = {}
