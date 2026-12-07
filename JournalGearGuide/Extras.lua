@@ -1099,7 +1099,8 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
 		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
-		{ 33004, "" }, -- Clamlette Magnifique
+		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
+		{ 33004, "", true }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
 	},
 	WARRIOR_FURY = {
@@ -1107,7 +1108,8 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
 		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
-		{ 33004, "" }, -- Clamlette Magnifique
+		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
+		{ 33004, "", true }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
 	},
 	WARRIOR_FURY_TG = {
@@ -1115,7 +1117,8 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
 		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
-		{ 33004, "" }, -- Clamlette Magnifique
+		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
+		{ 33004, "", true }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
 	},
 	SHAMAN_ELE = {
@@ -1338,6 +1341,7 @@ G.extraItems = {
 	[20076] = { "Zandalar Signet of Mojo", 3, 0, { { "Q", 8246, "Signets of the Zandalar", 309, 3, 0, 60, 58, { 8246, "Signets of the Zandalar", 1, 0, 1 }, { 8246, "Signets of the Zandalar", 1, 0, 1 }, 0 } } },
 	[20077] = { "Zandalar Signet of Might", 3, 0, { { "Q", 8246, "Signets of the Zandalar", 309, 3, 0, 60, 58, { 8246, "Signets of the Zandalar", 1, 0, 1 }, { 8246, "Signets of the Zandalar", 1, 0, 1 }, 0 } } },
 	[20078] = { "Zandalar Signet of Serenity", 3, 0, { { "Q", 8246, "Signets of the Zandalar", 309, 3, 0, 60, 58, { 8246, "Signets of the Zandalar", 1, 0, 1 }, { 8246, "Signets of the Zandalar", 1, 0, 1 }, 0 } } },
+	[20452] = { "Smoked Desert Dumplings", 1, 45, { { "X", "Crafted: Cooking", 185, 285, 0, "recipe from the quest Sharing the Knowledge", 0 } } },
 	[20747] = { "Lesser Mana Oil", 1, 40, { { "X", "Crafted: Enchanting", 333, 250, 0, "recipe sold by Kania", 0 } } },
 	[20748] = { "Brilliant Mana Oil", 1, 45, { { "X", "Crafted: Enchanting", 333, 300, 3, "recipe sold by Rin'wosho the Trader (Friendly)", 0 } } },
 	[20749] = { "Brilliant Wizard Oil", 1, 45, { { "X", "Crafted: Enchanting", 333, 300, 3, "recipe sold by Rin'wosho the Trader (Honored)", 0 } } },

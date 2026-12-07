@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.6.4-alpha
+# Journal: Gear Guide 1.6.5-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.6.4--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.6.5--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -270,7 +270,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.6.1 to 1.6.4-alpha** (now) | Shaman's lists for The Burning Crusade (Elemental, Enhancement, Restoration), checked against the meta guides for every phase. Recommended consumables can show a spell of your own: a Shaman's weapon imbues (Flametongue, Windfury, Earthliving) in place of an oil or a stone. Fixed: the list stayed empty when you wore two rings or trinkets of the same value (two of no value, say); the window's title read only "Gear Guide" when opened with /gear or the Gear Guide button; and two items worth the same could swap places between versions. Enhancement's consumables gain Super Mana Potion and Super Healing Potion. Classic's melee lists (Rogue, Warrior, Retribution, Enhancement, Feral Cat) recommend Clamlette Magnifique, an hour of attack power, in place of Grilled Squid's ten minutes of Agility; recipes taught by a quest now show it as their source. |
+| **1.6.1 to 1.6.5-alpha** (now) | Shaman's lists for The Burning Crusade (Elemental, Enhancement, Restoration), checked against the meta guides for every phase. Recommended consumables can show a spell of your own: a Shaman's weapon imbues (Flametongue, Windfury, Earthliving) in place of an oil or a stone. Fixed: the list stayed empty when you wore two rings or trinkets of the same value (two of no value, say); the window's title read only "Gear Guide" when opened with /gear or the Gear Guide button; and two items worth the same could swap places between versions. Enhancement's consumables gain Super Mana Potion and Super Healing Potion. Classic's melee lists (Rogue, Retribution, Enhancement, Feral Cat) recommend Clamlette Magnifique, an hour of attack power, in place of Grilled Squid's ten minutes of Agility, and Warriors Smoked Desert Dumplings; recipes taught by a quest now show it as their source. |
 | 1.6.0 | The Burning Crusade's Druid lists for levels 61 to 70 (Balance, Feral cat and bear, Restoration), checked against the meta guides for every phase. Improved Faerie Fire's hit counts; Warlock's TBC lists use their own weights; every flask and consumable says where it comes from. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 

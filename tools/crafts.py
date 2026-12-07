@@ -44,8 +44,11 @@ class Crafts:
         for r in rows("quest_template"):
             if r["ID"] in given:
                 for sid in (r.get("RewardDisplaySpell"), r.get("RewardSpell")):
-                    if sid and sid not in self.quest:
-                        self.quest[sid] = (need.get(r["ID"], 0), r.get("LogTitle") or "")
+                    # with the spells it teaches (Sharing the Knowledge's reward teaches Smoked Desert Dumplings)
+                    sp = self.spells.get(sid or 0)
+                    for s in [sid] + [sp[116 + k] for k in range(3) if sp and sp[71 + k] == 36 and sp[116 + k]]:
+                        if s and s not in self.quest:
+                            self.quest[s] = (need.get(r["ID"], 0), r.get("LogTitle") or "")
         self.quest_rank = {sid: q[0] for sid, q in self.quest.items()}
         self.discovery = {}
         for r in rows("skill_discovery_template"):

@@ -622,7 +622,10 @@ MAGE_CONSUMABLES = WARLOCK_CONSUMABLES + [("Demonic Rune", "Costs some health.")
 WARRIOR_DPS_CONSUMABLES = ["Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
                            [("Elemental Sharpening Stone", "Put it on your weapon."),
                             ("Dense Sharpening Stone", "Put it on your weapon; a mace takes a Dense Weightstone instead.")],
-                           "Clamlette Magnifique", "Mighty Rage Potion"]
+                           # +20 Strength is +40 attack power for a warrior: more than Clamlette, for 15 minutes
+                           [("Smoked Desert Dumplings", "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique "
+                                                        "(an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)."),
+                            "Clamlette Magnifique"], "Mighty Rage Potion"]
 # An entry in a list of alternatives is shown as its first that's open at your stage, so nobody at
 # Molten Core is told to bring what only Zul'Gurub's Zandalar sell (Mageblood Elixir, the brilliant oils).
 class Cheaper(tuple):
