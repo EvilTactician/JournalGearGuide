@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.6.0
+# Journal: Gear Guide 1.7.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.6.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.7.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -15,7 +15,7 @@ running [mod-individual-progression](https://github.com/Grimfeather/mod-individu
 > [!NOTE]
 > **Classic** (levels 1 to 60) is complete for every class, though it may still change as the rest of the
 > addon grows. **The Burning Crusade** (61 to 70) is in beta: **Rogue**, **Priest**, **Mage**, **Paladin**,
-> **Warlock** and **Druid** have lists so far, with the other classes following one at a time. **Wrath of the Lich
+> **Warlock**, **Druid** and **Shaman** have lists so far, with the other classes following one at a time. **Wrath of the Lich
 > King** follows once The Burning Crusade is done.
 
 It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows the steps
@@ -210,7 +210,7 @@ Each list covers levelling through its expansion and that expansion's level cap.
 | Your level | List |
 | --- | --- |
 | up to 60 | Classic |
-| 61 to 70 | The Burning Crusade (beta: Rogue, Priest, Mage, Paladin, Warlock and Druid so far) |
+| 61 to 70 | The Burning Crusade (beta: Rogue, Priest, Mage, Paladin, Warlock, Druid and Shaman so far) |
 | 71 to 80 | Wrath of the Lich King (a later update) |
 
 Reaching 61 means you've moved on to Outland (mod-individual-progression keeps you at 60 until then), so
@@ -270,7 +270,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.6.0** (now) | The Burning Crusade's Druid lists for levels 61 to 70 (Balance, Feral cat and bear, Restoration), checked against the meta guides for every phase. Improved Faerie Fire's hit counts; Warlock's TBC lists use their own weights; every flask and consumable says where it comes from. |
+| **1.7.0** (now) | The Burning Crusade's Shaman lists for levels 61 to 70 (Elemental, Enhancement with a two-hander or two weapons, Restoration), checked against the meta guides for every phase. Recommended consumables can show your own spells: a Shaman's weapon imbues. Recipes a quest teaches count as sources, and Classic's melee lists recommend hour-long Clamlette Magnifique (Warriors: Smoked Desert Dumplings). |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 
 <details><summary>Click to read more</summary>
@@ -308,6 +308,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 1.4.1 to 1.4.5-alpha | Warlock's lists for The Burning Crusade (Affliction & Demonology, Destruction). Engineering's goggles and Jewelcrafting's figurines on every TBC list, for those with the profession. Where to go next shows Karazhan and Zul'Aman, the 10-player raids, beside the best 25-player raid. Shattrath City's quest rewards; Darkmoon Card: Crusade (Shadow Priest, Mage), Vengeance (Protection Paladin) and Madness (Rogue, Retribution) from their decks, counted as Hard, with when the Darkmoon Faire is next in town from the Calendar. |
 | 1.5.0 | The Burning Crusade's Warlock lists for levels 61 to 70 (Affliction & Demonology, and Destruction), checked against the meta guides for every phase. Engineering's goggles and Jewelcrafting's figurines on every TBC list; Shattrath City's quest rewards; Darkmoon cards from their decks (Hard), with when the Faire is next in town; Karazhan and Zul'Aman beside the best 25-player raid. |
 | 1.5.1 to 1.5.2-alpha | Druid's lists for The Burning Crusade (Balance, Feral cat and bear, Restoration), checked against the meta guides for every phase. Improved Faerie Fire's spell hit counts (Classic too). Warlock's TBC lists get their own weights (1.5.0 used its Classic ones). The Burning Crusade's flasks show where they come from (discovered by Alchemists), and Dark Rune where it drops. |
+| 1.6.0 | The Burning Crusade's Druid lists for levels 61 to 70 (Balance, Feral cat and bear, Restoration), checked against the meta guides for every phase. Improved Faerie Fire's hit counts; Warlock's TBC lists use their own weights; every flask and consumable says where it comes from. |
+| 1.6.1 to 1.6.5-alpha | Shaman's lists for The Burning Crusade (Elemental, Enhancement, Restoration), checked against the meta guides for every phase. Recommended consumables can show a spell of your own: a Shaman's weapon imbues (Flametongue, Windfury, Earthliving) in place of an oil or a stone. Fixed: the list stayed empty when you wore two rings or trinkets of the same value (two of no value, say); the window's title read only "Gear Guide" when opened with /gear or the Gear Guide button; and two items worth the same could swap places between versions. Enhancement's consumables gain Super Mana Potion and Super Healing Potion. Classic's melee lists (Rogue, Retribution, Enhancement, Feral Cat) recommend Clamlette Magnifique, an hour of attack power, in place of Grilled Squid's ten minutes of Agility, and Warriors Smoked Desert Dumplings; recipes taught by a quest now show it as their source. |
 
 </details>
 

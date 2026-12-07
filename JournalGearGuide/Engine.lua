@@ -206,7 +206,9 @@ function G.Score(stats, weights, part)
 		-- any weapon past 54.8 damage per second: 14 for each point above it.
 		if weights.fap and (part or "dps") == "dps" then s = s + weights.fap * math.max(0, stats.wdps * 14 - 767) end
 	end
-	return s
+	-- rounded: the stats are summed in no set order, and the last bits of the sum mustn't decide between two
+	-- items that score the same
+	return math.floor(s * 10000 + 0.5) / 10000
 end
 
 -- Stats read off an item's tooltip, for items Data.lua doesn't have (or has without their random suffix).
@@ -626,9 +628,11 @@ end
 -- How much of a weapon's value its speed keeps in a hand, by the profile's preference: { speed, per second,
 -- "slow" or "fast" }; at most a tenth off.
 -- Best value first; equal values by item id, so a list doesn't change with the order items were read in.
+-- (A candidate has its item; what you wear has only its id: two worn trinkets of no value, a Carrot on a Stick
+-- and a Nifty Stopwatch, tie.)
 local function byValue(a, b)
 	if a.value ~= b.value then return a.value > b.value end
-	return a.item.id < b.item.id
+	return (a.item and a.item.id or a.id) < (b.item and b.item.id or b.id)
 end
 
 local function speedFactor(pref, speed)

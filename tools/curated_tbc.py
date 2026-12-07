@@ -441,6 +441,49 @@ PALADIN_RET_TBC = [
     "Lionheart Champion", "Torch of the Damned", "Apolyon, the Soul-Render", ("Libram of Avengement", 30),  # a libram is worth its effect
 ]
 
+# Shaman. Elemental: the caster list (Shadow's and the Mage's, as Balance's), plus Cyclone's, Cataclysm's and
+# Skyshatter's Regalia and totems (swords and wands fall away: a Shaman can't use them). Restoration: the healer lists
+# (Holy Priest's cloth and Holy Paladin's mail and shields), plus the Raiment sets and totems. Enhancement: the
+# Rogue's leather, jewellery and trinkets and the cat's leather, plus the Harness sets, its guides' mail and leather,
+# one-handers for both hands (two slow ones alike, its guides say) and totems. Totems: their effects.
+# (Elemental's values: Cyclone's two-piece in Phase 1, Skyshatter's four-piece from Black Temple on;
+# Enhancement's: Cataclysm's four-piece in Phase 2, kept until better pieces come)
+_SHAMAN_ELE_SETS = [("Cyclone Headdress", 120), ("Cyclone Shoulderpads", 85), "Cyclone Hauberk", "Cyclone Gloves", "Cyclone Kilt",
+                    "Cataclysm Headpiece", "Cataclysm Shoulderpads", "Cataclysm Chestpiece", "Cataclysm Handgrips",
+                    "Cataclysm Leggings", ("Skyshatter Headguard", 165), "Skyshatter Mantle", ("Skyshatter Breastplate", 185),
+                    "Skyshatter Gauntlets", "Skyshatter Legguards", "Skyshatter Bands", ("Skyshatter Cord", 130),
+                    "Skyshatter Treads"]
+SHAMAN_ELE_TBC = _merge([e for e in PRIEST_SHADOW_TBC if _name(e) not in _PRIEST_ONLY],
+                        [e for e in MAGE_COMMON_TBC if _name(e) not in _MAGE_ONLY], _SHAMAN_ELE_SETS, [
+    ("Ring of Ancient Knowledge", 95), ("Ring of Omnipotence", 100),
+    ("Totem of Lightning", 15), ("Totem of the Void", 30), ("Totem of Ancestral Guidance", 45), ("Skycall Totem", 55),
+])
+SHAMAN_RESTO_TBC = _merge([e for e in PRIEST_HEAL_TBC if _name(e) not in _PRIEST_HEAL_ONLY], PALADIN_HOLY_TBC, [
+    "Cyclone Faceguard", "Cyclone Shoulderguards", "Cyclone Chestguard", "Cyclone Handguards", "Cyclone Legguards",
+    "Cataclysm Headguard", "Cataclysm Shoulderguards", "Cataclysm Chestguard", "Cataclysm Gloves", "Cataclysm Legguards",
+    "Skyshatter Helmet", "Skyshatter Shoulderpads", "Skyshatter Chestguard", "Skyshatter Gloves", "Skyshatter Leggings",
+    "Skyshatter Bracers", "Skyshatter Belt", "Skyshatter Boots",
+    ("Totem of the Plains", 20), ("Totem of Spontaneous Regrowth", 25), ("Totem of Healing Rains", 40),
+    ("Totem of Living Water", 40),
+])
+SHAMAN_ENH_TBC = _merge(ROGUE_COMMON_TBC, [_name(e) for e in DRUID_CAT_TBC if _name(e) not in map(_name, _FERAL_SETS)
+                                          and _name(e) not in map(_name, _FERAL_WEAPONS)], [
+    # the Harness sets
+    "Cyclone Helm", "Cyclone Shoulderplates", "Cyclone Breastplate", "Cyclone Gauntlets", "Cyclone War-Kilt",
+    ("Cataclysm Helm", 182), ("Cataclysm Shoulderplates", 153), "Cataclysm Chestplate", ("Cataclysm Gauntlets", 124),
+    ("Cataclysm Legplates", 182),
+    "Skyshatter Cover", "Skyshatter Pauldrons", "Skyshatter Tunic", "Skyshatter Grips", "Skyshatter Pants",
+    "Skyshatter Wristguards", "Skyshatter Girdle", "Skyshatter Greaves",
+    # its guides' mail and leather
+    "Wastewalker Helm", "Ebon Netherscale Breastplate", "Ebon Netherscale Bracers", "Ebon Netherscale Belt",
+    "Fel Leather Gloves", "Fel Leather Boots", "Vengeance Wrap", "Swiftstrike Shoulders", "Bindings of Lightning Reflexes",
+    "Bow-stitched Leggings",
+    # its guides' one-handers for both hands (the rest by their stats and speed: slow ones)
+    "The Harvester of Souls", "Syphon of the Nathrezim", "Gladiator's Cleaver", "Merciless Gladiator's Cleaver",
+    "Vengeful Gladiator's Cleaver",
+    ("Totem of the Astral Winds", 40), ("Stonebreaker's Totem", 55),
+])
+
 CURATED = {
     "MAGE_ARCANE": MAGE_COMMON_TBC + MAGE_TIRISFAL_TBC,
     "MAGE_FIRE": MAGE_COMMON_TBC + MAGE_FIRE_TBC,
@@ -458,6 +501,10 @@ CURATED = {
     "DRUID_CAT": DRUID_CAT_TBC,
     "DRUID_BEAR": DRUID_BEAR_TBC,
     "DRUID_RESTO": DRUID_RESTO_TBC,
+    "SHAMAN_ELE": SHAMAN_ELE_TBC,
+    "SHAMAN_ENH": SHAMAN_ENH_TBC,
+    "SHAMAN_ENH_DW": SHAMAN_ENH_TBC,
+    "SHAMAN_RESTO": SHAMAN_RESTO_TBC,
 }
 # Profession-only gear (Bind on Pickup: only for someone with the profession): Engineering's goggles and
 # Jewelcrafting's figurines, whose use effects the stats don't show (values, under each list's guide trinkets)
@@ -480,7 +527,11 @@ PROFESSION_TBC = {
                   ("Figurine - Shadowsong Panther", 105)],
     "DRUID_BEAR": ["Deathblow X11 Goggles", "Quad Deathblow X44 Goggles", ("Figurine - Dawnstone Crab", 50),
                    ("Figurine - Empyrean Tortoise", 70)],
-}
+    "SHAMAN_ELE": ["Gadgetstorm Goggles", "Lightning Etched Specs"] + _CASTER_PROF[2:],
+    "SHAMAN_RESTO": ["Living Replicator Specs", "Primal-Attuned Goggles"] + _HEALER_PROF,
+    "SHAMAN_ENH": ["Surestrike Goggles v2.0", "Surestrike Goggles v3.0", ("Figurine - Nightseye Panther", 72),
+                   ("Figurine - Shadowsong Panther", 105)],}
+PROFESSION_TBC["SHAMAN_ENH_DW"] = PROFESSION_TBC["SHAMAN_ENH"]
 for _k in CURATED:
     CURATED[_k] = CURATED[_k] + PROFESSION_TBC.get(_k, PROFESSION_TBC.get(_k.split("_")[0], []))
 
@@ -513,6 +564,7 @@ GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS,
         "MAGE_ARCANE": PRIEST_SHADOW_GEMS, "MAGE_FIRE": PRIEST_SHADOW_GEMS, "MAGE_FROST": PRIEST_SHADOW_GEMS,
         "WARLOCK_SHADOW": PRIEST_SHADOW_GEMS, "WARLOCK_FIRE": PRIEST_SHADOW_GEMS,
         "DRUID_BALANCE": PRIEST_SHADOW_GEMS, "DRUID_RESTO": PRIEST_HEAL_GEMS, "DRUID_CAT": ROGUE_GEMS,
+        "SHAMAN_ELE": PRIEST_SHADOW_GEMS, "SHAMAN_ENH": ROGUE_GEMS, "SHAMAN_ENH_DW": ROGUE_GEMS,
         "DRUID_BEAR": {
             "red": [Cheaper("Delicate Crimson Spinel", "Delicate Living Ruby"), "Delicate Blood Garnet"],
             "yellow": [Cheaper("Glinting Pyrestone", "Glinting Noble Topaz"), "Glinting Flame Spessarite"],
@@ -535,6 +587,9 @@ GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS,
             "meta": ["Relentless Earthstorm Diamond"]}}
 
 # a trinket worn only for the pull: its use empowers your demon, then your usual trinkets go back on
+# Restoration Shaman: Holy Paladin's mana-healer gems
+GEMS["SHAMAN_RESTO"] = GEMS["PALADIN_HOLY"]
+
 _BLACK_BOOK = ("The Black Book", "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, "
                "then put your usual trinkets back on.")
 ROGUE_CONSUMABLES_TBC = [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"), "Spicy Hot Talbuk",
@@ -579,6 +634,21 @@ CONSUMABLES = {
     "DRUID_CAT": [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"), "Spicy Hot Talbuk", "Haste Potion",
                   "Super Healing Potion"],
     "DRUID_BEAR": [Cheaper("Flask of Fortification", "Elixir of Major Agility"), "Fisherman's Feast", "Ironshield Potion"],
+    # a Shaman's own weapon imbues (spells) in place of an oil or a stone
+    "SHAMAN_ELE": [Cheaper("Flask of Blinding Light", "Adept's Elixir"),
+                   ("Elixir of Draenic Wisdom", "With Adept's Elixir, in place of the flask."),
+                   ("spell:25489", "Put it on your weapon."), "Blackened Basilisk", "Destruction Potion",
+                   "Super Mana Potion"],
+    "SHAMAN_RESTO": [Cheaper("Flask of Mighty Restoration", "Elixir of Healing Power"),
+                     ("Elixir of Major Mageblood", "With Elixir of Healing Power, in place of the flask."),
+                     ("spell:51993", "Put it on your weapon."), "Golden Fish Sticks", "Super Mana Potion",
+                     ("Dark Rune", "Drops in Scholomance (its necromancers and dark summoners). Costs some health.")],
+    "SHAMAN_ENH": [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"),
+                   ("spell:25505", "Put it on your weapon."), "Roasted Clefthoof", "Haste Potion",
+                   "Super Mana Potion", "Super Healing Potion"],
+    "SHAMAN_ENH_DW": [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"),
+                      ("spell:25505", "Put it on your main hand."), ("spell:25489", "Put it on your off hand."),
+                      "Roasted Clefthoof", "Haste Potion", "Super Mana Potion", "Super Healing Potion"],
     # a Warlock's own stone in place of the oil (made with Create Spellstone or Create Firestone)
     "WARLOCK_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
                        ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),

@@ -36,6 +36,20 @@ class Crafts:
         # discoveries: the skill they say, or for one learnt from a book (Book of Glyph Mastery) the skill the book needs
         book = {it["spellid_1"]: it["RequiredSkillRank"] or 0 for it in items.values()
                 if it.get("spellid_1") and it.get("RequiredSkill") in PROFESSIONS}
+        # recipes a quest teaches (Clamlette Surprise: Clamlette Magnifique): the skill the quest needs and its
+        # title, for quests someone gives
+        given = {r["quest"] for t in ("creature_queststarter", "gameobject_queststarter") for r in rows(t)}
+        need = {r["ID"]: r.get("RequiredSkillPoints") or 0 for r in rows("quest_template_addon")}
+        self.quest = {}
+        for r in rows("quest_template"):
+            if r["ID"] in given:
+                for sid in (r.get("RewardDisplaySpell"), r.get("RewardSpell")):
+                    # with the spells it teaches (Sharing the Knowledge's reward teaches Smoked Desert Dumplings)
+                    sp = self.spells.get(sid or 0)
+                    for s in [sid] + [sp[116 + k] for k in range(3) if sp and sp[71 + k] == 36 and sp[116 + k]]:
+                        if s and s not in self.quest:
+                            self.quest[s] = (need.get(r["ID"], 0), r.get("LogTitle") or "")
+        self.quest_rank = {sid: q[0] for sid, q in self.quest.items()}
         self.discovery = {}
         for r in rows("skill_discovery_template"):
             if r.get("spellId"):
@@ -52,11 +66,12 @@ class Crafts:
 
     def rank(self, sid):
         """The skill a profession spell needs, or None when nothing says."""
-        for src in (self.trainer, self.recipe_rank, self.discovery):
+        for src in (self.trainer, self.recipe_rank, self.quest_rank, self.discovery):
             if src.get(sid):
                 return src[sid]
-        # a discovery that needs no skill of its own (The Burning Crusade's flasks: any Alchemy craft can find them)
-        return self.discovery.get(sid)
+        # a quest or a discovery that needs no skill of its own (The Burning Crusade's flasks: any Alchemy craft can
+        # find them)
+        return self.quest_rank.get(sid, self.discovery.get(sid))
 
     def ways(self, spells):
         """[(profession, skill, spell, recipe item or 0)] for those of these spells a profession has."""
