@@ -1004,7 +1004,7 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 8928, "Put it on your main hand." }, -- Instant Poison VI
 		{ 20844, "Put it on your off hand, the faster weapon." }, -- Deadly Poison V
-		{ 13928, "" }, -- Grilled Squid
+		{ 33004, "" }, -- Clamlette Magnifique
 		{ 7676, "" }, -- Thistle Tea
 		{ 13446, "" }, -- Major Healing Potion
 	},
@@ -1013,7 +1013,7 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 8928, "Put it on your main hand." }, -- Instant Poison VI
 		{ 20844, "Put it on your off hand, the faster dagger." }, -- Deadly Poison V
-		{ 13928, "" }, -- Grilled Squid
+		{ 33004, "" }, -- Clamlette Magnifique
 		{ 7676, "" }, -- Thistle Tea
 		{ 13446, "" }, -- Major Healing Potion
 	},
@@ -1091,7 +1091,7 @@ G.consumables = {
 	DRUID_CAT = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
-		{ 13928, "" }, -- Grilled Squid
+		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13446, "" }, -- Major Healing Potion
 	},
 	WARRIOR_ARMS = {
@@ -1099,7 +1099,7 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
 		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
-		{ 13928, "" }, -- Grilled Squid
+		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
 	},
 	WARRIOR_FURY = {
@@ -1107,7 +1107,7 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
 		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
-		{ 13928, "" }, -- Grilled Squid
+		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
 	},
 	WARRIOR_FURY_TG = {
@@ -1115,7 +1115,7 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
 		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
-		{ 13928, "" }, -- Grilled Squid
+		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
 	},
 	SHAMAN_ELE = {
@@ -1130,13 +1130,13 @@ G.consumables = {
 	SHAMAN_ENH = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
-		{ 13928, "" }, -- Grilled Squid
+		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13444, "" }, -- Major Mana Potion
 	},
 	SHAMAN_ENH_DW = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
-		{ 13928, "" }, -- Grilled Squid
+		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13444, "" }, -- Major Mana Potion
 	},
 	SHAMAN_RESTO = {
@@ -1203,7 +1203,7 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
 		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
-		{ 13928, "" }, -- Grilled Squid
+		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13444, "" }, -- Major Mana Potion
 	},
 	WARRIOR_PROT = {
@@ -1352,6 +1352,7 @@ G.extraItems = {
 	[23547] = { "Resilience of the Scourge", 4, 60, { { "D", 533, 0.5, "Sapphiron" } } },
 	[23548] = { "Might of the Scourge", 4, 60, { { "D", 533, 0.5, "Sapphiron" } } },
 	[23549] = { "Fortitude of the Scourge", 4, 60, { { "D", 533, 0.5, "Sapphiron" } } },
+	[33004] = { "Clamlette Magnifique", 1, 35, { { "X", "Crafted: Cooking", 185, 225, 0, "recipe from the quest Clamlette Surprise", 0 } } },
 }
 
 G.talentBuilds = {

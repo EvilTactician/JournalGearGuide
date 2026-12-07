@@ -334,6 +334,8 @@ def recipe_way(skill, rank, sid, recipe, label=None, bop=False):
     else:
         if recipe:
             where = "from a recipe"
+        elif sid in early_crafts.quest and sid not in early_crafts.trainer:
+            where = "recipe from the quest %s" % early_crafts.quest[sid][1]
         elif sid in DISCOVERED:
             where = "discovered while crafting"
     return "{ \"X\", %s, %d, %d, %d, %s, %d%s }" % (lstr(label or ("Crafted: " + PROFESSIONS[skill])), skill, rank, stage,

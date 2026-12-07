@@ -616,13 +616,13 @@ CURATED_NOTES = {
 # battle elixirs that don't stack, say). Flasks and elixirs are shown first, grouped; list them best first, as
 # a later one that doesn't stack with an earlier one is its cheaper stand-in.
 ROGUE_CONSUMABLES = ["Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
-                     "Grilled Squid", "Thistle Tea", "Major Healing Potion"]
+                     "Clamlette Magnifique", "Thistle Tea", "Major Healing Potion"]
 WARLOCK_CONSUMABLES = [[("Brilliant Wizard Oil", "Put it on your weapon."), ("Wizard Oil", "Put it on your weapon.")], "Runn Tum Tuber Surprise", "Major Mana Potion"]
 MAGE_CONSUMABLES = WARLOCK_CONSUMABLES + [("Demonic Rune", "Costs some health.")]
 WARRIOR_DPS_CONSUMABLES = ["Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
                            [("Elemental Sharpening Stone", "Put it on your weapon."),
                             ("Dense Sharpening Stone", "Put it on your weapon; a mace takes a Dense Weightstone instead.")],
-                           "Grilled Squid", "Mighty Rage Potion"]
+                           "Clamlette Magnifique", "Mighty Rage Potion"]
 # An entry in a list of alternatives is shown as its first that's open at your stage, so nobody at
 # Molten Core is told to bring what only Zul'Gurub's Zandalar sell (Mageblood Elixir, the brilliant oils).
 class Cheaper(tuple):
@@ -644,11 +644,12 @@ HUNTER_CONSUMABLES = [
             ("Jagged Arrow", "Arrows, for a bow or crossbow.")),
     Cheaper(("Thorium Shells", "Bullets, for a gun. Made by engineers, or bought at the auction house."),
             ("Accurate Slugs", "Bullets, for a gun.")),
+    # Grilled Squid: Clamlette Magnifique's attack power is melee only
     "Elixir of the Mongoose", "Grilled Squid", "Major Mana Potion",
 ]
 SHAMAN_ENH_CONSUMABLES = [
     "Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
-    "Grilled Squid", "Major Mana Potion",
+    "Clamlette Magnifique", "Major Mana Potion",
 ]
 CONSUMABLES = {
     "ROGUE_SWORDS": [("Instant Poison VI", "Put it on your main hand."), ("Deadly Poison V", "Put it on your off hand, the faster weapon.")]
@@ -670,7 +671,7 @@ CONSUMABLES = {
     "DRUID_BALANCE": ["Flask of Supreme Power", "Greater Arcane Elixir", [("Brilliant Wizard Oil", "Put it on your weapon."), ("Wizard Oil", "Put it on your weapon.")],
                       "Runn Tum Tuber Surprise", "Major Mana Potion", ("Demonic Rune", "Costs some health.")],
     "DRUID_CAT": ["Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
-                  "Grilled Squid", "Major Healing Potion"],
+                  "Clamlette Magnifique", "Major Healing Potion"],
     "WARRIOR_ARMS": WARRIOR_DPS_CONSUMABLES,
     "WARRIOR_FURY": WARRIOR_DPS_CONSUMABLES,
     "WARRIOR_FURY_TG": WARRIOR_DPS_CONSUMABLES,
@@ -694,7 +695,7 @@ CONSUMABLES = {
     "PALADIN_RET": ["Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
                     [("Elemental Sharpening Stone", "Put it on your weapon."),
                      ("Dense Sharpening Stone", "Put it on your weapon; a mace takes a Dense Weightstone instead.")],
-                    "Grilled Squid", "Major Mana Potion"],
+                    "Clamlette Magnifique", "Major Mana Potion"],
     "WARRIOR_PROT": ["Flask of the Titans", "Elixir of Superior Defense",
                      ["Dirge's Kickin' Chimaerok Chops", "Spiced Chili Crab"], "Greater Stoneshield Potion",
                      "Major Healing Potion", "Mighty Rage Potion"],

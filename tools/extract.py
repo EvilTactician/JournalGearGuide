@@ -161,6 +161,8 @@ curated_ids = {i for i, it in items.items() if i < CLASSIC_ID and (it["name"] in
                and it["InventoryType"] in EQUIP}
 EXTRA = {i for i, it in items.items() if i < CLASSIC_ID and not it["name"].startswith(("Monster", "Test", "Deprecated"))
          and (enchant_item(it) or profession_gear(it) or it["name"] in consumable_names)} | curated_ids
+# a consumable a list names, whatever its id: Wrath of the Lich King added Clamlette Magnifique (level 35) to Classic's
+EXTRA |= {i for i, it in items.items() if i >= CLASSIC_ID and it["name"] in consumable_names and (it["RequiredLevel"] or 0) <= 60}
 for sid, ench in [(sid, e) for e, sids in crafts.enchants.items() for sid in sids] + [(sid, None) for i in list(EXTRA) for sid in crafts.creates.get(i, [])]:
     if sid in crafts.recipe and (crafts.rank(sid) or 0) <= CLASSIC_CAP:
         EXTRA.add(crafts.recipe[sid])
