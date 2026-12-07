@@ -1188,10 +1188,7 @@ local function build(panel)
 	render = function ()
 		if not panel:IsVisible() then return end
 		local level = UnitLevel("player")
-		-- the window's title names the expansion of the list (the Journal names it after the tab)
-		if JournalFrame and JournalFrame.title then
-			JournalFrame.title:SetText("Gear Guide: " .. (G.EXPANSION_NAMES[G.Phase(level)] or "Classic"))
-		end
+		G.SetWindowTitle(true)
 		local _, class = UnitClass("player")
 		if class == "DEATHKNIGHT" then
 			showProblem("Death knights start in Wrath of the Lich King",
@@ -1802,6 +1799,23 @@ if D and D.RegisterMicroButton and not _G.JournalGearGuideMicroButton then
 		JournalFrame:HookScript("OnShow", sync)
 		JournalFrame:HookScript("OnHide", sync)
 	end
+end
+
+-- The window's title names the expansion of the list (the Journal names it after the tab). Set on each render,
+-- and again a moment after the Journal shows or switches to the tab (/gear, the micro button), since the Journal
+-- sets its own title after the tab has drawn.
+function G.SetWindowTitle(rendering)
+	if not (JournalFrame and JournalFrame.title) then return end
+	if not rendering and not (JournalFrame:IsShown() and J.view and J.view.section == "gear") then return end
+	JournalFrame.title:SetText("Gear Guide: " .. (G.EXPANSION_NAMES[G.Phase(UnitLevel("player"))] or "Classic"))
+end
+do
+	local function retitle()
+		if J.Debounce then J.Debounce("gearguide-title", 0.05, function () G.SetWindowTitle() end) else G.SetWindowTitle() end
+	end
+	if J.Show then hooksecurefunc(J, "Show", retitle) end
+	if J.ToggleSection then hooksecurefunc(J, "ToggleSection", retitle) end
+	if JournalFrame then JournalFrame:HookScript("OnShow", retitle) end
 end
 
 SLASH_JOURNALGEARGUIDE1 = "/gear"

@@ -8933,6 +8933,8 @@ G.consumablesTBC = {
 		{ -25505, "Put it on your weapon." }, -- spell:25505
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
+		{ 22832, "" }, -- Super Mana Potion
+		{ 22829, "" }, -- Super Healing Potion
 	},
 	SHAMAN_ENH_DW = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -8941,6 +8943,8 @@ G.consumablesTBC = {
 		{ -25489, "Put it on your off hand." }, -- spell:25489
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
+		{ 22832, "" }, -- Super Mana Potion
+		{ 22829, "" }, -- Super Healing Potion
 	},
 	WARLOCK_SHADOW = {
 		{ 22866, "" }, -- Flask of Pure Death

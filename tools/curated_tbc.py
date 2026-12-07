@@ -644,10 +644,11 @@ CONSUMABLES = {
                      ("spell:51993", "Put it on your weapon."), "Golden Fish Sticks", "Super Mana Potion",
                      ("Dark Rune", "Drops in Scholomance (its necromancers and dark summoners). Costs some health.")],
     "SHAMAN_ENH": [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"),
-                   ("spell:25505", "Put it on your weapon."), "Roasted Clefthoof", "Haste Potion"],
+                   ("spell:25505", "Put it on your weapon."), "Roasted Clefthoof", "Haste Potion",
+                   "Super Mana Potion", "Super Healing Potion"],
     "SHAMAN_ENH_DW": [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"),
                       ("spell:25505", "Put it on your main hand."), ("spell:25489", "Put it on your off hand."),
-                      "Roasted Clefthoof", "Haste Potion"],
+                      "Roasted Clefthoof", "Haste Potion", "Super Mana Potion", "Super Healing Potion"],
     # a Warlock's own stone in place of the oil (made with Create Spellstone or Create Firestone)
     "WARLOCK_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
                        ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
