@@ -40,7 +40,9 @@ G.FACTIONS = {
 	[889] = "Warsong Outriders", [890] = "Silverwing Sentinels",
 }
 -- Battleground reputations, each one side's: a PvP vendor's item with the other side's isn't yours to buy.
-local SIDE_REP = { [729] = "Horde", [510] = "Horde", [889] = "Horde", [730] = "Alliance", [509] = "Alliance", [890] = "Alliance" }
+local SIDE_REP = { [729] = "Horde", [510] = "Horde", [889] = "Horde", [730] = "Alliance", [509] = "Alliance", [890] = "Alliance",
+	-- The Burning Crusade's: Honor Hold and Kurenai, Thrallmar and The Mag'har
+	[946] = "Alliance", [978] = "Alliance", [947] = "Horde", [941] = "Horde" }
 -- The Classic PvP ranks an item can need (5 to 18), by side.
 G.PVP_RANKS = {
 	Alliance = { "Private", "Corporal", "Sergeant", "Master Sergeant", "Sergeant Major", "Knight", "Knight-Lieutenant",
@@ -447,6 +449,7 @@ function G.ShattrathSide()
 	return aldor > scryers and G.ALDOR or G.SCRYERS
 end
 local function otherSide(rep)
+	if SIDE_REP[rep] and SIDE_REP[rep] ~= P.faction then return true end
 	return P.shattrath and (rep == G.ALDOR or rep == G.SCRYERS) and rep ~= P.shattrath
 end
 
@@ -524,8 +527,10 @@ local function readSource(s)
 	elseif kind == "V" then
 		src.who, src.price, src.rep, src.rank, src.stage = s[2], s[3], s[4], s[5], s[6]
 		if otherSide(src.rep) then return nil end
+		-- the other side's vendor (The Burning Crusade's: 1 Alliance, 2 Horde)
+		if (s[8] == 1 and P.faction ~= "Alliance") or (s[8] == 2 and P.faction ~= "Horde") then return nil end
 		-- Badges of Justice (The Burning Crusade): heroics' worth of them
-		src.badges = s[7]
+		src.badges = (s[7] or 0) > 0 and s[7] or nil
 		src.tier = src.badges and TIER_HEROIC or TIER_EASY
 	elseif kind == "X" then
 		-- crafted: { "X", "Crafted: Alchemy", profession, skill, stage, "where the recipe comes from", its instance,

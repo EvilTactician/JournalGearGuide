@@ -484,6 +484,70 @@ SHAMAN_ENH_TBC = _merge(ROGUE_COMMON_TBC, [_name(e) for e in DRUID_CAT_TBC if _n
     ("Totem of the Astral Winds", 40), ("Stonebreaker's Totem", 55),
 ])
 
+HUNTER_TBC = [
+    # head (Beast Lord's four-piece into the raids, then Rift Stalker's, then Gronnstalker's: values, each set over
+    # the one before for its bonuses, which the stats don't show)
+    ("Beast Lord Helm", 200), "Stealther's Helmet of Second Sight", "Stalker's Helmet of Second Sight", "Demon Stalker Greathelm",
+    ("Rift Stalker Helm", 235), "Gronnstalker's Helmet", "Cursed Vision of Sargeras", "Forest Prowler's Helm",
+    "Coif of the Jungle Stalker", ("Coif of Alleria", 370), "Duplicitous Guise",
+    # neck
+    "Choker of Vile Intent", "Worgen Claw Necklace", "Saberclaw Talisman", "Telonicus's Pendant of Mayhem",
+    ("Choker of Serrated Blades", 142), "Choker of Endless Nightmares", "Choker of Animalistic Fury", ("Hard Khorium Choker", 145),
+    # shoulders
+    ("Beast Lord Mantle", 150), "Expedition Scout's Epaulets", "Wastewalker Shoulderpads", "Rift Stalker Mantle",
+    "Mantle of the Tireless Tracker", ("Gronnstalker's Spaulders", 243), "Shoulders of the Hidden Predator",
+    "Mantle of the Golden Forest", "Shoulderpads of Vehemence",
+    # back
+    ("Vengeance Wrap", 118), "Cloak of the Pit Stalker", "Drape of the Dark Reavers", "Thalassian Wildercloak",
+    "Shadowmoon Destroyer's Drape", "Cloak of Unforgivable Sin",
+    # chest
+    ("Beast Lord Cuirass", 186), "Primalstrike Vest", "Hauberk of Karabor", "Rift Stalker Hauberk", "Ranger-General's Chestguard",
+    "Gronnstalker's Chestguard", "Mail of Fevered Pursuit", "Midnight Chestguard", "Vest of Mounting Assault",
+    "Shadowtooth Trollskin Cuirass", "Bladed Chaos Tunic", "Vicious Hawkstrider Hauberk", "Carapace of Sun and Shadow",
+    # wrist
+    "Nightfall Wristguards", "Primalstrike Bracers", "Felstalker Bracers", "Vambraces of Ending",
+    "Bands of the Celestial Archer", "True-Aim Stalker Bands", "Insidious Bands", "Bindings of Lightning Reflexes",
+    "Gronnstalker's Bracers", "Master Assassin Wristwraps",
+    # hands
+    ("Beast Lord Handguards", 150), "Ar'tor's Mainstay", "Gloves of Dexterous Manipulation", "Gauntlets of the Dragonslayer",
+    "Rift Stalker Gauntlets", "Gronnstalker's Gloves", "Grips of Damnation", "Fists of Mukoa",
+    "Thalassian Ranger Gauntlets", "Gloves of Immortal Dusk",
+    # waist
+    "Primalstrike Belt", "Dunewind Sash", "Felstalker Belt", ("Gronn-Stitched Girdle", 136), "Girdle of Treachery",
+    "Belt of Deep Shadow", "Belt of the Black Eagle", "Belt of One-Hundred Deaths", "Don Alejandro's Money Belt",
+    "Boneweave Girdle", "Bladeangel's Money Belt", "Gronnstalker's Belt",
+    # legs
+    "Beast Lord Leggings", "Scaled Greaves of the Marksman", "Skulker's Greaves", "Midnight Legguards", "Wastewalker Leggings",
+    ("Leggings of Murderous Intent", 250), "Rift Stalker Leggings", "Void Reaver Greaves", ("Gronnstalker's Leggings", 285),
+    "Shady Dealer's Pantaloons", "Bow-stitched Leggings", "Leggings of the Immortal Night", "Starstalker Legguards",
+    # feet
+    "Fel Leather Boots", "Edgewalker Longboots", "Fiend Slayer Boots", "Rapscallion Boots", "Cobra-Lash Boots",
+    "Shadowmaster's Boots", "Softstep Boots of Tracking", "Quickstrider Moccasins", "Star-Strider Boots",
+    "Boots of Effortless Striking", "Nyn'jah's Tabi Boots", "Gronnstalker's Boots",
+    # rings
+    "Kaylaan's Signet", "Slayer's Mark of the Redemption", ("Ring of a Thousand Marks", 118), ("Ring of the Recalcitrant", 136),
+    "Garona's Signet Ring", ("Band of the Ranger-General", 137), ("Band of the Eternal Champion", 160), ("Stormrage Signet Ring", 175),
+    "Ring of Deceitful Intent", "Ring of Lethality", "Band of Eternity", ("Band of Ruinous Delight", 170),
+    ("Hard Khorium Band", 176),
+    # trinkets (proc and use effects the stats don't show: values)
+    ("Bloodlust Brooch", 80), ("Abacus of Violent Odds", 70), ("Hourglass of the Unraveller", 75),
+    ("Bladefist's Breadth", 60), ("Dragonspine Trophy", 130),
+    ("Madness of the Betrayer", 108), ("Ashtongue Talisman of Swiftness", 100), ("Tsunami Talisman", 100),
+    ("Berserker's Call", 132), ("Blackened Naaru Sliver", 135),
+    # the melee weapon: a two-hander for its stats
+    "Sonic Spear", "Mooncleaver", "Quantum Blade", "Terokk's Quill", "Twinblade of the Phoenix",
+    "Halberd of Desolation", "Bloodmoon", "Shivering Felspine",
+    # ranged
+    "Wrathtide Longbow", "Barrel-Blade Longrifle", "Wolfslayer Sniper Rifle", "Sunfury Bow of the Phoenix",
+    "Serpent Spine Longbow", "Black Bow of the Betrayer", "Bristleblitz Striker", "Thori'dal, the Stars' Fury",
+]
+
+# Marksmanship's and Survival's weights put more on every item than Beast Mastery's (intellect, agility): their
+# values scaled to match
+def _scaled(lst, k):
+    return [(e[0], round(e[1] * k)) if not isinstance(e, str) else e for e in lst]
+
+
 CURATED = {
     "MAGE_ARCANE": MAGE_COMMON_TBC + MAGE_TIRISFAL_TBC,
     "MAGE_FIRE": MAGE_COMMON_TBC + MAGE_FIRE_TBC,
@@ -505,6 +569,9 @@ CURATED = {
     "SHAMAN_ENH": SHAMAN_ENH_TBC,
     "SHAMAN_ENH_DW": SHAMAN_ENH_TBC,
     "SHAMAN_RESTO": SHAMAN_RESTO_TBC,
+    "HUNTER_BM": HUNTER_TBC,
+    "HUNTER_MM": _scaled(HUNTER_TBC, 1.15),
+    "HUNTER_SV": _scaled(HUNTER_TBC, 1.21),
 }
 # Profession-only gear (Bind on Pickup: only for someone with the profession): Engineering's goggles and
 # Jewelcrafting's figurines, whose use effects the stats don't show (values, under each list's guide trinkets)
@@ -530,7 +597,9 @@ PROFESSION_TBC = {
     "SHAMAN_ELE": ["Gadgetstorm Goggles", "Lightning Etched Specs"] + _CASTER_PROF[2:],
     "SHAMAN_RESTO": ["Living Replicator Specs", "Primal-Attuned Goggles"] + _HEALER_PROF,
     "SHAMAN_ENH": ["Surestrike Goggles v2.0", "Surestrike Goggles v3.0", ("Figurine - Nightseye Panther", 72),
-                   ("Figurine - Shadowsong Panther", 105)],}
+                   ("Figurine - Shadowsong Panther", 105)],
+    "HUNTER": ["Surestrike Goggles v2.0", "Surestrike Goggles v3.0", ("Figurine - Nightseye Panther", 72),
+               ("Figurine - Shadowsong Panther", 105)],}
 PROFESSION_TBC["SHAMAN_ENH_DW"] = PROFESSION_TBC["SHAMAN_ENH"]
 for _k in CURATED:
     CURATED[_k] = CURATED[_k] + PROFESSION_TBC.get(_k, PROFESSION_TBC.get(_k.split("_")[0], []))
@@ -565,6 +634,7 @@ GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS,
         "WARLOCK_SHADOW": PRIEST_SHADOW_GEMS, "WARLOCK_FIRE": PRIEST_SHADOW_GEMS,
         "DRUID_BALANCE": PRIEST_SHADOW_GEMS, "DRUID_RESTO": PRIEST_HEAL_GEMS, "DRUID_CAT": ROGUE_GEMS,
         "SHAMAN_ELE": PRIEST_SHADOW_GEMS, "SHAMAN_ENH": ROGUE_GEMS, "SHAMAN_ENH_DW": ROGUE_GEMS,
+        "HUNTER_BM": ROGUE_GEMS, "HUNTER_MM": ROGUE_GEMS, "HUNTER_SV": ROGUE_GEMS,
         "DRUID_BEAR": {
             "red": [Cheaper("Delicate Crimson Spinel", "Delicate Living Ruby"), "Delicate Blood Garnet"],
             "yellow": [Cheaper("Glinting Pyrestone", "Glinting Noble Topaz"), "Glinting Flame Spessarite"],
@@ -649,6 +719,16 @@ CONSUMABLES = {
     "SHAMAN_ENH_DW": [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"),
                       ("spell:25505", "Put it on your main hand."), ("spell:25489", "Put it on your off hand."),
                       "Roasted Clefthoof", "Haste Potion", "Super Mana Potion", "Super Healing Potion"],
+    "HUNTER": [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"),
+               # ammo: the best open at your stage (Alliance and Horde each see their own of Felbane Slugs and
+               # Hellfire Shot)
+               ["Timeless Arrow", "Warden's Arrow", "Halaani Razorshaft", "Blackflight Arrow"],
+               ["Timeless Shell", "Felbane Slugs", "Hellfire Shot", "Halaani Grimshot", "Ironbite Shell"],
+               "Warp Burger",
+               ("Kibler's Bits", "Feed it to your pet: 20 Strength and Stamina for an hour. Its recipe comes in the "
+                                 "Barrel of Fish and Crate of Meat from The Rokk's daily cooking quests in Lower City, "
+                                 "Shattrath."),
+               "Haste Potion", "Super Mana Potion"],
     # a Warlock's own stone in place of the oil (made with Create Spellstone or Create Firestone)
     "WARLOCK_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
                        ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
@@ -660,6 +740,9 @@ CONSUMABLES = {
                      "Blackened Basilisk", "Destruction Potion", "Super Mana Potion", _BLACK_BOOK],
 }
 CONSUMABLES["PALADIN_HOLY"] = CONSUMABLES["PRIEST_HEAL"]
+for _k in ("HUNTER_BM", "HUNTER_MM", "HUNTER_SV"):
+    CONSUMABLES[_k] = CONSUMABLES["HUNTER"]
+del CONSUMABLES["HUNTER"]
 PROFESSION_CONSUMABLES = {}
 CRAFTED = {}
 CURATED_NOTES = {}

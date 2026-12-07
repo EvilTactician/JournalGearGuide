@@ -380,13 +380,26 @@ end
 -- Your spec's consumables: { { id, note, sources, count } }, or nil without a hand-picked list. Only what's open at
 -- your stage: an entry with alternatives (Mageblood Elixir, then Elixir of Greater Intellect) shows the
 -- first of them that does; one without and nothing open by then (Dirge's chops before Ahn'Qiraj) isn't shown.
+-- The ammo your ranged weapon fires: 2 arrows (a bow or crossbow), 3 bullets (a gun); nil with neither on.
+local AMMO_OF = { [202] = 2, [218] = 2, [203] = 3 }
+local function wornAmmo()
+	local w = P.worn and P.worn[18]
+	local t = w and G.Item(w.id)
+	return t and AMMO_OF[t.sub]
+end
+
 function G.ConsumablesFor()
 	local list = phased("consumables") and phased("consumables")[P.profileKey]
 	if not list then return nil end
 	local out, taken = {}, false
+	-- ammo for the ranged weapon you have on (both kinds when you have none, or one Gear Guide doesn't know)
+	local ammo = wornAmmo()
 	for _, t in ipairs(list) do
 		if not t[3] then taken = false end
-		if t[1] < 0 then
+		local kind = t[1] > 0 and G.ammo and G.ammo[t[1]]
+		if kind and ammo and kind ~= ammo then
+			-- the other kind of ammo: left out
+		elseif t[1] < 0 then
 			-- a spell of your own (a Shaman's weapon imbue): known when it's in your spellbook (looked up by name)
 			local id = -t[1]
 			local name = GetSpellInfo and GetSpellInfo(id)
@@ -403,7 +416,9 @@ function G.ConsumablesFor()
 					first = math.min(first or 99, src.stage or 0)
 				end
 			end
-			if (first or 0) <= P.stage then
+			-- (one whose every way is closed to you, the other side's vendor say, isn't shown)
+			local closed = x and x[4] and #x[4] > 0 and not first
+			if not closed and (first or 0) <= P.stage then
 				taken = true
 				table.sort(srcs, function (a, b)
 					if a.open ~= b.open then return a.open end

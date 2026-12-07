@@ -1251,6 +1251,12 @@ G.elixirs = {
 	[20007] = 2, -- Mageblood Elixir
 	[21546] = 1, -- Elixir of Greater Firepower
 }
+G.ammo = {
+	[11284] = 3, -- Accurate Slugs
+	[11285] = 2, -- Jagged Arrow
+	[15997] = 3, -- Thorium Shells
+	[18042] = 2, -- Thorium Headed Arrow
+}
 
 G.professionConsumables = {
 	[202] = { -- Engineering
