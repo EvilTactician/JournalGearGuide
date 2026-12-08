@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.7.1-alpha
+# Journal: Gear Guide 1.7.2-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.7.1--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.7.2--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -270,7 +270,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.7.1-alpha** (now) | Hunter's lists for The Burning Crusade (Beast Mastery, Marksmanship, Survival), checked against the meta guides for every phase: Beast Lord's four-piece into the raids, then Rift Stalker's and Gronnstalker's. Recommended consumables show only the ammo your bow, crossbow or gun fires (Classic too), and food for your pet. Fixed: the other faction's vendors (Honor Hold, Thrallmar, Kurenai, the Mag'har, Horde and Alliance gold vendors) no longer show as a way to get an item. |
+| **1.7.1 to 1.7.2-alpha** (now) | Hunter's lists for The Burning Crusade (Beast Mastery, Marksmanship, Survival), checked against the meta guides for every phase: Beast Lord's four-piece into the raids, then Rift Stalker's and Gronnstalker's. Recommended consumables show only the ammo your bow, crossbow or gun fires (Classic too), and food for your pet. Where to go next names raids in the order you'd do them (Karazhan, Gruul's Lair, Magtheridon's Lair, Serpentshrine Cavern, Tempest Keep, Zul'Aman, Hyjal Summit, Black Temple, Sunwell Plateau; in Classic Upper Blackrock Spire, Molten Core, Onyxia, Blackwing Lair, Zul'Gurub, Ahn'Qiraj, Naxxramas), and shows them in the dungeon lines once the dungeons have nothing left for your list. Fixed: the other faction's vendors (Honor Hold, Thrallmar, Kurenai, the Mag'har, Horde and Alliance gold vendors) no longer show as a way to get an item. |
 | 1.7.0 | The Burning Crusade's Shaman lists for levels 61 to 70 (Elemental, Enhancement with a two-hander or two weapons, Restoration), checked against the meta guides for every phase. Recommended consumables can show your own spells: a Shaman's weapon imbues. Recipes a quest teaches count as sources, and Classic's melee lists recommend hour-long Clamlette Magnifique (Warriors: Smoked Desert Dumplings). |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 

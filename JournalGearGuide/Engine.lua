@@ -1388,6 +1388,42 @@ function G.Recommend(rows)
 	return dungeons, raids
 end
 
+-- The raids in the order you'd do them: Upper Blackrock Spire, then Classic's, then The Burning Crusade's (where
+-- Zul'Aman comes after Tempest Keep whatever stage the realm opens it at).
+G.RAID_SEQUENCE = { [2291] = 0, [409] = 1, [249] = 2, [469] = 3, [309] = 4, [509] = 5, [531] = 6, [533] = 7,
+	[532] = 11, [565] = 12, [544] = 13, [548] = 14, [550] = 15, [568] = 16, [534] = 17, [564] = 18, [580] = 19 }
+-- a raid is worth going to with an item your list shows, or this many upgrades over what you wear (Karazhan for
+-- a fresh 70 whose list has moved on to Serpentshrine Cavern)
+local RAID_WORTH = 4
+
+-- Where to go next, six places in three lines: "Best now" and "Also good" are the dungeons with items your list
+-- shows, best first, then the raids worth going to in their order; the "Raid" line the next two raids in order.
+-- Places left over fill with whatever else has an upgrade for you (dungeons, then raids, by how much).
+function G.Advice(dungeons, raids)
+	local top, raidLine, used = {}, {}, {}
+	local function add(list, e, max)
+		if #list < max and not used[e] then table.insert(list, e); used[e] = true end
+	end
+	local worth = {}
+	for _, e in ipairs(raids) do
+		if e.steps > 0 or e.count >= RAID_WORTH then table.insert(worth, e) end
+	end
+	table.sort(worth, function (a, b)
+		local x, y = G.RAID_SEQUENCE[a.inst] or 99, G.RAID_SEQUENCE[b.inst] or 99
+		if x ~= y then return x < y end
+		return a.score > b.score
+	end)
+	for _, e in ipairs(dungeons) do
+		if e.steps > 0 then add(top, e, 4) end
+	end
+	for _, e in ipairs(worth) do add(top, e, 4) end
+	for _, e in ipairs(worth) do add(raidLine, e, 2) end
+	for _, e in ipairs(dungeons) do add(top, e, 4) end
+	for _, e in ipairs(raids) do add(top, e, 4) end
+	for _, e in ipairs(raids) do add(raidLine, e, 2) end
+	return { { top[1], top[2] }, { top[3], top[4] }, { raidLine[1], raidLine[2] } }
+end
+
 -----------------------------------------
 -- everything for one render
 

@@ -178,6 +178,21 @@ local function dumpView(v, tag)
 		end
 		emit(tag .. " " .. which .. "=" .. table.concat(names, ", "))
 	end
+	-- Where to go next's three lines (an older version's: the four best dungeons, a small raid and a big one)
+	local advice = G.Advice and G.Advice(v.dungeons or {}, v.raids or {})
+	if not advice then
+		local d, small, big = v.dungeons or {}, nil, nil
+		for _, e in ipairs(v.raids or {}) do
+			local kind = G.SMALL_RAIDS and G.SMALL_RAIDS[e.inst]
+			if not kind then big = big or e elseif kind ~= "list" or e.steps > 0 then small = small or e end
+		end
+		advice = { { d[1], d[2] }, { d[3], d[4] }, { small or big, small and big } }
+	end
+	local lines = {}
+	for i, g in ipairs(advice) do
+		lines[i] = (g[1] and g[1].g.name or "-") .. " + " .. (g[2] and g[2].g.name or "-")
+	end
+	emit(tag .. " advice=" .. table.concat(lines, " | "))
 	for _, cl in ipairs(v.capLines or {}) do emit(tag .. " cap=" .. cl.text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") .. " tip=" .. table.concat(cl.tip, "; ")) end
 	if v.gems then emit(tag .. " gempick=" .. show(v.gems.id) .. " cheap=" .. show(v.gems.cheap) .. " metaOff=" .. tostring(v.metaOff)
 		.. " bisMet=" .. tostring(v.bisMet) .. " hitScale=" .. (v.hitScale and num(v.hitScale.scale) or "-")) end

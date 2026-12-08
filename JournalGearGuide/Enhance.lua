@@ -382,10 +382,20 @@ end
 -- first of them that does; one without and nothing open by then (Dirge's chops before Ahn'Qiraj) isn't shown.
 -- The ammo your ranged weapon fires: 2 arrows (a bow or crossbow), 3 bullets (a gun); nil with neither on.
 local AMMO_OF = { [202] = 2, [218] = 2, [203] = 3 }
+-- the client's own names for them, in its auction house's weapon list: 3 Bows, 4 Guns, 15 Crossbows
+local AMMO_OF_LIST = { [3] = 2, [4] = 3, [15] = 2 }
 local function wornAmmo()
 	local w = P.worn and P.worn[18]
-	local t = w and G.Item(w.id)
-	return t and AMMO_OF[t.sub]
+	if not w or not w.id then return nil end
+	local t = G.Item(w.id)
+	if t then return AMMO_OF[t.sub] end
+	-- a weapon no list has (a starter bow): the client says what it is
+	local sub = GetItemInfo and select(7, GetItemInfo(w.id))
+	if not sub or not GetAuctionItemSubClasses then return nil end
+	local names = { GetAuctionItemSubClasses(1) }
+	for i, kind in pairs(AMMO_OF_LIST) do
+		if names[i] == sub then return kind end
+	end
 end
 
 function G.ConsumablesFor()
