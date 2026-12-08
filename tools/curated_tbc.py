@@ -773,9 +773,11 @@ CONSUMABLES = {
                    ("Superior Wizard Oil", "Put it on your weapon."), "Blackened Basilisk", "Destruction Potion",
                    "Super Mana Potion"],
     "PALADIN_PROT": [Cheaper("Flask of Fortification", "Elixir of Major Defense"),
-                     ("Superior Wizard Oil", "Put it on your weapon."), "Fisherman's Feast", "Ironshield Potion"],
+                     ("Superior Wizard Oil", "Put it on your weapon."), "Fisherman's Feast", "Ironshield Potion",
+                     "Super Healing Potion"],
     "PALADIN_RET": [Cheaper("Flask of Relentless Assault", "Elixir of Major Strength"),
-                    ("Adamantite Sharpening Stone", "Put it on your weapon."), "Roasted Clefthoof", "Haste Potion"],
+                    ("Adamantite Sharpening Stone", "Put it on your weapon."), "Roasted Clefthoof", "Haste Potion",
+                    "Super Healing Potion"],
     "PRIEST_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
                       ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
                       ("Superior Wizard Oil", "Put it on your weapon."), "Crunchy Serpent", "Destruction Potion",
@@ -790,7 +792,8 @@ CONSUMABLES = {
                     ("Dark Rune", "Drops in Scholomance (its necromancers and dark summoners). Costs some health.")],
     "DRUID_CAT": [Cheaper("Flask of Relentless Assault", "Elixir of Major Agility"), "Spicy Hot Talbuk", "Haste Potion",
                   "Super Healing Potion"],
-    "DRUID_BEAR": [Cheaper("Flask of Fortification", "Elixir of Major Agility"), "Fisherman's Feast", "Ironshield Potion"],
+    "DRUID_BEAR": [Cheaper("Flask of Fortification", "Elixir of Major Agility"), "Fisherman's Feast", "Ironshield Potion",
+                   "Super Healing Potion"],
     # a Shaman's own weapon imbues (spells) in place of an oil or a stone
     "SHAMAN_ELE": [Cheaper("Flask of Blinding Light", "Adept's Elixir"),
                    ("Elixir of Draenic Wisdom", "With Adept's Elixir, in place of the flask."),
@@ -829,7 +832,7 @@ CONSUMABLES = {
 CONSUMABLES["PALADIN_HOLY"] = CONSUMABLES["PRIEST_HEAL"]
 # Warriors: Retribution's, and the paladin tank's with a sharpening stone in place of the wizard oil
 for _k in ("WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_FURY_TG"):
-    CONSUMABLES[_k] = CONSUMABLES["PALADIN_RET"] + ["Super Healing Potion"]
+    CONSUMABLES[_k] = CONSUMABLES["PALADIN_RET"]
 CONSUMABLES["WARRIOR_PROT"] = [Cheaper("Flask of Fortification", "Elixir of Major Defense"),
                                ("Adamantite Sharpening Stone", "Put it on your weapon."), "Fisherman's Feast",
                                "Ironshield Potion", "Super Healing Potion"]

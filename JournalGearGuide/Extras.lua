@@ -1138,12 +1138,14 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13444, "" }, -- Major Mana Potion
+		{ 13446, "" }, -- Major Healing Potion
 	},
 	SHAMAN_ENH_DW = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13444, "" }, -- Major Mana Potion
+		{ 13446, "" }, -- Major Healing Potion
 	},
 	SHAMAN_RESTO = {
 		{ 13511, "" }, -- Flask of Distilled Wisdom
@@ -1211,6 +1213,7 @@ G.consumables = {
 		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
 		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13444, "" }, -- Major Mana Potion
+		{ 13446, "" }, -- Major Healing Potion
 	},
 	WARRIOR_PROT = {
 		{ 13510, "" }, -- Flask of the Titans

@@ -9831,6 +9831,7 @@ G.consumablesTBC = {
 		{ 22522, "Put it on your weapon." }, -- Superior Wizard Oil
 		{ 33052, "" }, -- Fisherman's Feast
 		{ 22849, "" }, -- Ironshield Potion
+		{ 22829, "" }, -- Super Healing Potion
 	},
 	PALADIN_RET = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -9838,6 +9839,7 @@ G.consumablesTBC = {
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
+		{ 22829, "" }, -- Super Healing Potion
 	},
 	PRIEST_SHADOW = {
 		{ 22866, "" }, -- Flask of Pure Death
@@ -9878,6 +9880,7 @@ G.consumablesTBC = {
 		{ 22831, "", false, 22851 }, -- Elixir of Major Agility
 		{ 33052, "" }, -- Fisherman's Feast
 		{ 22849, "" }, -- Ironshield Potion
+		{ 22829, "" }, -- Super Healing Potion
 	},
 	SHAMAN_ELE = {
 		{ 22861, "" }, -- Flask of Blinding Light
