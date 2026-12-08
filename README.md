@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.8.0
+# Journal: Gear Guide 2.0.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.8.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-2.0.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -13,10 +13,9 @@ running [mod-individual-progression](https://github.com/Grimfeather/mod-individu
 </div>
 
 > [!NOTE]
-> **Classic** (levels 1 to 60) is complete for every class, though it may still change as the rest of the
-> addon grows. **The Burning Crusade** (61 to 70) is in beta: **Rogue**, **Priest**, **Mage**, **Paladin**,
-> **Warlock**, **Druid**, **Shaman** and **Hunter** have lists so far, with the other classes following one at a time. **Wrath of the Lich
-> King** follows once The Burning Crusade is done.
+> **Classic** (levels 1 to 60) and **The Burning Crusade** (61 to 70) are complete for every class, though
+> both may still change as the rest of the addon grows. **Wrath of the Lich King** (71 to 80, with Death Knight)
+> follows next: until then, a character above level 70 sees a note that its lists come in a later version.
 
 It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows the steps
 from what you're wearing to its best in slot:
@@ -25,7 +24,7 @@ from what you're wearing to its best in slot:
   upgrades, else of the Medium ones, when the best you can get is harder), then the best you can get. Every
   upgrade counts, however small: once you have the easier one, the next takes its place, and an item's
   tooltip says when it's an upgrade. When that best is a big ask (a world
-  boss, Hard PvP gear, a legendary quest chain), the easier step before it comes first and the big ask gets a
+  boss, Hard PvP gear, a legendary quest chain or a legendary item), the easier step before it comes first and the big ask gets a
   row of its own after it, so a slot can show four.
 - **Next**: the one upgrade that opens next, such as the next raid at your progression stage.
 - **BiS**: the slot's best in slot in Classic.
@@ -210,7 +209,7 @@ Each list covers levelling through its expansion and that expansion's level cap.
 | Your level | List |
 | --- | --- |
 | up to 60 | Classic |
-| 61 to 70 | The Burning Crusade (beta: Rogue, Priest, Mage, Paladin, Warlock, Druid, Shaman and Hunter so far) |
+| 61 to 70 | The Burning Crusade |
 | 71 to 80 | Wrath of the Lich King (a later update) |
 
 Reaching 61 means you've moved on to Outland (mod-individual-progression keeps you at 60 until then), so
@@ -270,8 +269,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.8.0** (now) | The Burning Crusade's Hunter lists for levels 61 to 70 (Beast Mastery, Marksmanship, Survival), checked against the meta guides for every phase. Recommended consumables show only the ammo your ranged weapon fires, and food for your pet. Where to go next names places in the order you'd do them: dungeons with items for your list, then the raids worth going to, earliest first. Fixed: the other faction's vendors no longer show as a way to get an item. |
-| later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
+| **2.0.0** (now) | The Burning Crusade complete: every class has its lists for levels 61 to 70, with Warrior's (Arms, Fury, Fury with Titan's Grip, Protection) checked against the meta guides for every phase. Legendary items (the Warglaives of Azzinoth, Thori'dal) count as a big ask, with the best of the rest beside them. Warriors, Retribution, Enhancement and the tanks recommend a healing potion, and Gear Guide waits for your progression stage after a reload. |
+| later updates | Wrath of the Lich King (levels 71 to 80, with Death Knight). |
 
 <details><summary>Click to read more</summary>
 
@@ -312,6 +311,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 | 1.6.1 to 1.6.5-alpha | Shaman's lists for The Burning Crusade (Elemental, Enhancement, Restoration), checked against the meta guides for every phase. Recommended consumables can show a spell of your own: a Shaman's weapon imbues (Flametongue, Windfury, Earthliving) in place of an oil or a stone. Fixed: the list stayed empty when you wore two rings or trinkets of the same value (two of no value, say); the window's title read only "Gear Guide" when opened with /gear or the Gear Guide button; and two items worth the same could swap places between versions. Enhancement's consumables gain Super Mana Potion and Super Healing Potion. Classic's melee lists (Rogue, Retribution, Enhancement, Feral Cat) recommend Clamlette Magnifique, an hour of attack power, in place of Grilled Squid's ten minutes of Agility, and Warriors Smoked Desert Dumplings; recipes taught by a quest now show it as their source. |
 | 1.7.0 | The Burning Crusade's Shaman lists for levels 61 to 70 (Elemental, Enhancement with a two-hander or two weapons, Restoration), checked against the meta guides for every phase. Recommended consumables can show your own spells: a Shaman's weapon imbues. Recipes a quest teaches count as sources, and Classic's melee lists recommend hour-long Clamlette Magnifique (Warriors: Smoked Desert Dumplings). |
 | 1.7.1 to 1.7.2-alpha | Hunter's lists for The Burning Crusade (Beast Mastery, Marksmanship, Survival), checked against the meta guides for every phase: Beast Lord's four-piece into the raids, then Rift Stalker's and Gronnstalker's. Recommended consumables show only the ammo your bow, crossbow or gun fires (Classic too), and food for your pet. Where to go next names raids in the order you'd do them (Karazhan, Gruul's Lair, Magtheridon's Lair, Serpentshrine Cavern, Tempest Keep, Zul'Aman, Hyjal Summit, Black Temple, Sunwell Plateau; in Classic Upper Blackrock Spire, Molten Core, Onyxia, Blackwing Lair, Zul'Gurub, Ahn'Qiraj, Naxxramas), and shows them in the dungeon lines once the dungeons have nothing left for your list. Fixed: the other faction's vendors (Honor Hold, Thrallmar, Kurenai, the Mag'har, Horde and Alliance gold vendors) no longer show as a way to get an item. |
+| 1.8.0 | The Burning Crusade's Hunter lists for levels 61 to 70 (Beast Mastery, Marksmanship, Survival), checked against the meta guides for every phase. Recommended consumables show only the ammo your ranged weapon fires, and food for your pet. Where to go next names places in the order you'd do them: dungeons with items for your list, then the raids worth going to, earliest first. Fixed: the other faction's vendors no longer show as a way to get an item. |
+| 1.8.1 to 1.8.3-alpha | Warrior's lists for The Burning Crusade (Arms, Fury, Fury with Titan's Grip, Protection), checked against the meta guides for every phase: Warbringer's battlegear into Phase 1, Destroyer's four-piece in Phase 2, Onslaught's two-piece from Black Temple, the Warglaives of Azzinoth; Protection through Warbringer's, Destroyer's and Onslaught's armour. Legendary items (the Warglaives, Thori'dal) count as a big ask, with the best of the rest beside them; Warriors, Retribution, Enhancement and the tanks recommend a healing potion, and Gear Guide waits for your progression stage after a reload instead of briefly showing every stage open. |
 
 </details>
 

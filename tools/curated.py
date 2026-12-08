@@ -625,7 +625,7 @@ WARRIOR_DPS_CONSUMABLES = ["Elixir of the Mongoose", ("Winterfall Firewater", "D
                            # +20 Strength is +40 attack power for a warrior: more than Clamlette, for 15 minutes
                            [("Smoked Desert Dumplings", "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique "
                                                         "(an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)."),
-                            "Clamlette Magnifique"], "Mighty Rage Potion"]
+                            "Clamlette Magnifique"], "Mighty Rage Potion", "Major Healing Potion"]
 # An entry in a list of alternatives is shown as its first that's open at your stage, so nobody at
 # Molten Core is told to bring what only Zul'Gurub's Zandalar sell (Mageblood Elixir, the brilliant oils).
 class Cheaper(tuple):
@@ -652,7 +652,7 @@ HUNTER_CONSUMABLES = [
 ]
 SHAMAN_ENH_CONSUMABLES = [
     "Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
-    "Clamlette Magnifique", "Major Mana Potion",
+    "Clamlette Magnifique", "Major Mana Potion", "Major Healing Potion",
 ]
 CONSUMABLES = {
     "ROGUE_SWORDS": [("Instant Poison VI", "Put it on your main hand."), ("Deadly Poison V", "Put it on your off hand, the faster weapon.")]
@@ -698,7 +698,7 @@ CONSUMABLES = {
     "PALADIN_RET": ["Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
                     [("Elemental Sharpening Stone", "Put it on your weapon."),
                      ("Dense Sharpening Stone", "Put it on your weapon; a mace takes a Dense Weightstone instead.")],
-                    "Clamlette Magnifique", "Major Mana Potion"],
+                    "Clamlette Magnifique", "Major Mana Potion", "Major Healing Potion"],
     "WARRIOR_PROT": ["Flask of the Titans", "Elixir of Superior Defense",
                      ["Dirge's Kickin' Chimaerok Chops", "Spiced Chili Crab"], "Greater Stoneshield Potion",
                      "Major Healing Potion", "Mighty Rage Potion"],

@@ -1091,6 +1091,7 @@ local function ownedFor(row, prof, curated)
 	return o
 end
 
+
 -- The steps for one row: { owned, steps = { candidate... } (each with .role "get", "next" or "bis"), best (true
 -- when what you have beats everything Classic has), upgrades (open candidates better than yours) }.
 -- exclude: items another row already shows (the main hand's, for the off hand).
@@ -1166,11 +1167,16 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	-- decide the easy way in).
 	-- a legendary-class chain, a world boss or Hard PvP gear (a high rank, Revered): the best of the rest is
 	-- shown as what to aim for, and the big ask after it as a row of its own
-	local function bigAsk(src) return src.hard or src.kind == "B" or (src.kind == "P" and G.Difficulty(src) == 3) end
+	-- (and a legendary item, whatever its way: always more effort than the rest, so the best of the rest shows
+	-- beside it, the Warglaives of Azzinoth say)
+	local function bigAsk(c)
+		local src = c.src
+		return src.hard or src.kind == "B" or (src.kind == "P" and G.Difficulty(src) == 3) or c.item.quality == 5
+	end
 	local second, extra
 	for _, c in ipairs(pool) do
 		if c.open or c.skillLocked then
-			if bigAsk(c.src) then
+			if bigAsk(c) then
 				if not extra or c.value > extra.value then extra = c end
 			elseif not second or c.value > second.value then
 				second = c
@@ -1549,8 +1555,9 @@ function G.Build(choice, stage)
 			local alt
 			local shown = {}
 			for _, c in ipairs(mh.steps) do shown[c] = true end
+			-- (one the row already shows counts too: beside a legendary, the best of the rest is often it)
 			for _, c in ipairs(mh.candidates) do
-				if c.item.inv ~= 17 and not shown[c] and c.value > mh.owned.value * MIN_GAIN + 0.5
+				if c.item.inv ~= 17 and c.value > mh.owned.value * MIN_GAIN + 0.5
 					and (not alt or c.value > alt.value) then
 					alt = c
 				end
@@ -1560,7 +1567,7 @@ function G.Build(choice, stage)
 			if not alt and not P.preview and P.worn[16] and not P.worn[16].twoHand then
 				wornOne = { item = { name = (GetItemInfo(P.worn[16].link)) or "your one-hander" }, value = mh.owned.value }
 			end
-			if alt then
+			if alt and not shown[alt] then
 				table.insert(mh.steps, #mh.steps, alt)
 			end
 			local one = alt or wornOne

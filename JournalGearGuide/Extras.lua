@@ -1102,6 +1102,7 @@ G.consumables = {
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
+		{ 13446, "" }, -- Major Healing Potion
 	},
 	WARRIOR_FURY = {
 		{ 13452, "" }, -- Elixir of the Mongoose
@@ -1111,6 +1112,7 @@ G.consumables = {
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
+		{ 13446, "" }, -- Major Healing Potion
 	},
 	WARRIOR_FURY_TG = {
 		{ 13452, "" }, -- Elixir of the Mongoose
@@ -1120,6 +1122,7 @@ G.consumables = {
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
+		{ 13446, "" }, -- Major Healing Potion
 	},
 	SHAMAN_ELE = {
 		{ 13512, "" }, -- Flask of Supreme Power
@@ -1135,12 +1138,14 @@ G.consumables = {
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13444, "" }, -- Major Mana Potion
+		{ 13446, "" }, -- Major Healing Potion
 	},
 	SHAMAN_ENH_DW = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13444, "" }, -- Major Mana Potion
+		{ 13446, "" }, -- Major Healing Potion
 	},
 	SHAMAN_RESTO = {
 		{ 13511, "" }, -- Flask of Distilled Wisdom
@@ -1208,6 +1213,7 @@ G.consumables = {
 		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
 		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13444, "" }, -- Major Mana Potion
+		{ 13446, "" }, -- Major Healing Potion
 	},
 	WARRIOR_PROT = {
 		{ 13510, "" }, -- Flask of the Titans
