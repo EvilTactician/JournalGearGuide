@@ -40,7 +40,9 @@ G.FACTIONS = {
 	[889] = "Warsong Outriders", [890] = "Silverwing Sentinels",
 }
 -- Battleground reputations, each one side's: a PvP vendor's item with the other side's isn't yours to buy.
-local SIDE_REP = { [729] = "Horde", [510] = "Horde", [889] = "Horde", [730] = "Alliance", [509] = "Alliance", [890] = "Alliance" }
+local SIDE_REP = { [729] = "Horde", [510] = "Horde", [889] = "Horde", [730] = "Alliance", [509] = "Alliance", [890] = "Alliance",
+	-- The Burning Crusade's: Honor Hold and Kurenai, Thrallmar and The Mag'har
+	[946] = "Alliance", [978] = "Alliance", [947] = "Horde", [941] = "Horde" }
 -- The Classic PvP ranks an item can need (5 to 18), by side.
 G.PVP_RANKS = {
 	Alliance = { "Private", "Corporal", "Sergeant", "Master Sergeant", "Sergeant Major", "Knight", "Knight-Lieutenant",
@@ -447,6 +449,7 @@ function G.ShattrathSide()
 	return aldor > scryers and G.ALDOR or G.SCRYERS
 end
 local function otherSide(rep)
+	if SIDE_REP[rep] and SIDE_REP[rep] ~= P.faction then return true end
 	return P.shattrath and (rep == G.ALDOR or rep == G.SCRYERS) and rep ~= P.shattrath
 end
 
@@ -524,8 +527,10 @@ local function readSource(s)
 	elseif kind == "V" then
 		src.who, src.price, src.rep, src.rank, src.stage = s[2], s[3], s[4], s[5], s[6]
 		if otherSide(src.rep) then return nil end
+		-- the other side's vendor (The Burning Crusade's: 1 Alliance, 2 Horde)
+		if (s[8] == 1 and P.faction ~= "Alliance") or (s[8] == 2 and P.faction ~= "Horde") then return nil end
 		-- Badges of Justice (The Burning Crusade): heroics' worth of them
-		src.badges = s[7]
+		src.badges = (s[7] or 0) > 0 and s[7] or nil
 		src.tier = src.badges and TIER_HEROIC or TIER_EASY
 	elseif kind == "X" then
 		-- crafted: { "X", "Crafted: Alchemy", profession, skill, stage, "where the recipe comes from", its instance,
@@ -1381,6 +1386,42 @@ function G.Recommend(rows)
 	table.sort(dungeons, byScore)
 	table.sort(raids, byScore)
 	return dungeons, raids
+end
+
+-- The raids in the order you'd do them: Upper Blackrock Spire, then Classic's, then The Burning Crusade's (where
+-- Zul'Aman comes after Tempest Keep whatever stage the realm opens it at).
+G.RAID_SEQUENCE = { [2291] = 0, [409] = 1, [249] = 2, [469] = 3, [309] = 4, [509] = 5, [531] = 6, [533] = 7,
+	[532] = 11, [565] = 12, [544] = 13, [548] = 14, [550] = 15, [568] = 16, [534] = 17, [564] = 18, [580] = 19 }
+-- a raid is worth going to with an item your list shows, or this many upgrades over what you wear (Karazhan for
+-- a fresh 70 whose list has moved on to Serpentshrine Cavern)
+local RAID_WORTH = 4
+
+-- Where to go next, six places in three lines: "Best now" and "Also good" are the dungeons with items your list
+-- shows, best first, then the raids worth going to in their order; the "Raid" line the next two raids in order.
+-- Places left over fill with whatever else has an upgrade for you (dungeons, then raids, by how much).
+function G.Advice(dungeons, raids)
+	local top, raidLine, used = {}, {}, {}
+	local function add(list, e, max)
+		if #list < max and not used[e] then table.insert(list, e); used[e] = true end
+	end
+	local worth = {}
+	for _, e in ipairs(raids) do
+		if e.steps > 0 or e.count >= RAID_WORTH then table.insert(worth, e) end
+	end
+	table.sort(worth, function (a, b)
+		local x, y = G.RAID_SEQUENCE[a.inst] or 99, G.RAID_SEQUENCE[b.inst] or 99
+		if x ~= y then return x < y end
+		return a.score > b.score
+	end)
+	for _, e in ipairs(dungeons) do
+		if e.steps > 0 then add(top, e, 4) end
+	end
+	for _, e in ipairs(worth) do add(top, e, 4) end
+	for _, e in ipairs(worth) do add(raidLine, e, 2) end
+	for _, e in ipairs(dungeons) do add(top, e, 4) end
+	for _, e in ipairs(raids) do add(top, e, 4) end
+	for _, e in ipairs(raids) do add(raidLine, e, 2) end
+	return { { top[1], top[2] }, { top[3], top[4] }, { raidLine[1], raidLine[2] } }
 end
 
 -----------------------------------------

@@ -394,9 +394,11 @@ def src_lua(i, crafted=True):
                                                                    (", %d, %d, %d" % (s["arena"], s["rating"], s["season"])) if TBC else ""))
         elif s["k"] == "V":
             name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
-            # ..., Badges of Justice (The Burning Crusade)
+            # ..., Badges of Justice (The Burning Crusade, 0 none), the vendor's side (1 Alliance, 2 Horde)
+            tail = (", %d" % (s.get("badges") or 0)) if s.get("badges") or s.get("side") else ""
+            tail += (", %d" % s["side"]) if s.get("side") else ""
             out.append("{ \"V\", %s, %d, %d, %d, %d%s }" % (lstr(name), s["price"] or 0, s["rep"] or 0, s["rank"] or 0, s["st"],
-                                                            (", %d" % s["badges"]) if s.get("badges") else ""))
+                                                            tail))
     if items[i]["name"] in CRAFTED:
         way = next(iter(early_crafts.made_by(i)), None)
         if way:
@@ -909,7 +911,8 @@ for prof, lst in CONSUMABLES.items():
             if name.startswith("spell:"):
                 opts.append((-int(name[6:]), note, name))
                 continue
-            ids = [i for i in byname.get(name, []) if i in EXTRA]
+            # (of two with a name, one the realm sells first: Warden's Arrow)
+            ids = sorted([i for i in byname.get(name, []) if i in EXTRA], key=lambda i: not sources.get(i))
             if not ids:
                 print("consumable not found:", name, file=sys.stderr)
                 continue
@@ -938,6 +941,12 @@ for i in sorted(extra_items):
     if g and items[i]["name"] in _cons:
         X.append("\t[%d] = %d, -- %s" % (i, g, items[i]["name"]))
 X.append(merge_close("elixirs"))
+# ammo: 2 arrows (bows and crossbows), 3 bullets (guns), shown only for the ranged weapon you have on
+X.append(merge_open("ammo"))
+for i in sorted(extra_items):
+    if items[i]["class"] == 6 and items[i]["subclass"] in (2, 3) and items[i]["name"] in _cons:
+        X.append("\t[%d] = %d, -- %s" % (i, items[i]["subclass"], items[i]["name"]))
+X.append(merge_close("ammo"))
 X.append("")
 X.append("G.professionConsumablesTBC = {" if TBC else "G.professionConsumables = {")
 for prof, lst in PROFESSION_CONSUMABLES.items():

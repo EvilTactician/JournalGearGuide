@@ -1293,16 +1293,11 @@ local function build(panel)
 		local function group(lead, a, b)
 			if a then table.insert(groups, { lead = lead, a, b }) end
 		end
-		group("|cff40ff40Best now:|r", v.dungeons[1], v.dungeons[2])
-		group("|cff40ff40Also good:|r", v.dungeons[3], v.dungeons[4])
-		-- a small raid (Upper Blackrock Spire) while it has upgrades for you, then the best big raid
-		local small, big
-		for _, e in ipairs(v.raids) do
-			local kind = G.SMALL_RAIDS[e.inst]
-			if not kind then big = big or e
-			elseif kind ~= "list" or e.steps > 0 then small = small or e end
-		end
-		group("|cff40ff40Raid:|r", small or big, small and big)
+		-- (dungeons, then raids in the order you'd do them: G.Advice)
+		local advice = G.Advice(v.dungeons, v.raids)
+		group("|cff40ff40Best now:|r", advice[1][1], advice[1][2])
+		group("|cff40ff40Also good:|r", advice[2][1], advice[2][2])
+		group("|cff40ff40Raid:|r", advice[3][1], advice[3][2])
 		for i = 1, 3 do
 			local line, g = adviceLines[i], groups[i]
 			setShown(line.lead, g ~= nil)

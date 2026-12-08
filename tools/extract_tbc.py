@@ -603,7 +603,8 @@ for r in R("npc_vendor"):
     sub = c.get("subname") or ""
     cost = XCOST.get(xc)
     if not cost:
-        sources[it].append({"k": "V", "n": name, "sub": sub, "price": x["BuyPrice"], "rep": rep, "rank": rlvl, "st": st})
+        sources[it].append({"k": "V", "n": name, "sub": sub, "price": x["BuyPrice"], "rep": rep, "rank": rlvl, "st": st,
+                            "side": vendor_side(c)})
         continue
     honor, arena, rating = cost[1], cost[2], cost[14]
     paid = [(cost[4 + k], cost[9 + k]) for k in range(5) if cost[4 + k]]
@@ -628,7 +629,7 @@ for r in R("npc_vendor"):
         continue
     if paid and all(i == BADGE for i, n in paid):
         sources[it].append({"k": "V", "n": name, "sub": sub, "price": x["BuyPrice"] if not xc else 0, "rep": rep, "rank": rlvl,
-                            "st": st, "badges": sum(n for i, n in paid)})
+                            "st": st, "badges": sum(n for i, n in paid), "side": vendor_side(c)})
 for key, src in sorted(_best.items()):
     sources[key[0]].append(src)
 

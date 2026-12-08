@@ -23,6 +23,13 @@ HUNTER_W = dict(agi=1.6, rap=1.0, wskill=0.2, ap=0.3, hit=1.4, mhit=1.4, crit=0.
                 arp=0.3, int=0.3, sta=0.1, mp5=0.5, rdps=12, dps=0.3, odps=0.2)
 
 
+# The Burning Crusade's hunters: an item's attack power counts for ranged attacks too. Agility is attack power and
+# crit; hit up to the cap; ranged haste multiplies with the quiver's. The melee weapon only carries stats (a little
+# for melee weaving).
+HUNTER_TBC = dict(agi=2.2, ap=1.0, rap=1.0, hit=1.6, mhit=1.6, crit=1.3, mcrit=1.3, haste=1.1, mhaste=1.1, arp=0.3,
+                  int=0.2, sta=0.1, mp5=0.4, rdps=14, dps=0.5, odps=0.3)
+
+
 def w(base, **extra):
     d = dict(base)
     d.update(extra)
@@ -72,11 +79,15 @@ PROFILES = {
     # Hunters: one gear base, a list per spec for its glyphs and talents. Steady, Aimed and Multi-Shot hit for a
     # whole swing of the ranged weapon, so a slow one, slightly. Survival's talents turn agility into attack power.
     "HUNTER_BM": dict(cls="HUNTER", name="Beast Mastery", role="Ranged damage", weapons="hunter", ranged="ranged",
-                      speed={"ranged": (2.8, 0.05, "slow")}, w=HUNTER_W),
+                      speed={"ranged": (2.8, 0.05, "slow")}, w=HUNTER_W, wtbc=HUNTER_TBC),
     "HUNTER_MM": dict(cls="HUNTER", name="Marksmanship", role="Ranged damage", weapons="hunter", ranged="ranged",
-                      speed={"ranged": (2.8, 0.05, "slow")}, w=w(HUNTER_W, arp=0.5, crit=1.0)),
+                      speed={"ranged": (2.8, 0.05, "slow")}, w=w(HUNTER_W, arp=0.5, crit=1.0),
+                      # Careful Aim (3.3.5): intellect gives ranged attack power
+                      wtbc=w(HUNTER_TBC, int=1.1, arp=0.4)),
     "HUNTER_SV": dict(cls="HUNTER", name="Survival", role="Ranged damage", weapons="hunter", ranged="ranged",
-                      speed={"ranged": (2.8, 0.05, "slow")}, w=w(HUNTER_W, agi=1.9)),
+                      speed={"ranged": (2.8, 0.05, "slow")}, w=w(HUNTER_W, agi=1.9),
+                      # Lightning Reflexes (more agility) and Hunter vs. Wild (stamina gives attack power)
+                      wtbc=w(HUNTER_TBC, agi=2.5, sta=0.4)),
     "PRIEST_HEAL": dict(cls="PRIEST", name="Holy & Discipline", role="Healer", weapons="caster", ranged="wand",
                         w=w(HEALER, spi=0.6, int=0.5), wtbc=w(HEALER_TBC, spi=0.6, int=0.6)),
     # Twisted Faith turns some spirit into spell power
