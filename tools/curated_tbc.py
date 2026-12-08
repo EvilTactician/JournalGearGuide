@@ -829,7 +829,7 @@ CONSUMABLES = {
 CONSUMABLES["PALADIN_HOLY"] = CONSUMABLES["PRIEST_HEAL"]
 # Warriors: Retribution's, and the paladin tank's with a sharpening stone in place of the wizard oil
 for _k in ("WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_FURY_TG"):
-    CONSUMABLES[_k] = CONSUMABLES["PALADIN_RET"]
+    CONSUMABLES[_k] = CONSUMABLES["PALADIN_RET"] + ["Super Healing Potion"]
 CONSUMABLES["WARRIOR_PROT"] = [Cheaper("Flask of Fortification", "Elixir of Major Defense"),
                                ("Adamantite Sharpening Stone", "Put it on your weapon."), "Fisherman's Feast",
                                "Ironshield Potion", "Super Healing Potion"]

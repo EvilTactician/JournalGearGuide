@@ -1,10 +1,10 @@
-# Journal: Gear Guide 1.8.1-alpha
+# Journal: Gear Guide 1.8.2-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.8.1--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-1.8.2--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -270,7 +270,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **1.8.1-alpha** (now) | Warrior's lists for The Burning Crusade (Arms, Fury, Fury with Titan's Grip, Protection), checked against the meta guides for every phase: Warbringer's battlegear into Phase 1, Destroyer's four-piece in Phase 2, Onslaught's two-piece from Black Temple, the Warglaives of Azzinoth; Protection through Warbringer's, Destroyer's and Onslaught's armour. |
+| **1.8.1 to 1.8.2-alpha** (now) | Warrior's lists for The Burning Crusade (Arms, Fury, Fury with Titan's Grip, Protection), checked against the meta guides for every phase: Warbringer's battlegear into Phase 1, Destroyer's four-piece in Phase 2, Onslaught's two-piece from Black Temple, the Warglaives of Azzinoth; Protection through Warbringer's, Destroyer's and Onslaught's armour. The Warglaives (rare drops) show the best you can realistically get beside them, Warriors' damage lists recommend a healing potion, and Gear Guide waits for your progression stage after a reload instead of briefly showing every stage open. |
 | 1.8.0 | The Burning Crusade's Hunter lists for levels 61 to 70 (Beast Mastery, Marksmanship, Survival), checked against the meta guides for every phase. Recommended consumables show only the ammo your ranged weapon fires, and food for your pet. Where to go next names places in the order you'd do them: dungeons with items for your list, then the raids worth going to, earliest first. Fixed: the other faction's vendors no longer show as a way to get an item. |
 | later updates | The Burning Crusade lists, then Wrath of the Lich King (with Death Knight). |
 

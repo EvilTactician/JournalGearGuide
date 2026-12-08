@@ -9951,6 +9951,7 @@ G.consumablesTBC = {
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
+		{ 22829, "" }, -- Super Healing Potion
 	},
 	WARRIOR_FURY = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -9958,6 +9959,7 @@ G.consumablesTBC = {
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
+		{ 22829, "" }, -- Super Healing Potion
 	},
 	WARRIOR_FURY_TG = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -9965,6 +9967,7 @@ G.consumablesTBC = {
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
+		{ 22829, "" }, -- Super Healing Potion
 	},
 	WARRIOR_PROT = {
 		{ 22851, "" }, -- Flask of Fortification

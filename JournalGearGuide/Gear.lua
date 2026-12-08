@@ -22,6 +22,9 @@ local DIFFICULTY = { "|cff40ff40Easy|r", "|cffffd200Medium|r", "|cffff7f3fHard|r
 
 local completed, haveCompleted = {}, false
 
+-- no realm answered the Journal's hello (its NO_SERVER): the lists go ahead with every stage open
+local noServer = false
+
 local function stage()
 	if not J.Has(J.HELLO_PROGRESSION) then return MAX_STAGE end
 	local s = J.state or MAX_STAGE
@@ -1203,6 +1206,12 @@ local function build(panel)
 				.. (G.Phase(level) == 1 and "The Burning Crusade" or "Wrath of the Lich King") .. " comes in a later version.")
 			return
 		end
+		-- Your progression stage comes with the realm's hello, a moment after a reload: until it (or word that no
+		-- realm answers) arrives, every stage would count as open (Sunwell's Haste Potion, then gone again)
+		if J.serverReady == false and not noServer then
+			showProblem("Reading your progression", "One moment: the realm is sending your progression stage.")
+			return
+		end
 		status:Hide()
 		statusSub:Hide()
 		body:Show()
@@ -1610,8 +1619,8 @@ local function build(panel)
 		if shown() then later(event == "BAG_UPDATE" and 0.8 or 0.3) end
 	end)
 	J.On("ITEM_INFO", function () if shown() then later(0.5) end end)
-	J.On("READY", function () if shown() then load() end end)
-	J.On("NO_SERVER", function () if shown() then load() end end)
+	J.On("READY", function () noServer = false; if shown() then load() end end)
+	J.On("NO_SERVER", function () noServer = true; if shown() then load() end end)
 	J.On("QUESTS_CHANGED", function ()
 		if shown() then J.Debounce("gearbis-completed", 3.0, function () if QueryQuestsCompleted then QueryQuestsCompleted() end end) end
 	end)

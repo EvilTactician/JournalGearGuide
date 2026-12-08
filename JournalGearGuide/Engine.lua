@@ -1091,6 +1091,10 @@ local function ownedFor(row, prof, curated)
 	return o
 end
 
+-- The famously rare drops a list names as best in slot: big asks, so the best you can realistically get shows
+-- beside them (the Warglaives of Azzinoth: each about 1 in 25 Illidans, and both wanted)
+local RARE_ITEMS = { [32837] = true, [32838] = true }
+
 -- The steps for one row: { owned, steps = { candidate... } (each with .role "get", "next" or "bis"), best (true
 -- when what you have beats everything Classic has), upgrades (open candidates better than yours) }.
 -- exclude: items another row already shows (the main hand's, for the off hand).
@@ -1166,11 +1170,15 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	-- decide the easy way in).
 	-- a legendary-class chain, a world boss or Hard PvP gear (a high rank, Revered): the best of the rest is
 	-- shown as what to aim for, and the big ask after it as a row of its own
-	local function bigAsk(src) return src.hard or src.kind == "B" or (src.kind == "P" and G.Difficulty(src) == 3) end
+	-- (and a famously rare drop: RARE_ITEMS)
+	local function bigAsk(c)
+		local src = c.src
+		return src.hard or src.kind == "B" or (src.kind == "P" and G.Difficulty(src) == 3) or RARE_ITEMS[c.item.id] == true
+	end
 	local second, extra
 	for _, c in ipairs(pool) do
 		if c.open or c.skillLocked then
-			if bigAsk(c.src) then
+			if bigAsk(c) then
 				if not extra or c.value > extra.value then extra = c end
 			elseif not second or c.value > second.value then
 				second = c
