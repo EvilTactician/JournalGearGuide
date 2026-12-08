@@ -548,6 +548,81 @@ def _scaled(lst, k):
     return [(e[0], round(e[1] * k)) if not isinstance(e, str) else e for e in lst]
 
 
+# Warrior. Damage: the guides' Fury lists, phase by phase (Warbringer's battlegear in Phase 1, Destroyer's four-piece
+# in Phase 2, Onslaught's two-piece from Black Temple, its bracers, belt and treads in Sunwell). Arms and Titan's
+# Grip share the armour and take two-handers. Protection: the plate tank list (Protection Paladin's) with
+# Warbringer's, Destroyer's and Onslaught's armour and the guides' warrior picks.
+_WARRIOR_ARMOUR = [
+    # head
+    "Warbringer Battle-Helm", "Destroyer Battle-Helm", "Furious Gizmatic Goggles", "Onslaught Battle-Helm",
+    "Cursed Vision of Sargeras", ("Coif of Alleria", 265), "Crown of Anasterian",
+    # neck
+    "Adamantine Chain of the Unbroken", "Haramad's Bargain", "Choker of Vile Intent", "Pendant of the Perilous",
+    "Choker of Serrated Blades", "Choker of Endless Nightmares", "Clutch of Demise", "Hard Khorium Choker",
+    # shoulders
+    "Warbringer Shoulderplates", "Destroyer Shoulderblades", "Shoulderpads of the Stranger", "Onslaught Shoulderblades",
+    "Pauldrons of Berserking", "Demontooth Shoulderpads",
+    # back
+    "Vengeance Wrap", "Black-Iron Battlecloak", "Netherfury Cape", "Shadowmoon Destroyer's Drape",
+    "Cloak of Unforgivable Sin",
+    # chest
+    "Warbringer Breastplate", "Destroyer Breastplate", "Bloodsea Brigand's Vest", ("Onslaught Breastplate", 265),
+    "Midnight Chestguard", "Bladed Chaos Tunic", "Hard Khorium Battleplate", "Warharness of Reckless Fury",
+    # wrist
+    "Bladespire Warbands", "Bracers of Eradication", "Deadly Cuffs", "Onslaught Bracers",
+    # hands
+    "Gauntlets of Martial Perfection", ("Destroyer Gauntlets", 158), "Grips of Silent Justice", "Onslaught Gauntlets",
+    "Thalassian Ranger Gauntlets",
+    # waist
+    "Girdle of the Endless Pit", "Belt of One-Hundred Deaths", "Onslaught Belt",
+    # legs
+    "Skulker's Greaves", "Midnight Legguards", ("Leggings of Murderous Intent", 198), "Leggings of Divine Retribution",
+    "Shady Dealer's Pantaloons", "Onslaught Greaves", "Leggings of the Immortal Night",
+    # feet
+    "Ironstriders of Urgency", "Fel Leather Boots", "Sha'tari Wrought Greaves", "Warboots of Obliteration",
+    "Dreadboots of the Legion", "Shadowmaster's Boots", "Onslaught Treads",
+    # rings
+    "Shapeshifter's Signet", "Ring of a Thousand Marks", "Ring of Reciprocity", "Mithril Band of the Unscarred",
+    "Ring of Arathi Warlords", "Band of the Ranger-General", "Stormrage Signet Ring", "Signet of Primal Wrath",
+    "Unstoppable Aggressor's Ring", "Band of Devastation", "Band of Ruinous Delight",
+    # trinkets (use and proc effects the stats don't show: values)
+    ("Bloodlust Brooch", 100), ("Dragonspine Trophy", 130), ("Hourglass of the Unraveller", 80),
+    ("Icon of Unyielding Courage", 75), ("Tsunami Talisman", 105), ("Madness of the Betrayer", 115),
+    ("Berserker's Call", 110), ("Blackened Naaru Sliver", 135),
+    # ranged
+    "Barrel-Blade Longrifle", "Mama's Insurance", "Felsteel Whisper Knives", "Serpent Spine Longbow",
+    "Ancient Amani Longbow", "Golden Bow of Quel'Thalas",
+]
+WARRIOR_FURY_TBC = _WARRIOR_ARMOUR + [
+    # one-handers, both hands
+    "Dragonmaw", "Black Planar Edge", "The Bladefist", "Blinkstrike", "Spiteblade", "Fel Edged Battleaxe",
+    "Vindicator's Brand", "Dragonstrike", "Talon of Azshara", "Twisted Blades of Zarak", "Warglaive of Azzinoth",
+]
+WARRIOR_ARMS_TBC = _WARRIOR_ARMOUR + [
+    # two-handers
+    "Lionheart Champion", "Lionheart Executioner", "Gorehowl", "Despair", "Singing Crystal Axe",
+    "Axe of the Gronn Lords", "Twinblade of the Phoenix", "Cataclysm's Edge", "Torch of the Damned",
+    "Apolyon, the Soul-Render",
+]
+WARRIOR_TG_TBC = WARRIOR_ARMS_TBC + WARRIOR_FURY_TBC[len(_WARRIOR_ARMOUR):]
+WARRIOR_PROT_TBC = [e for e in PALADIN_PROT_TBC if not (isinstance(e, tuple) and e[0].startswith("Libram"))] + [
+    # Warbringer's, Destroyer's and Onslaught's armour
+    "Warbringer Greathelm", "Warbringer Shoulderguards", "Warbringer Chestguard", "Warbringer Handguards",
+    "Warbringer Legguards", ("Destroyer Greathelm", 265), "Destroyer Shoulderguards", "Destroyer Chestguard",
+    "Destroyer Handguards", "Destroyer Legguards", "Onslaught Greathelm", ("Onslaught Shoulderguards", 230),
+    "Onslaught Chestguard", "Onslaught Handguards", "Onslaught Legguards", "Onslaught Wristguards",
+    "Onslaught Waistguard", "Onslaught Boots",
+    # the guides' other picks
+    "Faceguard of the Endless Watch", "Eternium Greathelm", "Mantle of Abrahmis", "Panzar'Thar Breastplate",
+    "Breastplate of the Warbringer", "Vambraces of Courage", ("Topaz-Studded Battlegrips", 182), "Royal Gauntlets of Silvermoon",
+    "Girdle of the Invulnerable", "Wrynn Dynasty Greaves", "Battlescar Boots", "Boots of the Resilient",
+    "Frayed Tether of the Drowned", "Crystal Band of Valor",
+    ("Moroes' Lucky Pocket Watch", 80), ("Goblin Rocket Launcher", 60), ("Gnomish Poultryizer", 60),
+    ("Timelapse Shard", 60), ("Icon of Unyielding Courage", 65),
+    "Latro's Shifting Sword", "King's Defender", "Mallet of the Tides", "Mark V's Throwing Star", "Starbolt Longbow",
+    "Gyro-Balanced Khorium Destroyer", "Serpentshrine Shuriken",
+]
+
 CURATED = {
     "MAGE_ARCANE": MAGE_COMMON_TBC + MAGE_TIRISFAL_TBC,
     "MAGE_FIRE": MAGE_COMMON_TBC + MAGE_FIRE_TBC,
@@ -572,6 +647,10 @@ CURATED = {
     "HUNTER_BM": HUNTER_TBC,
     "HUNTER_MM": _scaled(HUNTER_TBC, 1.15),
     "HUNTER_SV": _scaled(HUNTER_TBC, 1.21),
+    "WARRIOR_FURY": WARRIOR_FURY_TBC,
+    "WARRIOR_FURY_TG": WARRIOR_TG_TBC,
+    "WARRIOR_ARMS": _scaled(WARRIOR_ARMS_TBC, 1.07),
+    "WARRIOR_PROT": WARRIOR_PROT_TBC,
 }
 # Profession-only gear (Bind on Pickup: only for someone with the profession): Engineering's goggles and
 # Jewelcrafting's figurines, whose use effects the stats don't show (values, under each list's guide trinkets)
@@ -588,6 +667,10 @@ PROFESSION_TBC = {
                      ("Figurine - Empyrean Tortoise", 70)],
     "PALADIN_RET": ["Furious Gizmatic Goggles", "Mayhem Projection Goggles", ("Figurine - Felsteel Boar", 60),
                     ("Figurine - Khorium Boar", 85)],
+    "WARRIOR_PROT": ["Tankatronic Goggles", "Hard Khorium Goggles", ("Figurine - Dawnstone Crab", 50),
+                     ("Figurine - Empyrean Tortoise", 70)],
+    "WARRIOR": ["Furious Gizmatic Goggles", "Mayhem Projection Goggles", ("Figurine - Felsteel Boar", 60),
+                ("Figurine - Khorium Boar", 85)],
     "DRUID_BALANCE": ["Magnified Moon Specs", "Hyper-Magnified Moon Specs"] + _CASTER_PROF[2:],
     "DRUID_RESTO": ["Wonderheal XT40 Shades", "Wonderheal XT68 Shades"] + _HEALER_PROF,
     "DRUID_CAT": ["Deathblow X11 Goggles", "Quad Deathblow X44 Goggles", ("Figurine - Nightseye Panther", 72),
@@ -659,6 +742,10 @@ GEMS = {"ROGUE_SWORDS": ROGUE_GEMS, "ROGUE_DAGGERS": ROGUE_GEMS,
 # a trinket worn only for the pull: its use empowers your demon, then your usual trinkets go back on
 # Restoration Shaman: Holy Paladin's mana-healer gems
 GEMS["SHAMAN_RESTO"] = GEMS["PALADIN_HOLY"]
+# Warriors: Retribution's strength gems; Protection's the paladin tank's
+for _k in ("WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_FURY_TG"):
+    GEMS[_k] = GEMS["PALADIN_RET"]
+GEMS["WARRIOR_PROT"] = GEMS["PALADIN_PROT"]
 
 _BLACK_BOOK = ("The Black Book", "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, "
                "then put your usual trinkets back on.")
@@ -740,6 +827,12 @@ CONSUMABLES = {
                      "Blackened Basilisk", "Destruction Potion", "Super Mana Potion", _BLACK_BOOK],
 }
 CONSUMABLES["PALADIN_HOLY"] = CONSUMABLES["PRIEST_HEAL"]
+# Warriors: Retribution's, and the paladin tank's with a sharpening stone in place of the wizard oil
+for _k in ("WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_FURY_TG"):
+    CONSUMABLES[_k] = CONSUMABLES["PALADIN_RET"]
+CONSUMABLES["WARRIOR_PROT"] = [Cheaper("Flask of Fortification", "Elixir of Major Defense"),
+                               ("Adamantite Sharpening Stone", "Put it on your weapon."), "Fisherman's Feast",
+                               "Ironshield Potion", "Super Healing Potion"]
 for _k in ("HUNTER_BM", "HUNTER_MM", "HUNTER_SV"):
     CONSUMABLES[_k] = CONSUMABLES["HUNTER"]
 del CONSUMABLES["HUNTER"]
