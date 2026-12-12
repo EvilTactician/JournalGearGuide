@@ -1,10 +1,10 @@
-# Journal: Gear Guide 2.0.0
+# Journal: Gear Guide 2.0.1
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-2.0.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-2.0.1-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -269,7 +269,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **2.0.0** (now) | The Burning Crusade complete: every class has its lists for levels 61 to 70, with Warrior's (Arms, Fury, Fury with Titan's Grip, Protection) checked against the meta guides for every phase. Legendary items (the Warglaives of Azzinoth, Thori'dal) count as a big ask, with the best of the rest beside them. Warriors, Retribution, Enhancement and the tanks recommend a healing potion, and Gear Guide waits for your progression stage after a reload. |
+| **2.0.1** (now) | Data from mod-individual-progression's latest version: the Alliance Paladin's Lamellar PvP pieces need their PvP rank (11, 12 or 14), as the other classes' do, instead of reading as gold buys. |
+| 2.0.0 | The Burning Crusade complete: every class has its lists for levels 61 to 70, with Warrior's (Arms, Fury, Fury with Titan's Grip, Protection) checked against the meta guides for every phase. Legendary items (the Warglaives of Azzinoth, Thori'dal) count as a big ask, with the best of the rest beside them. Warriors, Retribution, Enhancement and the tanks recommend a healing potion, and Gear Guide waits for your progression stage after a reload. |
 | later updates | Wrath of the Lich King (levels 71 to 80, with Death Knight). |
 
 <details><summary>Click to read more</summary>
