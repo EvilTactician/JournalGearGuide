@@ -42,7 +42,11 @@ G.FACTIONS = {
 -- Battleground reputations, each one side's: a PvP vendor's item with the other side's isn't yours to buy.
 local SIDE_REP = { [729] = "Horde", [510] = "Horde", [889] = "Horde", [730] = "Alliance", [509] = "Alliance", [890] = "Alliance",
 	-- The Burning Crusade's: Honor Hold and Kurenai, Thrallmar and The Mag'har
-	[946] = "Alliance", [978] = "Alliance", [947] = "Horde", [941] = "Horde" }
+	[946] = "Alliance", [978] = "Alliance", [947] = "Horde", [941] = "Horde",
+	-- Wrath's: the Alliance Vanguard and its own, the Horde Expedition and its own; the Silver Covenant and the
+	-- Sunreavers (the Argent Tournament's, Dalaran's)
+	[1037] = "Alliance", [1050] = "Alliance", [1068] = "Alliance", [1094] = "Alliance", [1126] = "Alliance",
+	[1052] = "Horde", [1064] = "Horde", [1067] = "Horde", [1085] = "Horde", [1124] = "Horde" }
 -- The Classic PvP ranks an item can need (5 to 18), by side.
 G.PVP_RANKS = {
 	Alliance = { "Private", "Corporal", "Sergeant", "Master Sergeant", "Sergeant Major", "Knight", "Knight-Lieutenant",
@@ -82,13 +86,27 @@ G.ROWS = {
 G.RAID_ORDER = { [409] = 1, [249] = 2, [469] = 3, [309] = 4, [509] = 5, [531] = 6, [533] = 7,
 	-- The Burning Crusade's
 	[532] = 1, [565] = 2, [544] = 3, [548] = 4, [550] = 5, [568] = 6, [534] = 7, [564] = 8, [580] = 9 }
+-- Wrath's raids, in the order you'd do them, each by size and mode (DataWotLK.lua's keys: 20000 + map the
+-- 10-player, 30000 the 25-player, 40000 and 50000 their heroic modes): Onyxia's lair opens at any stage, but
+-- her loot is the Trial of the Crusader's, so she comes after it.
+G.WOTLK_RAIDS = { 533, 615, 616, 624, 603, 649, 249, 631, 724 }
+G.WOTLK_MODES = { 20000, 30000, 40000, 50000 }
+for r, map in ipairs(G.WOTLK_RAIDS) do
+	for m, base in ipairs(G.WOTLK_MODES) do G.RAID_ORDER[base + map] = (r - 1) * 4 + m end
+end
 -- heroic dungeons (and the Badge of Justice gear they pay for) come between the dungeons and the raids
 local TIER_EASY, TIER_DUNGEON, TIER_HEROIC, TIER_RAID = 1, 2, 3, 10
--- PvP gear and world bosses after the raids: past The Burning Crusade's nine
-local function tierAfterRaids(n) return TIER_RAID + n + (P.phase == 1 and 10 or 0) end
--- The arena season the realm runs (mod-individual-progression's IndividualProgression.TBC.ArenaSeason): only its
--- vendors are there.
+-- PvP gear and world bosses after the raids: past The Burning Crusade's nine, Wrath's nine in their four modes
+local function tierAfterRaids(n) return TIER_RAID + n + ((P.phase == 2 and 40) or (P.phase == 1 and 10) or 0) end
+-- The arena season the realm runs (mod-individual-progression's IndividualProgression.TBC.ArenaSeason and
+-- WotLK.ArenaSeason): only its vendors are there.
 G.ARENA_SEASON = 1
+G.ARENA_SEASON_WOTLK = 5
+-- Wrath's emblems, and how hard each is to gather: Heroism and Valor from heroics and the first raids (Medium),
+-- Conquest, Triumph and Frost from the later ones (Hard). Champion's Seals (the Argent Tournament's dailies) are
+-- Medium.
+G.EMBLEMS = { [40752] = 2, [40753] = 2, [45624] = 3, [47241] = 3, [49426] = 3 }
+local CHAMPIONS_SEAL = 44990
 
 -- An upgrade beats what you have by MIN_GAIN (any gain is one); what opens next is only worth showing when it's
 -- STEP_GAIN better than the best you can get now. A slot shows at most SHOWN steps.
@@ -112,11 +130,21 @@ end
 -- Each list's expansion, by phase: the window's title
 G.EXPANSION_NAMES = { [0] = "Classic", [1] = "The Burning Crusade", [2] = "Wrath of the Lich King" }
 
--- Whether a class has a list at a level: Classic's for all; The Burning Crusade's for those G.tbcReady names.
+-- Whether a class has a list at a level: Classic's for all; The Burning Crusade's for those G.tbcReady names,
+-- Wrath's for those G.wotlkReady names.
 function G.HasList(class, level)
 	local phase = G.Phase(level)
 	if phase == 0 then return true end
+	if phase == 2 then return G.itemsWotLK ~= nil and G.wotlkReady ~= nil and G.wotlkReady[class] == true end
 	return phase == 1 and G.itemsTBC ~= nil and G.tbcReady ~= nil and G.tbcReady[class] == true
+end
+
+-- A list's own table: Wrath's (DataWotLK.lua), The Burning Crusade's (DataTBC.lua) or Classic's, by phase.
+local SUFFIX = { [1] = "TBC", [2] = "WotLK" }
+function G.Phased(name, phase)
+	local sfx = SUFFIX[phase or (P and P.phase) or 0]
+	if sfx then return G[name .. sfx] end
+	return G[name]
 end
 
 -- Each expansion's level cap, and the level gearing for it starts: below that the list is a preview.
@@ -132,7 +160,7 @@ G.TOOLTIP_GAIN = 1
 
 -- Data.lua's arrays, as named fields.
 local function item(id)
-	local t = G.items[id] or (G.itemsTBC and G.itemsTBC[id])
+	local t = G.items[id] or (G.itemsTBC and G.itemsTBC[id]) or (G.itemsWotLK and G.itemsWotLK[id])
 	if not t then return nil end
 	if not t.id then
 		t.id, t.name, t.inv, t.sub, t.ilvl, t.req, t.quality, t.classes, t.races, t.unique, t.stats, t.sources =
@@ -145,13 +173,14 @@ local function item(id)
 end
 G.Item = item
 
--- Items by inventory type, filled once per list: Classic's, or The Burning Crusade's (DataTBC.lua).
+-- Items by inventory type, filled once per list: Classic's, The Burning Crusade's (DataTBC.lua) or Wrath's
+-- (DataWotLK.lua).
 local byInvOf = {}
 local function itemsByInv()
-	local phase = (P.phase == 1 and G.itemsTBC) and 1 or 0
+	local phase = (P.phase ~= 0 and G.Phased("items")) and P.phase or 0
 	if byInvOf[phase] then return byInvOf[phase] end
 	local byInv = {}
-	for id in pairs(phase == 1 and G.itemsTBC or G.items) do
+	for id in pairs(G.Phased("items", phase)) do
 		local t = item(id)
 		byInv[t.inv] = byInv[t.inv] or {}
 		table.insert(byInv[t.inv], t)
@@ -404,18 +433,28 @@ function G.LearnInstances()
 			perMap[inst.map] = (perMap[inst.map] or 0) + 1
 		end
 		for _, inst in ipairs(list) do
-			local need, players
+			-- the variants of Classic and The Burning Crusade, and Wrath's apart (Onyxia's Lair and Naxxramas have
+			-- both: a Wrath instance (xp = 2) takes only Wrath's)
+			local need, players, needW
 			for _, v in ipairs(inst.variants or {}) do
 				if (v.expansion or 0) <= 1 then
 					need = need and math.min(need, v.reqState or 0) or (v.reqState or 0)
 					players = math.max(players or 0, v.players or 0)
+				elseif v.expansion == 2 then
+					needW = needW and math.min(needW, v.reqState or 0) or (v.reqState or 0)
 				end
 			end
 			for key, g in pairs(G.instances) do
-				if g.map == inst.map and (perMap[inst.map] == 1 or g.name == inst.name) then
+				if g.map == inst.map and (perMap[inst.map] == 1 or g.name == inst.name
+						or (g.xp == 2 and g.name:find(inst.name, 1, true) == 1)) then
 					g.journalId, g.journalRaid = inst.id, inst.raid
-					if players and players > 0 then g.journalPlayers = players end
-					if need then realmStage[key] = need end
+					if g.xp == 2 then
+						-- (a Wrath raid's size is its key's: the Journal's players are the largest variant's)
+						if needW then realmStage[key] = needW end
+					else
+						if players and players > 0 then g.journalPlayers = players end
+						if need then realmStage[key] = need end
+					end
 				end
 			end
 		end
@@ -464,6 +503,12 @@ local function readSource(s)
 		src.stage = G.InstanceStage(src.inst)
 		src.raid = G.IsRaid(g)
 		src.heroic = g.heroic
+		-- Wrath's: the stage the boss opens at (Vault of Archavon's: one a stage), a hard mode or a big ask (Ulduar's
+		-- hard modes, Algalon, the Tribute Chests), and the emblems a token's item costs as well
+		src.stage = math.max(src.stage, s[5] or 0)
+		src.hard = s[6] == 1 or nil
+		src.cur = s[7]
+		src.size = g.size
 		src.tier = src.raid and (TIER_RAID + (G.RAID_ORDER[src.inst] or 0)) or (g.heroic and TIER_HEROIC or TIER_DUNGEON)
 	elseif kind == "Q" then
 		src.quest, src.who, src.inst, src.stage, src.races, src.qlevel = s[2], s[3], s[4] ~= 0 and s[4] or nil, s[5], s[6], s[7]
@@ -520,18 +565,22 @@ local function readSource(s)
 		local side = (s[9] == 1 and "Alliance") or (s[9] == 2 and "Horde") or nil
 		if side and side ~= P.faction then return nil end
 		if (s[8] or 0) > 0 and P.stage >= s[8] then return nil end
-		-- The Burning Crusade's: arena points, personal rating, arena season (0: honor gear)
+		-- The Burning Crusade's: arena points, personal rating, arena season (0: honor gear); Wrath's what else it
+		-- costs (Stone Keeper's Shards, marks)
 		src.arena, src.rating, src.season = s[10] or 0, s[11] or 0, s[12] or 0
-		if src.season ~= 0 and src.season ~= G.ARENA_SEASON then return nil end
+		src.cur = s[13]
+		if src.season ~= 0 and src.season ~= (P.phase == 2 and G.ARENA_SEASON_WOTLK or G.ARENA_SEASON) then return nil end
 		src.stage, src.tier = s[7] or 0, tierAfterRaids(8)
 	elseif kind == "V" then
 		src.who, src.price, src.rep, src.rank, src.stage = s[2], s[3], s[4], s[5], s[6]
 		if otherSide(src.rep) then return nil end
 		-- the other side's vendor (The Burning Crusade's: 1 Alliance, 2 Horde)
 		if (s[8] == 1 and P.faction ~= "Alliance") or (s[8] == 2 and P.faction ~= "Horde") then return nil end
-		-- Badges of Justice (The Burning Crusade): heroics' worth of them
+		-- Badges of Justice (The Burning Crusade): heroics' worth of them; Wrath's: what it costs ({ { currency,
+		-- count } }: emblems, Champion's Seals, ...)
 		src.badges = (s[7] or 0) > 0 and s[7] or nil
-		src.tier = src.badges and TIER_HEROIC or TIER_EASY
+		src.cur = s[9]
+		src.tier = (src.badges or (src.cur and G.EMBLEMS[src.cur[1][1]])) and TIER_HEROIC or TIER_EASY
 	elseif kind == "X" then
 		-- crafted: { "X", "Crafted: Alchemy", profession, skill, stage, "where the recipe comes from", its instance,
 		-- 1 when it binds on pickup (only a crafter with the skill can have it) }
@@ -571,6 +620,15 @@ G.Rung = rung
 function G.Difficulty(src)
 	if src.kind == "Q" and not src.rep then return src.hard and 3 or ((src.inst or src.bg) and 2 or 1) end
 	if src.kind == "V" or (src.kind == "Q" and src.rep) then
+		-- Wrath's: by the reputation (Revered Medium, Exalted Hard) and by what it costs (an emblem's, Champion's
+		-- Seals); anything else bought (a Kirin Tor ring for the one before it) Easy
+		if P.phase == 2 then
+			local d = ((src.rank or 0) >= 7 and 3) or ((src.rank or 0) >= 6 and 2) or 1
+			for _, c in ipairs(src.cur or {}) do
+				d = math.max(d, G.EMBLEMS[c[1]] or (c[1] == CHAMPIONS_SEAL and 2) or 1)
+			end
+			return d
+		end
 		-- The Burning Crusade's reputations take longer to reach: Revered and Badges of Justice are Medium, Exalted Hard
 		if P.phase == 1 then return ((src.rank or 0) >= 7 and 3) or (((src.rank or 0) >= 6 or src.badges) and 2) or 1 end
 		return (src.rank or 0) >= 6 and 3 or ((src.rank or 0) >= 5 and 2 or 1)
@@ -585,6 +643,15 @@ function G.Difficulty(src)
 	if src.kind == "W" then
 		if c >= 1 / 60 then return 1 end
 		if c >= 1 / 240 then return 2 end
+		return 3
+	end
+	-- Wrath's raids: a hard mode, a big ask or a heroic mode Hard; a 25-player raid Medium (Hard for a rare drop);
+	-- a 10-player one as a dungeon goes, by how likely the drop is. Its heroics need no key: as its dungeons.
+	if P.phase == 2 and (src.kind == "D" or src.kind == "C") then
+		if src.hard or (src.raid and src.heroic) then return 3 end
+		if src.raid and src.size == 25 then return c >= G.MEDIUM and 2 or 3 end
+		if c >= G.EASY then return 1 end
+		if c >= G.MEDIUM then return 2 end
 		return 3
 	end
 	if src.raid then
@@ -621,10 +688,10 @@ end
 
 local curatedValue = {}
 local function curatedFor(profileKey)
-	local key = (P.phase == 1 and "tbc:" or "") .. profileKey
+	local key = ((P.phase == 2 and "wotlk:") or (P.phase == 1 and "tbc:") or "") .. profileKey
 	if curatedValue[key] then return curatedValue[key] end
 	local map = {}
-	for _, e in ipairs(((P.phase == 1 and G.curatedTBC or G.curated) or {})[profileKey] or {}) do map[e[1]] = e[2] or true end
+	for _, e in ipairs((G.Phased("curated") or {})[profileKey] or {}) do map[e[1]] = e[2] or true end
 	curatedValue[key] = map
 	return map
 end
@@ -704,7 +771,9 @@ end
 -- The gem a spec puts in each colour of socket, its worth, and the best of them for any socket: the first of
 -- its list that's open at your stage, or the first in a preview (a Cheaper pair's cheaper gem isn't the pick).
 local function pickGems(profileKey, weights)
-	local lists = G.gems and G.gems[profileKey]
+	-- (Wrath's lists: G.gemsWotLK; The Burning Crusade's are G.gems)
+	local all = P.phase == 2 and G.gemsWotLK or G.gems
+	local lists = all and all[profileKey]
 	if not lists then return nil end
 	-- what a gem's worth: counting the caps your gear's already reached (Enhance.lua), as enchants do
 	local room = G.CapRoom and G.CapWorth and G.CapRoom()
@@ -1398,6 +1467,10 @@ end
 -- Zul'Aman comes after Tempest Keep whatever stage the realm opens it at).
 G.RAID_SEQUENCE = { [2291] = 0, [409] = 1, [249] = 2, [469] = 3, [309] = 4, [509] = 5, [531] = 6, [533] = 7,
 	[532] = 11, [565] = 12, [544] = 13, [548] = 14, [550] = 15, [568] = 16, [534] = 17, [564] = 18, [580] = 19 }
+-- then Wrath's (G.WOTLK_RAIDS' order), each raid's 10-player before its 25-player and the heroic modes after them
+for r, map in ipairs(G.WOTLK_RAIDS) do
+	for m, base in ipairs(G.WOTLK_MODES) do G.RAID_SEQUENCE[base + map] = 20 + r + (m - 1) / 10 end
+end
 -- a raid is worth going to with an item your list shows, or this many upgrades over what you wear (Karazhan for
 -- a fresh 70 whose list has moved on to Serpentshrine Cavern)
 local RAID_WORTH = 4
@@ -1483,10 +1556,13 @@ function G.Build(choice, stage)
 	end
 	local prof = G.profiles[profileKey]
 	if not prof then return nil, "class" end
-	-- The Burning Crusade's list weighs stats at level 70's ratings
+	-- The Burning Crusade's list weighs stats at level 70's ratings, Wrath's at level 80's
 	if phase == 1 and prof.weightsTBC then prof = setmetatable({ weights = prof.weightsTBC }, { __index = prof }) end
+	if phase == 2 and (prof.weightsWotLK or prof.weightsTBC) then
+		prof = setmetatable({ weights = prof.weightsWotLK or prof.weightsTBC }, { __index = prof })
+	end
 	P.profileKey, P.profile, P.treeIndex = profileKey, prof, treeIndex
-	P.gems = phase == 1 and pickGems(profileKey, prof.weights) or nil
+	P.gems = phase >= 1 and pickGems(profileKey, prof.weights) or nil
 	-- the second pass (P.hitScale): hit worth less, for the items picked by their stats
 	P.scaledWeights = nil
 	if P.hitScale then
@@ -1658,7 +1734,7 @@ function G.Build(choice, stage)
 	end
 	-- a meta gem whose requirement the list's gems don't meet is worth nothing: the list again without it
 	-- more hit than the cap: the list again, with hit worth what it adds on average (once)
-	if phase == 1 and not P.hitScale and G.HitScale then
+	if phase >= 1 and not P.hitScale and G.HitScale then
 		local scale, keys = G.HitScale({ rows = rows })
 		if scale then
 			G.hitRetry = { scale = scale, keys = keys }

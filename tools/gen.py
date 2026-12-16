@@ -481,7 +481,9 @@ if WOTLK:
     L.append("--     V ..., 0, vendor's side, { { currency, count } } (emblems, Champion's Seals, ...)")
     L.append("--     P ..., arena points, personal rating, arena season (0: honor gear)[, { { currency, count } } ]")
     L.append("--   instances: dungeons by map (heroic: 10000 + map, heroic = true); raids by size and mode: 20000 + map (10),")
-    L.append("--     30000 + map (25), 40000 + map (10 Heroic), 50000 + map (25 Heroic), with size = 10 or 25, heroic = true")
+    L.append("--     30000 + map (25), 40000 + map (10 Heroic), 50000 + map (25 Heroic), with size = 10 or 25, heroic = true;")
+    L.append("--     xp = 2 (the Journal's Wrath variants are theirs)")
+    L.append("--   currencies[id] = name: what the vendors take")
     L.append("")
     L.append("local G = JournalGearGuide")
     L.append("if not (G and G.instances and G.enchantStats and G.itemsTBC) then return end")
@@ -496,7 +498,7 @@ if WOTLK:
             extra = ", size = %d%s" % (players, ", heroic = true" if k >= 40000 else "")
         elif k >= 10000:
             extra = ", heroic = true"
-        L.append("G.instances[%d] = { name = %s, raid = %s, players = %d, stage = %d, level = %d, map = %d%s }" % (
+        L.append("G.instances[%d] = { name = %s, raid = %s, players = %d, stage = %d, level = %d, map = %d%s, xp = 2 }" % (
             k, lstr(name), "true" if raid else "false", players, stage, level, m, extra))
     L.append("")
     L.append("G.itemsWotLK = {")
@@ -586,6 +588,14 @@ if TBC:
             SOCKET_BONUSES.add(it.get("socketBonus") or 0)
             L.append("\t[%d] = { %s, bonus = %d }," % (i, ", ".join(str(c) for c in cols), it.get("socketBonus") or 0))
     L.append(merge_close("sockets") if WOTLK else "}")
+    L.append("")
+if WOTLK:
+    # what the vendors take: currencies[id] = name (emblems, Champion's Seals, Stone Keeper's Shards, tokens)
+    _cur = {c[0] for i in keep for s in sources.get(i, []) for c in s.get("cur", [])}
+    L.append("G.currencies = {")
+    for c in sorted(_cur):
+        L.append("\t[%d] = %s," % (c, lstr(items[c]["name"])))
+    L.append("}")
     L.append("")
 # Things to know about a boss before you go: the Ring of Law from the data, summoned bosses by hand. (Classic's
 # rare spawns are ordinary spawns in the realm's data, so they get no note: they're always there.)

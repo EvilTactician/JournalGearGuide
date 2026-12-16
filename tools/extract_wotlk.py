@@ -219,6 +219,10 @@ WOTLK_ILVL = (130, 284)
 TBC_CAP, WOTLK_CAP = 375, 450   # Master, Grand Master
 EMBLEMS = {40752: "Emblem of Heroism", 40753: "Emblem of Valor", 45624: "Emblem of Conquest",
            47241: "Emblem of Triumph", 49426: "Emblem of Frost"}
+# The first stage each emblem drops at (mod-individual-progression's wotlk_emblems.sql): Heroism from heroics and
+# Valor from Naxxramas at 13, Conquest from Ulduar at 14, Triumph from the Trial of the Crusader at 15, Frost from
+# Icecrown Citadel at 16. A higher emblem trades down 1:1 at the vendors, so each stays open after its stage.
+EMBLEM_STAGE = {40752: 13, 40753: 13, 45624: 14, 47241: 15, 49426: 16}
 
 from crafts import Crafts
 from curated_wotlk import CONSUMABLES, PROFESSION_CONSUMABLES, CURATED, GEMS, consumable_options
@@ -322,8 +326,9 @@ AREAS, _, _ = dbc_load(os.path.join(BUILD, "dbc", "AreaTable.dbc"))
 # an instance's zone -> its key (a dungeon's normal, a raid's 10-player)
 QUEST_ZONE = {z: (a[1] if a[1] in DUNGEON_MAPS else RAID_10 + a[1]) for z, a in AREAS.items()
               if a[2] == 0 and (a[1] in DUNGEON_MAPS or a[1] in RAID_MAPS)}
-# Reputations whose content opens later: the Argent Tournament's (stage 15) and the Ashen Verdict (Icecrown Citadel)
-FACTION_STAGE = {1094: 15, 1124: 15, 1106: 13, 1156: 16}
+# Reputations whose content opens later: the Ashen Verdict's (earned only in Icecrown Citadel). (mod-individual-
+# progression doesn't gate the Argent Tournament: its factions and Champion's Seals are there from stage 13.)
+FACTION_STAGE = {1156: 16}
 qstarters = collections.defaultdict(list)
 for r in R("creature_queststarter"):
     qstarters[r["quest"]].append(r["id"])
@@ -609,6 +614,8 @@ for r in R("npc_vendor"):
         continue
     honor, arena, rating = cost[1], cost[2], cost[14]
     paid = [(cost[4 + k], cost[9 + k]) for k in range(5) if cost[4 + k]]
+    # an emblem's item opens when the emblem drops (Tier 10 from an unscripted vendor: Frost, stage 16)
+    st = max([st] + [EMBLEM_STAGE.get(i, 0) for i, n in paid])
     # a raid's token (Helm of the Lost Conqueror, Trophy of the Crusade): the item is that raid's drop
     raid_tokens = [(i, n) for i, n in paid if i not in EMBLEMS and any(k in RAIDS for k in drops_of.get(i, {}))]
     if raid_tokens:

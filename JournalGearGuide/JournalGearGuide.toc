@@ -13,6 +13,7 @@ Curated.lua
 Engine.lua
 Extras.lua
 DataTBC.lua
+DataWotLK.lua
 Enhance.lua
 Gear.lua
 Arrows.lua
