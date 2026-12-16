@@ -169,7 +169,8 @@ CLT, RLT, GLT = group_loot("creature_loot_template"), group_loot("reference_loot
 
 def resolve(rows, depth=0, quest=False, modes=1):
     """item -> chance (0..1) for one loot template's rows, references followed. quest: quest items too. modes: the
-    loot modes counted (1 normal; Ulduar's hard modes add 2, 4, 8 and 16)."""
+    loot modes counted (1 normal; Ulduar's hard modes add 2, 4, 8 and 16). A reference is read as its absolute value,
+    as the core's LootMgr does (25-player Sartharion's glove tokens are written as -34377)."""
     out = collections.defaultdict(float)
     if depth > 4:
         return out
@@ -184,7 +185,7 @@ def resolve(rows, depth=0, quest=False, modes=1):
                 ch = (r["Chance"] or 100) / 100.0 if r["Reference"] else abs(r["Chance"]) / 100.0
                 if r["Reference"]:
                     rolls = max(1, r.get("MaxCount") or 1)
-                    for it, c in resolve(RLT.get(r["Reference"], []), depth + 1, quest, modes).items():
+                    for it, c in resolve(RLT.get(abs(r["Reference"]), []), depth + 1, quest, modes).items():
                         out[it] = min(1.0, out[it] + ch * min(1.0, c * rolls))
                 else:
                     out[r["Item"]] = min(1.0, out[r["Item"]] + ch)
@@ -195,7 +196,7 @@ def resolve(rows, depth=0, quest=False, modes=1):
             for r in rs:
                 ch = (abs(r["Chance"]) if r["Chance"] else share) / 100.0
                 if r["Reference"]:
-                    for it, c in resolve(RLT.get(r["Reference"], []), depth + 1, quest, modes).items():
+                    for it, c in resolve(RLT.get(abs(r["Reference"]), []), depth + 1, quest, modes).items():
                         out[it] = min(1.0, out[it] + ch * c)
                 else:
                     out[r["Item"]] = min(1.0, out[r["Item"]] + ch)
@@ -585,15 +586,6 @@ for r in R("conditions"):
 
 tokens = collections.defaultdict(set)  # raid token -> items it buys
 _best = {}
-# currencies nothing on the realm gives (the 25-player Naxxramas glove tokens, Gauntlets of the Lost ...: no loot
-# table has them): what they buy can't be had
-_rewarded = {q.get(f) for q in quests.values() for f in ["RewardItem%d" % i for i in range(1, 5)] + ["RewardChoiceItemID%d" % i for i in range(1, 7)]}
-obtainable = set(drops_of) | sold | _rewarded | set(crafts.creates) | set(EMBLEMS)
-for _t in ("creature_loot_template", "gameobject_loot_template", "item_loot_template", "skinning_loot_template"):
-    obtainable |= {r["Item"] for r in R(_t) if not r.get("Reference")}
-_refd = {r["Reference"] for t in ("creature_loot_template", "gameobject_loot_template", "item_loot_template", "reference_loot_template")
-         for r in R(t) if r.get("Reference")}
-obtainable |= {r["Item"] for r in R("reference_loot_template") if r["Entry"] in _refd and not r.get("Reference")}
 for r in R("npc_vendor"):
     it, e, xc = r["item"], r["entry"], r.get("ExtendedCost") or 0
     x = items.get(it)
@@ -617,8 +609,6 @@ for r in R("npc_vendor"):
         continue
     honor, arena, rating = cost[1], cost[2], cost[14]
     paid = [(cost[4 + k], cost[9 + k]) for k in range(5) if cost[4 + k]]
-    if any(i not in obtainable for i, n in paid):
-        continue
     # a raid's token (Helm of the Lost Conqueror, Trophy of the Crusade): the item is that raid's drop
     raid_tokens = [(i, n) for i, n in paid if i not in EMBLEMS and any(k in RAIDS for k in drops_of.get(i, {}))]
     if raid_tokens:
