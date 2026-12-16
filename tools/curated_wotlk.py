@@ -12,3 +12,9 @@ CRAFTED = {}
 CURATED_NOTES = {}
 BOSS_NOTES = {}
 ENCHANT_PROCS = {}
+# Bosses a script brings in that simply turn up as the encounter goes (no note needed): the Trials' bosses, Halls
+# of Reflection's, Onyxia, Yogg-Saron and Sindragosa
+EVENT_BOSSES = {
+    "Icehowl", "Lord Jaraxxus", "Eydis Darkbane", "Fjola Lightbane", "Anub'arak", "The Black Knight",
+    "Falric", "Marwyn", "Onyxia", "Yogg-Saron", "Sindragosa",
+}
