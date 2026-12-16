@@ -522,7 +522,7 @@ function G.CapLines(v)
 				string.format("From this list's items: %d", items), string.format("From its gems: %d", gems),
 				string.format("From its enchants: %d", enchants),
 				string.format("Talents and racials: %.1f%s, already off the cap", other, CAP_UNITS[key]),
-				string.format("The cap: %d%s, about %d rating at level 70", cap.cap, CAP_UNITS[key], need),
+				string.format("The cap: %d%s, about %d rating at level %d", cap.cap, CAP_UNITS[key], need, P.phase == 2 and 80 or 70),
 				dual and string.format("Dual-wielding, your auto attacks keep gaining from hit, at about half its worth, up to %d%%: about %d rating",
 					cap.dual, dual) or nil,
 				dual and "Past the cap, the gems and enchants this list suggests count hit at about half, and not at all past the dual-wield cap."

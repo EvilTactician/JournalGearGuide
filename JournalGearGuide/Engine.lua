@@ -1558,8 +1558,12 @@ function G.Build(choice, stage)
 	if not prof then return nil, "class" end
 	-- The Burning Crusade's list weighs stats at level 70's ratings, Wrath's at level 80's
 	if phase == 1 and prof.weightsTBC then prof = setmetatable({ weights = prof.weightsTBC }, { __index = prof }) end
-	if phase == 2 and (prof.weightsWotLK or prof.weightsTBC) then
-		prof = setmetatable({ weights = prof.weightsWotLK or prof.weightsTBC }, { __index = prof })
+	if phase == 2 then
+		-- Wrath's weights (else The Burning Crusade's), and its own name and weapon rules where it has them
+		-- (Combat's axes)
+		local over = { weights = prof.weightsWotLK or prof.weightsTBC or prof.weights }
+		for k, v in pairs(prof.wotlk or {}) do over[k] = v end
+		prof = setmetatable(over, { __index = prof })
 	end
 	P.profileKey, P.profile, P.treeIndex = profileKey, prof, treeIndex
 	P.gems = phase >= 1 and pickGems(profileKey, prof.weights) or nil

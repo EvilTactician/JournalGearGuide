@@ -90,6 +90,8 @@ SUMMONED = {
     32273: 595, 38112: 668, 38113: 668,
     # Onyxia (her lair's script brings her in), Yogg-Saron (Sara's phase), Sindragosa (once her drakes are down)
     10184: 249, 33288: 603, 36853: 631,
+    # Scourgelord Tyrannus (Pit of Saron: he lands for the last fight)
+    36658: 658,
 }
 # Chests a script spawns when an encounter ends: entry -> (instance key, a hard mode's or big ask's), from the
 # core's instance scripts (in Ulduar's, "HERO" is the 25-player chest). Freya's chests with one or two Elders still
@@ -101,6 +103,7 @@ SCRIPT_CHESTS = {
     193905: (RAID_10 + 616, False), 193967: (RAID_25 + 616, False),                      # Malygos
     195046: (RAID_10 + 603, False), 195047: (RAID_25 + 603, False),                      # Kologarn
     194312: (RAID_10 + 603, False), 194314: (RAID_25 + 603, False),                      # Thorim
+    194313: (RAID_10 + 603, True), 194315: (RAID_25 + 603, True),                        # (his hard mode: + 1)
     194307: (RAID_10 + 603, False), 194308: (RAID_25 + 603, False),                      # Hodir
     194200: (RAID_10 + 603, True), 194201: (RAID_25 + 603, True),
     194789: (RAID_10 + 603, False), 194956: (RAID_25 + 603, False),                      # Mimiron
@@ -118,6 +121,7 @@ SCRIPT_CHESTS = {
     195709: (_N + 650, False), 195710: (_H + 650, False),                                # Trial of the Champion
     195374: (_N + 650, False), 195375: (_H + 650, False),
     195323: (_N + 650, False), 195324: (_H + 650, False),
+    201710: (_N + 668, False), 202336: (_H + 668, False),                                # Halls of Reflection
     201959: (RAID_10 + 631, False), 202339: (RAID_25 + 631, False),                      # Valithria Dreamwalker
     202338: (RAID_10H + 631, False), 202340: (RAID_25H + 631, False),
 }
@@ -350,7 +354,10 @@ def wotlk_quest(q):
     if level < 68 and (q.get("MinLevel") or 0) < 68:
         return False
     if zone > 0 and zone in AREAS:
-        return AREAS[zone][1] == NORTHREND or zone in QUEST_ZONE
+        if AREAS[zone][1] == NORTHREND or zone in QUEST_ZONE:
+            return True
+        # handed in elsewhere for a Wrath raid's drop (Onyxia's head, in the capitals)
+        return quest_via(q["ID"])[0] in RAIDS
     maps = set()
     for c in qstarters.get(q["ID"], []):
         maps |= spawn_maps.get(c, set())
@@ -460,9 +467,10 @@ def quest_min_level(q):
 
 
 HORDE, ALLIANCE = 690, 1101  # race masks
-# Quests whose raid the data can't follow: Val'anyr's 30 Fragments (25-player Ulduar) are combined by the item's
-# own script into the Unbound Fragments the quest starts from.
-QUEST_VIA = {13629: RAID_25 + 603}
+# Quests whose instance the data can't follow: Val'anyr's 30 Fragments (25-player Ulduar) are combined by the item's
+# own script into the Unbound Fragments the quest starts from; Quel'Delar's chain starts from the Battered Hilt, a
+# drop in the Frozen Halls' dungeons (stage 16), and is finished in Halls of Reflection.
+QUEST_VIA = {13629: RAID_25 + 603, **{q: 668 for q in (24795, 24796, 24797, 24798, 24799, 24800, 24801)}}
 
 
 def chain_start(qid, races=0):
@@ -539,6 +547,25 @@ for q in quests.values():
                             "races": (q.get("AllowableRaces") or 0), "classes": classes, "end": end,
                             "hard": False, "bg": False, "rep": rep, "rlvl": rlvl})
 
+# The Darkmoon Faire's Wrath decks (Prisms, Chaos, Nobles, Undeath), as extract_tbc.py's: a deck starts its quest,
+# handed in at the Faire. Its cards come from Northrend's mobs and the Inscription trade (the Auction House is the
+# usual way). Hard, and only while the Faire's in town.
+DARKMOON_DECKS = (13324, 13325, 13326, 13327)
+for qid in DARKMOON_DECKS:
+    q = quests.get(qid)
+    if not q:
+        continue
+    title = q.get("LogTitle") or ""
+    # (the Greatness card is a choice of four: Strength, Agility, Intellect or Spirit)
+    for it in [(q.get("RewardItem%d" % i) or 0) for i in range(1, 5)] + [(q.get("RewardChoiceItemID%d" % i) or 0) for i in range(1, 7)]:
+        if not it or not wanted(it):
+            continue
+        chain = (qid, title, 0, 0, 1)
+        sources[it].append({"k": "Q", "q": qid, "n": title, "lvl": (q.get("QuestLevel") or 0), "i": None, "st": 13,
+                            "prof": None, "need": max(quest_min_level(q), items[it].get("RequiredLevel") or 0),
+                            "chains": {"A": chain, "H": chain}, "tokens": [], "races": 0, "classes": 0, "end": 255,
+                            "hard": False, "bg": False, "faire": True, "rep": 0, "rlvl": 0})
+
 # ---------------------------------------------------------------- vendors
 # Wrath's vendors: Northrend's, and the Wrath arena seasons' wherever they stand (npc_ipp_wotlk_S5-S8: the season the
 # realm runs, IndividualProgression.WotLK.ArenaSeason). The era scripts above say from when a vendor's there.
@@ -551,6 +578,9 @@ def script_of(r):
 
 
 vendor_maps, vendor_era, vendor_season = collections.defaultdict(set), {}, {}
+# Wintergrasp's quartermasters: the battlefield's script spawns them (Stone Keeper's Shards)
+for e in (32294, 32296, 39172, 39173):
+    vendor_maps[e].add(NORTHREND)
 for r in R("creature"):
     sn = script_of(r)
     if sn.startswith(SKIP_SCRIPTS) and sn not in ERA_SCRIPTS:

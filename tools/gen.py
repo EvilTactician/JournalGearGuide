@@ -127,6 +127,10 @@ def stats(it):
     return {k: (round(v, 1) if isinstance(v, float) and v != int(v) else int(v)) for k, v in s.items()}
 
 
+# Wrath's weapon skills on top: rogues' one-handed axes (3.2)
+WEAPON_SKILL_WOTLK = {"ROGUE": {0}}
+
+
 def usable_mask(it):
     mask = 0
     allow = it["AllowableClass"]
@@ -135,7 +139,7 @@ def usable_mask(it):
             continue
         if allow not in (-1, 0) and not (allow & bit) and allow != 32767 and allow != 262143:
             continue
-        if it["class"] == 2 and it["subclass"] not in WEAPON_SKILL[cls]:
+        if it["class"] == 2 and it["subclass"] not in WEAPON_SKILL[cls] | (WEAPON_SKILL_WOTLK.get(cls, set()) if WOTLK else set()):
             continue
         if it["class"] == 4 and it["subclass"] not in ARMOR_SKILL[cls]:
             continue
@@ -217,7 +221,11 @@ for prof, lst in CURATED.items():
         name, value = (e, None) if isinstance(e, str) else e
         # an item id names one item where several share a name (Mark of the Champion: melee and caster)
         placed, usable = False, False
-        for i in ([name] if isinstance(name, int) else byname.get(name, [])):
+        # (Wrath: one name for an item's normal and heroic versions: a value is the lowest version's, and a higher
+        # one's is as much more as its item level makes its stats, so the heroic one still comes first)
+        ids = [name] if isinstance(name, int) else byname.get(name, [])
+        low = min((items[i]["ItemLevel"] for i in ids if sources.get(i)), default=0)
+        for i in ids:
             it = items[i]
             iname = it["name"]
             if it["ItemLevel"] > MAX_ILVL or not (usable_mask(it) & pcls):
@@ -225,7 +233,10 @@ for prof, lst in CURATED.items():
             usable = True
             if not sources.get(i) and iname not in CRAFTED:
                 continue
-            out.append((i, value))
+            v = value
+            if WOTLK and value and low and it["ItemLevel"] > low:
+                v = int(round(value * (it["ItemLevel"] / float(low)) ** 2.5))
+            out.append((i, v))
             curated_ids.add(i)
             placed = True
         if not placed and (usable or not byname.get(name)):
@@ -235,6 +246,15 @@ for prof, lst in CURATED.items():
     curated[prof] = out
 
 # ---------------------------------------------------------------- prefilter
+def era_prof(prof):
+    """The profile as this file's list has it: Wrath's own rules (wotlk = { name, mh, oh, speed }) on top."""
+    if WOTLK and prof.get("wotlk"):
+        p = dict(prof)
+        p.update(prof["wotlk"])
+        return p
+    return prof
+
+
 def weights_of(prof):
     """The profile's weights for this file: Wrath's, else The Burning Crusade's, else Classic's."""
     if WOTLK:
@@ -246,6 +266,7 @@ def weights_of(prof):
 keep = set(curated_ids)
 TOP = 6
 for pk, prof in PROFILES.items():
+    prof = era_prof(prof)
     pcls = CLASS_BIT[prof["cls"]]
     buckets = collections.defaultdict(list)
     for i, srcs in sources.items():
@@ -313,6 +334,9 @@ def recipe_way(skill, rank, sid, recipe, label=None, bop=False):
     """{ "X", "Crafted: Alchemy", profession, skill, stage, "where the recipe comes from", the recipe's instance
     (the one that opens first when it drops in more than one), 1 when it binds on pickup }."""
     stage, where, inst = stage_of_rank(rank), "from a trainer", 0
+    if WOTLK:
+        # (Wrath's crafts are learnt in Northrend, whatever skill they need: the Dragon's Eyes need only 370)
+        stage = max(stage, 13)
     srcs = sources.get(recipe, [])
     drops = [s for s in srcs if s["k"] in ("D", "C")]
     for s in srcs:
@@ -569,6 +593,10 @@ if not TBC:
 for i in sorted(keep):
     it = items[i]
     races = it["AllowableRace"] if it["AllowableRace"] not in (-1, 0) and (it["AllowableRace"] & 0x2FF) != 0x2FF else 0
+    # (Wrath: an item flagged for one faction (FlagsExtra 1 Horde, 2 Alliance) drops only for that side: the Trial
+    # of the Crusader's Vereesa's Dexterity and Sylvanas' Cunning)
+    if WOTLK and not races and (it.get("FlagsExtra") or 0) & 3 in (1, 2):
+        races = 690 if it["FlagsExtra"] & 1 else 1101
     uniq = 1 if (it.get("maxcount") or 0) == 1 else 0
     prof = ", %d, %d" % (it["RequiredSkill"], it["RequiredSkillRank"]) if (it.get("RequiredSkill") or 0) else ""
     L.append("\t[%d] = { %s, %d, %d, %d, %d, %d, %d, %d, %d, %s, %s%s }," % (
@@ -719,6 +747,7 @@ P.append("--   weapons: \"dw\" two one-handers, \"tg\" a two-hander or one-hande
 P.append("--            two-hander, \"caster\" a one-hander and held item or shield, or a staff, \"tank\" a one-hander and")
 P.append("--            shield, \"hunter\" melee stat stick and a bow, gun or crossbow.")
 P.append("--   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.")
+P.append("--   wotlk:   Wrath of the Lich King's own name, mh, oh and speed, where its list differs (Combat's axes).")
 P.append("--   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.")
 P.append("--   ranged:  \"ranged\" bows, guns, crossbows and thrown; \"wand\"; \"relic\" (libram, idol or totem).")
 P.append("--   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, \"slow\" or \"fast\"[, most] }: a weapon")
@@ -738,6 +767,18 @@ for k, p in PROFILES.items():
     if p.get("speed"):
         extra += ", speed = { %s }" % ", ".join("%s = { %s }" % (h, ", ".join([str(v[0]), str(v[1]), lstr(v[2])] + [str(x) for x in v[3:]]))
                                                 for h, v in sorted(p["speed"].items()))
+    if p.get("wotlk"):
+        wl = p["wotlk"]
+        parts = []
+        if wl.get("name"):
+            parts.append("name = %s" % lstr(wl["name"]))
+        for hand in ("mh", "oh"):
+            if wl.get(hand):
+                parts.append("%s = { %s }" % (hand, ", ".join("[%d] = true" % x for x in sorted(wl[hand]))))
+        if wl.get("speed"):
+            parts.append("speed = { %s }" % ", ".join("%s = { %s }" % (h, ", ".join([str(v[0]), str(v[1]), lstr(v[2])] + [str(x) for x in v[3:]]))
+                                                      for h, v in sorted(wl["speed"].items())))
+        extra += ", wotlk = { %s }" % ", ".join(parts)
     P.append("\t%s = { class = %s, name = %s, role = %s, weapons = %s, ranged = %s%s," % (
         k, lstr(p["cls"]), lstr(p["name"]), lstr(p["role"]), lstr(p["weapons"]), lstr(p["ranged"]), extra))
     P.append("\t\tweights = %s%s%s }," % (ltable(p["w"]), (",\n\t\tweightsTBC = %s" % ltable(p["wtbc"])) if p.get("wtbc") else "",
