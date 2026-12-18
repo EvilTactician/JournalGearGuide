@@ -9645,8 +9645,8 @@ G.curatedWotLK = {
 		{ 45461 }, -- Drape of Icy Intent
 		{ 45224 }, -- Drape of the Lithe
 		{ 49792 }, -- Accursed Crawling Cape
-		{ 47545, 500 }, -- Vereesa's Dexterity
-		{ 47546, 500 }, -- Sylvanas' Cunning
+		{ 47545, 535 }, -- Vereesa's Dexterity
+		{ 47546, 535 }, -- Sylvanas' Cunning
 		{ 48673 }, -- Cloak of the Silver Covenant
 		{ 48668 }, -- Cloak of Serrated Blades
 		{ 46970 }, -- Drape of the Untamed Predator
@@ -9715,8 +9715,8 @@ G.curatedWotLK = {
 		{ 47581 }, -- Bracers of Swift Death
 		{ 47582 }, -- Bracers of Swift Death
 		{ 50264 }, -- Chewed Leather Wristguards
-		{ 50333 }, -- Toskk's Maximized Wristguards
-		{ 50670 }, -- Toskk's Maximized Wristguards
+		{ 50333, 485 }, -- Toskk's Maximized Wristguards
+		{ 50670, 547 }, -- Toskk's Maximized Wristguards
 		{ 51783 }, -- Vambraces of the Frost Wyrm Queen
 		{ 51820 }, -- Vambraces of the Frost Wyrm Queen
 		{ 53126 }, -- Umbrage Armbands
@@ -9862,7 +9862,7 @@ G.curatedWotLK = {
 		{ 50376 }, -- Ashen Band of Vengeance
 		{ 50387 }, -- Ashen Band of Greater Vengeance
 		{ 50401 }, -- Ashen Band of Unmatched Vengeance
-		{ 50402, 530 }, -- Ashen Band of Endless Vengeance
+		{ 50402, 595 }, -- Ashen Band of Endless Vengeance
 		{ 50186, 520 }, -- Frostbrood Sapphire Ring
 		{ 50618, 586 }, -- Frostbrood Sapphire Ring
 		{ 49949 }, -- Band of the Bone Colossus
@@ -9873,6 +9873,8 @@ G.curatedWotLK = {
 		{ 51900 }, -- Saurfang's Cold-Forged Band
 		{ 51387 }, -- Seal of the Twilight Queen
 		{ 51843 }, -- Seal of the Twilight Queen
+		{ 53133, 525 }, -- Signet of Twilight
+		{ 54576, 590 }, -- Signet of Twilight
 		{ 42987, 240 }, -- Darkmoon Card: Greatness
 		{ 44253, 240 }, -- Darkmoon Card: Greatness
 		{ 44254, 240 }, -- Darkmoon Card: Greatness
@@ -10017,8 +10019,8 @@ G.curatedWotLK = {
 		{ 51941 }, -- Pugius, Fist of Defiance
 		{ 51003 }, -- Abomination Knuckles
 		{ 51876 }, -- Abomination Knuckles
-		{ 50411 }, -- Scourgeborne Waraxe
-		{ 50654 }, -- Scourgeborne Waraxe
+		{ 50411, 0, 980 }, -- Scourgeborne Waraxe
+		{ 50654, 0, 1105 }, -- Scourgeborne Waraxe
 		{ 50759 }, -- Bone Warden's Splitter
 		{ 51938 }, -- Bone Warden's Splitter
 		{ 50183 }, -- Lungbreaker
@@ -10083,8 +10085,8 @@ G.curatedWotLK = {
 		{ 47988 }, -- Collar of Unending Torment
 		{ 49485 }, -- Sparkling Onyxia Tooth Pendant
 		{ 50228 }, -- Barbed Ymirheim Choker
-		{ 50421 }, -- Sindragosa's Cruel Claw
-		{ 50633 }, -- Sindragosa's Cruel Claw
+		{ 50421, 455 }, -- Sindragosa's Cruel Claw
+		{ 50633, 513 }, -- Sindragosa's Cruel Claw
 		{ 51779 }, -- Rimetooth Pendant
 		{ 51822 }, -- Rimetooth Pendant
 		{ 50852 }, -- Precious's Putrid Collar
@@ -10137,16 +10139,16 @@ G.curatedWotLK = {
 		{ 45461 }, -- Drape of Icy Intent
 		{ 45224 }, -- Drape of the Lithe
 		{ 49792 }, -- Accursed Crawling Cape
-		{ 47545, 500 }, -- Vereesa's Dexterity
-		{ 47546, 500 }, -- Sylvanas' Cunning
+		{ 47545 }, -- Vereesa's Dexterity
+		{ 47546 }, -- Sylvanas' Cunning
 		{ 48673 }, -- Cloak of the Silver Covenant
 		{ 48668 }, -- Cloak of Serrated Blades
 		{ 46970 }, -- Drape of the Untamed Predator
 		{ 46971 }, -- Drape of the Untamed Predator
 		{ 47257 }, -- Cloak of the Untamed Predator
 		{ 47418 }, -- Cloak of the Untamed Predator
-		{ 49998 }, -- Shadowvault Slayer's Cloak
-		{ 50653 }, -- Shadowvault Slayer's Cloak
+		{ 49998, 455 }, -- Shadowvault Slayer's Cloak
+		{ 50653, 513 }, -- Shadowvault Slayer's Cloak
 		{ 50470 }, -- Recovered Scarlet Onslaught Cape
 		{ 50764 }, -- Shawl of Nerubian Silk
 		{ 51933 }, -- Shawl of Nerubian Silk
@@ -10261,8 +10263,8 @@ G.curatedWotLK = {
 		{ 47112 }, -- Belt of the Merciless Killer
 		{ 47299 }, -- Belt of the Pitiless Killer
 		{ 47460 }, -- Belt of the Pitiless Killer
-		{ 50067 }, -- Astrylian's Sutured Cinch
-		{ 50707 }, -- Astrylian's Sutured Cinch
+		{ 50067, 572 }, -- Astrylian's Sutured Cinch
+		{ 50707, 645 }, -- Astrylian's Sutured Cinch
 		{ 50995 }, -- Vengeful Noose
 		{ 50778 }, -- Soulthief's Braided Belt
 		{ 51925 }, -- Soulthief's Braided Belt
@@ -10293,15 +10295,15 @@ G.curatedWotLK = {
 		{ 49899 }, -- Bladeborn Leggings
 		{ 50269 }, -- Fleshwerk Leggings
 		{ 49817 }, -- Shaggy Wyrmleather Leggings
-		{ 50042, 890 }, -- Gangrenous Leggings
-		{ 50697, 1004 }, -- Gangrenous Leggings
+		{ 50042 }, -- Gangrenous Leggings
+		{ 50697 }, -- Gangrenous Leggings
 		{ 50858 }, -- Plague-Soaked Leather Leggings
 		{ 51889 }, -- Plague-Soaked Leather Leggings
 		{ 51550 }, -- Ivory-Inlaid Leggings
 		{ 51841 }, -- Ivory-Inlaid Leggings
 		{ 50090 }, -- Shadowblade Legplates
-		{ 51186 }, -- Sanctified Shadowblade Legplates
-		{ 51253 }, -- Sanctified Shadowblade Legplates
+		{ 51186, 855 }, -- Sanctified Shadowblade Legplates
+		{ 51253, 964 }, -- Sanctified Shadowblade Legplates
 		{ 45564, 425 }, -- Footpads of Silence
 		{ 39701 }, -- Dawnwalkers
 		{ 40243 }, -- Footwraps of Vile Deceit
@@ -10354,7 +10356,7 @@ G.curatedWotLK = {
 		{ 50376 }, -- Ashen Band of Vengeance
 		{ 50387 }, -- Ashen Band of Greater Vengeance
 		{ 50401 }, -- Ashen Band of Unmatched Vengeance
-		{ 50402, 530 }, -- Ashen Band of Endless Vengeance
+		{ 50402, 595 }, -- Ashen Band of Endless Vengeance
 		{ 50186, 520 }, -- Frostbrood Sapphire Ring
 		{ 50618, 586 }, -- Frostbrood Sapphire Ring
 		{ 49949 }, -- Band of the Bone Colossus
@@ -10365,6 +10367,8 @@ G.curatedWotLK = {
 		{ 51900 }, -- Saurfang's Cold-Forged Band
 		{ 51387 }, -- Seal of the Twilight Queen
 		{ 51843 }, -- Seal of the Twilight Queen
+		{ 53133, 525 }, -- Signet of Twilight
+		{ 54576, 590 }, -- Signet of Twilight
 		{ 42987, 240 }, -- Darkmoon Card: Greatness
 		{ 44253, 240 }, -- Darkmoon Card: Greatness
 		{ 44254, 240 }, -- Darkmoon Card: Greatness
@@ -10481,8 +10485,8 @@ G.curatedWotLK = {
 		{ 51868 }, -- Flesh-Carving Scalpel
 		{ 50016 }, -- Rib Spreader
 		{ 50676 }, -- Rib Spreader
-		{ 49982 }, -- Heartpierce
-		{ 50641 }, -- Heartpierce
+		{ 49982, 0, 745 }, -- Heartpierce
+		{ 50641, 0, 840 }, -- Heartpierce
 		{ 51384 }, -- Bloodsipper
 		{ 51846 }, -- Bloodsipper
 	},

@@ -686,14 +686,18 @@ end
 -----------------------------------------
 -- the steps
 
-local curatedValue = {}
+local curatedValue, curatedOH = {}, {}
 local function curatedFor(profileKey)
 	local key = ((P.phase == 2 and "wotlk:") or (P.phase == 1 and "tbc:") or "") .. profileKey
-	if curatedValue[key] then return curatedValue[key] end
-	local map = {}
-	for _, e in ipairs((G.Phased("curated") or {})[profileKey] or {}) do map[e[1]] = e[2] or true end
-	curatedValue[key] = map
-	return map
+	if curatedValue[key] then return curatedValue[key], curatedOH[key] end
+	local map, oh = {}, {}
+	for _, e in ipairs((G.Phased("curated") or {})[profileKey] or {}) do
+		map[e[1]] = (e[2] and e[2] > 0) and e[2] or true
+		-- (Wrath: a weapon's own value in the off hand)
+		if e[3] then oh[e[1]] = e[3] end
+	end
+	curatedValue[key], curatedOH[key] = map, oh
+	return map, oh
 end
 
 -- A candidate: { item, value, sources, src (the one shown), tier, open, lock }
@@ -1053,8 +1057,12 @@ local function candidate(t, prof, rowKey, curated)
 	local value = (G.Score(t.stats, listWeights, weaponPart(rowKey)) + G.GemFill(t, listWeights)) * gripCost(prof, t.inv == 17)
 	local pick = curated[t.id]
 	if pick then
-		-- a hand-picked weapon's worth is for the main hand; in the off hand, as much less as off-hand damage is
-		if type(pick) == "number" and rowKey == "OH" and (prof.weights.dps or 0) > 0 then
+		-- a hand-picked weapon's worth is for the main hand; in the off hand, as much less as off-hand damage is,
+		-- unless it has an off-hand value of its own
+		local ohPick = rowKey == "OH" and select(2, curatedFor(P.profileKey))[t.id]
+		if ohPick then
+			pick = ohPick
+		elseif type(pick) == "number" and rowKey == "OH" and (prof.weights.dps or 0) > 0 then
 			pick = pick * (prof.weights.odps or 0) / prof.weights.dps
 		end
 		if type(pick) == "number" then value = math.max(value, pick) end

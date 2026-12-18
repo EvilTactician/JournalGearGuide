@@ -214,11 +214,14 @@ def group_keys(srcs):
 
 # ---------------------------------------------------------------- curated
 curated, curated_ids = {}, set()
+# (Wrath: a hand-picked weapon's value in the off hand, where the guide's off hand isn't its main hand's pick:
+# (prof, item) -> value; written as the entry's third field)
+curated_oh = {}
 for prof, lst in CURATED.items():
     out = []
     pcls = CLASS_BIT[PROFILES[prof]["cls"]]
     for e in lst:
-        name, value = (e, None) if isinstance(e, str) else e
+        name, value, ohv = (e, None, None) if isinstance(e, str) else (tuple(e) + (None,))[:3]
         # an item id names one item where several share a name (Mark of the Champion: melee and caster)
         placed, usable = False, False
         # (Wrath: one name for an item's normal and heroic versions: a value is the lowest version's, and a higher
@@ -233,10 +236,14 @@ for prof, lst in CURATED.items():
             usable = True
             if not sources.get(i) and iname not in CRAFTED:
                 continue
-            v = value
-            if WOTLK and value and low and it["ItemLevel"] > low:
-                v = int(round(value * (it["ItemLevel"] / float(low)) ** 2.5))
+            v, ov = value, ohv
+            if WOTLK and low and it["ItemLevel"] > low:
+                scale = (it["ItemLevel"] / float(low)) ** 2.5
+                v = int(round(value * scale)) if value else value
+                ov = int(round(ohv * scale)) if ohv else ohv
             out.append((i, v))
+            if ov:
+                curated_oh[(prof, i)] = ov
             curated_ids.add(i)
             placed = True
         if not placed and (usable or not byname.get(name)):
@@ -798,7 +805,9 @@ C = []
 C.append("-- Hand-picked Classic best-in-slot items and key upgrades, by spec profile. These win their raid or dungeon")
 C.append("-- tier's step over the stat-weighted pick. { item, value } gives an item whose worth is a proc or use effect")
 C.append("-- (Hand of Justice, Kiss of the Spider) a value in the profile's units. Add specs or items freely:")
-C.append("-- the item must also be in Data.lua.")
+C.append("-- the item must also be in Data.lua.%s" % ("" if not WOTLK else " { item, value, off-hand value }: a weapon's value in the off hand,"))
+if WOTLK:
+    C.append("-- where the guide's off hand isn't its main-hand pick (Combat's Scourgeborne Waraxe).")
 C.append("")
 C.append("local G = JournalGearGuide")
 C.append("")
@@ -806,7 +815,8 @@ C.append(("G.curated%s = {" % SFX) if TBC else "G.curated = {")
 for prof, lst in curated.items():
     C.append("\t%s = {" % prof)
     for i, v in lst:
-        C.append("\t\t{ %d%s }, -- %s" % (i, (", %d" % v) if v else "", items[i]["name"]))
+        ov = curated_oh.get((prof, i))
+        C.append("\t\t{ %d%s }, -- %s" % (i, ((", %d" % (v or 0)) if v or ov else "") + ((", %d" % ov) if ov else ""), items[i]["name"]))
     C.append("\t},")
 C.append("}")
 C.append("")

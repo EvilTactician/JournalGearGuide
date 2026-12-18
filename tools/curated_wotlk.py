@@ -93,6 +93,7 @@ ROGUE_COMMON_WOTLK = [
     "Ring of Carnelian and Bone", "Ashen Band of Vengeance", "Ashen Band of Greater Vengeance",
     "Ashen Band of Unmatched Vengeance", "Ashen Band of Endless Vengeance", "Frostbrood Sapphire Ring",
     "Band of the Bone Colossus", "Seal of Many Mouths", "Saurfang's Cold-Forged Band", "Seal of the Twilight Queen",
+    "Signet of Twilight",
     # trinkets (proc and use effects the stats don't show: values)
     ("Darkmoon Card: Greatness", 240), ("Mirror of Truth", 270), ("Grim Toll", 300), ("Loatheb's Shadow", 210),
     ("Sphere of Red Dragon's Blood", 220), ("Mark of Norgannon", 250), ("Fury of the Five Flights", 250),
@@ -138,13 +139,18 @@ ROGUE_ASSASSINATION_WEAPONS_WOTLK = [
 
 
 def _floors(lst, values):
-    """A list with these items' values set (name: value): the guide's pick for its stage, where the stats alone put
-    something else first (a tier piece's set bonus, hit or expertise past what the guide counts)."""
-    names = {e if isinstance(e, str) else e[0] for e in lst}
-    missing = set(values) - names
+    """A list with these items' values set (name: value, or (value, off-hand value) for a weapon whose guide pick is
+    for the off hand): the guide's pick for its stage, where the stats alone put something else first (a tier
+    piece's set bonus, hit or expertise past what the guide counts)."""
+    def name(e):
+        return e if isinstance(e, str) else e[0]
+    missing = set(values) - {name(e) for e in lst}
     assert not missing, missing
-    return [(e if isinstance(e, str) else e[0], values[e if isinstance(e, str) else e[0]]) if (e if isinstance(e, str) else e[0]) in values
-            else e for e in lst]
+    out = []
+    for e in lst:
+        v = values.get(name(e))
+        out.append(e if v is None else ((name(e),) + (tuple(v) if isinstance(v, tuple) else (v,))))
+    return out
 
 
 # The guide's picks per stage, against the values the harness gives their rivals (shown at each stage's level 80):
@@ -159,21 +165,32 @@ ROGUE_FLOORS_WOTLK = {
     "Conqueror's Terrorblade Gauntlets": 470, "Pendulum of Infinity": 345, "Soul-Devouring Cinch": 480,
     "Legguards of Cunning Deception": 560, "Footpads of Silence": 425, "Loop of the Agile": 345,
     "Brann's Signet Ring": 345, "Twirling Blades": 295,
-    # stage 16 (Icecrown Citadel): the Tier 10 helmet (two- and four-piece), Gangrenous Leggings, the Ashen Verdict's
-    # ring and Frostbrood Sapphire Ring, Vereesa's Dexterity or Sylvanas' Cunning, Whispering Fanged Skull
-    "Sanctified Shadowblade Helmet": 890, "Gangrenous Leggings": 890, "Ashen Band of Endless Vengeance": 530,
-    "Frostbrood Sapphire Ring": 520, "Vereesa's Dexterity": 500, "Sylvanas' Cunning": 500,
+    # stage 16 (Icecrown Citadel): the Tier 10 helmet (two- and four-piece), the Ashen Verdict's ring and
+    # Frostbrood Sapphire Ring, Whispering Fanged Skull
+    "Sanctified Shadowblade Helmet": 890, "Ashen Band of Endless Vengeance": 595, "Frostbrood Sapphire Ring": 520,
 }
+# Each spec's own final picks (Warcraft Tavern's and Icy Veins' last-phase lists), where the two differ:
+# Combat: Vereesa's Dexterity or Sylvanas' Cunning, Toskk's Maximized Wristguards, Gangrenous Leggings, Signet of
+# Twilight; Scourgeborne Waraxe in the off hand
+ROGUE_COMBAT_FLOORS_WOTLK = {"Vereesa's Dexterity": 535, "Sylvanas' Cunning": 535, "Gangrenous Leggings": 890,
+                             "Toskk's Maximized Wristguards": 485, "Signet of Twilight": 525}
+# Assassination: Sindragosa's Cruel Claw, Shadowvault Slayer's Cloak, Astrylian's Sutured Cinch, the Tier 10 legs,
+# Umbrage Armbands, Signet of Twilight; Heartpierce in the off hand
+ROGUE_ASSASSINATION_FLOORS_WOTLK = {"Sindragosa's Cruel Claw": 455, "Shadowvault Slayer's Cloak": 455,
+                                   "Astrylian's Sutured Cinch": 572, "Sanctified Shadowblade Legplates": 855,
+                                   "Signet of Twilight": 525}
 ROGUE_TRINKETS_WOTLK = {"Comet's Trail": 390, "Mjolnir Runestone": 380, "Blood of the Old God": 350,
                         "Whispering Fanged Skull": 530}
-ROGUE_COMMON_WOTLK = _floors(ROGUE_COMMON_WOTLK, dict(ROGUE_FLOORS_WOTLK, **ROGUE_TRINKETS_WOTLK))
+_ROGUE_COMMON_FLOORS = dict(ROGUE_FLOORS_WOTLK, **ROGUE_TRINKETS_WOTLK)
 # Assassination's main hands: the Bladebreaker at stage 15, Lungbreaker at 16 (a floor is the main hand's worth;
 # off hand, it counts as much less as off-hand damage is, so the guide's off hands stay there)
 ROGUE_ASSASSINATION_WEAPONS_WOTLK = _floors(ROGUE_ASSASSINATION_WEAPONS_WOTLK,
                                             {"Steel Bladebreaker": 900, "Stygian Bladebreaker": 900, "Lungbreaker": 1000})
 CURATED = {
-    "ROGUE_SWORDS": ROGUE_COMMON_WOTLK + ROGUE_COMBAT_WEAPONS_WOTLK,
-    "ROGUE_DAGGERS": ROGUE_COMMON_WOTLK + ROGUE_ASSASSINATION_WEAPONS_WOTLK,
+    "ROGUE_SWORDS": _floors(ROGUE_COMMON_WOTLK, dict(_ROGUE_COMMON_FLOORS, **ROGUE_COMBAT_FLOORS_WOTLK))
+    + _floors(ROGUE_COMBAT_WEAPONS_WOTLK, {"Scourgeborne Waraxe": (0, 980)}),
+    "ROGUE_DAGGERS": _floors(ROGUE_COMMON_WOTLK, dict(_ROGUE_COMMON_FLOORS, **ROGUE_ASSASSINATION_FLOORS_WOTLK))
+    + _floors(ROGUE_ASSASSINATION_WEAPONS_WOTLK, {"Heartpierce": (0, 745)}),
 }
 PROFESSION_WOTLK = {}
 # Gems, Warcraft Tavern's: Combat's armor penetration (Fractured) in red, Assassination's attack power (Bright);
