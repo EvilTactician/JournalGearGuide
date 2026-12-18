@@ -1749,7 +1749,8 @@ function G.IsUpgrade(item, carried)
 end
 function G.Knows(item)
 	local id = itemId(item)
-	if not id or not (G.items[id] or (G.tokens and G.tokens[id])) then return false end
+	-- (any expansion's item: Classic's, The Burning Crusade's or Wrath's, so the list judges them, not Pawn)
+	if not id or not (G.Item(id) or (G.tokens and G.tokens[id])) then return false end
 	local ok, view = pcall(viewForTips)
 	return ok and view ~= nil and not view.preview
 end

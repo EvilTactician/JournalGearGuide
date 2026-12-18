@@ -127,8 +127,9 @@ def stats(it):
     return {k: (round(v, 1) if isinstance(v, float) and v != int(v) else int(v)) for k, v in s.items()}
 
 
-# Wrath's weapon skills on top: rogues' one-handed axes (3.2)
-WEAPON_SKILL_WOTLK = {"ROGUE": {0}}
+# Wrath's weapon skills on top of profiles.py's (none now: rogues' one-handed axes, a 3.3.5 rogue's at any level,
+# are in WEAPON_SKILL)
+WEAPON_SKILL_WOTLK = {}
 
 
 def usable_mask(it):
@@ -294,6 +295,8 @@ for pk, prof in PROFILES.items():
             parts = [slot]
         for part in parts:
             sc = score(st, weights_of(prof), {"MH": "dps", "OH": "odps", "RANGED": "rdps"}.get(part, "dps"))
+            if part in ("MH", "OH") and it["class"] == 2:
+                sc *= (prof.get("weapon_factor") or {}).get(it["subclass"], 1)
             if sc <= 0:
                 continue
             for g in group_keys(srcs):
@@ -754,7 +757,8 @@ P.append("--   weapons: \"dw\" two one-handers, \"tg\" a two-hander or one-hande
 P.append("--            two-hander, \"caster\" a one-hander and held item or shield, or a staff, \"tank\" a one-hander and")
 P.append("--            shield, \"hunter\" melee stat stick and a bow, gun or crossbow.")
 P.append("--   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.")
-P.append("--   wotlk:   Wrath of the Lich King's own name, mh, oh and speed, where its list differs (Combat's axes).")
+P.append("--   weaponFactor: a weapon type's worth for the spec (subclass: factor), where a talent favours others.")
+P.append("--   wotlk:   Wrath of the Lich King's own name, mh, oh, speed and weaponFactor, where its list differs.")
 P.append("--   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.")
 P.append("--   ranged:  \"ranged\" bows, guns, crossbows and thrown; \"wand\"; \"relic\" (libram, idol or totem).")
 P.append("--   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, \"slow\" or \"fast\"[, most] }: a weapon")
@@ -771,6 +775,8 @@ for k, p in PROFILES.items():
             extra += ", %s = { %s }" % (hand, ", ".join("[%d] = true" % x for x in sorted(p[hand])))
     if p.get("onehand"):
         extra += ", onehand = true"
+    if p.get("weapon_factor"):
+        extra += ", weaponFactor = { %s }" % ", ".join("[%d] = %s" % (k, v) for k, v in sorted(p["weapon_factor"].items()))
     if p.get("speed"):
         extra += ", speed = { %s }" % ", ".join("%s = { %s }" % (h, ", ".join([str(v[0]), str(v[1]), lstr(v[2])] + [str(x) for x in v[3:]]))
                                                 for h, v in sorted(p["speed"].items()))
@@ -779,6 +785,8 @@ for k, p in PROFILES.items():
         parts = []
         if wl.get("name"):
             parts.append("name = %s" % lstr(wl["name"]))
+        if "weapon_factor" in wl:
+            parts.append("weaponFactor = { %s }" % ", ".join("[%d] = %s" % (k, v) for k, v in sorted(wl["weapon_factor"].items())))
         for hand in ("mh", "oh"):
             if wl.get(hand):
                 parts.append("%s = { %s }" % (hand, ", ".join("[%d] = true" % x for x in sorted(wl[hand]))))

@@ -50,14 +50,17 @@ def w(base, **extra):
 # given. Hand-picked items are left alone.
 PROFILES = {
     "ROGUE_SWORDS": dict(cls="ROGUE", name="Swords & maces", role="Melee damage", weapons="dw",
-                         mh={4, 7, 13}, oh={4, 7, 13, 15}, ranged="ranged",
+                         mh={0, 4, 7, 13}, oh={0, 4, 7, 13, 15}, ranged="ranged",
+                         # (an axe counts for less than a sword, mace or fist weapon: Sword Specialization's extra
+                         # attacks are swords' only; Wrath's Hack and Slash takes axes too)
+                         weapon_factor={0: 0.95},
                          speed={"mh": (2.6, 0.08, "slow"), "oh": (1.5, 0.08, "fast")},
                          w=w(MELEE, agi=1.6, str=1.0, dps=9, odps=4, rdps=0.5),
                          wtbc=w(MELEE_TBC, agi=1.7, str=1.0, dps=9, odps=4, rdps=0.5),
                          # Wrath: Combat, with axes (rogues' since 3.2: Hack and Slash) and fist weapons or daggers
                          # (Close Quarters Combat) in either hand
                          wwotlk=w(MELEE_WOTLK, agi=1.8, str=1.1, arp=1.5, dps=4.5, odps=2.6, rdps=0.4),
-                         wotlk=dict(name="Combat", mh={0, 4, 7, 13, 15}, oh={0, 4, 7, 13, 15},
+                         wotlk=dict(name="Combat", mh={0, 4, 7, 13, 15}, oh={0, 4, 7, 13, 15}, weapon_factor={},
                                     speed={"mh": (2.6, 0.08, "slow"), "oh": (1.8, 0.05, "fast")})),
     "ROGUE_DAGGERS": dict(cls="ROGUE", name="Daggers", role="Melee damage", weapons="dw",
                           mh={15}, oh={15}, ranged="ranged",
@@ -195,7 +198,7 @@ CLASS_BIT = {"WARRIOR": 1, "PALADIN": 2, "HUNTER": 4, "ROGUE": 8, "PRIEST": 16, 
              "MAGE": 128, "WARLOCK": 256, "DRUID": 1024}
 WEAPON_SKILL = {
     "WARRIOR": {0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 13, 15, 16, 18}, "PALADIN": {0, 1, 4, 5, 6, 7, 8},
-    "HUNTER": {0, 1, 2, 3, 6, 7, 8, 10, 13, 15, 16, 18}, "ROGUE": {2, 3, 4, 7, 13, 15, 16, 18},
+    "HUNTER": {0, 1, 2, 3, 6, 7, 8, 10, 13, 15, 16, 18}, "ROGUE": {0, 2, 3, 4, 7, 13, 15, 16, 18},
     "PRIEST": {4, 10, 15, 19}, "SHAMAN": {0, 1, 4, 5, 10, 13, 15}, "MAGE": {7, 10, 15, 19},
     "WARLOCK": {7, 10, 15, 19}, "DRUID": {4, 5, 6, 10, 13, 15},
 }

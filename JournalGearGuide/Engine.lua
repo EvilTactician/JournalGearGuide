@@ -326,6 +326,13 @@ local function weaponPart(rowKey) return (rowKey == "OH" and "odps") or (rowKey 
 -- Titan's Grip: with a two-hander in either hand you do 10% less physical damage, so a two-hander is worth that
 -- much less to a "tg" list.
 local TITANS_GRIP_COST = 0.9
+-- A weapon type's worth for the spec in a hand (Profiles.lua's weaponFactor: Combat's axes in Classic and The
+-- Burning Crusade, without Sword Specialization's extra attacks).
+local function weaponFactor(prof, t, rowKey)
+	if not (t and prof.weaponFactor and (rowKey == "MH" or rowKey == "OH") and t.class == 2) then return 1 end
+	return prof.weaponFactor[t.subclass] or 1
+end
+
 local function gripCost(prof, twoHand)
 	return (prof.weapons == "tg" and twoHand) and TITANS_GRIP_COST or 1
 end
@@ -1055,6 +1062,7 @@ local function candidate(t, prof, rowKey, curated)
 	-- keep theirs, so the guides' best in slot stays)
 	local listWeights = (P.scaledWeights and not curated[t.id]) and P.scaledWeights or prof.weights
 	local value = (G.Score(t.stats, listWeights, weaponPart(rowKey)) + G.GemFill(t, listWeights)) * gripCost(prof, t.inv == 17)
+		* weaponFactor(prof, t, rowKey)
 	local pick = curated[t.id]
 	if pick then
 		-- a hand-picked weapon's worth is for the main hand; in the off hand, as much less as off-hand damage is,
@@ -1142,7 +1150,7 @@ local function ownedFor(row, prof, curated)
 			-- (with its sockets filled as a candidate's would be)
 			local weights = P.scaledWeights or prof.weights
 			local value = (G.Score(w.stats, weights, part) + (w.item and G.GemFill(w.item, weights) or 0))
-				* gripCost(prof, w.twoHand)
+				* gripCost(prof, w.twoHand) * weaponFactor(prof, w.item, row.key)
 			-- valued as the same item would be in the list
 			local pick = curated[w.id]
 			if pick then
