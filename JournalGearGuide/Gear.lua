@@ -182,7 +182,8 @@ function G.FaireText()
 end
 
 -- How to get it, in one line.
-function G.SourceText(src)
+-- (short: a profession's own enchant, where the line under it says who can use it)
+function G.SourceText(src, short)
 	local g = src.inst and G.instances[src.inst]
 	if src.kind == "D" or src.kind == "C" then
 		-- a boss to know about first (summoned, or one of several that take turns): its tag
@@ -261,7 +262,7 @@ function G.SourceText(src)
 		-- (a discovery any skill can make has no number to show)
 		local t = src.who .. ((src.rank or 0) > 0 and (" (" .. src.rank .. ")") or "")
 		if src.where then t = t .. hint(src.where) end
-		if src.bop then t = t .. hint("binds on pickup: you make it yourself") end
+		if src.bop then t = t .. hint(short and "binds on pickup" or "binds on pickup: you make it yourself") end
 		return t
 	end
 	return ""
@@ -842,12 +843,12 @@ local function build(panel)
 		local function ways(o)
 			for i, w in ipairs(o.ways) do
 				if i > 3 then break end
-				GameTooltip:AddLine(G.SourceText(w), 0.8, 0.8, 0.8, true)
+				GameTooltip:AddLine(G.SourceText(w, o.self), 0.8, 0.8, 0.8, true)
 			end
 			if o.self then
 				local w = o.ways[1]
-				GameTooltip:AddLine("Only you can put it on, on your own gear: it's your " .. ((w and G.PROFESSIONS[w.skill]) or "profession") .. "'s.",
-					0.8, 0.8, 0.8, true)
+				GameTooltip:AddLine("You need " .. ((w and G.PROFESSIONS[w.skill]) or "the profession") .. " " .. (w and w.rank or "")
+					.. " to use this.", 0.8, 0.8, 0.8, true)
 			elseif o.spell then
 				GameTooltip:AddLine("An enchanter with the recipe can put it on for you.", 0.8, 0.8, 0.8, true)
 			end
@@ -875,7 +876,7 @@ local function build(panel)
 			GameTooltip:AddLine("|cff9d9d9d" .. label .. "|r " .. G.EnchantName(o) .. effect(o), 1, 1, 1, true)
 			local w = o.ways[1]
 			if w and w.needSkill then
-				GameTooltip:AddLine("Needs " .. (G.PROFESSIONS[w.skill] or "the profession") .. " " .. w.rank .. ".", 1, 0.4, 0.4, true)
+				GameTooltip:AddLine("You need " .. (G.PROFESSIONS[w.skill] or "the profession") .. " " .. w.rank .. " to use this.", 1, 0.4, 0.4, true)
 			elseif w and not w.open then
 				local g = w.inst and G.instances[w.inst]
 				GameTooltip:AddLine(g and ("Opens with " .. g.name .. " (Stage " .. w.stage .. ").") or ("Opens at Stage " .. w.stage .. "."),
