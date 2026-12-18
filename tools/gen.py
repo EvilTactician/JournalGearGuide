@@ -895,6 +895,12 @@ def enchant_stats(e):
             s["armor"] += pts
         elif kind == 1:
             proc = ench_str(r[14])
+        elif kind == 8:
+            # a prismatic socket (Blacksmithing's on bracers and gloves): worth a gem, the addon's own pick
+            s["socket"] += 1
+    # a proc the stats read as next to nothing (Lightweave Embroidery's equip spell reads as a point of spirit)
+    if proc is None and ench_str(r[14]) in ENCHANT_PROCS:
+        proc = ench_str(r[14])
     return s, proc
 
 
@@ -942,8 +948,24 @@ for e in sorted(crafts.enchants):
     known.add(e)
     skill, rank, sid, recipe = ways[0]
     for slot in enchant_slots(sid):
-        options[slot].append("{ e = %d, spell = %d, level = %d, sub = %d, ways = { %s } }" % (
-            e, sid, ENCH[e][37], weapon_mask(sid), recipe_way(skill, rank, sid, recipe, "Enchanting")))
+        # (a ring enchant only an enchanter can put on, and only on their own rings)
+        own = WOTLK and slot == "FINGER"
+        options[slot].append("{ e = %d, spell = %d, level = %d, sub = %d%s, ways = { %s } }" % (
+            e, sid, ENCH[e][37], weapon_mask(sid), ", self = true" if own else "",
+            recipe_way(skill, rank, sid, recipe, "Enchanting", bop=own)))
+
+# Wrath: what other professions put on their own gear (Tailoring's embroideries, Leatherworking's fur linings,
+# Engineering's tinkers, Inscription's shoulder inscriptions, Blacksmithing's extra sockets): for the crafter alone
+SELF_PROFS = {164, 165, 197, 202, 773}
+for e in sorted(crafts.enchants) if WOTLK else []:
+    ways = [w for w in crafts.enchanted_by(e) if w[0] in SELF_PROFS and 375 < w[1] <= 450]
+    if not ways or e not in ENCH:
+        continue
+    known.add(e)
+    skill, rank, sid, recipe = ways[0]
+    for slot in enchant_slots(sid):
+        options[slot].append("{ e = %d, spell = %d, level = %d, sub = %d, self = true, ways = { %s } }" % (
+            e, sid, ENCH[e][37], weapon_mask(sid), recipe_way(skill, rank, sid, recipe, bop=True)))
 
 # enchants that come as an item (arcanums, signets, armor kits, scopes)
 for i in sorted(EXTRA):
@@ -1109,13 +1131,17 @@ X.append(("G.professionConsumables%s = {" % SFX) if TBC else "G.professionConsum
 for prof, lst in PROFESSION_CONSUMABLES.items():
     skill = next(k for k, v in PROFESSIONS.items() if v == prof)
     X.append("\t[%d] = { -- %s" % (skill, prof))
-    for name, note in lst:
+    for e in lst:
+        # (name, note) or (name, note, the roles it's for)
+        name, note, roles = (tuple(e) + (None,))[:3]
         ids = [i for i in byname.get(name, []) if i in EXTRA]
         if not ids:
             print("profession consumable not found:", name, file=sys.stderr)
             continue
         extra_items.add(ids[0])
-        X.append("\t\t{ %d, %d, %s }, -- %s" % (ids[0], items[ids[0]]["RequiredSkillRank"] or 0, lstr(note), name))
+        X.append("\t\t{ %d, %d, %s%s }, -- %s" % (ids[0], items[ids[0]]["RequiredSkillRank"] or 0, lstr(note),
+                                                    (", { %s }" % ", ".join("[%s] = true" % lstr(r) for r in roles)) if roles else "",
+                                                    name))
     X.append("\t},")
 X.append("}")
 

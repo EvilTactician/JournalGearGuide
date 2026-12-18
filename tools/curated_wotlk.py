@@ -208,7 +208,7 @@ PRIEST_HEAL_COMMON_WOTLK = [
     "Love's Prisoner", "Arcane Loops of Anger", "Bone Sentinel's Amulet", "Soulcleave Pendant", "Holiday's Grace",
     # shoulders
     "Dark Runic Mantle", "Valorous Shoulderpads of Faith", "Heroes' Shoulderpads of Faith", "Miasma Mantle",
-    "Mantle of the Extensive Mind", "Mantle of Dissemination", "Sympathetic Amice",
+    "Mantle of the Extensive Mind", "Mantle of Dissemination", "Sympathetic Amice", "Iceshear Mantle",
     "Valorous Shoulderpads of Sanctification", "Conqueror's Shoulderpads of Sanctification",
     "Amice of Inconceivable Horror", "Mantle of the Unknowing", "Mantle of Wavering Calm",
     "Velen's Shoulderpads of Triumph", "Zabra's Shoulderpads of Triumph", "Pauldrons of Revered Mortality",
@@ -217,7 +217,7 @@ PRIEST_HEAL_COMMON_WOTLK = [
     "Sanctified Crimson Acolyte Shoulderpads", "Bloodstained Surgeon's Shoulderguards",
     # back
     "Deathchill Cloak", "Pennant Cloak", "Cloak of Kea Feathers", "Cloak of the Dying", "Disguise of the Kumiho",
-    "Wispcloak", "Cape of the Unworthy Wizard", "Drape of the Messenger",
+    "Wispcloak", "Cape of the Unworthy Wizard", "Drape of the Messenger", "Cloak of the Dormant Blaze",
     "Shawl of the Caretaker", "Drape of the Sullen Goddess", "Sunglimmer Cloak", "Sunglimmer Drape",
     "Drape of Mortal Downfall", "Maiden's Favor", "Maiden's Adoration", "Jaina's Radiance", "Aethas' Intensity",
     "Bolvar's Devotion", "Lady Liadrin's Conviction", "Drape of Bitter Incantation", "Drape of the Sunreavers",
@@ -282,7 +282,7 @@ PRIEST_HEAL_COMMON_WOTLK = [
     "Ashen Band of Wisdom", "Ashen Band of Greater Wisdom", "Ashen Band of Unmatched Wisdom",
     "Ashen Band of Endless Wisdom", "Incarnadine Band of Mending",
     # trinkets
-    "Soul Preserver", "Forethought Talisman", "Figurine - Sapphire Owl", "Darkmoon Card: Illusion",
+    "Je'Tze's Bell", "Soul Preserver", "Forethought Talisman", "Figurine - Sapphire Owl", "Darkmoon Card: Illusion",
     "Spark of Hope", "Show of Faith", "Illustration of the Dragon Soul", "Meteorite Crystal", "Sif's Remembrance",
     "Scale of Fates", "Solace of the Defeated", "Solace of the Fallen", "Nevermelting Ice Crystal", "Althor's Abacus",
     "Sliver of Pure Ice", "Purified Lunar Dust", "Glowing Twilight Scale", "Spark of Life",
@@ -299,7 +299,7 @@ PRIEST_HEAL_COMMON_WOTLK = [
     "Mystifying Charm", "Chalice of Benedictus", "Lightbane Focus", "Symbol of Transgression",
     "Talisman of Heedless Sins", "Shriveled Heart", "Shadow Silk Spindle", "Scourgelord's Baton", "Sundial of Eternal Dusk",
     # wands
-    "Wand of Ahn'kahet", "Wand of the Archlich", "Rod of the Fallen Monarch", "Fading Glow",
+    "Wand of Ahn'kahet", "Wand of the Archlich", "Contortion", "Rod of the Fallen Monarch", "Fading Glow",
     "Plague Igniter", "Touch of Horror", "Petrified Ivy Sprig", "Scepter of Creation", "Scepter of Lost Souls",
     "Nurturing Touch", "Rod of Imprisoned Souls", "Scepter of Imprisoned Souls", "Soulsplinter", "Coffin Nail",
     "Nightmare Ender", "Corpse-Impaling Spike", "Lana'thel's Bloody Nail", "Wand of Ruby Claret",
@@ -315,7 +315,7 @@ PRIEST_SHADOW_WOTLK = [
     "Thaumaturge's Crackling Cowl",
     # neck
     "Chain of the Ancient Wyrm", "Pendant of the Shallow Grave", "Necklace of the Glittering Chamber",
-    "Circle of Arcane Streams", "Sapphire Amulet of Renewal", "Pendant of Fiery Havoc",
+    "Circle of Arcane Streams", "Chain of Latent Energies", "Sapphire Amulet of Renewal", "Pendant of Fiery Havoc",
     "Wyrmrest Necklace of Power", "Cosmic Lights", "Thunderstorm Amulet", "Wail of the Val'kyr", "Cry of the Val'kyr",
     "Blood Queen's Crimson Choker", "Bone Sentinel's Amulet", "Soulcleave Pendant", "Amulet of the Silent Eulogy",
     # shoulders
@@ -357,7 +357,7 @@ PRIEST_SHADOW_WOTLK = [
     "Binding of the Dragon Matriarch", "Plush Sash of Guzbah", "Agonal Sash", "Sash of Mortal Desire",
     "Leash of Heedless Magic", "Cincture of Polarity", "Belt of False Dignity", "Starwatcher's Binding",
     "Cord of the White Dawn", "Sash of Ancient Power", "Sash of Potent Incantations", "Belt of the Tenebrous Mist",
-    "Cord of the Tenebrous Mist", "Icehowl Binding", "Belt of Biting Cold", "Cord of Biting Cold",
+    "Cord of the Tenebrous Mist", "Icehowl Binding", "Icehowl Cinch", "Belt of Biting Cold", "Cord of Biting Cold",
     "Crushing Coldwraith Belt", "Cord of the Patronizing Practitioner", "Lingering Illness", "Cauterized Cord",
     "Misbegotten Belt",
     # legs
@@ -373,7 +373,7 @@ PRIEST_SHADOW_WOTLK = [
     "Arcanic Tramplers", "Boots of Impetuous Ideals", "Boots of Forlorn Wishes", "Boots of Fiery Resolution",
     "Treads of the False Oracle", "Spellslinger's Slippers", "Sandals of the Mourning Widow",
     "Boots of the Mourning Widow", "Boots of the Icy Floe", "Footpads of the Icy Floe",
-    "Sandals of the Silver Magus", "Plague Scientist's Boots", "Sandals of Consecration", "Pale Corpse Boots",
+    "Sunreaver Magus' Sandals", "Sandals of the Silver Magus", "Plague Scientist's Boots", "Sandals of Consecration", "Pale Corpse Boots",
     # rings
     "Nebula Band", "Signet of Soft Lament", "Band of Channeled Magic", "Signet of the Malevolent", "Ring of the Fated",
     "Titanium Spellshock Ring", "Signet of Manifested Pain", "Lost Jewel", "Conductive Seal", "Pyrelight Circle",
@@ -389,7 +389,7 @@ PRIEST_SHADOW_WOTLK = [
     "Dislodged Foreign Object", "Muradin's Spyglass", "Nevermelting Ice Crystal", "Charred Twilight Scale",
     # weapons
     "Aesuga, Hand of the Ardent Champion", "Icecore Staff", "Hammer of the Astral Plane", "The Soulblade",
-    "Blade of Dormant Memories", "Greatstaff of the Nexus", "Torch of Holy Fire", "Damnation",
+    "Blade of Dormant Memories", "Greatstaff of the Nexus", "Torch of Holy Fire", "Haunting Call", "Damnation",
     "Val'anyr, Hammer of Ancient Kings", "Starshard Edge", "Staff of Endless Winter", "Soulscribe", "Suffering's End",
     "Misery's End", "Barb of Tarasque", "Blade of Tarasque", "Sunreaver Disciple's Blade", "Blade of the Silver Disciple",
     "Royal Scepter of Terenas II", "Tel'thas, Dagger of the Blood King", "Frozen Bonespike",
@@ -494,13 +494,18 @@ _ROGUE_COMMON = [Cheaper("Flask of Endless Rage", "Elixir of Mighty Agility"), "
 # Priests, Warcraft Tavern's: Flask of the Frost Wyrm (Spellpower Elixir the cheaper choice), Fish Feast (it feeds
 # the group; Firecracker Salmon on your own); healers a Runic Mana Potion, Shadow a Potion of Speed and Potion of
 # Wild Magic (one before the pull, one in the fight)
-_PRIEST_COMMON = [Cheaper("Flask of the Frost Wyrm", "Spellpower Elixir"),
-                  Cheaper(("Fish Feast", "Spell power, for your whole group: any cook makes it."), "Firecracker Salmon")]
+_PRIEST_FLASK = [Cheaper("Flask of the Frost Wyrm", ("Spellpower Elixir", "With Elixir of Mighty Mageblood, instead of a flask.")),
+                 ("Elixir of Mighty Mageblood", "With Spellpower Elixir, instead of a flask.")]
+_FEAST = ("Fish Feast", "Spell power, for your whole group: any cook makes it.")
 CONSUMABLES = {
-    "PRIEST_DISC": _PRIEST_COMMON + ["Runic Mana Potion"],
-    "PRIEST_HEAL": _PRIEST_COMMON + ["Runic Mana Potion"],
-    "PRIEST_SHADOW": _PRIEST_COMMON + [("Potion of Wild Magic", "Drink it just before the pull."),
-                                       ("Potion of Speed", "Your one potion in the fight.")],
+    # food: Discipline's haste (Imperial Manta Steak), Holy's (Spicy Blue Nettlefish), Shadow's spell power
+    # (Firecracker Salmon) when you eat alone
+    "PRIEST_DISC": _PRIEST_FLASK + [Cheaper(_FEAST, ("Imperial Manta Steak", "Haste, when you eat alone.")),
+                                    "Runic Mana Potion"],
+    "PRIEST_HEAL": _PRIEST_FLASK + [Cheaper(_FEAST, ("Spicy Blue Nettlefish", "When you eat alone.")), "Runic Mana Potion"],
+    "PRIEST_SHADOW": _PRIEST_FLASK + [Cheaper(_FEAST, ("Firecracker Salmon", "Spell power, when you eat alone.")),
+                                      ("Potion of Wild Magic", "Drink it just before the pull."),
+                                      ("Potion of Speed", "Your one potion in the fight.")],
     "ROGUE_SWORDS": [("Instant Poison IX", "Put it on your main hand."), ("Deadly Poison IX", "Put it on your off hand.")]
     + _ROGUE_COMMON[:1] + [Cheaper(("Hearty Rhino", "Armor penetration: until you reach its cap, then Fish Feast."),
                                    ("Fish Feast", "Attack power, for your whole group: any cook makes it."))] + _ROGUE_COMMON[1:],
@@ -508,12 +513,33 @@ CONSUMABLES = {
     + _ROGUE_COMMON[:1] + [Cheaper(("Fish Feast", "Attack power, for your whole group: any cook makes it."),
                                    "Poached Northern Sculpin")] + _ROGUE_COMMON[1:],
 }
-PROFESSION_CONSUMABLES = {}
+# Engineers' own, by role: an injector kit (its potion, stronger for an engineer) and, for damage, the sapper
+# charge. (name, what it's for, the roles it's for)
+_DPS = ("Melee damage", "Spell damage", "Ranged damage")
+PROFESSION_CONSUMABLES = {
+    "Engineering": [
+        ("Mana Injector Kit", "Opens into Runic Mana Injectors: mana, as a Runic Mana Potion but more for an engineer "
+         "(it shares the potion cooldown).", ("Healer", "Spell damage")),
+        ("Healing Injector Kit", "Opens into Runic Healing Injectors: health, as a Runic Healing Potion but more for an "
+         "engineer (it shares the potion cooldown).", ("Melee damage", "Ranged damage", "Tank")),
+        ("Global Thermal Sapper Charge", "A big burst of fire damage around you; it hurts you too.", _DPS),
+    ],
+}
 CRAFTED = {}
 CURATED_NOTES = {}
 BOSS_NOTES = {}
-# Black Magic: 250 haste for 10 seconds on a spell hit, up most of a fight (Warcraft Tavern's pick for Shadow)
-ENCHANT_PROCS = {"Black Magic": {"PRIEST_SHADOW": 150}}
+# Procs and uses the stats can't see, valued in each list's units (spell power, attack power) by how much of a
+# fight they're up: Black Magic (250 haste for 10 seconds on a spell hit, up most of a fight: Warcraft Tavern's
+# pick for Shadow); a tailor's Lightweave Embroidery (295 spell power for 15 seconds, about a quarter of a fight)
+# and Swordguard Embroidery (400 attack power, likewise); an engineer's Hyperspeed Accelerators (340 haste for 12
+# seconds a minute)
+ENCHANT_PROCS = {
+    "Black Magic": {"PRIEST_SHADOW": 150},
+    "Lightweave Embroidery": {"PRIEST_SHADOW": 68, "PRIEST_DISC": 68, "PRIEST_HEAL": 68},
+    "Swordguard Embroidery": {"ROGUE_SWORDS": 105, "ROGUE_DAGGERS": 105},
+    "Hyperspeed Accelerators": {"PRIEST_SHADOW": 58, "PRIEST_DISC": 41, "PRIEST_HEAL": 51, "ROGUE_SWORDS": 92,
+                                "ROGUE_DAGGERS": 92},
+}
 # Bosses a script brings in that simply turn up as the encounter goes (no note needed): the Trials' bosses, Halls
 # of Reflection's, Onyxia, Yogg-Saron, Sindragosa, Tyrannus and the Violet Hold's Cyanigosa
 EVENT_BOSSES = {

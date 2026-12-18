@@ -9642,6 +9642,7 @@ G.curatedWotLK = {
 		{ 39310 }, -- Mantle of the Extensive Mind
 		{ 40555 }, -- Mantle of Dissemination
 		{ 40289 }, -- Sympathetic Amice
+		{ 46344 }, -- Iceshear Mantle
 		{ 45390 }, -- Valorous Shoulderpads of Sanctification
 		{ 46190, 220 }, -- Conqueror's Shoulderpads of Sanctification
 		{ 46068 }, -- Amice of Inconceivable Horror
@@ -9670,6 +9671,7 @@ G.curatedWotLK = {
 		{ 41609 }, -- Wispcloak
 		{ 40405 }, -- Cape of the Unworthy Wizard
 		{ 46042 }, -- Drape of the Messenger
+		{ 46347 }, -- Cloak of the Dormant Blaze
 		{ 45317 }, -- Shawl of the Caretaker
 		{ 45486, 165 }, -- Drape of the Sullen Goddess
 		{ 45618 }, -- Sunglimmer Cloak
@@ -9947,6 +9949,7 @@ G.curatedWotLK = {
 		{ 50400, 250 }, -- Ashen Band of Endless Wisdom
 		{ 50174, 225 }, -- Incarnadine Band of Mending
 		{ 50720, 254 }, -- Incarnadine Band of Mending
+		{ 37835 }, -- Je'Tze's Bell
 		{ 37111 }, -- Soul Preserver
 		{ 40258 }, -- Forethought Talisman
 		{ 42413 }, -- Figurine - Sapphire Owl
@@ -10029,6 +10032,7 @@ G.curatedWotLK = {
 		{ 50635 }, -- Sundial of Eternal Dusk
 		{ 37619 }, -- Wand of Ahn'kahet
 		{ 39426 }, -- Wand of the Archlich
+		{ 39473 }, -- Contortion
 		{ 37238 }, -- Rod of the Fallen Monarch
 		{ 40245 }, -- Fading Glow
 		{ 40284 }, -- Plague Igniter
@@ -10120,6 +10124,7 @@ G.curatedWotLK = {
 		{ 39310 }, -- Mantle of the Extensive Mind
 		{ 40555 }, -- Mantle of Dissemination
 		{ 40289 }, -- Sympathetic Amice
+		{ 46344 }, -- Iceshear Mantle
 		{ 45390 }, -- Valorous Shoulderpads of Sanctification
 		{ 46190, 235 }, -- Conqueror's Shoulderpads of Sanctification
 		{ 46068 }, -- Amice of Inconceivable Horror
@@ -10148,6 +10153,7 @@ G.curatedWotLK = {
 		{ 41609 }, -- Wispcloak
 		{ 40405 }, -- Cape of the Unworthy Wizard
 		{ 46042 }, -- Drape of the Messenger
+		{ 46347 }, -- Cloak of the Dormant Blaze
 		{ 45317 }, -- Shawl of the Caretaker
 		{ 45486 }, -- Drape of the Sullen Goddess
 		{ 45618 }, -- Sunglimmer Cloak
@@ -10425,6 +10431,7 @@ G.curatedWotLK = {
 		{ 50400, 265 }, -- Ashen Band of Endless Wisdom
 		{ 50174 }, -- Incarnadine Band of Mending
 		{ 50720 }, -- Incarnadine Band of Mending
+		{ 37835 }, -- Je'Tze's Bell
 		{ 37111 }, -- Soul Preserver
 		{ 40258 }, -- Forethought Talisman
 		{ 42413 }, -- Figurine - Sapphire Owl
@@ -10507,6 +10514,7 @@ G.curatedWotLK = {
 		{ 50635, 254 }, -- Sundial of Eternal Dusk
 		{ 37619 }, -- Wand of Ahn'kahet
 		{ 39426 }, -- Wand of the Archlich
+		{ 39473 }, -- Contortion
 		{ 37238 }, -- Rod of the Fallen Monarch
 		{ 40245 }, -- Fading Glow
 		{ 40284 }, -- Plague Igniter
@@ -10564,6 +10572,7 @@ G.curatedWotLK = {
 		{ 45933 }, -- Pendant of the Shallow Grave
 		{ 40486 }, -- Necklace of the Glittering Chamber
 		{ 40427 }, -- Circle of Arcane Streams
+		{ 39472 }, -- Chain of Latent Energies
 		{ 45243, 230 }, -- Sapphire Amulet of Renewal
 		{ 45133 }, -- Pendant of Fiery Havoc
 		{ 44661 }, -- Wyrmrest Necklace of Power
@@ -10746,6 +10755,8 @@ G.curatedWotLK = {
 		{ 46973, 341 }, -- Cord of the Tenebrous Mist
 		{ 47855 }, -- Icehowl Binding
 		{ 47994 }, -- Icehowl Binding
+		{ 47617 }, -- Icehowl Cinch
+		{ 47921 }, -- Icehowl Cinch
 		{ 47286 }, -- Belt of Biting Cold
 		{ 47447 }, -- Belt of Biting Cold
 		{ 47081 }, -- Cord of Biting Cold
@@ -10811,6 +10822,8 @@ G.curatedWotLK = {
 		{ 47482 }, -- Boots of the Icy Floe
 		{ 47194 }, -- Footpads of the Icy Floe
 		{ 47205 }, -- Footpads of the Icy Floe
+		{ 47873 }, -- Sunreaver Magus' Sandals
+		{ 48012 }, -- Sunreaver Magus' Sandals
 		{ 47721 }, -- Sandals of the Silver Magus
 		{ 47940 }, -- Sandals of the Silver Magus
 		{ 50062, 320 }, -- Plague Scientist's Boots
@@ -10879,6 +10892,7 @@ G.curatedWotLK = {
 		{ 39271 }, -- Blade of Dormant Memories
 		{ 40489 }, -- Greatstaff of the Nexus
 		{ 40395 }, -- Torch of Holy Fire
+		{ 40408 }, -- Haunting Call
 		{ 40348 }, -- Damnation
 		{ 46017 }, -- Val'anyr, Hammer of Ancient Kings
 		{ 45620 }, -- Starshard Edge
@@ -11945,6 +11959,11 @@ G.enchantsWotLK = {
 		{ e = 3296, spell = 47899, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 440, 13, "recipe sold by Vanessa Sellers", 0 } } },
 		{ e = 3825, spell = 60609, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 350, 13, "from a trainer", 0 } } },
 		{ e = 3831, spell = 47898, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 430, 13, "recipe sold by Vanessa Sellers", 0 } } },
+		{ e = 3605, spell = 55002, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Engineering", 202, 380, 13, "from a trainer", 0, 1 } } },
+		{ e = 3722, spell = 55642, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Tailoring", 197, 420, 13, "from a trainer", 0, 1 } } },
+		{ e = 3728, spell = 55769, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Tailoring", 197, 420, 13, "from a trainer", 0, 1 } } },
+		{ e = 3730, spell = 55777, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Tailoring", 197, 420, 13, "from a trainer", 0, 1 } } },
+		{ e = 3859, spell = 63765, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Engineering", 202, 380, 13, "from a trainer", 0, 1 } } },
 	},
 	CHEST = {
 		{ e = 24, spell = 7443, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 20, 13, "from a recipe", 0 } } },
@@ -11999,17 +12018,18 @@ G.enchantsWotLK = {
 		{ e = 3824, spell = 60606, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 375, 13, "from a trainer", 0 } } },
 		{ e = 3826, spell = 60623, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 385, 13, "from a trainer", 0 } } },
 		{ e = 3858, spell = 63746, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 225, 13, "from a trainer", 0 } } },
+		{ e = 3606, spell = 55016, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Engineering", 202, 405, 13, "from a trainer", 0, 1 } } },
 		{ e = 3329, item = 38375, level = 70, classes = 0, sub = 0 },
 		{ e = 3330, item = 38376, level = 70, classes = 0, sub = 0 },
 	},
 	FINGER = {
-		{ e = 2928, spell = 27924, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 360, 13, "from a recipe", 0 } } },
-		{ e = 2929, spell = 27920, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 360, 13, "from a recipe", 0 } } },
-		{ e = 2930, spell = 27926, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 370, 13, "from a recipe", 0 } } },
-		{ e = 2931, spell = 27927, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 375, 13, "from a recipe", 0 } } },
-		{ e = 3791, spell = 59636, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 400, 13, "from a trainer", 0 } } },
-		{ e = 3839, spell = 44645, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 400, 13, "from a trainer", 0 } } },
-		{ e = 3840, spell = 44636, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 400, 13, "from a trainer", 0 } } },
+		{ e = 2928, spell = 27924, level = 0, sub = 0, self = true, ways = { { "X", "Enchanting", 333, 360, 13, "from a recipe", 0, 1 } } },
+		{ e = 2929, spell = 27920, level = 0, sub = 0, self = true, ways = { { "X", "Enchanting", 333, 360, 13, "from a recipe", 0, 1 } } },
+		{ e = 2930, spell = 27926, level = 0, sub = 0, self = true, ways = { { "X", "Enchanting", 333, 370, 13, "from a recipe", 0, 1 } } },
+		{ e = 2931, spell = 27927, level = 0, sub = 0, self = true, ways = { { "X", "Enchanting", 333, 375, 13, "from a recipe", 0, 1 } } },
+		{ e = 3791, spell = 59636, level = 0, sub = 0, self = true, ways = { { "X", "Enchanting", 333, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3839, spell = 44645, level = 0, sub = 0, self = true, ways = { { "X", "Enchanting", 333, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3840, spell = 44636, level = 0, sub = 0, self = true, ways = { { "X", "Enchanting", 333, 400, 13, "from a trainer", 0, 1 } } },
 	},
 	HANDS = {
 		{ e = 684, spell = 33995, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 340, 13, "from a trainer", 0 } } },
@@ -12041,10 +12061,15 @@ G.enchantsWotLK = {
 		{ e = 3246, spell = 44592, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 360, 13, "from a trainer", 0 } } },
 		{ e = 3253, spell = 44625, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 435, 13, "recipe sold by Vanessa Sellers", 0 } } },
 		{ e = 3829, spell = 44513, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 395, 13, "from a recipe", 0 } } },
+		{ e = 3603, spell = 54998, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Engineering", 202, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3604, spell = 54999, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Engineering", 202, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3723, spell = 55641, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Blacksmithing", 164, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3860, spell = 63770, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Engineering", 202, 400, 13, "from a trainer", 0, 1 } } },
 		{ e = 3329, item = 38375, level = 70, classes = 0, sub = 0 },
 		{ e = 3330, item = 38376, level = 70, classes = 0, sub = 0 },
 	},
 	HEAD = {
+		{ e = 3878, spell = 67839, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Engineering", 202, 410, 13, "from a trainer", 0, 1 } } },
 		{ e = 3329, item = 38375, level = 70, classes = 0, sub = 0 },
 		{ e = 3330, item = 38376, level = 70, classes = 0, sub = 0 },
 		{ e = 3795, item = 44069, level = 80, classes = 0, sub = 0 },
@@ -12068,6 +12093,10 @@ G.enchantsWotLK = {
 		{ e = 3842, item = 50373, level = 80, classes = 0, sub = 0 },
 	},
 	LEGS = {
+		{ e = 3327, spell = 60583, level = 65, sub = 0, self = true, ways = { { "X", "Crafted: Leatherworking", 165, 405, 13, "from a trainer", 0, 1 } } },
+		{ e = 3328, spell = 60584, level = 65, sub = 0, self = true, ways = { { "X", "Crafted: Leatherworking", 165, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3872, spell = 56039, level = 65, sub = 0, self = true, ways = { { "X", "Crafted: Tailoring", 197, 405, 13, "from a trainer", 0, 1 } } },
+		{ e = 3873, spell = 56034, level = 65, sub = 0, self = true, ways = { { "X", "Crafted: Tailoring", 197, 405, 13, "from a trainer", 0, 1 } } },
 		{ e = 3325, item = 38371, level = 70, classes = 0, sub = 0 },
 		{ e = 3326, item = 38372, level = 70, classes = 0, sub = 0 },
 		{ e = 3822, item = 38373, level = 80, classes = 0, sub = 0 },
@@ -12101,6 +12130,10 @@ G.enchantsWotLK = {
 		{ e = 3849, item = 44936, level = 70, classes = 0, sub = 0 },
 	},
 	SHOULDER = {
+		{ e = 3835, spell = 61117, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Inscription", 773, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3836, spell = 61118, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Inscription", 773, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3837, spell = 61119, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Inscription", 773, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3838, spell = 61120, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Inscription", 773, 400, 13, "from a trainer", 0, 1 } } },
 		{ e = 3329, item = 38375, level = 70, classes = 0, sub = 0 },
 		{ e = 3330, item = 38376, level = 70, classes = 0, sub = 0 },
 		{ e = 3793, item = 44067, level = 80, classes = 0, sub = 0 },
@@ -12131,6 +12164,10 @@ G.enchantsWotLK = {
 		{ e = 2646, spell = 27837, level = 0, sub = 1378, ways = { { "X", "Enchanting", 333, 290, 13, "from a recipe", 0 } } },
 		{ e = 3854, spell = 62948, level = 0, sub = 1024, ways = { { "X", "Enchanting", 333, 450, 13, "recipe sold by Vanessa Sellers", 0 } } },
 		{ e = 3855, spell = 62959, level = 0, sub = 1024, ways = { { "X", "Enchanting", 333, 385, 13, "from a trainer", 0 } } },
+	},
+	WAIST = {
+		{ e = 3599, spell = 54736, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Engineering", 202, 390, 13, "from a trainer", 0, 1 } } },
+		{ e = 3601, spell = 54793, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Engineering", 202, 380, 13, "from a trainer", 0, 1 } } },
 	},
 	WEAPON = {
 		{ e = 249, spell = 7786, level = 0, sub = 189939, ways = { { "X", "Enchanting", 333, 90, 13, "from a recipe", 0 } } },
@@ -12219,6 +12256,15 @@ G.enchantsWotLK = {
 		{ e = 2679, spell = 27913, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 335, 13, "from a recipe", 0 } } },
 		{ e = 3845, spell = 44575, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 430, 13, "recipe sold by Vanessa Sellers", 0 } } },
 		{ e = 3850, spell = 62256, level = 0, sub = 0, ways = { { "X", "Enchanting", 333, 450, 13, "recipe sold by Vanessa Sellers", 0 } } },
+		{ e = 3717, spell = 55628, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Blacksmithing", 164, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3756, spell = 57683, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Leatherworking", 165, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3757, spell = 57690, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Leatherworking", 165, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3758, spell = 57691, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Leatherworking", 165, 400, 13, "from a trainer", 0, 1 } } },
+		{ e = 3759, spell = 57692, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Leatherworking", 165, 400, 13, "from a recipe", 0, 1 } } },
+		{ e = 3760, spell = 57694, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Leatherworking", 165, 400, 13, "from a recipe", 0, 1 } } },
+		{ e = 3761, spell = 57696, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Leatherworking", 165, 400, 13, "from a recipe", 0, 1 } } },
+		{ e = 3762, spell = 57699, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Leatherworking", 165, 400, 13, "from a recipe", 0, 1 } } },
+		{ e = 3763, spell = 57701, level = 0, sub = 0, self = true, ways = { { "X", "Crafted: Leatherworking", 165, 400, 13, "from a recipe", 0, 1 } } },
 	},
 }
 
@@ -12487,6 +12533,8 @@ for k, v in pairs({
 	[3316] = { crit = 6 }, -- +6 Critical Strike Rating
 	[3325] = { agi = 15, sta = 45 }, -- +45 Stamina and +15 Agility
 	[3326] = { ap = 55, crit = 15 }, -- +55 Attack Power and +15 Critical Strike Rating
+	[3327] = { agi = 22, sta = 55 }, -- +55 Stamina and +22 Agility
+	[3328] = { ap = 75, crit = 22 }, -- +75 Attack Power and +22 Critical Strike Rating
 	[3329] = { sta = 12 }, -- +12 Stamina
 	[3330] = { sta = 18 }, -- +18 Stamina
 	[3351] = { hit = 6 }, -- +6 Hit Rating
@@ -12502,19 +12550,38 @@ for k, v in pairs({
 	[3362] = { exp = 6 }, -- +6 Expertise Rating
 	[3363] = { bv = 27 }, -- +9 Block Value
 	[3596] = { sp = 5 }, -- +5 Spell Power
+	[3599] = {  }, -- Electromagnetic Pulse Generator
 	[3600] = {  }, -- +6 Resilience Rating
+	[3601] = {  }, -- Frag Belt
 	[3602] = { sp = 7 }, -- +7 Spell Power
+	[3603] = {  }, -- Hand-Mounted Pyro Rocket
+	[3604] = { proc = 1 }, -- Hyperspeed Accelerators
+	[3605] = { agi = 23 }, -- Flexweave Underlay
+	[3606] = { crit = 24 }, -- +24 Critical Strike Rating
 	[3607] = { mhaste = 40 }, -- +40 Ranged Haste Rating
 	[3608] = { mcrit = 40 }, -- +40 Ranged Critical Strike
+	[3717] = { socket = 1 }, -- Socket Bracer
 	[3718] = { sp = 35, spi = 12 }, -- +35 Spell Power and +12 Spirit
 	[3719] = { sp = 50, spi = 20 }, -- +50 Spell Power and +20 Spirit
 	[3720] = { sp = 35, sta = 20 }, -- +35 Spell Power and +20 Stamina
 	[3721] = { sp = 50, sta = 30 }, -- +50 Spell Power and +30 Stamina
+	[3722] = { proc = 1, spi = 1 }, -- Lightweave Embroidery
+	[3723] = { socket = 1 }, -- Socket Gloves
+	[3728] = { spi = 1 }, -- Darkglow Embroidery
+	[3730] = { proc = 1, spi = 1 }, -- Swordguard Embroidery
 	[3731] = { hit = 28 }, -- Titanium Weapon Chain
 	[3748] = {  }, -- Titanium Spike (45-67)
 	[3751] = { def = 6 }, -- +6 Defense Rating
 	[3752] = { sp = 5 }, -- +5 Spell Power
 	[3753] = { sp = 9 }, -- +9 Spell Power
+	[3756] = { ap = 130 }, -- +130 Attack Power
+	[3757] = { sta = 102 }, -- +102 Stamina
+	[3758] = { sp = 76 }, -- +76 Spell Power
+	[3759] = {  }, -- +70 Fire Resistance
+	[3760] = {  }, -- +70 Frost Resistance
+	[3761] = {  }, -- +70 Shadow Resistance
+	[3762] = {  }, -- +70 Nature Resistance
+	[3763] = {  }, -- +70 Arcane Resistance
 	[3764] = { ap = 12 }, -- +12 Attack Power
 	[3765] = { arp = 4 }, -- +4 Armor Penetration Rating
 	[3766] = { sta = 12 }, -- +12 Stamina
@@ -12556,6 +12623,10 @@ for k, v in pairs({
 	[3832] = { agi = 10, int = 10, spi = 10, sta = 10, str = 10 }, -- +10 All Stats
 	[3833] = { ap = 65 }, -- +65 Attack Power
 	[3834] = { sp = 63 }, -- +63 Spell Power
+	[3835] = { ap = 120, crit = 15 }, -- +120 Attack Power and +15 Crit Rating
+	[3836] = { mp5 = 8, sp = 70 }, -- +70 Spell Power and +8 Mana/5 seconds
+	[3837] = { def = 15, dodge = 60 }, -- +60 Dodge Rating and +15 Defense Rating
+	[3838] = { crit = 15, sp = 70 }, -- +70 Spell Power and +15 Crit Rating
 	[3839] = { ap = 40 }, -- +40 Attack Power
 	[3840] = { sp = 23 }, -- +23 Spell Power
 	[3842] = { sta = 30 }, -- +30 Stamina and +25 Resilience Rating
@@ -12571,12 +12642,17 @@ for k, v in pairs({
 	[3855] = { sp = 69 }, -- +69 Spell Power
 	[3857] = { def = 6 }, -- +6 Defense Rating
 	[3858] = { hit = 5 }, -- +5 Hit Rating
+	[3859] = { sp = 27 }, -- +27 Spell Power
+	[3860] = { armor = 885 }, -- +885 Armor
 	[3869] = {  }, -- Blade Ward
 	[3870] = {  }, -- Blood Draining
 	[3871] = { parry = 6 }, -- +6 Parry Rating
+	[3872] = { sp = 50, spi = 20 }, -- +50 Spell Power and +20 Spirit
+	[3873] = { sp = 50, sta = 30 }, -- +50 Spell Power and +30 Stamina
 	[3875] = { ap = 30, crit = 10 }, -- +30 Attack Power and +10 Critical Strike Rating
 	[3876] = { def = 10, dodge = 15 }, -- +15 Dodge Rating and +10 Defense Rating
 	[3877] = { ap = 16 }, -- +16 Attack Power
+	[3878] = { sta = 45 }, -- Mind Amplification Dish
 	[3880] = { arp = 6 }, -- +6 Armor Penetration Rating
 	[3882] = { arp = 8 }, -- +8 Armor Penetration Rating
 }) do if G.enchantStats[k] == nil then G.enchantStats[k] = v end end
@@ -12846,6 +12922,8 @@ for k, v in pairs({
 	[3316] = "+6 Critical Strike Rating",
 	[3325] = "+45 Stamina and +15 Agility",
 	[3326] = "+55 Attack Power and +15 Critical Strike Rating",
+	[3327] = "+55 Stamina and +22 Agility",
+	[3328] = "+75 Attack Power and +22 Critical Strike Rating",
 	[3329] = "+12 Stamina",
 	[3330] = "+18 Stamina",
 	[3351] = "+6 Hit Rating",
@@ -12861,19 +12939,38 @@ for k, v in pairs({
 	[3362] = "+6 Expertise Rating",
 	[3363] = "+9 Block Value",
 	[3596] = "+5 Spell Power",
+	[3599] = "Electromagnetic Pulse Generator",
 	[3600] = "+6 Resilience Rating",
+	[3601] = "Frag Belt",
 	[3602] = "+7 Spell Power",
+	[3603] = "Hand-Mounted Pyro Rocket",
+	[3604] = "Hyperspeed Accelerators",
+	[3605] = "Flexweave Underlay",
+	[3606] = "+24 Critical Strike Rating",
 	[3607] = "+40 Ranged Haste Rating",
 	[3608] = "+40 Ranged Critical Strike",
+	[3717] = "Socket Bracer",
 	[3718] = "+35 Spell Power and +12 Spirit",
 	[3719] = "+50 Spell Power and +20 Spirit",
 	[3720] = "+35 Spell Power and +20 Stamina",
 	[3721] = "+50 Spell Power and +30 Stamina",
+	[3722] = "Lightweave Embroidery",
+	[3723] = "Socket Gloves",
+	[3728] = "Darkglow Embroidery",
+	[3730] = "Swordguard Embroidery",
 	[3731] = "Titanium Weapon Chain",
 	[3748] = "Titanium Spike (45-67)",
 	[3751] = "+6 Defense Rating",
 	[3752] = "+5 Spell Power",
 	[3753] = "+9 Spell Power",
+	[3756] = "+130 Attack Power",
+	[3757] = "+102 Stamina",
+	[3758] = "+76 Spell Power",
+	[3759] = "+70 Fire Resistance",
+	[3760] = "+70 Frost Resistance",
+	[3761] = "+70 Shadow Resistance",
+	[3762] = "+70 Nature Resistance",
+	[3763] = "+70 Arcane Resistance",
 	[3764] = "+12 Attack Power",
 	[3765] = "+4 Armor Penetration Rating",
 	[3766] = "+12 Stamina",
@@ -12915,6 +13012,10 @@ for k, v in pairs({
 	[3832] = "+10 All Stats",
 	[3833] = "+65 Attack Power",
 	[3834] = "+63 Spell Power",
+	[3835] = "+120 Attack Power and +15 Crit Rating",
+	[3836] = "+70 Spell Power and +8 Mana/5 seconds",
+	[3837] = "+60 Dodge Rating and +15 Defense Rating",
+	[3838] = "+70 Spell Power and +15 Crit Rating",
 	[3839] = "+40 Attack Power",
 	[3840] = "+23 Spell Power",
 	[3842] = "+30 Stamina and +25 Resilience Rating",
@@ -12930,40 +13031,51 @@ for k, v in pairs({
 	[3855] = "+69 Spell Power",
 	[3857] = "+6 Defense Rating",
 	[3858] = "+5 Hit Rating",
+	[3859] = "+27 Spell Power",
+	[3860] = "+885 Armor",
 	[3869] = "Blade Ward",
 	[3870] = "Blood Draining",
 	[3871] = "+6 Parry Rating",
+	[3872] = "+50 Spell Power and +20 Spirit",
+	[3873] = "+50 Spell Power and +30 Stamina",
 	[3875] = "+30 Attack Power and +10 Critical Strike Rating",
 	[3876] = "+15 Dodge Rating and +10 Defense Rating",
 	[3877] = "+16 Attack Power",
+	[3878] = "Mind Amplification Dish",
 	[3880] = "+6 Armor Penetration Rating",
 	[3882] = "+8 Armor Penetration Rating",
 }) do if G.enchantNames[k] == nil then G.enchantNames[k] = v end end
 
 for k, v in pairs({
+	[3604] = { PRIEST_DISC = 41, PRIEST_HEAL = 51, PRIEST_SHADOW = 58, ROGUE_DAGGERS = 92, ROGUE_SWORDS = 92 }, -- Hyperspeed Accelerators
+	[3722] = { PRIEST_DISC = 68, PRIEST_HEAL = 68, PRIEST_SHADOW = 68 }, -- Lightweave Embroidery
+	[3730] = { ROGUE_DAGGERS = 105, ROGUE_SWORDS = 105 }, -- Swordguard Embroidery
 	[3790] = { PRIEST_SHADOW = 150 }, -- Black Magic
 }) do if G.enchantProcs[k] == nil then G.enchantProcs[k] = v end end
 
 G.consumablesWotLK = {
 	PRIEST_DISC = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
-		{ 40070, "", false, 46376 }, -- Spellpower Elixir
+		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
+		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
-		{ 34767, "", false, 43015 }, -- Firecracker Salmon
+		{ 34769, "Haste, when you eat alone.", false, 43015 }, -- Imperial Manta Steak
 		{ 33448, "" }, -- Runic Mana Potion
 	},
 	PRIEST_HEAL = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
-		{ 40070, "", false, 46376 }, -- Spellpower Elixir
+		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
+		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
-		{ 34767, "", false, 43015 }, -- Firecracker Salmon
+		{ 34768, "When you eat alone.", false, 43015 }, -- Spicy Blue Nettlefish
 		{ 33448, "" }, -- Runic Mana Potion
 	},
 	PRIEST_SHADOW = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
-		{ 40070, "", false, 46376 }, -- Spellpower Elixir
+		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
+		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
-		{ 34767, "", false, 43015 }, -- Firecracker Salmon
+		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
 		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
 	},
@@ -12994,6 +13106,7 @@ G.consumablesWotLK = {
 for k, v in pairs({
 	[39666] = 1, -- Elixir of Mighty Agility
 	[40070] = 1, -- Spellpower Elixir
+	[40109] = 2, -- Elixir of Mighty Mageblood
 	[46376] = 3, -- Flask of the Frost Wyrm
 	[46377] = 3, -- Flask of Endless Rage
 }) do if G.elixirs[k] == nil then G.elixirs[k] = v end end
@@ -13001,6 +13114,11 @@ for k, v in pairs({
 }) do if G.ammo[k] == nil then G.ammo[k] = v end end
 
 G.professionConsumablesWotLK = {
+	[202] = { -- Engineering
+		{ 42546, 0, "Opens into Runic Mana Injectors: mana, as a Runic Mana Potion but more for an engineer (it shares the potion cooldown).", { ["Healer"] = true, ["Spell damage"] = true } }, -- Mana Injector Kit
+		{ 37567, 0, "Opens into Runic Healing Injectors: health, as a Runic Healing Potion but more for an engineer (it shares the potion cooldown).", { ["Melee damage"] = true, ["Ranged damage"] = true, ["Tank"] = true } }, -- Healing Injector Kit
+		{ 42641, 400, "A big burst of fire damage around you; it hurts you too.", { ["Melee damage"] = true, ["Spell damage"] = true, ["Ranged damage"] = true } }, -- Global Thermal Sapper Charge
+	},
 }
 
 -- gemInfo[id] = { colour bits it matches (1 meta, 2 red, 4 yellow, 8 blue), enchant, stats, meta = { { colour,
@@ -13127,7 +13245,10 @@ for k, v in pairs({
 	[33448] = { "Runic Mana Potion", 1, 70, { { "D", 602, 0.113, "Titanium Siegebreaker, Titanium Thunderer, Hardened Steel Reaver and others", 0, 0 }, { "D", 10602, 0.113, "Titanium Siegebreaker, Titanium Thunderer, Hardened Steel Reaver and others", 0, 0 }, { "D", 20533, 0.77, "Sludge Belcher, Death Knight Captain, Death Knight and others", 0, 0 }, { "D", 30533, 0.77, "Sludge Belcher, Death Knight Captain, Death Knight and others", 0, 0 }, { "D", 578, 0.039, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 }, { "D", 10578, 0.039, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 }, { "D", 10576, 0.095, "Alliance Berserker, Alliance Ranger, Alliance Cleric and others", 0, 0 }, { "D", 10574, 0.113, "Frenzied Geist, Dragonflayer Bonecrusher, Dragonflayer Heartsplitter and others", 0, 0 }, { "D", 575, 0.086, "Ymirjar Savage, Ymirjar Flesh Hunter, Ymirjar Dusk Shaman and others", 0, 0 }, { "D", 10575, 0.086, "Ymirjar Savage, Ymirjar Flesh Hunter, Ymirjar Dusk Shaman and others", 0, 0 }, { "D", 599, 0.077, "Dark Rune Warrior, Dark Rune Worker, Dark Rune Elementalist and others", 0, 0 }, { "D", 10599, 0.077, "Dark Rune Warrior, Dark Rune Worker, Dark Rune Elementalist and others", 0, 0 }, { "D", 604, 0.086, "Drakkari Lancer, Drakkari God Hunter, Drakkari Fire Weaver and others", 0, 0 }, { "D", 10604, 0.086, "Drakkari Lancer, Drakkari God Hunter, Drakkari Fire Weaver and others", 0, 0 }, { "D", 10600, 0.121, "Wretched Belcher, Scourge Reanimator, Risen Drakkari Warrior and others", 0, 0 }, { "D", 600, 0.039, "Drakkari Guardian, Scourge Brute, Drakkari Shaman and others", 0, 0 }, { "D", 10619, 0.113, "Ahn'kahar Web Winder, Ahn'kahar Slasher, Ahn'kahar Spell Flinger and others", 0, 0 }, { "D", 20631, 0.855, "Frostwarden Handler, Ancient Skeletal Soldier, Servant of the Throne and others", 0, 0 }, { "D", 30631, 0.845, "Frostwarden Handler, Ancient Skeletal Soldier, Servant of the Throne and others", 0, 0 }, { "D", 632, 0.383, "Soulguard Reaper, Soulguard Watchman, Soulguard Bonecaster and others", 0, 0 }, { "D", 10632, 0.383, "Soulguard Reaper, Soulguard Watchman, Soulguard Bonecaster and others", 0, 0 }, { "D", 658, 0.383, "Wrathbone Laborer, Stonespine Gargoyle, Plagueborn Horror and others", 0, 0 }, { "D", 10658, 0.424, "Wrathbone Laborer, Geist Ambusher, Stonespine Gargoyle and others", 0, 0 }, { "D", 20624, 0.01, "Archavon Warder", 0, 0 }, { "D", 595, 0.058, "Crypt Fiend, Devouring Ghoul, Enraging Ghoul and others", 0, 0 }, { "D", 10595, 0.058, "Crypt Fiend, Devouring Ghoul, Enraging Ghoul and others", 0, 0 }, { "D", 668, 0.339, "Shadowy Mercenary, Spectral Footman, Tortured Rifleman and others", 0, 0 }, { "D", 10668, 0.339, "Shadowy Mercenary, Spectral Footman, Tortured Rifleman and others", 0, 0 }, { "Q", 12935, "The Amphitheater of Anguish: Tuskarrmageddon!", 0, 13, 0, 77, 75, { 12933, "The Amphitheater of Anguish: Magnataur!", 1, 0, 3 }, { 12933, "The Amphitheater of Anguish: Magnataur!", 1, 0, 3 }, 0 }, { "Q", 13040, "Curing The Incurable", 0, 13, 0, 78, 77, { 13036, "Honor Above All Else", 1, 0, 2 }, { 13036, "Honor Above All Else", 1, 0, 2 }, 0 }, { "Q", 13216, "Battle at Valhalas: The Return of Sigrid Iceborn", 0, 13, 0, 80, 77, { 13043, "The Sum is Greater than the Parts", 0, 0, 10 }, { 13043, "The Sum is Greater than the Parts", 0, 0, 10 }, 0 }, { "V", "Endora Moorehead <Magical Goods>", 24000, 0, 0, 13 }, { "V", "Darahir <Reagents & Magical Goods>", 24000, 0, 0, 13 }, { "X", "Crafted: Alchemy", 171, 410, 13, "from a trainer", 0 } } },
 	[34766] = { "Poached Northern Sculpin", 1, 70, { { "X", "Crafted: Cooking", 185, 400, 13, "recipe sold by Misensi", 0 } } },
 	[34767] = { "Firecracker Salmon", 1, 70, { { "X", "Crafted: Cooking", 185, 400, 13, "recipe sold by Misensi", 0 } } },
+	[34768] = { "Spicy Blue Nettlefish", 1, 70, { { "X", "Crafted: Cooking", 185, 400, 13, "recipe sold by Misensi", 0 } } },
+	[34769] = { "Imperial Manta Steak", 1, 70, { { "X", "Crafted: Cooking", 185, 400, 13, "recipe sold by Misensi", 0 } } },
 	[36766] = { "Bright Dragon's Eye", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 370, 13, "from a recipe", 0 } } },
+	[37567] = { "Healing Injector Kit", 1, 0, { { "X", "Crafted: Engineering", 202, 410, 13, "from a trainer", 0 } } },
 	[38371] = { "Jormungar Leg Armor", 3, 70, { { "X", "Crafted: Leatherworking", 165, 405, 13, "from a trainer", 0 } } },
 	[38372] = { "Nerubian Leg Armor", 3, 70, { { "X", "Crafted: Leatherworking", 165, 400, 13, "from a trainer", 0 } } },
 	[38373] = { "Frosthide Leg Armor", 4, 80, { { "X", "Crafted: Leatherworking", 165, 425, 13, "from a trainer", 0 } } },
@@ -13142,6 +13263,7 @@ for k, v in pairs({
 	[40051] = { "Reckless Monarch Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 13, "recipe sold by Tiffany Cartier", 0 } } },
 	[40053] = { "Pristine Monarch Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 13, "from a trainer", 0 } } },
 	[40070] = { "Spellpower Elixir", 1, 70, { { "X", "Crafted: Alchemy", 171, 365, 13, "from a trainer", 0 } } },
+	[40109] = { "Elixir of Mighty Mageblood", 1, 70, { { "X", "Crafted: Alchemy", 171, 400, 13, "discovered while crafting", 0 } } },
 	[40113] = { "Runed Cardinal Ruby", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
 	[40114] = { "Bright Cardinal Ruby", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
 	[40117] = { "Fractured Cardinal Ruby", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
@@ -13163,6 +13285,8 @@ for k, v in pairs({
 	[42144] = { "Runed Dragon's Eye", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 370, 13, "from a recipe", 0 } } },
 	[42153] = { "Fractured Dragon's Eye", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 370, 13, "from a recipe", 0 } } },
 	[42500] = { "Titanium Shield Spike", 2, 70, { { "X", "Crafted: Blacksmithing", 164, 420, 13, "from a trainer", 0 } } },
+	[42546] = { "Mana Injector Kit", 1, 0, { { "X", "Crafted: Engineering", 202, 415, 13, "from a trainer", 0 } } },
+	[42641] = { "Global Thermal Sapper Charge", 1, 0, { { "X", "Crafted: Engineering", 202, 425, 13, "from a trainer", 0 } } },
 	[42702] = { "Enchanted Tear", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 13, "from a trainer", 0 } } },
 	[42995] = { "Hearty Rhino", 1, 70, { { "X", "Crafted: Cooking", 185, 400, 13, "recipe sold by Misensi", 0 } } },
 	[43015] = { "Fish Feast", 1, 70, { { "X", "Crafted: Cooking", 185, 450, 13, "recipe sold by Misensi", 0 } } },

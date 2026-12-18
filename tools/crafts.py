@@ -61,7 +61,8 @@ class Crafts:
             for k in range(3):
                 if r[71 + k] == 24 and r[107 + k]:
                     self.creates[r[107 + k]].append(sid)
-                elif r[71 + k] == 53 and r[110 + k]:
+                elif r[71 + k] in (53, 156) and r[110 + k]:
+                    # (156: a socket added, Blacksmithing's on bracers and gloves: its enchant is the socket)
                     self.enchants[r[110 + k]].append(sid)
 
     def rank(self, sid):

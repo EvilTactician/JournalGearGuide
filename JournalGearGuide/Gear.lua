@@ -838,13 +838,17 @@ local function build(panel)
 		GameTooltip:AddLine("Enchant")
 		local function effect(o) return G.enchantNames[o.e] and ("  |cff9d9d9d(" .. G.enchantNames[o.e] .. ")|r") or "" end
 		local now = e.current ~= 0 and (G.enchantNames[e.current] or "an enchant this list doesn't know") or "nothing"
-		GameTooltip:AddLine("On it now: " .. now, 1, 1, 1, true)
+		GameTooltip:AddLine((e.rings and "On the ring that needs it most: " or "On it now: ") .. now, 1, 1, 1, true)
 		local function ways(o)
 			for i, w in ipairs(o.ways) do
 				if i > 3 then break end
 				GameTooltip:AddLine(G.SourceText(w), 0.8, 0.8, 0.8, true)
 			end
-			if o.spell then
+			if o.self then
+				local w = o.ways[1]
+				GameTooltip:AddLine("Only you can put it on, on your own gear: it's your " .. ((w and G.PROFESSIONS[w.skill]) or "profession") .. "'s.",
+					0.8, 0.8, 0.8, true)
+			elseif o.spell then
 				GameTooltip:AddLine("An enchanter with the recipe can put it on for you.", 0.8, 0.8, 0.8, true)
 			end
 			if o.level > (UnitLevel("player") or 0) then
@@ -870,12 +874,20 @@ local function build(panel)
 			GameTooltip:AddLine(" ")
 			GameTooltip:AddLine("|cff9d9d9d" .. label .. "|r " .. G.EnchantName(o) .. effect(o), 1, 1, 1, true)
 			local w = o.ways[1]
-			if w and not w.open then
+			if w and w.needSkill then
+				GameTooltip:AddLine("Needs " .. (G.PROFESSIONS[w.skill] or "the profession") .. " " .. w.rank .. ".", 1, 0.4, 0.4, true)
+			elseif w and not w.open then
 				local g = w.inst and G.instances[w.inst]
 				GameTooltip:AddLine(g and ("Opens with " .. g.name .. " (Stage " .. w.stage .. ").") or ("Opens at Stage " .. w.stage .. "."),
 					1, 0.4, 0.4, true)
 			end
 			ways(o)
+		end
+		if e.socket then
+			GameTooltip:AddLine(" ")
+			local gem = e.socket.gem and GetItemInfo(e.socket.gem)
+			GameTooltip:AddLine("|cffffd200Also, as a blacksmith:|r " .. G.EnchantName(e.socket) .. ", beside the enchant"
+				.. (gem and (", with " .. gem .. " in it") or "") .. ".", 1, 1, 1, true)
 		end
 		if e.next then locked("Next:", e.next) end
 		if e.later then locked(e.next and "Best later:" or "Better later:", e.later) end

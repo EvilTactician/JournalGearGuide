@@ -160,6 +160,16 @@ local function enchantWays(o)
 		local out = {}
 		for _, s in ipairs(o.ways) do
 			local src = G.ReadSource(s)
+			-- one only its crafter can put on their own gear (a tailor's embroidery, an enchanter's ring
+			-- enchant): only with the profession, locked until the skill's there
+			if src and src.bop and src.skill then
+				local have = P.skills and P.skills[src.skill]
+				if not have then
+					src = nil
+				elseif have < (src.rank or 0) then
+					src.open, src.needSkill = false, true
+				end
+			end
 			if src then table.insert(out, src) end
 		end
 		return out
@@ -197,16 +207,32 @@ end
 -- that opens soonest when it isn't the best later (Lesser Arcanum of Voracity at 50 before Death's Embrace),
 -- current = the enchant on it now (0 for none), state = "good", "weak", "none" or "later" (only a locked one) },
 -- or nil when nothing's worth putting on.
+local enchantFor
 function G.EnchantFor(r, room)
-	if r.row.pair then return nil end
-	local worn = P.worn[r.row.slots[1]]
+	if r.row.pair then
+		-- Wrath's rings (an enchanter's own): each one you wear, the one that needs it most shown
+		if not (P.phase == 2 and r.row.key == "FINGER") then return nil end
+		local RANK = { none = 1, weak = 2, later = 3, good = 4 }
+		local pick
+		for _, slot in ipairs(r.row.slots) do
+			local e = enchantFor(r, room, slot)
+			if e and (not pick or RANK[e.state] < RANK[pick.state]) then pick = e end
+		end
+		if pick then pick.rings = true end
+		return pick
+	end
+	return enchantFor(r, room, r.row.slots[1])
+end
+
+function enchantFor(r, room, wornSlot)
+	local worn = P.worn[wornSlot]
 	if not worn then return nil end
 	local current = tonumber(worn.link:match("item:%d+:(%d+)")) or 0
 	local part = (r.row.key == "OH" and "odps") or (r.row.key == "RANGED" and "rdps") or "dps"
 	local speed = worn.item and worn.item.stats and worn.item.stats.speed
 	local credit = G.enchantStats[current]
 	local classBit = G.CLASS_BIT[P.class] or 0
-	local best, later, pre
+	local best, later, pre, socketAdd
 	local locked = {}
 	-- the weapon's type, for enchants that only fit some (Iron Counterweight: no staves)
 	local subType = select(7, GetItemInfo(worn.link))
@@ -214,6 +240,14 @@ function G.EnchantFor(r, room)
 	for _, slot in ipairs(enchantSlots(r.row.key, worn)) do
 		for _, o in ipairs(phased("enchants")[slot] or {}) do
 			local fits = (o.sub or 0) == 0 or not sub or band(o.sub, 2 ^ sub) ~= 0
+			local st = G.enchantStats[o.e]
+			if fits and st and st.socket then
+				-- a socket a blacksmith adds (bracers, gloves): it goes on beside the enchant, not instead of it
+				for _, w in ipairs(enchantWays(o)) do
+					if w.open then socketAdd = socketAdd or { e = o.e, spell = o.spell, level = o.level or 0, ways = { w }, self = true } end
+				end
+				fits = false
+			end
 			if fits and ((o.classes or 0) == 0 or band(o.classes, classBit) ~= 0) then
 				local value = enchantValue(o.e, room, credit, part, speed)
 				if value > 0 then
@@ -225,7 +259,8 @@ function G.EnchantFor(r, room)
 							if not raidWay(w) then noRaid = true end
 						end
 					end
-					local entry = { e = o.e, spell = o.spell, item = o.item, level = o.level or 0, value = value, ways = ways, open = open }
+					local entry = { e = o.e, spell = o.spell, item = o.item, level = o.level or 0, value = value, ways = ways, open = open,
+						self = o.self }
 					if #ways > 0 then
 						if open and entry.level <= P.realLevel then
 							if not best or value > best.value then best = entry end
@@ -268,7 +303,9 @@ function G.EnchantFor(r, room)
 	else
 		state = "weak"
 	end
-	return { now = best, later = later, pre = pre, next = nxt, current = current, have = have, state = state }
+	-- the socket's gem: the list's best (a socket added stays empty in the item link until a gem's in it)
+	if socketAdd then socketAdd.gem = P.gems and P.gems.bestId end
+	return { now = best, later = later, pre = pre, next = nxt, current = current, have = have, state = state, socket = socketAdd }
 end
 
 -- An enchant's name, what it gives and its icon.
@@ -454,14 +491,18 @@ function G.ProfessionConsumablesFor()
 		if have then
 			local entry = { skill = skill, items = {} }
 			for _, t in ipairs(list) do
-				local x = G.extraItems[t[1]]
+				-- (one for some roles only: an injector for mana or health)
+				if t[4] and not t[4][P.profile.role] then t = nil end
+				local x = t and G.extraItems[t[1]]
 				local srcs = {}
 				for _, s in ipairs(x and x[4] or {}) do
 					local src = G.ReadSource(s)
 					if src then table.insert(srcs, src) end
 				end
-				table.insert(entry.items, { id = t[1], rank = t[2], usable = have >= t[2], note = t[3], sources = srcs,
-					name = x and x[1], count = GetItemCount and GetItemCount(t[1]) or 0 })
+				if t then
+					table.insert(entry.items, { id = t[1], rank = t[2], usable = have >= t[2], note = t[3], sources = srcs,
+						name = x and x[1], count = GetItemCount and GetItemCount(t[1]) or 0 })
+				end
 			end
 			table.insert(out, entry)
 		end
