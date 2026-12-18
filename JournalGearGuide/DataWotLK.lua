@@ -9715,8 +9715,8 @@ G.curatedWotLK = {
 		{ 47581 }, -- Bracers of Swift Death
 		{ 47582 }, -- Bracers of Swift Death
 		{ 50264 }, -- Chewed Leather Wristguards
-		{ 50333, 485 }, -- Toskk's Maximized Wristguards
-		{ 50670, 547 }, -- Toskk's Maximized Wristguards
+		{ 50333 }, -- Toskk's Maximized Wristguards
+		{ 50670 }, -- Toskk's Maximized Wristguards
 		{ 51783 }, -- Vambraces of the Frost Wyrm Queen
 		{ 51820 }, -- Vambraces of the Frost Wyrm Queen
 		{ 53126 }, -- Umbrage Armbands
@@ -9863,8 +9863,8 @@ G.curatedWotLK = {
 		{ 50387 }, -- Ashen Band of Greater Vengeance
 		{ 50401 }, -- Ashen Band of Unmatched Vengeance
 		{ 50402, 595 }, -- Ashen Band of Endless Vengeance
-		{ 50186, 520 }, -- Frostbrood Sapphire Ring
-		{ 50618, 586 }, -- Frostbrood Sapphire Ring
+		{ 50186, 530 }, -- Frostbrood Sapphire Ring
+		{ 50618, 598 }, -- Frostbrood Sapphire Ring
 		{ 49949 }, -- Band of the Bone Colossus
 		{ 50604 }, -- Band of the Bone Colossus
 		{ 50025 }, -- Seal of Many Mouths
@@ -9873,8 +9873,8 @@ G.curatedWotLK = {
 		{ 51900 }, -- Saurfang's Cold-Forged Band
 		{ 51387 }, -- Seal of the Twilight Queen
 		{ 51843 }, -- Seal of the Twilight Queen
-		{ 53133, 525 }, -- Signet of Twilight
-		{ 54576, 590 }, -- Signet of Twilight
+		{ 53133 }, -- Signet of Twilight
+		{ 54576 }, -- Signet of Twilight
 		{ 42987, 240 }, -- Darkmoon Card: Greatness
 		{ 44253, 240 }, -- Darkmoon Card: Greatness
 		{ 44254, 240 }, -- Darkmoon Card: Greatness
@@ -10485,10 +10485,12 @@ G.curatedWotLK = {
 		{ 51868 }, -- Flesh-Carving Scalpel
 		{ 50016 }, -- Rib Spreader
 		{ 50676 }, -- Rib Spreader
-		{ 49982, 0, 745 }, -- Heartpierce
-		{ 50641, 0, 840 }, -- Heartpierce
+		{ 49982 }, -- Heartpierce
+		{ 50641 }, -- Heartpierce
 		{ 51384 }, -- Bloodsipper
 		{ 51846 }, -- Bloodsipper
+		{ 50426, 0, 745 }, -- Heaven's Fall, Kryss of a Thousand Lies
+		{ 50736, 0, 838 }, -- Heaven's Fall, Kryss of a Thousand Lies
 	},
 }
 

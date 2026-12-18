@@ -126,15 +126,14 @@ ROGUE_COMBAT_WEAPONS_WOTLK = [
     "Pugius, Fist of Defiance", "Abomination Knuckles", "Scourgeborne Waraxe", "Bone Warden's Splitter", "Lungbreaker",
     "Flesh-Carving Scalpel", "Splintershard",
 ]
-# Assassination: daggers in both hands (Mutilate). (Heaven's Fall, Kryss of a Thousand Lies, the guide's Icecrown off
-# hand, is left to the stats: a hand-picked weapon skips the speed preference, which keeps that fast dagger out
-# of the main hand.)
+# Assassination: daggers in both hands (Mutilate). Heaven's Fall, Kryss of a Thousand Lies (the guide's last off
+# hand) carries an off-hand value of its own, so the main hand stays Lungbreaker.
 ROGUE_ASSASSINATION_WEAPONS_WOTLK = [
     "Anarchy", "Librarian's Paper Cutter", "The Fleshshaper", "Webbed Death", "Sinister Revenge", "Bladetwister",
     "Combatant's Bootblade", "Fang of Oblivion", "Perilous Bite", "Golem-Shard Sticker", "Kingsbane", "Omen of Ruin",
     "Black Knight's Rondel", "Knife of Incision", "Steel Bladebreaker", "Stygian Bladebreaker", "Dirk of the Night Watch",
     "Orcish Deathblade", "Twin Spike", "Gouge of the Frigid Heart", "Unsharpened Ice Razor", "Krick's Beetle Stabber",
-    "Blood Weeper", "Heartshiver", "Lungbreaker", "Flesh-Carving Scalpel", "Rib Spreader", "Heartpierce", "Bloodsipper",
+    "Blood Weeper", "Heartshiver", "Lungbreaker", "Flesh-Carving Scalpel", "Rib Spreader", "Heartpierce", "Bloodsipper", "Heaven's Fall, Kryss of a Thousand Lies",
 ]
 
 
@@ -169,13 +168,15 @@ ROGUE_FLOORS_WOTLK = {
     # Frostbrood Sapphire Ring, Whispering Fanged Skull
     "Sanctified Shadowblade Helmet": 890, "Ashen Band of Endless Vengeance": 595, "Frostbrood Sapphire Ring": 520,
 }
-# Each spec's own final picks (Warcraft Tavern's and Icy Veins' last-phase lists), where the two differ:
-# Combat: Vereesa's Dexterity or Sylvanas' Cunning, Toskk's Maximized Wristguards, Gangrenous Leggings, Signet of
-# Twilight; Scourgeborne Waraxe in the off hand
+# Each spec's own final picks, where the two specs differ: Warcraft Tavern's last-phase lists (Icy Veins' as a
+# check; where they differ, Warcraft Tavern's, as everywhere else in Gear Guide):
+# Combat: Vereesa's Dexterity or Sylvanas' Cunning, Umbrage Armbands, Gangrenous Leggings, the Ashen Verdict's ring
+# with Frostbrood Sapphire Ring; Scourgeborne Waraxe in the off hand
 ROGUE_COMBAT_FLOORS_WOTLK = {"Vereesa's Dexterity": 535, "Sylvanas' Cunning": 535, "Gangrenous Leggings": 890,
-                             "Toskk's Maximized Wristguards": 485, "Signet of Twilight": 525}
+                             "Frostbrood Sapphire Ring": 530}
 # Assassination: Sindragosa's Cruel Claw, Shadowvault Slayer's Cloak, Astrylian's Sutured Cinch, the Tier 10 legs,
-# Umbrage Armbands, Signet of Twilight; Heartpierce in the off hand
+# Umbrage Armbands, the Ashen Verdict's ring with Signet of Twilight; Heaven's Fall, Kryss of a Thousand Lies in the
+# off hand
 ROGUE_ASSASSINATION_FLOORS_WOTLK = {"Sindragosa's Cruel Claw": 455, "Shadowvault Slayer's Cloak": 455,
                                    "Astrylian's Sutured Cinch": 572, "Sanctified Shadowblade Legplates": 855,
                                    "Signet of Twilight": 525}
@@ -190,7 +191,7 @@ CURATED = {
     "ROGUE_SWORDS": _floors(ROGUE_COMMON_WOTLK, dict(_ROGUE_COMMON_FLOORS, **ROGUE_COMBAT_FLOORS_WOTLK))
     + _floors(ROGUE_COMBAT_WEAPONS_WOTLK, {"Scourgeborne Waraxe": (0, 980)}),
     "ROGUE_DAGGERS": _floors(ROGUE_COMMON_WOTLK, dict(_ROGUE_COMMON_FLOORS, **ROGUE_ASSASSINATION_FLOORS_WOTLK))
-    + _floors(ROGUE_ASSASSINATION_WEAPONS_WOTLK, {"Heartpierce": (0, 745)}),
+    + _floors(ROGUE_ASSASSINATION_WEAPONS_WOTLK, {"Heaven's Fall, Kryss of a Thousand Lies": (0, 745)}),
 }
 PROFESSION_WOTLK = {}
 # Gems, Warcraft Tavern's: Combat's armor penetration (Fractured) in red, Assassination's attack power (Bright);
