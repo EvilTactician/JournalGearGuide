@@ -153,16 +153,21 @@ PROFILES = {
                          wtbc=w(HEALER_TBC, int=0.7, spi=0.2, mp5=1.2, haste=0.7, shaste=0.7, crit=0.5, scrit=0.5)),
     # Arcane casts arcane (Arcane Blast, Arcane Missiles); Arcane Mind and Mind Mastery make intellect worth more,
     # and Molten Armor's glyph turns spirit into crit. Fire (Fireball or Frostfire Bolt, Living Bomb, Pyroblast)
-    # leans on crit through Ignite and Hot Streak; Frost (Frostbolt) on crit through Shatter.
+    # leans on crit through Ignite and Hot Streak; Frost (Frostbolt) on crit through Shatter. Wrath's (Warcraft
+    # Tavern): hit to its cap first for all three, then Arcane haste, spell power, crit; Fire spell power, haste,
+    # crit; Frost spell power, crit, haste.
     "MAGE_ARCANE": dict(cls="MAGE", name="Arcane", role="Spell damage", weapons="caster", ranged="wand",
                         w=w(CASTER, int=0.5, spi=0.3, crit=0.6, scrit=0.6, arcane=1.0),
-                        wtbc=w(CASTER_TBC, int=0.5, spi=0.3, mp5=0.3, haste=0.8, shaste=0.8, arcane=1.0)),
+                        wtbc=w(CASTER_TBC, int=0.5, spi=0.3, mp5=0.3, haste=0.8, shaste=0.8, arcane=1.0),
+                        wwotlk=w(CASTER_WOTLK, haste=1.0, shaste=1.0, crit=0.6, scrit=0.6, int=0.35, spi=0.3, arcane=1.0)),
     "MAGE_FIRE": dict(cls="MAGE", name="Fire", role="Spell damage", weapons="caster", ranged="wand",
                       w=w(CASTER, int=0.3, spi=0.2, crit=0.9, scrit=0.9, fire=1.0),
-                      wtbc=w(CASTER_TBC, int=0.3, spi=0.1, mp5=0.2, crit=0.9, scrit=0.9, haste=0.8, shaste=0.8, fire=1.0)),
+                      wtbc=w(CASTER_TBC, int=0.3, spi=0.1, mp5=0.2, crit=0.9, scrit=0.9, haste=0.8, shaste=0.8, fire=1.0),
+                      wwotlk=w(CASTER_WOTLK, haste=0.85, shaste=0.85, crit=0.8, scrit=0.8, int=0.25, spi=0.2, fire=1.0)),
     "MAGE_FROST": dict(cls="MAGE", name="Frost", role="Spell damage", weapons="caster", ranged="wand",
                        w=w(CASTER, int=0.3, spi=0.2, crit=0.7, scrit=0.7, frost=1.0),
-                       wtbc=w(CASTER_TBC, int=0.3, spi=0.1, mp5=0.2, haste=0.8, shaste=0.8, frost=1.0)),
+                       wtbc=w(CASTER_TBC, int=0.3, spi=0.1, mp5=0.2, haste=0.8, shaste=0.8, frost=1.0),
+                       wwotlk=w(CASTER_WOTLK, crit=0.75, scrit=0.75, haste=0.75, shaste=0.75, int=0.2, spi=0.2, frost=1.0)),
     # Affliction and Demonology cast shadow (Corruption, Shadow Bolt); Destruction fire (Incinerate, Immolate,
     # Conflagrate). Spirit turns into spell power through Life Tap's glyph and Fel Armor.
     "WARLOCK_SHADOW": dict(cls="WARLOCK", name="Affliction & Demonology", role="Spell damage", weapons="caster",

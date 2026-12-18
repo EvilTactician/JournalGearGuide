@@ -453,7 +453,218 @@ PRIEST_SHADOW_FLOORS_WOTLK = {
     "Phylactery of the Nameless Lich": 195, "Charred Twilight Scale": 195, "Bracers of Fiery Night": 270,
     "Shadow Silk Spindle": 260, "Corpse-Impaling Spike": 145,
 }
+# Mage: Warcraft Tavern's Wrath sets for Arcane, Fire and Frost (fresh 80 through each tier). The three wear the
+# same cloth and share one list; their picks differ by their stats and the values below. Tier 9 comes as Khadgar's
+# (Alliance) and Sunstrider's (Horde), the Crusade's other pieces in two names too: each side sees its own.
+MAGE_COMMON_WOTLK = [
+    # head
+    "Crown of Unbridled Magic", "Visage Liquification Goggles", "Valorous Frostfire Circlet", "Heroes' Frostfire Circlet",
+    "Hood of Rationality", "Enamored Cowl", "Cowl of Winged Fear", "Cowl of Sheet Lightning",
+    "Valorous Kirin Tor Hood", "Conqueror's Kirin Tor Hood", "Crown of Luminescence", "Collar of the Wyrmhunter",
+    "Khadgar's Hood of Triumph", "Sunstrider's Hood of Triumph", "Khadgar's Hood of Conquest",
+    "Sunstrider's Hood of Conquest", "Netherwind Crown", "Gaze of the Unknown", "Lifespark Visage",
+    "Sightless Crown of Ulmaas", "Bloodmage Hood", "Sanctified Bloodmage Hood", "Cowl of Malefic Repose",
+    "Corp'rethar Ceremonial Crown", "Thaumaturge's Crackling Cowl",
+    # neck
+    "Chain of Latent Energies", "Titanium Spellshock Necklace", "Encircling Burnished Gold Chains",
+    "Wyrmrest Necklace of Power", "Thunderstorm Amulet", "Chain of the Ancient Wyrm", "Pendant of the Shallow Grave",
+    "Watchful Eye of Fate", "Arcane Loops of Anger", "Pendant of the Piercing Glare", "Pendant of Endless Despair",
+    "Sapphire Amulet of Renewal", "Pendant of Fiery Havoc", "Cry of the Val'kyr", "Wail of the Val'kyr",
+    "Darkbane Amulet", "Darkbane Pendant", "Blood Queen's Crimson Choker", "Bone Sentinel's Amulet",
+    "Amulet of the Silent Eulogy", "Soulcleave Pendant", "Pendant of Split Veins",
+    # shoulders
+    "Dark Runic Mantle", "Runecaster's Mantle", "Valorous Frostfire Shoulderpads", "Heroes' Frostfire Shoulderpads",
+    "Mantle of Dissemination", "Amice of Inconceivable Horror", "Very Fashionable Shoulders",
+    "Valorous Kirin Tor Shoulderpads", "Conqueror's Kirin Tor Shoulderpads", "Underworld Mantle",
+    "Mantle of the Preserver", "Frayed Abomination Stitching Shoulders", "Mantle of Tattered Feathers",
+    "Mantle of Inconsolable Fear", "Khadgar's Shoulderpads of Triumph", "Sunstrider's Shoulderpads of Triumph",
+    "Khadgar's Shoulderpads of Conquest", "Sunstrider's Shoulderpads of Conquest", "Pauldrons of Revered Mortality",
+    "Mantle of Revered Mortality", "Mantle of Catastrophic Emanation", "Pauldrons of Catastrophic Emanation",
+    "Bloodmage Shoulderpads", "Sanctified Bloodmage Shoulderpads", "Stiffened Corpse Shoulderpads",
+    "Bloodstained Surgeon's Shoulderguards", "Shoulders of Mercy Killing", "Shoulders of Ruinous Senility",
+    # back
+    "Deathchill Cloak", "Dark Soldier Cape", "Disguise of the Kumiho", "Pennant Cloak", "Cloak of Displacement",
+    "Shroud of Displacement", "Drape of the Messenger", "Drape of the Spellweaver", "Shawl of the Caretaker",
+    "Tapestry of the Frozen Throne", "Shroud of the Citadel", "Sunglimmer Cloak", "Drape of Mortal Downfall",
+    "Jaina's Radiance", "Aethas' Intensity", "Bolvar's Devotion", "Lady Liadrin's Conviction",
+    "Drape of Bitter Incantation", "Drape of the Sunreavers", "Shawl of Fervent Crusader",
+    "Shawl of the Devout Crusader", "Frostbinder's Shredded Cape", "Greatcloak of the Turned Champion",
+    "Shawl of the Refreshing Winds", "Drape of the Refreshing Winds", "Volde's Cloak of the Night Sky",
+    "Lich Wrappings", "Cloak of Burning Dusk",
+    # chest
+    "Heroes' Frostfire Robe", "Valorous Frostfire Robe", "Spellweave Robe", "Ebonweave Robe",
+    "The Sanctum's Flowing Vestments", "Gown of the Spell-Weaver", "Merlin's Robe", "Ancient Polar Bear Hide",
+    "Mord'rethar Robes", "Valorous Kirin Tor Tunic", "Conqueror's Kirin Tor Tunic", "Raiments of the Corrupted",
+    "Vestments of the Piercing Light", "Embrace of Madness", "Robes of the Umbral Brute", "Raiments of the Iron Council",
+    "Flowing Vestments of Ascent", "Flowing Robes of Ascent", "Skyweaver Robes", "Skyweaver Vestments",
+    "Khadgar's Robe of Triumph", "Sunstrider's Robe of Triumph", "Khadgar's Robe of Conquest",
+    "Sunstrider's Robe of Conquest", "Vestments of the Sleepless", "Robes of the Sleepless", "Bloodmage Robe",
+    "Sanctified Bloodmage Robe", "Sanguine Silk Robes", "Meteor Chaser's Raiment", "Robes of Azure Downfall",
+    "Bloodsoul Raiment", "Robe of the Waking Nightmare",
+    # wrists
+    "Cuffs of Winged Levitation", "Azure Cloth Bindings", "Unsullied Cuffs", "Runetouch Wristwraps",
+    "Combustion Bracers", "Resurgent Phantom Bindings", "Bindings of the Wicked", "Bejeweled Wizard's Bracers",
+    "Bracer of Worn Molars", "Wristguards of Subterranean Moss", "Grasps of Reason", "Bracers of Unleashed Magic",
+    "Armbands of the Ashen Saint", "Bindings of the Ashen Saint", "Felspark Bindings", "Felspark Bracers",
+    "Bindings of Dark Essence", "Dark Essence Bindings", "The Lady's Brittle Bracers", "Ether-Soaked Bracers",
+    "Death Surgeon's Sleeves", "Bracers of Fiery Night",
+    # hands
+    "Heroes' Frostfire Gloves", "Valorous Frostfire Gloves", "Spellweave Gloves", "Ebonweave Gloves",
+    "Gloves of Token Respect", "Pulsar Gloves", "Handwraps of Resonance", "Static Charge Handwraps",
+    "Handwraps of Surrendered Hope", "Valorous Kirin Tor Gauntlets", "Conqueror's Kirin Tor Gauntlets",
+    "Pharos Gloves", "Handwraps of the Vigilant", "Khadgar's Gauntlets of Triumph", "Sunstrider's Gauntlets of Triumph",
+    "Khadgar's Gauntlets of Conquest", "Sunstrider's Gauntlets of Conquest", "Gloves of the Lifeless Touch",
+    "Handwraps of the Lifeless Touch", "Gloves of Looming Shadow", "Looming Shadow Wraps", "Suspiciously Soft Gloves",
+    "Marwyn's Macabre Fingertips", "Cold Sweat Grips", "San'layn Ritualist Gloves", "Gloves of False Gestures",
+    "Gloves of Broken Fingers", "Gunship Captain's Mittens", "Bloodmage Gloves", "Sanctified Bloodmage Gloves",
+    "Sister's Handshrouds",
+    # waist
+    "Plush Sash of Guzbah", "Girdle of Bane", "Leash of Heedless Magic", "Cincture of Polarity", "Sash of Ancient Power",
+    "Cord of the White Dawn", "Strip of Remorse", "Braid of Salt and Fire", "Binding of the Dragon Matriarch",
+    "Conductive Cord", "Essence of Anger", "The Confessor's Binding", "Belt of the Churning Blaze",
+    "Starwatcher's Binding", "Belt of the Tenebrous Mist", "Cord of the Tenebrous Mist", "Cord of Biting Cold",
+    "Belt of Biting Cold", "Icehowl Cinch", "Icehowl Binding", "Crushing Coldwraith Belt", "Circle of Ossus",
+    "Lingering Illness", "Cauterized Cord", "Cord of the Patronizing Practitioner", "Misbegotten Belt",
+    "Belt of Omission",
+    # legs
+    "Woven Bracae Leggings", "Black Duskweave Leggings", "Heroes' Frostfire Leggings", "Valorous Frostfire Leggings",
+    "Leggings of the Wanton Spellcaster", "Leggings of Woven Death", "Lightweave Leggings",
+    "Leggings of Profound Darkness", "Valorous Kirin Tor Leggings", "Conqueror's Kirin Tor Leggings",
+    "Leggings of Unstable Discharge", "Rimewoven Silks", "Leggings of the Haggard Apprentice",
+    "Leggings of the Instructor", "Leggings of Sapphiron", "Leggings of the Enslaved Idol",
+    "Khadgar's Leggings of Triumph", "Sunstrider's Leggings of Triumph", "Khadgar's Leggings of Conquest",
+    "Sunstrider's Leggings of Conquest", "Leggings of the Soothing Touch", "Pants of the Soothing Touch",
+    "Leggings of the Demonic Messenger", "Legwraps of the Demonic Messenger", "Leggings of the Deepening Void",
+    "Breeches of the Deepening Void", "Bloodmage Leggings", "Sanctified Bloodmage Leggings",
+    "Plaguebringer's Stained Pants", "Leggings of the Refracted Mind", "Kilt of Untreated Wounds",
+    # feet
+    "Sandals of Crimson Fury", "Arcanic Tramplers", "Deathfrost Boots", "Starlight Treads", "Prelate's Snowshoes",
+    "Treads of the Dragon Council", "Boots of the Crackling Flame", "Saltarello Shoes", "Sullen Cloth Boots",
+    "Boots of Fiery Resolution", "Treads of the False Oracle", "Spellslinger's Slippers", "Boots of the Mourning Widow",
+    "Sandals of the Mourning Widow", "Footpads of the Icy Floe", "Boots of the Icy Floe", "Sandals of the Silver Magus",
+    "Sunreaver Magus' Sandals", "Boots of the Grieving Soul", "Sandals of the Grieving Soul",
+    "Plague Scientist's Boots", "Pale Corpse Boots", "Icecrown Spire Sandals",
+    # rings
+    "Signet of the Kirin Tor", "Runed Signet of the Kirin Tor", "Titanium Spellshock Ring", "Band of Guile",
+    "Annhylde's Ring", "Signet of Manifested Pain", "Band of Channeled Magic", "Nebula Band", "Shimmering Seal",
+    "Signet of Soft Lament", "Emerald Signet Ring", "Lady Maye's Sapphire Ring", "Oath of Empress Zoe",
+    "Sinner's Confession", "Signet of Purity", "Conductive Seal", "Pyrelight Circle", "Band of Deplorable Violence",
+    "Lurid Manifestation", "Band of the Invoker", "Firestorm Ring", "Firestorm Band", "Ashen Band of Destruction",
+    "Ashen Band of Greater Destruction", "Ashen Band of Unmatched Destruction", "Ashen Band of Endless Destruction",
+    "Ring of Rapid Ascent", "Memory of Malygos", "Ring of Maddening Whispers", "Valanar's Other Signet Ring",
+    "Cerise Coiled Ring", "Loop of the Endless Labyrinth",
+    # trinkets
+    "Forge Ember", "Sundial of the Exiled", "Mark of the War Prisoner", "Dying Curse", "Embrace of the Spider",
+    "Eye of the Broodmother", "Elemental Focus Stone", "Abyssal Rune", "Illustration of the Dragon Soul",
+    "Flare of the Heavens", "Scale of Fates", "Pandora's Plea", "Living Flame", "Reign of the Unliving",
+    "Reign of the Dead", "Talisman of Volatile Power", "Fetish of Volatile Power", "Shard of the Crystal Heart",
+    "Dislodged Foreign Object", "Muradin's Spyglass", "Maghia's Misguided Quill", "Phylactery of the Nameless Lich",
+    "Charred Twilight Scale",
+    # staves
+    "Sulfur Stave", "Staff of Draconic Combat", "Icecore Staff", "Engraved Gargoyle Femur", "Unspeakable Secret",
+    "Blood Boil Lancet", "Unraveling Reach", "Devotion", "Pillar of Fortitude", "Greatstaff of the Nexus",
+    "Staff of Endless Winter", "Clemency", "Sufferance", "Enlightenment", "Illumination", "Cold Convergence",
+    "Perdition", "Archus, Greatstaff of Antonidas", "Dying Light", "Halion, Staff of Forgotten Love",
+    "Mag'hari Chieftain's Staff", "Abracadaver",
+    # one-handed weapons
+    "Titansteel Spellblade", "Flameheart Spell Scalpel", "Grieving Spellblade", "The Turning Tide", "Fusion Blade",
+    "Surgeon's Needle", "Seethe", "Firesoul", "Plasma Foil", "Stormtip", "Chilled Heart of the Glacier",
+    "Splintered Icecrown Parapet", "Spectral Kris", "Blade of Dormant Memories", "The Soulblade", "Starshard Edge",
+    "Soulscribe", "Blade of Tarasque", "Barb of Tarasque", "Spellstorm Blade", "Spellharvest",
+    "Blade of the Unbroken Covenant", "Mortalis", "Blade of the Silver Disciple", "Sunreaver Disciple's Blade",
+    "Bloodsurge, Kel'Thuzad's Blade of Agony", "Rigormortis", "Frozen Bonespike", "Tel'thas, Dagger of the Blood King",
+    "Frost Needle", "Bleak Coldarra Carver",
+    # off hands
+    "Handbook of Obscure Remedies", "Ward of the Violet Citadel", "Matriarch's Spawn", "Surplus Limb", "Shriveled Heart",
+    "Igniter Rod", "Watchful Eye", "Cosmos", "Leviathan Fueling Manual", "Ironmender", "Chalice of Benedictus",
+    "Lightbane Focus", "Symbol of Transgression", "Talisman of Heedless Sins", "Chalice of Searing Light",
+    "Mystifying Charm", "Shadow Silk Spindle", "Sundial of Eternal Dusk", "Scourgelord's Baton",
+    # wands
+    "Wand of the Archlich", "Gemmed Wand of the Nerubians", "Wand of the San'layn", "Petrified Ivy Sprig",
+    "Nurturing Touch", "Brimstone Igniter", "Quartz Crystal Wand", "Scepter of Lost Souls", "Rod of Imprisoned Souls",
+    "Scepter of Imprisoned Souls", "Corpse-Impaling Spike", "Nightmare Ender", "Lana'thel's Bloody Nail",
+    "Wand of Ruby Claret",
+]
+# The guide's picks for each mage spec, by stage, against the values the harness gives their rivals at level 80
+# (each side's name of a Crusader piece alike). Ulduar: Tier 8's shoulders, tunic and leggings, Grasps of Reason,
+# Pharos Gloves, Boots of Fiery Resolution, Nebula Band and Conductive Seal, Flare of the Heavens and Scale of Fates,
+# Scepter of Lost Souls; Arcane and Fire Sapphire Amulet of Renewal and Sunglimmer Cloak, Frost Pendant of Fiery Havoc,
+# Drape of Mortal Downfall, Starwatcher's Binding and Tier 8's hood; Arcane Staff of Endless Winter, Fire and Frost
+# Starshard Edge (with Cosmos, Frost Ironmender). The Trial: Tier 9 (hood, shoulders, gauntlets, leggings), the Val'kyr
+# necklace, Jaina's Radiance, the Mourning Widow's boots, Band of Deplorable Violence, Reign of the Unliving; Arcane
+# Flowing Vestments of Ascent, the Ashen Saint's armbands, the Tenebrous Mist's belt, Blade of Tarasque and Chalice of
+# Benedictus; Fire Skyweaver Robes, Bindings of Dark Essence, Cord of Biting Cold, Blade of the Unbroken Covenant and
+# Symbol of Transgression; Frost Skyweaver Robes, Bindings of Dark Essence, the Tenebrous Mist and Arcane's weapons.
+# Icecrown and the Ruby Sanctum: Tier 10 (Arcane its hood, shoulders, robe and leggings with San'layn Ritualist
+# Gloves; Fire and Frost its gloves for the robe, Fire Robe of the Waking Nightmare, Frost Sanguine Silk Robes),
+# Blood Queen's Crimson Choker, Crushing Coldwraith Belt, Plague Scientist's Boots, the Ashen Verdict's ring (with
+# Ring of Rapid Ascent, Fire Ring of Maddening Whispers), Bracers of Fiery Night, the Twilight Scale, Phylactery of
+# the Nameless Lich or Dislodged Foreign Object, Bloodsurge with Shadow Silk Spindle, Corpse-Impaling Spike.
+MAGE_ARCANE_FLOORS_WOTLK = {
+    "Aethas' Intensity": 285, 'Armbands of the Ashen Saint': 220, 'Ashen Band of Endless Destruction': 325,
+    'Band of Deplorable Violence': 220, 'Belt of the Tenebrous Mist': 310, 'Bindings of the Ashen Saint': 220,
+    "Blood Queen's Crimson Choker": 300, 'Boots of the Mourning Widow': 335, 'Bracers of Fiery Night': 270,
+    'Chalice of Benedictus': 230, 'Charred Twilight Scale': 225, 'Conductive Seal': 250,
+    "Conqueror's Kirin Tor Leggings": 390, "Conqueror's Kirin Tor Shoulderpads": 240,
+    "Conqueror's Kirin Tor Tunic": 335, 'Cord of the Tenebrous Mist': 310, 'Corpse-Impaling Spike': 150,
+    'Crushing Coldwraith Belt': 345, "Cry of the Val'kyr": 215, 'Dislodged Foreign Object': 225,
+    'Flare of the Heavens': 215, 'Flowing Robes of Ascent': 455, 'Flowing Vestments of Ascent': 455,
+    'Grasps of Reason': 200, "Jaina's Radiance": 285, "Khadgar's Gauntlets of Triumph": 305,
+    "Khadgar's Leggings of Triumph": 425, "Khadgar's Shoulderpads of Triumph": 280, 'Lightbane Focus': 230,
+    'Lurid Manifestation': 220, 'Nebula Band': 200, 'Pharos Gloves': 305, "Plague Scientist's Boots": 350,
+    'Reign of the Dead': 190, 'Reign of the Unliving': 190, 'Ring of Rapid Ascent': 290,
+    "San'layn Ritualist Gloves": 400, 'Sanctified Bloodmage Hood': 425, 'Sanctified Bloodmage Leggings': 545,
+    'Sanctified Bloodmage Robe': 495, 'Sanctified Bloodmage Shoulderpads': 400,
+    'Sandals of the Mourning Widow': 335, 'Sapphire Amulet of Renewal': 240, 'Scale of Fates': 180,
+    'Scepter of Lost Souls': 130, 'Shadow Silk Spindle': 260, 'Staff of Endless Winter': 945,
+    'Sunglimmer Cloak': 215, "Sunstrider's Gauntlets of Triumph": 305, "Sunstrider's Leggings of Triumph": 425,
+    "Sunstrider's Shoulderpads of Triumph": 280, "Wail of the Val'kyr": 215,
+}
+MAGE_FIRE_FLOORS_WOTLK = {
+    "Aethas' Intensity": 275, 'Ashen Band of Endless Destruction': 310, 'Band of Deplorable Violence': 220,
+    'Blade of the Unbroken Covenant': 1155, "Blood Queen's Crimson Choker": 290, 'Boots of Fiery Resolution': 250,
+    'Boots of the Mourning Widow': 315, 'Bracers of Fiery Night': 275, 'Charred Twilight Scale': 225,
+    'Conductive Seal': 250, "Conqueror's Kirin Tor Leggings": 395, "Conqueror's Kirin Tor Shoulderpads": 225,
+    "Conqueror's Kirin Tor Tunic": 340, 'Corpse-Impaling Spike': 145, 'Crushing Coldwraith Belt': 350,
+    "Cry of the Val'kyr": 210, 'Flare of the Heavens': 215, 'Grasps of Reason': 190, "Jaina's Radiance": 275,
+    "Khadgar's Gauntlets of Triumph": 290, "Khadgar's Leggings of Triumph": 430,
+    "Khadgar's Shoulderpads of Triumph": 285, 'Lurid Manifestation': 220, 'Mortalis': 1155, 'Nebula Band': 190,
+    'Pharos Gloves': 295, 'Phylactery of the Nameless Lich': 225, "Plague Scientist's Boots": 335,
+    'Reign of the Dead': 190, 'Reign of the Unliving': 190, 'Ring of Maddening Whispers': 275,
+    'Sanctified Bloodmage Gloves': 380, 'Sanctified Bloodmage Leggings': 515,
+    'Sanctified Bloodmage Shoulderpads': 380, 'Sandals of the Mourning Widow': 315,
+    'Sapphire Amulet of Renewal': 230, 'Scale of Fates': 180, 'Scepter of Lost Souls': 125,
+    'Shadow Silk Spindle': 265, 'Starshard Edge': 940, 'Sunglimmer Cloak': 220,
+    "Sunstrider's Gauntlets of Triumph": 290, "Sunstrider's Leggings of Triumph": 430,
+    "Sunstrider's Shoulderpads of Triumph": 285, "Wail of the Val'kyr": 210,
+    "Bloodsurge, Kel'Thuzad's Blade of Agony": 1335,
+}
+MAGE_FROST_FLOORS_WOTLK = {
+    "Aethas' Intensity": 265, 'Ashen Band of Endless Destruction': 300, 'Band of Deplorable Violence': 215,
+    'Belt of the Tenebrous Mist': 300, "Blood Queen's Crimson Choker": 275, 'Boots of Fiery Resolution': 240,
+    'Boots of the Mourning Widow': 305, 'Chalice of Benedictus': 230, 'Conductive Seal': 245,
+    "Conqueror's Kirin Tor Hood": 395, "Conqueror's Kirin Tor Leggings": 385,
+    "Conqueror's Kirin Tor Shoulderpads": 230, "Conqueror's Kirin Tor Tunic": 335,
+    'Cord of the Tenebrous Mist': 300, 'Corpse-Impaling Spike': 140, 'Crushing Coldwraith Belt': 340,
+    "Cry of the Val'kyr": 205, 'Dislodged Foreign Object': 225, 'Flare of the Heavens': 215,
+    'Grasps of Reason': 185, 'Ironmender': 220, "Jaina's Radiance": 265, "Khadgar's Gauntlets of Triumph": 280,
+    "Khadgar's Leggings of Triumph": 420, "Khadgar's Shoulderpads of Triumph": 280, 'Lightbane Focus': 230,
+    'Lurid Manifestation': 215, 'Nebula Band': 190, 'Pharos Gloves': 285, 'Phylactery of the Nameless Lich': 225,
+    "Plague Scientist's Boots": 325, 'Reign of the Dead': 190, 'Reign of the Unliving': 190,
+    'Ring of Rapid Ascent': 270, 'Sanctified Bloodmage Gloves': 365, 'Sanctified Bloodmage Hood': 390,
+    'Sanctified Bloodmage Leggings': 495, 'Sanctified Bloodmage Shoulderpads': 365,
+    'Sandals of the Mourning Widow': 305, 'Sanguine Silk Robes': 495, 'Scale of Fates': 180,
+    'Scepter of Lost Souls': 125, 'Shadow Silk Spindle': 260, 'Starshard Edge': 930, "Starwatcher's Binding": 250,
+    "Sunstrider's Gauntlets of Triumph": 280, "Sunstrider's Leggings of Triumph": 420,
+    "Sunstrider's Shoulderpads of Triumph": 280, "Wail of the Val'kyr": 205,
+    'Blade of Tarasque': 1085,
+    'Barb of Tarasque': 1085,
+    "Bloodsurge, Kel'Thuzad's Blade of Agony": 1400,
+}
 CURATED = {
+    "MAGE_ARCANE": _floors(MAGE_COMMON_WOTLK, MAGE_ARCANE_FLOORS_WOTLK),
+    "MAGE_FIRE": _floors(MAGE_COMMON_WOTLK, MAGE_FIRE_FLOORS_WOTLK),
+    "MAGE_FROST": _floors(MAGE_COMMON_WOTLK, MAGE_FROST_FLOORS_WOTLK),
     "PRIEST_DISC": _floors(PRIEST_HEAL_COMMON_WOTLK, PRIEST_DISC_FLOORS_WOTLK),
     "PRIEST_HEAL": _floors(PRIEST_HEAL_COMMON_WOTLK, PRIEST_HOLY_FLOORS_WOTLK),
     "PRIEST_SHADOW": _floors(PRIEST_SHADOW_WOTLK, PRIEST_SHADOW_FLOORS_WOTLK),
@@ -479,7 +690,16 @@ _PRIEST_GEMS = {
     "yellow": [Cheaper("Reckless Ametrine", "Reckless Monarch Topaz")],
     "blue": [Cheaper("Purified Dreadstone", "Purified Twilight Opal")],
 }
+# Mages, Warcraft Tavern's: spell power (Runed) in red; spell power and crit (Potent) in yellow, for a socket bonus;
+# spirit and spell power (Purified) in blue for the meta gem's two blues; Chaotic Skyflare Diamond
+_MAGE_GEMS = {
+    "red": ["Runed Dragon's Eye", Cheaper("Runed Cardinal Ruby", "Runed Scarlet Ruby")],
+    "yellow": [Cheaper("Potent Ametrine", "Potent Monarch Topaz")],
+    "blue": [Cheaper("Purified Dreadstone", "Purified Twilight Opal")],
+    "meta": ["Chaotic Skyflare Diamond"],
+}
 GEMS = {
+    "MAGE_ARCANE": _MAGE_GEMS, "MAGE_FIRE": _MAGE_GEMS, "MAGE_FROST": _MAGE_GEMS,
     "PRIEST_DISC": dict(_PRIEST_GEMS, meta=["Insightful Earthsiege Diamond"]),
     "PRIEST_HEAL": dict(_PRIEST_GEMS, meta=["Insightful Earthsiege Diamond"]),
     "PRIEST_SHADOW": dict(_PRIEST_GEMS, meta=["Chaotic Skyflare Diamond"]),
@@ -497,7 +717,14 @@ _ROGUE_COMMON = [Cheaper("Flask of Endless Rage", "Elixir of Mighty Agility"), "
 _PRIEST_FLASK = [Cheaper("Flask of the Frost Wyrm", ("Spellpower Elixir", "With Elixir of Mighty Mageblood, instead of a flask.")),
                  ("Elixir of Mighty Mageblood", "With Spellpower Elixir, instead of a flask.")]
 _FEAST = ("Fish Feast", "Spell power, for your whole group: any cook makes it.")
+# Mages, Warcraft Tavern's: the flask (or the two elixirs), Fish Feast (Firecracker Salmon alone), Potion of Wild
+# Magic before the pull and Potion of Speed in the fight; and a Mana Gem of your own (Conjure Mana Gem)
+_MAGE = _PRIEST_FLASK + [Cheaper(_FEAST, ("Firecracker Salmon", "Spell power, when you eat alone.")),
+                         ("Potion of Wild Magic", "Drink it just before the pull."),
+                         ("Potion of Speed", "Your one potion in the fight."),
+                         ("spell:42985", "Conjure one before the fight: its mana when you need it, beside your potion.")]
 CONSUMABLES = {
+    "MAGE_ARCANE": _MAGE, "MAGE_FIRE": _MAGE, "MAGE_FROST": _MAGE,
     # food: Discipline's haste (Imperial Manta Steak), Holy's (Spicy Blue Nettlefish), Shadow's spell power
     # (Firecracker Salmon) when you eat alone
     "PRIEST_DISC": _PRIEST_FLASK + [Cheaper(_FEAST, ("Imperial Manta Steak", "Haste, when you eat alone.")),
@@ -538,8 +765,11 @@ ENCHANT_PROCS = {
     "Lightweave Embroidery": {"PRIEST_SHADOW": 68, "PRIEST_DISC": 68, "PRIEST_HEAL": 68},
     "Swordguard Embroidery": {"ROGUE_SWORDS": 105, "ROGUE_DAGGERS": 105},
     "Hyperspeed Accelerators": {"PRIEST_SHADOW": 58, "PRIEST_DISC": 41, "PRIEST_HEAL": 51, "ROGUE_SWORDS": 92,
-                                "ROGUE_DAGGERS": 92},
+                                "ROGUE_DAGGERS": 92, "MAGE_ARCANE": 68, "MAGE_FIRE": 58, "MAGE_FROST": 51},
 }
+for _m in ("MAGE_ARCANE", "MAGE_FIRE", "MAGE_FROST"):
+    ENCHANT_PROCS["Lightweave Embroidery"][_m] = 68
+    ENCHANT_PROCS["Black Magic"][_m] = {"MAGE_ARCANE": 175, "MAGE_FIRE": 150, "MAGE_FROST": 130}[_m]
 # Bosses a script brings in that simply turn up as the encounter goes (no note needed): the Trials' bosses, Halls
 # of Reflection's, Onyxia, Yogg-Saron, Sindragosa, Tyrannus and the Violet Hold's Cyanigosa
 EVENT_BOSSES = {
