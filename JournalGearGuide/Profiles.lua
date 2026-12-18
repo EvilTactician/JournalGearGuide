@@ -56,12 +56,18 @@ G.profiles = {
 	HUNTER_SV = { class = "HUNTER", name = "Survival", role = "Ranged damage", weapons = "hunter", ranged = "ranged", speed = { ranged = { 2.8, 0.05, "slow" } },
 		weights = { agi = 1.9, ap = 0.3, arp = 0.3, crit = 0.9, dps = 0.3, haste = 0.6, hit = 1.4, int = 0.3, mcrit = 0.9, mhaste = 0.6, mhit = 1.4, mp5 = 0.5, odps = 0.2, rap = 1, rdps = 12, sta = 0.1, wskill = 0.2 },
 		weightsTBC = { agi = 2.5, ap = 1, arp = 0.3, crit = 1.3, dps = 0.5, haste = 1.1, hit = 1.6, int = 0.2, mcrit = 1.3, mhaste = 1.1, mhit = 1.6, mp5 = 0.4, odps = 0.3, rap = 1, rdps = 14, sta = 0.4 } },
-	PRIEST_HEAL = { class = "PRIEST", name = "Holy & Discipline", role = "Healer", weapons = "caster", ranged = "wand",
+	PRIEST_HEAL = { class = "PRIEST", name = "Holy & Discipline", role = "Healer", weapons = "caster", ranged = "wand", wotlk = { name = "Holy" },
 		weights = { crit = 0.4, haste = 0.4, heal = 1, int = 0.5, mp5 = 1.5, scrit = 0.4, shaste = 0.4, sp = 1, spi = 0.6, sta = 0.05 },
-		weightsTBC = { crit = 0.5, haste = 0.6, heal = 1, int = 0.6, mp5 = 1.2, scrit = 0.5, shaste = 0.6, sp = 1, spi = 0.6, sta = 0.05 } },
+		weightsTBC = { crit = 0.5, haste = 0.6, heal = 1, int = 0.6, mp5 = 1.2, scrit = 0.5, shaste = 0.6, sp = 1, spi = 0.6, sta = 0.05 },
+		weightsWotLK = { crit = 0.5, haste = 0.75, heal = 1, int = 0.45, mp5 = 0.5, scrit = 0.5, shaste = 0.75, sp = 1, spi = 0.4, sta = 0.05 } },
+	PRIEST_DISC = { class = "PRIEST", name = "Discipline", role = "Healer", weapons = "caster", ranged = "wand", phase = 2,
+		weights = { crit = 0.4, haste = 0.4, heal = 1, int = 0.5, mp5 = 1.5, scrit = 0.4, shaste = 0.4, sp = 1, spi = 0.6, sta = 0.05 },
+		weightsTBC = { crit = 0.5, haste = 0.6, heal = 1, int = 0.6, mp5 = 1.2, scrit = 0.5, shaste = 0.6, sp = 1, spi = 0.6, sta = 0.05 },
+		weightsWotLK = { crit = 0.55, haste = 0.6, heal = 1, int = 0.4, mp5 = 0.45, scrit = 0.55, shaste = 0.6, sp = 1, spi = 0.35, sta = 0.05 } },
 	PRIEST_SHADOW = { class = "PRIEST", name = "Shadow", role = "Spell damage", weapons = "caster", ranged = "wand",
 		weights = { crit = 0.6, dmg = 1, haste = 0.6, hit = 1.2, int = 0.3, mp5 = 0.3, scrit = 0.6, shadow = 1, shaste = 0.6, shit = 1.2, sp = 1, spen = 0.1, spi = 0.15, sta = 0.15 },
-		weightsTBC = { crit = 0.6, dmg = 1, haste = 0.7, hit = 1.3, int = 0.3, mp5 = 0.3, scrit = 0.6, shadow = 1, shaste = 0.7, shit = 1.3, sp = 1, spen = 0.1, spi = 0.25, sta = 0.1 } },
+		weightsTBC = { crit = 0.6, dmg = 1, haste = 0.7, hit = 1.3, int = 0.3, mp5 = 0.3, scrit = 0.6, shadow = 1, shaste = 0.7, shit = 1.3, sp = 1, spen = 0.1, spi = 0.25, sta = 0.1 },
+		weightsWotLK = { crit = 0.7, dmg = 1, haste = 0.85, hit = 1.6, int = 0.25, mp5 = 0.15, scrit = 0.7, shadow = 1, shaste = 0.85, shit = 1.6, sp = 1, spen = 0.05, spi = 0.35, sta = 0.05 } },
 	SHAMAN_ELE = { class = "SHAMAN", name = "Elemental", role = "Spell damage", weapons = "caster", ranged = "relic",
 		weights = { crit = 0.8, dmg = 1, fire = 0.3, frost = 0.3, haste = 0.6, hit = 1.2, int = 0.4, mp5 = 0.6, nature = 1, scrit = 0.8, shaste = 0.6, shit = 1.2, sp = 1, spen = 0.1, sta = 0.1 },
 		weightsTBC = { crit = 0.8, dmg = 1, fire = 0.5, frost = 0.3, haste = 0.8, hit = 1.3, int = 0.35, mp5 = 0.6, nature = 1, scrit = 0.8, shaste = 0.8, shit = 1.3, sp = 1, spen = 0.1, sta = 0.1 } },
@@ -114,4 +120,8 @@ G.byTree = {
 	MAGE = { "MAGE_ARCANE", "MAGE_FIRE", "MAGE_FROST" },
 	WARLOCK = { "WARLOCK_SHADOW", "WARLOCK_SHADOW", "WARLOCK_FIRE" },
 	DRUID = { "DRUID_BALANCE", "DRUID_CAT", "DRUID_RESTO" },
+}
+-- A phase's own (Wrath's Discipline): G.Trees picks them.
+G.byTreePhase = {
+	[2] = { PRIEST = { "PRIEST_DISC", "PRIEST_HEAL", "PRIEST_SHADOW" } },
 }

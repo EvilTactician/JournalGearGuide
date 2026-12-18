@@ -86,8 +86,9 @@ SUMMONED = {
     34796: 649, 35144: 649, 34799: 649, 34797: 649, 34780: 649, 34497: 649, 34496: 649, 34564: 649,
     # Trial of the Champion: the Black Knight, Eadric, Argent Confessor Paletress
     35451: 650, 35119: 650, 34928: 650,
-    # The Culling of Stratholme's Infinite Corruptor, Halls of Reflection's Falric and Marwyn
-    32273: 595, 38112: 668, 38113: 668,
+    # The Culling of Stratholme's Infinite Corruptor, Halls of Reflection's Falric and Marwyn, the Violet Hold's
+    # Cyanigosa (the last wave's)
+    32273: 595, 38112: 668, 38113: 668, 31134: 608,
     # Onyxia (her lair's script brings her in), Yogg-Saron (Sara's phase), Sindragosa (once her drakes are down)
     10184: 249, 33288: 603, 36853: 631,
     # Scourgelord Tyrannus (Pit of Saron: he lands for the last fight)
@@ -121,6 +122,7 @@ SCRIPT_CHESTS = {
     195709: (_N + 650, False), 195710: (_H + 650, False),                                # Trial of the Champion
     195374: (_N + 650, False), 195375: (_H + 650, False),
     195323: (_N + 650, False), 195324: (_H + 650, False),
+    190663: (_N + 599, False), 193597: (_H + 599, False),                                # the Tribunal of Ages
     201710: (_N + 668, False), 202336: (_H + 668, False),                                # Halls of Reflection
     201959: (RAID_10 + 631, False), 202339: (RAID_25 + 631, False),                      # Valithria Dreamwalker
     202338: (RAID_10H + 631, False), 202340: (RAID_25H + 631, False),

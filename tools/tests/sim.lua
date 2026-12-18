@@ -210,6 +210,9 @@ for c in pairs(G.byTree) do classes[#classes + 1] = c end
 table.sort(classes)
 local runs, errors = 0, 0
 local function run(class, faction, profileKey, level, stage, prank)
+	-- a list of one phase's only (Wrath's Discipline): at its levels only
+	local ph = G.profiles[profileKey].phase
+	if ph and ph ~= G.Phase(level) then return end
 	ME.class, ME.faction, ME.race, ME.level, ME.prank = class, faction, RACES[class][faction], level, prank
 	local tag = table.concat({ class, faction, profileKey, "L" .. level, "S" .. stage, "R" .. prank }, ":")
 	local ok, v, why = pcall(G.Build, profileKey, stage)

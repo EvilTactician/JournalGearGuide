@@ -34,6 +34,9 @@ HUNTER_TBC = dict(agi=2.2, ap=1.0, rap=1.0, hit=1.6, mhit=1.6, crit=1.3, mcrit=1
 # close to the best stat by Icecrown), hit and expertise count up to their caps (Enhance.lua's caps), haste
 # matters for energy and poisons.
 MELEE_WOTLK = dict(ap=1.0, hit=1.9, mhit=1.9, crit=1.15, mcrit=1.15, haste=1.35, mhaste=1.35, arp=1.3, exp=1.7, sta=0.1)
+# Casters and healers at level 80: spell power is the yardstick, hit counts up to its cap (Enhance.lua's caps).
+CASTER_WOTLK = dict(sp=1.0, dmg=1.0, hit=1.6, shit=1.6, crit=0.7, scrit=0.7, haste=0.85, shaste=0.85, sta=0.05, spen=0.05)
+HEALER_WOTLK = dict(sp=1.0, heal=1.0, crit=0.5, scrit=0.5, haste=0.7, shaste=0.7, int=0.45, spi=0.4, mp5=0.5, sta=0.05)
 
 
 def w(base, **extra):
@@ -114,12 +117,22 @@ PROFILES = {
                       speed={"ranged": (2.8, 0.05, "slow")}, w=w(HUNTER_W, agi=1.9),
                       # Lightning Reflexes (more agility) and Hunter vs. Wild (stamina gives attack power)
                       wtbc=w(HUNTER_TBC, agi=2.5, sta=0.4)),
+    # Classic and The Burning Crusade: one healing list for Holy and Discipline. Wrath's Holy (Warcraft Tavern's
+    # priority: spell power, haste, crit, intellect, spirit, mp5) has its own, and Discipline another (phase 2 only).
     "PRIEST_HEAL": dict(cls="PRIEST", name="Holy & Discipline", role="Healer", weapons="caster", ranged="wand",
-                        w=w(HEALER, spi=0.6, int=0.5), wtbc=w(HEALER_TBC, spi=0.6, int=0.6)),
-    # Twisted Faith turns some spirit into spell power
+                        w=w(HEALER, spi=0.6, int=0.5), wtbc=w(HEALER_TBC, spi=0.6, int=0.6),
+                        wwotlk=w(HEALER_WOTLK, haste=0.75, shaste=0.75), wotlk=dict(name="Holy")),
+    # Wrath's Discipline: haste to its (low) cap, then spell power, crit, haste, intellect, spirit, mp5; Power Word:
+    # Shield can't crit, but Penance and the heals feed Divine Aegis and Inspiration
+    "PRIEST_DISC": dict(cls="PRIEST", name="Discipline", role="Healer", weapons="caster", ranged="wand", phase=2,
+                        w=w(HEALER, spi=0.6, int=0.5), wtbc=w(HEALER_TBC, spi=0.6, int=0.6),
+                        wwotlk=w(HEALER_WOTLK, haste=0.6, shaste=0.6, crit=0.55, scrit=0.55, int=0.4, spi=0.35, mp5=0.45)),
+    # Twisted Faith turns some spirit into spell power. Wrath's: hit to its cap (Shadow Focus and Misery count
+    # towards it), spell power, haste, crit, spirit, intellect.
     "PRIEST_SHADOW": dict(cls="PRIEST", name="Shadow", role="Spell damage", weapons="caster", ranged="wand",
                           w=w(CASTER, int=0.3, spi=0.15, mp5=0.3, sta=0.15, shadow=1.0),
-                          wtbc=w(CASTER_TBC, int=0.3, spi=0.25, mp5=0.3, shadow=1.0)),
+                          wtbc=w(CASTER_TBC, int=0.3, spi=0.25, mp5=0.3, shadow=1.0),
+                          wwotlk=w(CASTER_WOTLK, spi=0.35, int=0.25, mp5=0.15, shadow=1.0)),
     "SHAMAN_ELE": dict(cls="SHAMAN", name="Elemental", role="Spell damage", weapons="caster", ranged="relic",
                        w=w(CASTER, int=0.4, mp5=0.6, crit=0.8, scrit=0.8, nature=1.0, fire=0.3, frost=0.3),
                        # 3.3.5's Elemental: Lightning Bolt (nature), Lava Burst and Flame Shock (fire)
@@ -193,6 +206,9 @@ BY_TREE = {
     "WARLOCK": ["WARLOCK_SHADOW", "WARLOCK_SHADOW", "WARLOCK_FIRE"],
     "DRUID": ["DRUID_BALANCE", "DRUID_CAT", "DRUID_RESTO"],
 }
+
+# Where a phase splits a tree's list off (Wrath's Discipline): that phase's trees, by class.
+BY_TREE_PHASE = {2: {"PRIEST": ["PRIEST_DISC", "PRIEST_HEAL", "PRIEST_SHADOW"]}}
 
 CLASS_BIT = {"WARRIOR": 1, "PALADIN": 2, "HUNTER": 4, "ROGUE": 8, "PRIEST": 16, "DEATHKNIGHT": 32, "SHAMAN": 64,
              "MAGE": 128, "WARLOCK": 256, "DRUID": 1024}

@@ -492,7 +492,7 @@ local function build(panel)
 		local active = GetActiveTalentGroup and GetActiveTalentGroup() or 1
 		local mine, _, mineTree = G.TalentProfile(active)
 		local out = {}
-		for i, k in ipairs(G.byTree[class] or {}) do
+		for i, k in ipairs(G.Trees(class) or {}) do
 			local tabName = GetTalentTabInfo(i)
 			local swap = G.ROLE_TALENT[k]
 			table.insert(out, { label = swap and G.profiles[k].name or tabName, value = "tree:" .. i,

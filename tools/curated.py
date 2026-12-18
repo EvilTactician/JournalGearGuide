@@ -504,6 +504,12 @@ GLYPHS = {
                   "Glyph of Fear Ward", "Glyph of Inner Fire"],
         "minor": PRIEST_MINOR,
     },
+    # Wrath's Discipline (its own list from level 71): Warcraft Tavern's Power Word: Shield, Penance, Flash Heal
+    "PRIEST_DISC": {
+        "major": ["Glyph of Power Word: Shield", ("Glyph of Penance", "Penance"), "Glyph of Flash Heal",
+                  "Glyph of Prayer of Healing", "Glyph of Fear Ward", "Glyph of Inner Fire"],
+        "minor": PRIEST_MINOR,
+    },
     "PRIEST_SHADOW": {
         "major": [("Glyph of Shadow", "Shadowform"), "Glyph of Mind Flay", "Glyph of Shadow Word: Pain", "Glyph of Fade",
                   "Glyph of Inner Fire"],
