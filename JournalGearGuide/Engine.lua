@@ -107,6 +107,8 @@ G.ARENA_SEASON_WOTLK = 5
 -- Medium.
 G.EMBLEMS = { [40752] = 2, [40753] = 2, [45624] = 3, [47241] = 3, [49426] = 3 }
 local CHAMPIONS_SEAL = 44990
+-- Wintergrasp Marks of Honor: the battle's gear, Medium as PvP is
+local WINTERGRASP_MARK = 43589
 
 -- An upgrade beats what you have by MIN_GAIN (any gain is one); what opens next is only worth showing when it's
 -- STEP_GAIN better than the best you can get now. A slot shows at most SHOWN steps.
@@ -632,7 +634,7 @@ function G.Difficulty(src)
 		if P.phase == 2 then
 			local d = ((src.rank or 0) >= 7 and 3) or ((src.rank or 0) >= 6 and 2) or 1
 			for _, c in ipairs(src.cur or {}) do
-				d = math.max(d, G.EMBLEMS[c[1]] or (c[1] == CHAMPIONS_SEAL and 2) or 1)
+				d = math.max(d, G.EMBLEMS[c[1]] or ((c[1] == CHAMPIONS_SEAL or c[1] == WINTERGRASP_MARK) and 2) or 1)
 			end
 			return d
 		end
@@ -652,15 +654,12 @@ function G.Difficulty(src)
 		if c >= 1 / 240 then return 2 end
 		return 3
 	end
-	-- Wrath's raids: a hard mode, a big ask or a heroic mode Hard; any other raid Medium (Hard for a rare drop), as
-	-- in Classic and The Burning Crusade, so a dungeon's upgrade still leads the way. Its heroics need no key: as its
-	-- dungeons, by how likely the drop is.
+	-- Wrath's: by the order you'd go through it, as The Burning Crusade's heroic keys made it there: its normal
+	-- dungeons Easy, its heroics Medium, its raids Hard (a hard mode or heroic mode too, as a big ask), however
+	-- likely the drop is.
 	if P.phase == 2 and (src.kind == "D" or src.kind == "C") then
-		if src.hard or (src.raid and src.heroic) then return 3 end
-		if src.raid then return c >= G.MEDIUM and 2 or 3 end
-		if c >= G.EASY then return 1 end
-		if c >= G.MEDIUM then return 2 end
-		return 3
+		if src.raid or src.hard then return 3 end
+		return src.heroic and 2 or 1
 	end
 	if src.raid then
 		if c >= G.EASY then return 2 end
