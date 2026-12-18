@@ -7,7 +7,7 @@ BUILD = os.environ.get("GEARBIS_BUILD", os.path.join(HERE, "build"))
 import pickle, sys, collections, math
 sys.path.insert(0, HERE)
 from sqlload import Table  # noqa
-from profiles import PROFILES, BY_TREE, CLASS_BIT, WEAPON_SKILL, ARMOR_SKILL
+from profiles import PROFILES, BY_TREE, BY_TREE_PHASE, CLASS_BIT, WEAPON_SKILL, ARMOR_SKILL
 ERA = (sys.argv[1:2] or ["classic"])[0]
 assert ERA in ("classic", "tbc", "wotlk"), ERA
 # TBC: a later expansion's file (The Burning Crusade's or Wrath's), merged into Classic's tables; WOTLK: Wrath's own
@@ -274,6 +274,8 @@ def weights_of(prof):
 keep = set(curated_ids)
 TOP = 6
 for pk, prof in PROFILES.items():
+    if prof.get("phase") is not None and prof["phase"] != (2 if WOTLK else 1 if TBC else 0):
+        continue  # a list of one phase's only (Wrath's Discipline)
     prof = era_prof(prof)
     pcls = CLASS_BIT[prof["cls"]]
     buckets = collections.defaultdict(list)
@@ -775,6 +777,8 @@ for k, p in PROFILES.items():
             extra += ", %s = { %s }" % (hand, ", ".join("[%d] = true" % x for x in sorted(p[hand])))
     if p.get("onehand"):
         extra += ", onehand = true"
+    if p.get("phase") is not None:
+        extra += ", phase = %d" % p["phase"]
     if p.get("weapon_factor"):
         extra += ", weaponFactor = { %s }" % ", ".join("[%d] = %s" % (k, v) for k, v in sorted(p["weapon_factor"].items()))
     if p.get("speed"):
@@ -804,6 +808,11 @@ P.append("-- The profile for each talent tree (1, 2, 3), by class.")
 P.append("G.byTree = {")
 for c, lst in BY_TREE.items():
     P.append("\t%s = { %s }," % (c, ", ".join(lstr(x) for x in lst)))
+P.append("}")
+P.append("-- A phase's own (Wrath's Discipline): G.Trees picks them.")
+P.append("G.byTreePhase = {")
+for ph, by in sorted(BY_TREE_PHASE.items()):
+    P.append("\t[%d] = { %s }," % (ph, ", ".join("%s = { %s }" % (c, ", ".join(lstr(x) for x in lst)) for c, lst in sorted(by.items()))))
 P.append("}")
 if not TBC:
     open(os.path.join(HERE, "..", "JournalGearGuide", "Profiles.lua"), "w").write("\n".join(P) + "\n")
@@ -875,13 +884,23 @@ def enchant_stats(e):
         if kind == 5 and arg in STAT:
             s[STAT[arg]] += pts
         elif kind == 3:
+            before = dict(s)
             spell_stats(arg, s)
+            # an equip spell that gives no stats is a proc (Black Magic, Berserking): named, for ENCHANT_PROCS
+            if dict(s) == before:
+                proc = ench_str(r[14])
         elif kind == 2:
             s["wdmg"] += pts
         elif kind == 4 and arg == 0:
             s["armor"] += pts
         elif kind == 1:
             proc = ench_str(r[14])
+        elif kind == 8:
+            # a prismatic socket (Blacksmithing's on bracers and gloves): worth a gem, the addon's own pick
+            s["socket"] += 1
+    # a proc the stats read as next to nothing (Lightweave Embroidery's equip spell reads as a point of spirit)
+    if proc is None and ench_str(r[14]) in ENCHANT_PROCS:
+        proc = ench_str(r[14])
     return s, proc
 
 
@@ -929,8 +948,24 @@ for e in sorted(crafts.enchants):
     known.add(e)
     skill, rank, sid, recipe = ways[0]
     for slot in enchant_slots(sid):
-        options[slot].append("{ e = %d, spell = %d, level = %d, sub = %d, ways = { %s } }" % (
-            e, sid, ENCH[e][37], weapon_mask(sid), recipe_way(skill, rank, sid, recipe, "Enchanting")))
+        # (a ring enchant only an enchanter can put on, and only on their own rings)
+        own = WOTLK and slot == "FINGER"
+        options[slot].append("{ e = %d, spell = %d, level = %d, sub = %d%s, ways = { %s } }" % (
+            e, sid, ENCH[e][37], weapon_mask(sid), ", self = true" if own else "",
+            recipe_way(skill, rank, sid, recipe, "Enchanting", bop=own)))
+
+# Wrath: what other professions put on their own gear (Tailoring's embroideries, Leatherworking's fur linings,
+# Engineering's tinkers, Inscription's shoulder inscriptions, Blacksmithing's extra sockets): for the crafter alone
+SELF_PROFS = {164, 165, 197, 202, 773}
+for e in sorted(crafts.enchants) if WOTLK else []:
+    ways = [w for w in crafts.enchanted_by(e) if w[0] in SELF_PROFS and 375 < w[1] <= 450]
+    if not ways or e not in ENCH:
+        continue
+    known.add(e)
+    skill, rank, sid, recipe = ways[0]
+    for slot in enchant_slots(sid):
+        options[slot].append("{ e = %d, spell = %d, level = %d, sub = %d, self = true, ways = { %s } }" % (
+            e, sid, ENCH[e][37], weapon_mask(sid), recipe_way(skill, rank, sid, recipe, bop=True)))
 
 # enchants that come as an item (arcanums, signets, armor kits, scopes)
 for i in sorted(EXTRA):
@@ -1096,13 +1131,17 @@ X.append(("G.professionConsumables%s = {" % SFX) if TBC else "G.professionConsum
 for prof, lst in PROFESSION_CONSUMABLES.items():
     skill = next(k for k, v in PROFESSIONS.items() if v == prof)
     X.append("\t[%d] = { -- %s" % (skill, prof))
-    for name, note in lst:
+    for e in lst:
+        # (name, note) or (name, note, the roles it's for)
+        name, note, roles = (tuple(e) + (None,))[:3]
         ids = [i for i in byname.get(name, []) if i in EXTRA]
         if not ids:
             print("profession consumable not found:", name, file=sys.stderr)
             continue
         extra_items.add(ids[0])
-        X.append("\t\t{ %d, %d, %s }, -- %s" % (ids[0], items[ids[0]]["RequiredSkillRank"] or 0, lstr(note), name))
+        X.append("\t\t{ %d, %d, %s%s }, -- %s" % (ids[0], items[ids[0]]["RequiredSkillRank"] or 0, lstr(note),
+                                                    (", { %s }" % ", ".join("[%s] = true" % lstr(r) for r in roles)) if roles else "",
+                                                    name))
     X.append("\t},")
 X.append("}")
 

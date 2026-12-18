@@ -878,6 +878,22 @@ G.glyphs = {
 			{ 43372, 58015, 150, 0, 30, "", "Glyph of Shadow Protection" },
 		},
 	},
+	PRIEST_DISC = {
+		major = {
+			{ 42408, 55672, 80, 0, 15, "", "Glyph of Power Word: Shield" },
+			{ 45756, 63235, 425, 13, 60, "Penance", "Glyph of Penance" },
+			{ 42400, 55679, 120, 0, 20, "", "Glyph of Flash Heal" },
+			{ 42409, 55680, 385, 13, 30, "", "Glyph of Prayer of Healing" },
+			{ 42399, 55678, 270, 0, 20, "", "Glyph of Fear Ward" },
+			{ 42402, 55686, 135, 0, 15, "", "Glyph of Inner Fire" },
+		},
+		minor = {
+			{ 43371, 58009, 75, 0, 15, "", "Glyph of Fortitude" },
+			{ 43342, 57985, 75, 0, 15, "", "Glyph of Fading" },
+			{ 43370, 57987, 175, 0, 34, "", "Glyph of Levitate" },
+			{ 43372, 58015, 150, 0, 30, "", "Glyph of Shadow Protection" },
+		},
+	},
 	PRIEST_SHADOW = {
 		major = {
 			{ 42407, 55689, 385, 13, 20, "Shadowform", "Glyph of Shadow" },

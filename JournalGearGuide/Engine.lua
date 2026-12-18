@@ -202,10 +202,18 @@ G.DEFAULT_TREE = { ROGUE = 2 }
 G.ROLE_TALENT = { DRUID_CAT = { "Natural Reaction", "DRUID_BEAR" }, WARRIOR_FURY = { "Titan's Grip", "WARRIOR_FURY_TG" },
 	SHAMAN_ENH = { "Dual Wield", "SHAMAN_ENH_DW" } }
 
+-- A class's profile for each talent tree at a phase (your level's if none given): a phase may have its own (Wrath
+-- splits Discipline from Holy).
+function G.Trees(class, phase)
+	phase = phase or G.Phase(UnitLevel("player"))
+	local own = G.byTreePhase and G.byTreePhase[phase]
+	return own and own[class] or G.byTree[class]
+end
+
 -- The profile for a talent group (1 or 2): the tree with the most points.
 function G.TalentProfile(group)
 	local _, class = UnitClass("player")
-	local trees = G.byTree[class]
+	local trees = G.Trees(class)
 	if not trees then return nil end
 	local best, bestPoints, name = 1, -1, nil
 	for tab = 1, (GetNumTalentTabs and GetNumTalentTabs() or 3) do
@@ -1550,25 +1558,36 @@ function G.Build(choice, stage)
 	elseif type(choice) == "string" and choice:match("^tree:%d$") then
 		-- a talent tree picked from the menu: its list, under its name
 		treeIndex = tonumber(choice:sub(6))
-		profileKey = G.byTree[class][treeIndex]
+		profileKey = G.Trees(class, phase)[treeIndex]
 		treeName = GetTalentTabInfo(treeIndex)
 		which = nil
 	elseif choice and G.profiles[choice] and G.profiles[choice].class == class then
 		profileKey, which = choice, nil
-		for i, k in ipairs(G.byTree[class]) do
-			if k == choice then treeIndex = i end
-		end
-		-- a role that shares a tree (Feral bear): that tree's
-		for from, swap in pairs(G.ROLE_TALENT) do
-			if swap[2] == choice then
-				for i, k in ipairs(G.byTree[class]) do
-					if k == from then treeIndex = i end
+		-- the tree it's for: in this phase's trees, else another phase's (a list kept from another level)
+		local function treeOf(key)
+			for _, trees in ipairs({ G.Trees(class, phase), G.byTree[class] }) do
+				for i, k in ipairs(trees) do
+					if k == key then return i end
 				end
 			end
+			for _, by in pairs(G.byTreePhase or {}) do
+				for i, k in ipairs(by[class] or {}) do
+					if k == key then return i end
+				end
+			end
+		end
+		treeIndex = treeOf(choice)
+		-- a role that shares a tree (Feral bear): that tree's
+		for from, swap in pairs(G.ROLE_TALENT) do
+			if swap[2] == choice then treeIndex = treeOf(from) end
 		end
 	else
 		which = active
 		profileKey, treeName, treeIndex = G.TalentProfile(active)
+	end
+	-- a list of another phase's only (Wrath's Discipline below level 71): this phase's for that tree
+	if G.profiles[profileKey] and G.profiles[profileKey].phase and G.profiles[profileKey].phase ~= phase and treeIndex then
+		profileKey = G.Trees(class, phase)[treeIndex]
 	end
 	local prof = G.profiles[profileKey]
 	if not prof then return nil, "class" end
