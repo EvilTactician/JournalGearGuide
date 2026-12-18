@@ -8,7 +8,8 @@
 --
 -- Runs: every spec profile of every class (role variants such as Feral bear included), both factions, levels
 -- 30/58/60, stages 0/2/3/6, no gear worn; plus every profile at level 60, stage 6 with PvP rank 18. With
--- DataTBC.lua: every profile at level 64 (a preview) stage 8, and level 70 stages 8/9/10/12.
+-- DataTBC.lua: every profile at level 64 (a preview) stage 8, and level 70 stages 8/9/10/12. With DataWotLK.lua,
+-- for the classes with a Wrath list: level 74 (a preview) stage 13, and level 80 stages 13 to 17.
 
 local DIR = arg[1] or "JournalGearGuide"
 local OPT = {}
@@ -70,13 +71,13 @@ if OPT.za12 then
 end
 
 -- the addon's files, in the toc's order, without the tab (Gear.lua) and the arrows (Arrows.lua)
-local FILES = { "Data.lua", "Profiles.lua", "Curated.lua", "Engine.lua", "Extras.lua", "DataTBC.lua", "Enhance.lua" }
+local FILES = { "Data.lua", "Profiles.lua", "Curated.lua", "Engine.lua", "Extras.lua", "DataTBC.lua", "DataWotLK.lua", "Enhance.lua" }
 local ADDON = "JournalGearGuide"
 local ns = {}
 for _, f in ipairs(FILES) do
 	local chunk = loadfile(DIR .. "/" .. f)
-	-- (DataTBC.lua: only from 1.1.0 on)
-	if chunk then chunk(ADDON, ns) else assert(f == "DataTBC.lua", "can't load " .. f) end
+	-- (DataTBC.lua: only from 1.1.0 on; DataWotLK.lua from 2.1.0)
+	if chunk then chunk(ADDON, ns) else assert(f == "DataTBC.lua" or f == "DataWotLK.lua", "can't load " .. f) end
 end
 local G = JournalGearGuide
 if G.LearnInstances then G.LearnInstances() end
@@ -239,6 +240,11 @@ for _, class in ipairs(classes) do
 			if G.itemsTBC then
 				run(class, faction, pk, 64, 8, 0)
 				for _, stage in ipairs({ 8, 9, 10, 12 }) do run(class, faction, pk, 70, stage, 0) end
+			end
+			-- Wrath's, for the classes with a list: a preview at 74, then level 80 at each of its stages
+			if G.itemsWotLK and G.wotlkReady and G.wotlkReady[class] then
+				run(class, faction, pk, 74, 13, 0)
+				for _, stage in ipairs({ 13, 14, 15, 16, 17 }) do run(class, faction, pk, 80, stage, 0) end
 			end
 		end
 	end

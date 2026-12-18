@@ -9,8 +9,10 @@ local G = JournalGearGuide
 if not (G and G.enchants and G.Build and G.player) then return end
 local band, P = G.band, G.player
 
--- The list's own tables: The Burning Crusade's (DataTBC.lua) in its list, else Classic's.
+-- The list's own tables: The Burning Crusade's (DataTBC.lua) in its list, Wrath's (DataWotLK.lua) in its own,
+-- else Classic's.
 local function phased(name)
+	if P.phase == 2 then return G[name .. "WotLK"] end
 	return (P.phase == 1 and G[name .. "TBC"]) or G[name]
 end
 
@@ -19,20 +21,21 @@ end
 
 -- A cap: the stat keys it limits, for which role, the combat rating it reads, the cap (in % of the rating's
 -- bonus; expertise in expertise points), what you have now beyond rating (talents, buffs), and the rating per
--- point of bonus at level 60 for when you have none of it yet. Against raid bosses, three levels above you.
+-- point of bonus at level 60 (per70, per80: at 70 and 80) for when you have none of it yet. Against raid bosses,
+-- three levels above you.
 G.CAPS = {
 	-- (dual = the dual-wield cap: auto attacks keep gaining from hit up to it, at about half its worth)
 	{ keys = { "mhit", "hit" }, roles = { ["Melee damage"] = true, ["Ranged damage"] = true }, rating = 6, cap = 8, dual = 27,
-		extra = function () return GetHitModifier and GetHitModifier() or 0 end, per = 9.84, per70 = 15.77 },
+		extra = function () return GetHitModifier and GetHitModifier() or 0 end, per = 9.84, per70 = 15.77, per80 = 32.79 },
 	{ keys = { "shit", "hit" }, roles = { ["Spell damage"] = true }, rating = 8, cap = 17,
-		extra = function () return G.TalentSpellHit() end, per = 8, per70 = 12.62 },
-	{ keys = { "exp" }, roles = { ["Melee damage"] = true }, rating = 24, cap = 26, per = 2.46, per70 = 3.94,
+		extra = function () return G.TalentSpellHit() end, per = 8, per70 = 12.62, per80 = 26.23 },
+	{ keys = { "exp" }, roles = { ["Melee damage"] = true }, rating = 24, cap = 26, per = 2.46, per70 = 3.94, per80 = 8.2,
 		have = function () return GetExpertise and GetExpertise() or 0 end },
-	{ keys = { "arp" }, roles = { ["Melee damage"] = true, ["Ranged damage"] = true }, rating = 25, cap = 100, per = 4.69, per70 = 7.52,
+	{ keys = { "arp" }, roles = { ["Melee damage"] = true, ["Ranged damage"] = true }, rating = 25, cap = 100, per = 4.69, per70 = 7.52, per80 = 13.99,
 		have = function () return GetArmorPenetration and GetArmorPenetration() or 0 end },
 	-- Defense: 140 skill above the level 60 cap of 300 makes a tank immune to a boss's critical strikes. Bears
 	-- get that from Survival of the Fittest instead (notClass).
-	{ keys = { "def" }, roles = { Tank = true }, notClass = { DRUID = true }, rating = 2, cap = 140, per = 1.5, per70 = 2.37 },
+	{ keys = { "def" }, roles = { Tank = true }, notClass = { DRUID = true }, rating = 2, cap = 140, per = 1.5, per70 = 2.37, per80 = 4.92 },
 }
 
 -- The school your spec's list values most (its biggest school damage weight), as a bit; nil for none.
@@ -85,7 +88,7 @@ local function headroom()
 			local bonus = GetCombatRatingBonus and GetCombatRatingBonus(cap.rating) or 0
 			-- rating per point of bonus: yours when you have some, the level 60 one (scaled down below it) if not
 			local per = (rating > 0 and bonus > 0) and (rating / bonus)
-				or (P.phase == 1 and cap.per70)
+				or (P.phase == 2 and cap.per80) or (P.phase == 1 and cap.per70)
 				or cap.per * math.max(0.2, (math.min(P.realLevel or 60, 60) - 8) / 52)
 			local have = cap.have and cap.have() or (bonus + (cap.extra and cap.extra() or 0))
 			local left = math.max(0, (cap.cap - have) * per)
@@ -475,7 +478,7 @@ end
 local CAP_NAMES = { mhit = "Hit rating", shit = "Spell hit rating", exp = "Expertise rating", def = "Defense rating" }
 local CAP_UNITS = { mhit = "%", shit = "%", exp = " expertise", def = " defense skill" }
 function G.CapLines(v)
-	if P.phase ~= 1 then return nil end
+	if P.phase ~= 1 and P.phase ~= 2 then return nil end
 	local role = P.profile.role
 	local _, class = UnitClass("player")
 	local out = {}
@@ -505,7 +508,7 @@ function G.CapLines(v)
 			end
 			local rating = GetCombatRating and GetCombatRating(cap.rating) or 0
 			local bonus = GetCombatRatingBonus and GetCombatRatingBonus(cap.rating) or 0
-			local per = (rating > 0 and bonus > 0) and (rating / bonus) or cap.per70
+			local per = (rating > 0 and bonus > 0) and (rating / bonus) or (P.phase == 2 and cap.per80 or cap.per70)
 			-- what talents and racials give, in %: counted off the cap
 			local other = cap.have and (cap.have() - bonus) or (cap.extra and cap.extra() or 0)
 			local need = math.max(0, math.floor((cap.cap - other) * per + 0.5))
@@ -519,7 +522,7 @@ function G.CapLines(v)
 				string.format("From this list's items: %d", items), string.format("From its gems: %d", gems),
 				string.format("From its enchants: %d", enchants),
 				string.format("Talents and racials: %.1f%s, already off the cap", other, CAP_UNITS[key]),
-				string.format("The cap: %d%s, about %d rating at level 70", cap.cap, CAP_UNITS[key], need),
+				string.format("The cap: %d%s, about %d rating at level %d", cap.cap, CAP_UNITS[key], need, P.phase == 2 and 80 or 70),
 				dual and string.format("Dual-wielding, your auto attacks keep gaining from hit, at about half its worth, up to %d%%: about %d rating",
 					cap.dual, dual) or nil,
 				dual and "Past the cap, the gems and enchants this list suggests count hit at about half, and not at all past the dual-wield cap."
@@ -536,7 +539,7 @@ end
 -- only worth what it adds on average (past the cap nothing, or for a dual-wielder half up to the dual-wield cap).
 -- The scale for hit and its stat keys, or nil when the list's within the cap.
 function G.HitScale(v)
-	if P.phase ~= 1 then return nil end
+	if P.phase ~= 1 and P.phase ~= 2 then return nil end
 	for _, cl in ipairs(G.CapLines(v) or {}) do
 		if (cl.key == "mhit" or cl.key == "shit") and cl.list > 0 and cl.list > cl.need * 1.05 then
 			local worth = cl.need + (cl.dual and 0.5 * math.max(0, math.min(cl.list, cl.dual) - cl.need) or 0)

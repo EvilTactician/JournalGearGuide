@@ -1,5 +1,6 @@
 """Writes JournalGearGuide's Classic data (Data.lua) and spec profiles (Profiles.lua); with "tbc", The Burning
-Crusade's data instead (DataTBC.lua, from extract_tbc.py's sources_tbc.pkl and curated_tbc.py)."""
+Crusade's data instead (DataTBC.lua, from extract_tbc.py's sources_tbc.pkl and curated_tbc.py); with "wotlk", Wrath
+of the Lich King's (DataWotLK.lua, from extract_wotlk.py's sources_wotlk.pkl and curated_wotlk.py)."""
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.environ.get("GEARBIS_BUILD", os.path.join(HERE, "build"))
@@ -7,17 +8,23 @@ import pickle, sys, collections, math
 sys.path.insert(0, HERE)
 from sqlload import Table  # noqa
 from profiles import PROFILES, BY_TREE, CLASS_BIT, WEAPON_SKILL, ARMOR_SKILL
-TBC = sys.argv[1:2] == ["tbc"]
-if TBC:
+ERA = (sys.argv[1:2] or ["classic"])[0]
+assert ERA in ("classic", "tbc", "wotlk"), ERA
+# TBC: a later expansion's file (The Burning Crusade's or Wrath's), merged into Classic's tables; WOTLK: Wrath's own
+TBC, WOTLK = ERA != "classic", ERA == "wotlk"
+SFX = "WotLK" if WOTLK else "TBC"   # its own tables' suffix (itemsTBC, itemsWotLK, ...)
+if WOTLK:
+    from curated_wotlk import CURATED, CRAFTED, CURATED_NOTES, BOSS_NOTES
+elif TBC:
     from curated_tbc import CURATED, CRAFTED, CURATED_NOTES, BOSS_NOTES
 else:
     from curated import CURATED, CRAFTED, CURATED_NOTES, BOSS_NOTES
 from crafts import PROFESSIONS
 # The highest item level a list takes, and below which an item's too weak to keep
-MAX_ILVL, MIN_ILVL = (164, 80) if TBC else (92, 50)
+MAX_ILVL, MIN_ILVL = (284, 130) if WOTLK else ((164, 80) if TBC else (92, 50))
 
 db = pickle.load(open(os.path.join(BUILD, "db.pkl"), "rb"))
-SRC = pickle.load(open(os.path.join(BUILD, "sources_tbc.pkl" if TBC else "sources.pkl"), "rb"))
+SRC = pickle.load(open(os.path.join(BUILD, {"classic": "sources.pkl", "tbc": "sources_tbc.pkl", "wotlk": "sources_wotlk.pkl"}[ERA]), "rb"))
 items = {r["entry"]: r for r in db["item_template"].rows}
 sources, INSTANCES = SRC["sources"], SRC["instances"]
 byname = collections.defaultdict(list)
@@ -120,6 +127,11 @@ def stats(it):
     return {k: (round(v, 1) if isinstance(v, float) and v != int(v) else int(v)) for k, v in s.items()}
 
 
+# Wrath's weapon skills on top of profiles.py's (none now: rogues' one-handed axes, a 3.3.5 rogue's at any level,
+# are in WEAPON_SKILL)
+WEAPON_SKILL_WOTLK = {}
+
+
 def usable_mask(it):
     mask = 0
     allow = it["AllowableClass"]
@@ -128,7 +140,7 @@ def usable_mask(it):
             continue
         if allow not in (-1, 0) and not (allow & bit) and allow != 32767 and allow != 262143:
             continue
-        if it["class"] == 2 and it["subclass"] not in WEAPON_SKILL[cls]:
+        if it["class"] == 2 and it["subclass"] not in WEAPON_SKILL[cls] | (WEAPON_SKILL_WOTLK.get(cls, set()) if WOTLK else set()):
             continue
         if it["class"] == 4 and it["subclass"] not in ARMOR_SKILL[cls]:
             continue
@@ -193,6 +205,9 @@ def group_keys(srcs):
             keys.add(s["k"] + (s.get("n") if s["k"] == "B" else str(s.get("prank", 0) // 4) + ("S%d" % s.get("season", 0) if TBC else "")))
         elif s["k"] == "V" and s.get("badges"):
             keys.add("J")
+        elif s["k"] == "V" and s.get("cur"):
+            # (Wrath: what it costs, an emblem's vendors apart from the seals' and the shards')
+            keys.add("J%d" % s["cur"][0][0])
         else:
             keys.add("E")
     return keys
@@ -200,14 +215,21 @@ def group_keys(srcs):
 
 # ---------------------------------------------------------------- curated
 curated, curated_ids = {}, set()
+# (Wrath: a hand-picked weapon's value in the off hand, where the guide's off hand isn't its main hand's pick:
+# (prof, item) -> value; written as the entry's third field)
+curated_oh = {}
 for prof, lst in CURATED.items():
     out = []
     pcls = CLASS_BIT[PROFILES[prof]["cls"]]
     for e in lst:
-        name, value = (e, None) if isinstance(e, str) else e
+        name, value, ohv = (e, None, None) if isinstance(e, str) else (tuple(e) + (None,))[:3]
         # an item id names one item where several share a name (Mark of the Champion: melee and caster)
         placed, usable = False, False
-        for i in ([name] if isinstance(name, int) else byname.get(name, [])):
+        # (Wrath: one name for an item's normal and heroic versions: a value is the lowest version's, and a higher
+        # one's is as much more as its item level makes its stats, so the heroic one still comes first)
+        ids = [name] if isinstance(name, int) else byname.get(name, [])
+        low = min((items[i]["ItemLevel"] for i in ids if sources.get(i)), default=0)
+        for i in ids:
             it = items[i]
             iname = it["name"]
             if it["ItemLevel"] > MAX_ILVL or not (usable_mask(it) & pcls):
@@ -215,7 +237,14 @@ for prof, lst in CURATED.items():
             usable = True
             if not sources.get(i) and iname not in CRAFTED:
                 continue
-            out.append((i, value))
+            v, ov = value, ohv
+            if WOTLK and low and it["ItemLevel"] > low:
+                scale = (it["ItemLevel"] / float(low)) ** 2.5
+                v = int(round(value * scale)) if value else value
+                ov = int(round(ohv * scale)) if ohv else ohv
+            out.append((i, v))
+            if ov:
+                curated_oh[(prof, i)] = ov
             curated_ids.add(i)
             placed = True
         if not placed and (usable or not byname.get(name)):
@@ -225,9 +254,27 @@ for prof, lst in CURATED.items():
     curated[prof] = out
 
 # ---------------------------------------------------------------- prefilter
+def era_prof(prof):
+    """The profile as this file's list has it: Wrath's own rules (wotlk = { name, mh, oh, speed }) on top."""
+    if WOTLK and prof.get("wotlk"):
+        p = dict(prof)
+        p.update(prof["wotlk"])
+        return p
+    return prof
+
+
+def weights_of(prof):
+    """The profile's weights for this file: Wrath's, else The Burning Crusade's, else Classic's."""
+    if WOTLK:
+        return prof.get("wwotlk") or prof.get("wtbc") or prof["w"]
+    return (prof.get("wtbc") or prof["w"]) if TBC else prof["w"]
+
+
+
 keep = set(curated_ids)
 TOP = 6
 for pk, prof in PROFILES.items():
+    prof = era_prof(prof)
     pcls = CLASS_BIT[prof["cls"]]
     buckets = collections.defaultdict(list)
     for i, srcs in sources.items():
@@ -247,7 +294,9 @@ for pk, prof in PROFILES.items():
         else:
             parts = [slot]
         for part in parts:
-            sc = score(st, (prof.get("wtbc") or prof["w"]) if TBC else prof["w"], {"MH": "dps", "OH": "odps", "RANGED": "rdps"}.get(part, "dps"))
+            sc = score(st, weights_of(prof), {"MH": "dps", "OH": "odps", "RANGED": "rdps"}.get(part, "dps"))
+            if part in ("MH", "OH") and it["class"] == 2:
+                sc *= (prof.get("weapon_factor") or {}).get(it["subclass"], 1)
             if sc <= 0:
                 continue
             for g in group_keys(srcs):
@@ -295,6 +344,9 @@ def recipe_way(skill, rank, sid, recipe, label=None, bop=False):
     """{ "X", "Crafted: Alchemy", profession, skill, stage, "where the recipe comes from", the recipe's instance
     (the one that opens first when it drops in more than one), 1 when it binds on pickup }."""
     stage, where, inst = stage_of_rank(rank), "from a trainer", 0
+    if WOTLK:
+        # (Wrath's crafts are learnt in Northrend, whatever skill they need: the Dragon's Eyes need only 370)
+        stage = max(stage, 13)
     srcs = sources.get(recipe, [])
     drops = [s for s in srcs if s["k"] in ("D", "C")]
     for s in srcs:
@@ -347,15 +399,23 @@ def src_lua(i, crafted=True):
     per_inst = collections.defaultdict(list)
     for s in sources.get(i, []):
         if s["k"] in ("D", "C"):
-            per_inst[(s["k"], s["i"])].append(s)
-    for (k, inst), lst in per_inst.items():
+            # (Wrath: a boss with a stage of its own (Vault of Archavon's) and a hard mode's loot go apart)
+            per_inst[(s["k"], s["i"]) + ((s.get("st", 0), 1 if s.get("hard") else 0) if WOTLK else ())].append(s)
+    for key, lst in per_inst.items():
+        k, inst = key[:2]
         names, miss = [], 1.0
         for s in sorted(lst, key=lambda x: -x["c"]):
             if s["n"] not in names:
                 names.append(s["n"])
                 miss *= (1 - s["c"])
         chance = round(1 - miss, 3)
-        out.append("{ %s, %d, %s, %s }" % (lstr(k), inst, lval(chance), lstr(", ".join(names[:3]) + (" and others" if len(names) > 3 else ""))))
+        # Wrath's add: the stage the boss opens at (0: the instance's), 1 for a hard mode or a big ask (Ulduar's hard
+        # modes, Algalon, the Tribute Chests), and the emblems a token's item costs too: { { emblem, count } }
+        tail = ""
+        if WOTLK:
+            cur = next((s["cur"] for s in lst if s.get("cur")), [])
+            tail = ", %d, %d" % key[2:] + ((", { %s }" % ", ".join("{ %d, %d }" % c for c in cur)) if cur else "")
+        out.append("{ %s, %d, %s, %s%s }" % (lstr(k), inst, lval(chance), lstr(", ".join(names[:3]) + (" and others" if len(names) > 3 else "")), tail))
     seenq = set()
     for s in sources.get(i, []):
         if s["k"] == "Q" and s["q"] not in seenq:
@@ -389,14 +449,20 @@ def src_lua(i, crafted=True):
             #   vendor's side (1 Alliance, 2 Horde, 0 either) }
             name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
             # The Burning Crusade's add: arena points, personal rating needed, arena season (0: honor gear)
+            # Wrath's add what else it costs: { { currency (Stone Keeper's Shards, Wintergrasp marks), count } }
+            ptail = (", %d, %d, %d" % (s["arena"], s["rating"], s["season"])) if TBC else ""
+            if WOTLK and s.get("cur"):
+                ptail += ", { %s }" % ", ".join("{ %d, %d }" % c for c in s["cur"])
             out.append("{ \"P\", %s, %d, %d, %d, %d, %d, %d, %d%s }" % (lstr(name), s["honor"], s["prank"], s["rep"], s["rank"],
-                                                                   s["st"], s["end"], s.get("side", 0),
-                                                                   (", %d, %d, %d" % (s["arena"], s["rating"], s["season"])) if TBC else ""))
+                                                                   s["st"], s["end"], s.get("side", 0), ptail))
         elif s["k"] == "V":
             name = s["n"] + (" <%s>" % s["sub"] if s["sub"] else "")
             # ..., Badges of Justice (The Burning Crusade, 0 none), the vendor's side (1 Alliance, 2 Horde)
-            tail = (", %d" % (s.get("badges") or 0)) if s.get("badges") or s.get("side") else ""
-            tail += (", %d" % s["side"]) if s.get("side") else ""
+            tail = (", %d" % (s.get("badges") or 0)) if s.get("badges") or s.get("side") or s.get("cur") else ""
+            tail += (", %d" % s["side"]) if s.get("side") or s.get("cur") else ""
+            # Wrath's add what it costs: { { currency (an emblem, Champion's Seals, ...), count } }
+            if s.get("cur"):
+                tail += ", { %s }" % ", ".join("{ %d, %d }" % c for c in s["cur"])
             out.append("{ \"V\", %s, %d, %d, %d, %d%s }" % (lstr(name), s["price"] or 0, s["rep"] or 0, s["rank"] or 0, s["st"],
                                                             tail))
     if items[i]["name"] in CRAFTED:
@@ -431,8 +497,46 @@ TBC_FACTIONS = {922: "Tranquillien", 932: "The Aldor", 933: "The Consortium", 93
                 970: "Sporeggar", 978: "Kurenai", 989: "Keepers of Time", 990: "The Scale of the Sands", 1011: "Lower City",
                 1012: "Ashtongue Deathsworn", 1015: "Netherwing", 1031: "Sha'tari Skyguard", 1038: "Ogri'la",
                 1077: "Shattered Sun Offensive"}
+# Wrath's factions, for its reputation gear (G.FACTIONS: Engine.lua has Classic's, DataTBC.lua The Burning Crusade's)
+WOTLK_FACTIONS = {1037: "Alliance Vanguard", 1050: "Valiance Expedition", 1052: "Horde Expedition", 1064: "The Taunka",
+                  1067: "The Hand of Vengeance", 1068: "Explorers' League", 1073: "The Kalu'ak", 1085: "Warsong Offensive",
+                  1090: "Kirin Tor", 1091: "The Wyrmrest Accord", 1094: "The Silver Covenant", 1098: "Knights of the Ebon Blade",
+                  1104: "Frenzyheart Tribe", 1105: "The Oracles", 1106: "Argent Crusade", 1119: "The Sons of Hodir",
+                  1124: "The Sunreavers", 1126: "The Frostborn", 1156: "The Ashen Verdict"}
 L = []
-if TBC:
+if WOTLK:
+    L.append("-- Wrath of the Lich King's gear for JournalGearGuide, generated from the realm's world database")
+    L.append("-- (tools/extract_wotlk.py, tools/gen.py wotlk). Don't edit by hand. Loaded after DataTBC.lua: instances, tokens,")
+    L.append("-- notes, sockets and the enchants' and items' details go into the shared tables (their ids don't overlap); the")
+    L.append("-- items, hand-picked lists, enchant choices, gems and consumables are Wrath's own (itemsWotLK, curatedWotLK, ...).")
+    L.append("--   items and sources as in DataTBC.lua, plus:")
+    L.append("--     D/C ..., stage the boss opens at (0: the instance's), 1 for a hard mode or big ask[, { { emblem, count } }")
+    L.append("--       a token's item costs too ]")
+    L.append("--     V ..., 0, vendor's side, { { currency, count } } (emblems, Champion's Seals, ...)")
+    L.append("--     P ..., arena points, personal rating, arena season (0: honor gear)[, { { currency, count } } ]")
+    L.append("--   instances: dungeons by map (heroic: 10000 + map, heroic = true); raids by size and mode: 20000 + map (10),")
+    L.append("--     30000 + map (25), 40000 + map (10 Heroic), 50000 + map (25 Heroic), with size = 10 or 25, heroic = true;")
+    L.append("--     xp = 2 (the Journal's Wrath variants are theirs)")
+    L.append("--   currencies[id] = name: what the vendors take")
+    L.append("")
+    L.append("local G = JournalGearGuide")
+    L.append("if not (G and G.instances and G.enchantStats and G.itemsTBC) then return end")
+    L.append("")
+    for f in sorted(WOTLK_FACTIONS):
+        L.append("G.FACTIONS[%d] = %s" % (f, lstr(WOTLK_FACTIONS[f])))
+    L.append("")
+    for k in sorted(INSTANCES):
+        name, raid, players, stage, level, m = INSTANCES[k]
+        extra = ""
+        if k >= 20000:
+            extra = ", size = %d%s" % (players, ", heroic = true" if k >= 40000 else "")
+        elif k >= 10000:
+            extra = ", heroic = true"
+        L.append("G.instances[%d] = { name = %s, raid = %s, players = %d, stage = %d, level = %d, map = %d%s, xp = 2 }" % (
+            k, lstr(name), "true" if raid else "false", players, stage, level, m, extra))
+    L.append("")
+    L.append("G.itemsWotLK = {")
+elif TBC:
     L.append("-- The Burning Crusade's gear for JournalGearGuide, generated from the realm's world database (tools/extract_tbc.py,")
     L.append("-- tools/gen.py tbc). Don't edit by hand. Loaded after Engine.lua and Extras.lua: instances, tokens, notes and")
     L.append("-- the enchants' and items' details go into the Classic tables (their ids don't overlap); the items, hand-picked")
@@ -489,7 +593,7 @@ CL.append("local G = JournalGearGuide")
 CL.append("")
 CL.append("G.instances = {")
 for k in sorted(INSTANCES):
-    name, raid, players, stage, level = INSTANCES[k]
+    name, raid, players, stage, level = INSTANCES[k][:5]
     CL.append("\t[%d] = { name = %s, raid = %s, players = %d, stage = %d, level = %d, map = %d }," % (
         k, lstr(name), "true" if raid else "false", players, stage, level, 229 if k == 2291 else k))
 CL.append("}")
@@ -499,6 +603,10 @@ if not TBC:
 for i in sorted(keep):
     it = items[i]
     races = it["AllowableRace"] if it["AllowableRace"] not in (-1, 0) and (it["AllowableRace"] & 0x2FF) != 0x2FF else 0
+    # (Wrath: an item flagged for one faction (FlagsExtra 1 Horde, 2 Alliance) drops only for that side: the Trial
+    # of the Crusader's Vereesa's Dexterity and Sylvanas' Cunning)
+    if WOTLK and not races and (it.get("FlagsExtra") or 0) & 3 in (1, 2):
+        races = 690 if it["FlagsExtra"] & 1 else 1101
     uniq = 1 if (it.get("maxcount") or 0) == 1 else 0
     prof = ", %d, %d" % (it["RequiredSkill"], it["RequiredSkillRank"]) if (it.get("RequiredSkill") or 0) else ""
     L.append("\t[%d] = { %s, %d, %d, %d, %d, %d, %d, %d, %d, %s, %s%s }," % (
@@ -508,7 +616,8 @@ L.append("}")
 L.append("")
 SOCKET_BONUSES = set()
 if TBC:
-    L.append("G.sockets = {")
+    # (Wrath's merged into The Burning Crusade's)
+    L.append(merge_open("sockets") if WOTLK else "G.sockets = {")
     for i in sorted(keep):
         it = items[i]
         cols = [it.get("socketColor_%d" % k) or 0 for k in (1, 2, 3)]
@@ -516,6 +625,14 @@ if TBC:
         if cols:
             SOCKET_BONUSES.add(it.get("socketBonus") or 0)
             L.append("\t[%d] = { %s, bonus = %d }," % (i, ", ".join(str(c) for c in cols), it.get("socketBonus") or 0))
+    L.append(merge_close("sockets") if WOTLK else "}")
+    L.append("")
+if WOTLK:
+    # what the vendors take: currencies[id] = name (emblems, Champion's Seals, Stone Keeper's Shards, tokens)
+    _cur = {c[0] for i in keep for s in sources.get(i, []) for c in s.get("cur", [])}
+    L.append("G.currencies = {")
+    for c in sorted(_cur):
+        L.append("\t[%d] = %s," % (c, lstr(items[c]["name"])))
     L.append("}")
     L.append("")
 # Things to know about a boss before you go: the Ring of Law from the data, summoned bosses by hand. (Classic's
@@ -534,7 +651,10 @@ for i in keep:
             _notes[n] = ("one of six", "One of six bosses who take turns in the Ring of Law, so about one run in six "
                                        "is his; the chance shown counts that.")
 # a summoned boss without a note: say so, so it gets one (or goes on curated.EVENT_BOSSES if it simply turns up)
-from curated import EVENT_BOSSES
+if WOTLK:
+    from curated_wotlk import EVENT_BOSSES
+else:
+    from curated import EVENT_BOSSES
 for n in sorted({s["n"] for i in keep for s in sources.get(i, []) if s["k"] == "D" and s.get("sum")}):
     if n not in _notes and n not in EVENT_BOSSES:
         print("summoned boss with no note:", n, file=sys.stderr)
@@ -585,7 +705,7 @@ def npc_zone(e):
     fits = [(abs((z[3] - z[2]) * (z[5] - z[4])), z) for z in _ZONES if z[0] == m and z[2] <= y <= z[3] and z[4] <= x <= z[5]]
     if not fits:
         # (inside an instance: its name)
-        return next((v[0] for k, v in INSTANCES.items() if k == m), ""), 0, 0
+        return next((v[0] for k, v in INSTANCES.items() if (v[5] if len(v) > 5 else k) == m), ""), 0, 0
     z = min(fits)[1]
     _, area, right, left, bottom, top = z
     row = _AREA_NAMES[0].get(area)
@@ -637,6 +757,8 @@ P.append("--   weapons: \"dw\" two one-handers, \"tg\" a two-hander or one-hande
 P.append("--            two-hander, \"caster\" a one-hander and held item or shield, or a staff, \"tank\" a one-hander and")
 P.append("--            shield, \"hunter\" melee stat stick and a bow, gun or crossbow.")
 P.append("--   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.")
+P.append("--   weaponFactor: a weapon type's worth for the spec (subclass: factor), where a talent favours others.")
+P.append("--   wotlk:   Wrath of the Lich King's own name, mh, oh, speed and weaponFactor, where its list differs.")
 P.append("--   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.")
 P.append("--   ranged:  \"ranged\" bows, guns, crossbows and thrown; \"wand\"; \"relic\" (libram, idol or totem).")
 P.append("--   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, \"slow\" or \"fast\"[, most] }: a weapon")
@@ -653,12 +775,29 @@ for k, p in PROFILES.items():
             extra += ", %s = { %s }" % (hand, ", ".join("[%d] = true" % x for x in sorted(p[hand])))
     if p.get("onehand"):
         extra += ", onehand = true"
+    if p.get("weapon_factor"):
+        extra += ", weaponFactor = { %s }" % ", ".join("[%d] = %s" % (k, v) for k, v in sorted(p["weapon_factor"].items()))
     if p.get("speed"):
         extra += ", speed = { %s }" % ", ".join("%s = { %s }" % (h, ", ".join([str(v[0]), str(v[1]), lstr(v[2])] + [str(x) for x in v[3:]]))
                                                 for h, v in sorted(p["speed"].items()))
+    if p.get("wotlk"):
+        wl = p["wotlk"]
+        parts = []
+        if wl.get("name"):
+            parts.append("name = %s" % lstr(wl["name"]))
+        if "weapon_factor" in wl:
+            parts.append("weaponFactor = { %s }" % ", ".join("[%d] = %s" % (k, v) for k, v in sorted(wl["weapon_factor"].items())))
+        for hand in ("mh", "oh"):
+            if wl.get(hand):
+                parts.append("%s = { %s }" % (hand, ", ".join("[%d] = true" % x for x in sorted(wl[hand]))))
+        if wl.get("speed"):
+            parts.append("speed = { %s }" % ", ".join("%s = { %s }" % (h, ", ".join([str(v[0]), str(v[1]), lstr(v[2])] + [str(x) for x in v[3:]]))
+                                                      for h, v in sorted(wl["speed"].items())))
+        extra += ", wotlk = { %s }" % ", ".join(parts)
     P.append("\t%s = { class = %s, name = %s, role = %s, weapons = %s, ranged = %s%s," % (
         k, lstr(p["cls"]), lstr(p["name"]), lstr(p["role"]), lstr(p["weapons"]), lstr(p["ranged"]), extra))
-    P.append("\t\tweights = %s%s }," % (ltable(p["w"]), (",\n\t\tweightsTBC = %s" % ltable(p["wtbc"])) if p.get("wtbc") else ""))
+    P.append("\t\tweights = %s%s%s }," % (ltable(p["w"]), (",\n\t\tweightsTBC = %s" % ltable(p["wtbc"])) if p.get("wtbc") else "",
+                                         (",\n\t\tweightsWotLK = %s" % ltable(p["wwotlk"])) if p.get("wwotlk") else ""))
 P.append("}")
 P.append("")
 P.append("-- The profile for each talent tree (1, 2, 3), by class.")
@@ -674,15 +813,18 @@ C = []
 C.append("-- Hand-picked Classic best-in-slot items and key upgrades, by spec profile. These win their raid or dungeon")
 C.append("-- tier's step over the stat-weighted pick. { item, value } gives an item whose worth is a proc or use effect")
 C.append("-- (Hand of Justice, Kiss of the Spider) a value in the profile's units. Add specs or items freely:")
-C.append("-- the item must also be in Data.lua.")
+C.append("-- the item must also be in Data.lua.%s" % ("" if not WOTLK else " { item, value, off-hand value }: a weapon's value in the off hand,"))
+if WOTLK:
+    C.append("-- where the guide's off hand isn't its main-hand pick (Combat's Scourgeborne Waraxe).")
 C.append("")
 C.append("local G = JournalGearGuide")
 C.append("")
-C.append("G.curatedTBC = {" if TBC else "G.curated = {")
+C.append(("G.curated%s = {" % SFX) if TBC else "G.curated = {")
 for prof, lst in curated.items():
     C.append("\t%s = {" % prof)
     for i, v in lst:
-        C.append("\t\t{ %d%s }, -- %s" % (i, (", %d" % v) if v else "", items[i]["name"]))
+        ov = curated_oh.get((prof, i))
+        C.append("\t\t{ %d%s }, -- %s" % (i, ((", %d" % (v or 0)) if v or ov else "") + ((", %d" % ov) if ov else ""), items[i]["name"]))
     C.append("\t},")
 C.append("}")
 C.append("")
@@ -694,9 +836,9 @@ for name, note in CURATED_NOTES.items():
             C.append("\t[%d] = %s, -- %s" % (i, lstr(note), name))
 C.append(merge_close("curatedNotes"))
 if TBC:
-    # the classes with a TBC list: the others still say it's for a later version
+    # the classes with a TBC (Wrath) list: the others still say it's for a later version
     C.append("")
-    C.append("G.tbcReady = { %s }" % ", ".join("%s = true" % c for c in sorted({PROFILES[k]["cls"] for k in curated})))
+    C.append("G.%sReady = { %s }" % ("wotlk" if WOTLK else "tbc", ", ".join("%s = true" % c for c in sorted({PROFILES[k]["cls"] for k in curated}))))
     L.extend(C[C.index("local G = JournalGearGuide") + 2:])
 else:
     open(os.path.join(HERE, "..", "JournalGearGuide", "Curated.lua"), "w").write("\n".join(C) + "\n")
@@ -705,7 +847,9 @@ print("done", file=sys.stderr)
 # ---------------------------------------------------------------- Extras.lua: enchants, glyphs, consumables
 from crafts import Crafts, CLASSIC_CAP
 from curated import GLYPHS, consumable_options, Cheaper
-if TBC:
+if WOTLK:
+    from curated_wotlk import CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES, GEMS
+elif TBC:
     from curated_tbc import CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES, GEMS
 else:
     from curated import CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES
@@ -778,7 +922,7 @@ known = set()
 for e in sorted(crafts.enchants):
     # Classic's own recipes: The Burning Crusade and Wrath added a few at 300 and below
     # (The Burning Crusade's list: up to Master, Classic's own enchants included)
-    ways = [w for w in crafts.enchanted_by(e) if w[0] == 333 and (w[1] <= 375 if TBC else (w[1] <= CLASSIC_CAP and w[2] < CLASSIC_SPELL
+    ways = [w for w in crafts.enchanted_by(e) if w[0] == 333 and (w[1] <= (450 if WOTLK else 375) if TBC else (w[1] <= CLASSIC_CAP and w[2] < CLASSIC_SPELL
             and (not w[3] or w[3] < CLASSIC_ID)))]
     if not ways or e not in ENCH:
         continue
@@ -828,7 +972,7 @@ XH.append("local G = JournalGearGuide")
 XH.append("")
 if TBC:
     X.append("")
-X.append("G.enchantsTBC = {" if TBC else "G.enchants = {")
+X.append(("G.enchants%s = {" % SFX) if TBC else "G.enchants = {")
 for slot in sorted(options):
     X.append("\t%s = {" % slot)
     for o in options[slot]:
@@ -900,7 +1044,7 @@ for r in db["spell_group"].rows:
     if r["id"] in (1, 2):
         _groups[r["spell_id"]] |= r["id"]
 X.append("")
-X.append("G.consumablesTBC = {" if TBC else "G.consumables = {")
+X.append(("G.consumables%s = {" % SFX) if TBC else "G.consumables = {")
 for prof, lst in CONSUMABLES.items():
     X.append("\t%s = {" % prof)
     rows = []
@@ -948,7 +1092,7 @@ for i in sorted(extra_items):
         X.append("\t[%d] = %d, -- %s" % (i, items[i]["subclass"], items[i]["name"]))
 X.append(merge_close("ammo"))
 X.append("")
-X.append("G.professionConsumablesTBC = {" if TBC else "G.professionConsumables = {")
+X.append(("G.professionConsumables%s = {" % SFX) if TBC else "G.professionConsumables = {")
 for prof, lst in PROFESSION_CONSUMABLES.items():
     skill = next(k for k, v in PROFESSIONS.items() if v == prof)
     X.append("\t[%d] = { -- %s" % (skill, prof))
@@ -990,7 +1134,7 @@ if TBC:
     X.append("--   comparator, other colour, count } } }; gems[profile] = { red = { entries }, yellow, blue, meta }, entries")
     X.append("--   as the consumables' ({ id, note, later option, cheaper choice for })")
     gem_ids = set()
-    X.append("G.gems = {")
+    X.append("G.gemsWotLK = {" if WOTLK else "G.gems = {")
     for prof, cols in GEMS.items():
         X.append("\t%s = {" % prof)
         for col in ("red", "yellow", "blue", "meta"):
@@ -1013,7 +1157,7 @@ if TBC:
             X.append("\t\t},")
         X.append("\t},")
     X.append("}")
-    X.append("G.gemInfo = {")
+    X.append(merge_open("gemInfo") if WOTLK else "G.gemInfo = {")
     for i in sorted(gem_ids):
         gp = GEM_PROPS.get(items[i].get("GemProperties") or 0)
         if not gp:
@@ -1026,7 +1170,7 @@ if TBC:
         need = (", skill = %d, rank = %d" % (items[i]["RequiredSkill"], items[i]["RequiredSkillRank"])) if items[i].get("RequiredSkill") else ""
         X.append("\t[%d] = { %d, %d, %s%s%s }, -- %s" % (i, gp[4], e, ltable(st),
                  (", meta = { %s }" % ", ".join("{ %d, %d, %d, %d }" % m for m in meta)) if meta else "", need, items[i]["name"]))
-    X.append("}")
+    X.append(merge_close("gemInfo") if WOTLK else "}")
 
 
 def extra_src_lua(i):
@@ -1068,7 +1212,7 @@ X.append("}")
 if TBC:
     del X[_talent_mark:]
     L.extend(X)
-    open(os.path.join(HERE, "..", "JournalGearGuide", "DataTBC.lua"), "w").write("\n".join(L) + "\n")
+    open(os.path.join(HERE, "..", "JournalGearGuide", "DataWotLK.lua" if WOTLK else "DataTBC.lua"), "w").write("\n".join(L) + "\n")
 else:
     open(os.path.join(HERE, "..", "JournalGearGuide", "Extras.lua"), "w").write("\n".join(X) + "\n")
 print("extras: %d enchants, %d items" % (len(known), len(extra_items)), file=sys.stderr)

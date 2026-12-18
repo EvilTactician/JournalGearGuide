@@ -15,8 +15,8 @@ TABLES = ["item_template", "creature_template", "creature", "creature_loot_templ
           "skinning_loot_template"]
 # Columns we never need (saves memory on the big tables)
 KEEP = {
-    "creature": {"guid", "id1", "map", "position_x", "position_y"},
-    "gameobject": {"guid", "id", "map"},
+    "creature": {"guid", "id1", "map", "position_x", "position_y", "wmask"},
+    "gameobject": {"guid", "id", "map", "wmask"},
 }
 
 TOKEN = re.compile(r"""\s*(?:'((?:[^'\\]|\\.|'')*)'|"((?:[^"\\]|\\.)*)"|(NULL)|(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)|([(),]))""", re.S)
@@ -76,6 +76,10 @@ class Table:
         d = dict(zip(cols, values))
         if self.name == "creature" and "id1" not in d and "id" in d:
             d["id1"] = d["id"]
+        if self.name in ("creature", "gameobject") and "spawnMask" in d:
+            # Wrath's raid sizes and modes (extract_wotlk.py); kept apart from "spawnMask", which the Classic and
+            # TBC extractors have always found missing
+            d["wmask"] = d["spawnMask"]
         if keep:
             d = {k: v for k, v in d.items() if k in keep}
         self.rows.append(d)

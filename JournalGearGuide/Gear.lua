@@ -68,6 +68,11 @@ local DUNGEON_COLOUR, RAID_COLOUR = "|cff0070dd", "|cffa335ee"
 local function place(g, resume)
 	if not g then return "" end
 	local raid = G.IsRaid(g)
+	-- a Wrath raid's size and mode: "Ulduar (25-player raid)", "Icecrown Citadel (10-player heroic raid)"
+	if g.size then
+		return RAID_COLOUR .. g.name:gsub(" %(.*%)$", "") .. (resume or "|r") .. " (" .. g.size .. "-player "
+			.. (g.heroic and "heroic " or "") .. "raid)"
+	end
 	if g.heroic then
 		return DUNGEON_COLOUR .. g.name:gsub(" %(Heroic%)$", "") .. (resume or "|r") .. " (heroic dungeon)"
 	end
@@ -86,6 +91,21 @@ local function heroicNeeds(g)
 	if (g.quest or 0) > 0 then t = t .. hint(key and "and its attunement quest" or "needs its attunement quest") end
 	return t
 end
+
+-- What something costs in Wrath's currencies (DataWotLK.lua's currencies): "40 Emblems of Heroism"
+local function currencyText(cur)
+	local out = {}
+	for _, c in ipairs(cur or {}) do
+		local name = G.currencies and G.currencies[c[1]] or "?"
+		if c[2] > 1 then
+			local first, rest = name:match("^(%S+) (of .*)$")
+			name = first and (first .. "s " .. rest) or (name .. "s")
+		end
+		table.insert(out, (c[2] > 1 and (c[2] .. " ") or "") .. name)
+	end
+	return table.concat(out, " and ")
+end
+G.CurrencyText = currencyText
 
 -- A vendor's or world boss's creature and zone (Data/DataTBC npcs); a vendor's name carries its title.
 local function npcOf(who)
@@ -167,7 +187,9 @@ function G.SourceText(src)
 	if src.kind == "D" or src.kind == "C" then
 		-- a boss to know about first (summoned, or one of several that take turns): its tag
 		local note = G.sourceNotes and G.sourceNotes[src.who]
-		return src.who .. " in " .. place(g) .. hint(runs(src.chance)) .. heroicNeeds(g) .. (note and hint(note[1]) or "")
+		-- Wrath's: a hard mode's (or a big ask's) loot, and the emblems a token's item costs as well
+		local extra = (src.hard and hint("hard mode") or "") .. (src.cur and hint("plus " .. currencyText(src.cur)) or "")
+		return src.who .. " in " .. place(g) .. hint(runs(src.chance)) .. heroicNeeds(g) .. extra .. (note and hint(note[1]) or "")
 	elseif src.kind == "Q" and src.faire then
 		-- a Darkmoon deck (The Burning Crusade's): its quest starts from the deck
 		local suit = src.who:match("^Darkmoon (%a+) Deck$")
@@ -204,7 +226,7 @@ function G.SourceText(src)
 		if src.boe then t = t .. hint("or buy it at the Auction House") end
 		return t
 	elseif src.kind == "B" then
-		return src.who .. " in " .. (src.zone or "?") .. " |cff9d9d9d(world boss, " .. ((G.player and G.player.phase == 1) and 25 or 40) .. " players)|r"
+		return src.who .. " in " .. (src.zone or "?") .. " |cff9d9d9d(world boss, " .. ((G.player and (G.player.phase or 0) >= 1) and 25 or 40) .. " players)|r"
 			.. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
 	elseif src.kind == "T" then
 		local t = "Trash in " .. place(g) .. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
@@ -232,6 +254,7 @@ function G.SourceText(src)
 			t = t .. hint((G.STANDINGS[src.rank] or "?") .. " with " .. (G.FACTIONS[src.rep] or "a faction"))
 		end
 		if (src.badges or 0) > 0 then t = t .. hint(src.badges .. " Badges of Justice") end
+		if src.cur then t = t .. hint(currencyText(src.cur)) end
 		if (src.price or 0) > 0 and J.Money then t = t .. "  " .. J.Money(src.price) end
 		return t
 	elseif src.kind == "X" then
@@ -1198,12 +1221,14 @@ local function build(panel)
 				"Gear lists for Wrath of the Lich King come in a later version of Journal: Gear.")
 			return
 		end
-		-- The Burning Crusade's list, for the classes that have one so far (G.tbcReady, DataTBC.lua)
+		-- The Burning Crusade's and Wrath's lists, for the classes that have one so far (G.tbcReady, G.wotlkReady)
 		if G.Phase(level) >= 1 and not G.HasList(class, level) then
-			showProblem("On to " .. (G.Phase(level) == 1 and "The Burning Crusade" or "Wrath of the Lich King"),
-				"This version has the Classic lists, for levels up to 60" .. (G.Phase(level) == 1 and next(G.tbcReady or {})
-					and ", and The Burning Crusade's for some classes" or "") .. ". Your class's list for "
-				.. (G.Phase(level) == 1 and "The Burning Crusade" or "Wrath of the Lich King") .. " comes in a later version.")
+			local wrath = G.Phase(level) == 2
+			showProblem("On to " .. (wrath and "Wrath of the Lich King" or "The Burning Crusade"),
+				"This version has the Classic and The Burning Crusade lists, for levels up to 70"
+					.. ((wrath and next(G.wotlkReady or {})) and ", and Wrath of the Lich King's for some classes" or "")
+					.. ". Your class's list for " .. (wrath and "Wrath of the Lich King" or "The Burning Crusade")
+					.. " comes in a later version.")
 			return
 		end
 		-- Your progression stage comes with the realm's hello, a moment after a reload: until it (or word that no
@@ -1724,7 +1749,8 @@ function G.IsUpgrade(item, carried)
 end
 function G.Knows(item)
 	local id = itemId(item)
-	if not id or not (G.items[id] or (G.tokens and G.tokens[id])) then return false end
+	-- (any expansion's item: Classic's, The Burning Crusade's or Wrath's, so the list judges them, not Pawn)
+	if not id or not (G.Item(id) or (G.tokens and G.tokens[id])) then return false end
 	local ok, view = pcall(viewForTips)
 	return ok and view ~= nil and not view.preview
 end

@@ -7,6 +7,8 @@
 --            two-hander, "caster" a one-hander and held item or shield, or a staff, "tank" a one-hander and
 --            shield, "hunter" melee stat stick and a bow, gun or crossbow.
 --   onehand: a caster without the two-hander (a holy paladin): a one-hander and held item or shield only.
+--   weaponFactor: a weapon type's worth for the spec (subclass: factor), where a talent favours others.
+--   wotlk:   Wrath of the Lich King's own name, mh, oh, speed and weaponFactor, where its list differs.
 --   mh / oh: weapon subclasses allowed in that hand (4 mace, 7 sword, 13 fist, 15 dagger); none = any.
 --   ranged:  "ranged" bows, guns, crossbows and thrown; "wand"; "relic" (libram, idol or totem).
 --   speed:   per hand (mh, oh, ranged), { speed, worth per second away from it, "slow" or "fast"[, most] }: a weapon
@@ -16,12 +18,14 @@
 local G = JournalGearGuide
 
 G.profiles = {
-	ROGUE_SWORDS = { class = "ROGUE", name = "Swords & maces", role = "Melee damage", weapons = "dw", ranged = "ranged", mh = { [4] = true, [7] = true, [13] = true }, oh = { [4] = true, [7] = true, [13] = true, [15] = true }, speed = { mh = { 2.6, 0.08, "slow" }, oh = { 1.5, 0.08, "fast" } },
+	ROGUE_SWORDS = { class = "ROGUE", name = "Swords & maces", role = "Melee damage", weapons = "dw", ranged = "ranged", mh = { [0] = true, [4] = true, [7] = true, [13] = true }, oh = { [0] = true, [4] = true, [7] = true, [13] = true, [15] = true }, weaponFactor = { [0] = 0.95 }, speed = { mh = { 2.6, 0.08, "slow" }, oh = { 1.5, 0.08, "fast" } }, wotlk = { name = "Combat", weaponFactor = {  }, mh = { [0] = true, [4] = true, [7] = true, [13] = true, [15] = true }, oh = { [0] = true, [4] = true, [7] = true, [13] = true, [15] = true }, speed = { mh = { 2.6, 0.08, "slow" }, oh = { 1.8, 0.05, "fast" } } },
 		weights = { agi = 1.6, ap = 1, arp = 0.3, crit = 1.3, dps = 9, exp = 1, haste = 0.8, hit = 1.6, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, odps = 4, rdps = 0.5, sta = 0.1, str = 1, wskill = 0.5 },
-		weightsTBC = { agi = 1.7, ap = 1, arp = 0.25, crit = 1.1, dps = 9, exp = 1.5, haste = 1.3, hit = 1.4, mcrit = 1.1, mhaste = 1.3, mhit = 1.4, odps = 4, rdps = 0.5, sta = 0.1, str = 1 } },
-	ROGUE_DAGGERS = { class = "ROGUE", name = "Daggers", role = "Melee damage", weapons = "dw", ranged = "ranged", mh = { [15] = true }, oh = { [15] = true }, speed = { mh = { 1.8, 0.05, "slow" }, oh = { 1.4, 0.15, "fast" } },
+		weightsTBC = { agi = 1.7, ap = 1, arp = 0.25, crit = 1.1, dps = 9, exp = 1.5, haste = 1.3, hit = 1.4, mcrit = 1.1, mhaste = 1.3, mhit = 1.4, odps = 4, rdps = 0.5, sta = 0.1, str = 1 },
+		weightsWotLK = { agi = 1.8, ap = 1, arp = 1.5, crit = 1.15, dps = 4.5, exp = 1.7, haste = 1.35, hit = 1.9, mcrit = 1.15, mhaste = 1.35, mhit = 1.9, odps = 2.6, rdps = 0.4, sta = 0.1, str = 1.1 } },
+	ROGUE_DAGGERS = { class = "ROGUE", name = "Daggers", role = "Melee damage", weapons = "dw", ranged = "ranged", mh = { [15] = true }, oh = { [15] = true }, speed = { mh = { 1.8, 0.05, "slow" }, oh = { 1.4, 0.15, "fast" } }, wotlk = { name = "Assassination" },
 		weights = { agi = 1.6, ap = 1, arp = 0.3, crit = 1.3, dps = 9, exp = 1, haste = 0.8, hit = 1.6, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, odps = 4, rdps = 0.5, sta = 0.1, str = 1, wskill = 0.5 },
-		weightsTBC = { agi = 1.7, ap = 1, arp = 0.25, crit = 1.1, dps = 9, exp = 1.5, haste = 1.3, hit = 1.4, mcrit = 1.1, mhaste = 1.3, mhit = 1.4, odps = 4, rdps = 0.5, sta = 0.1, str = 1 } },
+		weightsTBC = { agi = 1.7, ap = 1, arp = 0.25, crit = 1.1, dps = 9, exp = 1.5, haste = 1.3, hit = 1.4, mcrit = 1.1, mhaste = 1.3, mhit = 1.4, odps = 4, rdps = 0.5, sta = 0.1, str = 1 },
+		weightsWotLK = { agi = 1.6, ap = 1, arp = 0.9, crit = 1.15, dps = 2.6, exp = 1.5, haste = 1.45, hit = 1.9, mcrit = 1.15, mhaste = 1.45, mhit = 1.9, odps = 1.8, rdps = 0.4, sta = 0.1, str = 1.05 } },
 	WARRIOR_ARMS = { class = "WARRIOR", name = "Arms", role = "Melee damage", weapons = "2h", ranged = "ranged",
 		weights = { agi = 1, ap = 1, arp = 0.3, crit = 1.3, dps = 12, exp = 1, haste = 0.8, hit = 1.6, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, rdps = 0.3, sta = 0.1, str = 2, wskill = 0.5 },
 		weightsTBC = { agi = 1, ap = 1, armor = 0.02, arp = 0.25, crit = 1.1, dps = 10, exp = 1.5, haste = 1.3, hit = 1.4, mcrit = 1.1, mhaste = 1.3, mhit = 1.4, rdps = 0.3, sta = 0.1, str = 2.2 } },

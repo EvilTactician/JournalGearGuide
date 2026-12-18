@@ -30,6 +30,12 @@ HUNTER_TBC = dict(agi=2.2, ap=1.0, rap=1.0, hit=1.6, mhit=1.6, crit=1.3, mcrit=1
                   int=0.2, sta=0.1, mp5=0.4, rdps=14, dps=0.5, odps=0.3)
 
 
+# Wrath of the Lich King's lists (wwotlk): ratings per point at level 80. Armor penetration grows with gear (it's
+# close to the best stat by Icecrown), hit and expertise count up to their caps (Enhance.lua's caps), haste
+# matters for energy and poisons.
+MELEE_WOTLK = dict(ap=1.0, hit=1.9, mhit=1.9, crit=1.15, mcrit=1.15, haste=1.35, mhaste=1.35, arp=1.3, exp=1.7, sta=0.1)
+
+
 def w(base, **extra):
     d = dict(base)
     d.update(extra)
@@ -44,15 +50,28 @@ def w(base, **extra):
 # given. Hand-picked items are left alone.
 PROFILES = {
     "ROGUE_SWORDS": dict(cls="ROGUE", name="Swords & maces", role="Melee damage", weapons="dw",
-                         mh={4, 7, 13}, oh={4, 7, 13, 15}, ranged="ranged",
+                         mh={0, 4, 7, 13}, oh={0, 4, 7, 13, 15}, ranged="ranged",
+                         # (an axe counts for less than a sword, mace or fist weapon: Sword Specialization's extra
+                         # attacks are swords' only; Wrath's Hack and Slash takes axes too)
+                         weapon_factor={0: 0.95},
                          speed={"mh": (2.6, 0.08, "slow"), "oh": (1.5, 0.08, "fast")},
                          w=w(MELEE, agi=1.6, str=1.0, dps=9, odps=4, rdps=0.5),
-                         wtbc=w(MELEE_TBC, agi=1.7, str=1.0, dps=9, odps=4, rdps=0.5)),
+                         wtbc=w(MELEE_TBC, agi=1.7, str=1.0, dps=9, odps=4, rdps=0.5),
+                         # Wrath: Combat, with axes (rogues' since 3.2: Hack and Slash) and fist weapons or daggers
+                         # (Close Quarters Combat) in either hand
+                         wwotlk=w(MELEE_WOTLK, agi=1.8, str=1.1, arp=1.5, dps=4.5, odps=2.6, rdps=0.4),
+                         wotlk=dict(name="Combat", mh={0, 4, 7, 13, 15}, oh={0, 4, 7, 13, 15}, weapon_factor={},
+                                    speed={"mh": (2.6, 0.08, "slow"), "oh": (1.8, 0.05, "fast")})),
     "ROGUE_DAGGERS": dict(cls="ROGUE", name="Daggers", role="Melee damage", weapons="dw",
                           mh={15}, oh={15}, ranged="ranged",
                           speed={"mh": (1.8, 0.05, "slow"), "oh": (1.4, 0.15, "fast")},
                           w=w(MELEE, agi=1.6, str=1.0, dps=9, odps=4, rdps=0.5),
-                          wtbc=w(MELEE_TBC, agi=1.7, str=1.0, dps=9, odps=4, rdps=0.5)),
+                          wtbc=w(MELEE_TBC, agi=1.7, str=1.0, dps=9, odps=4, rdps=0.5),
+                          # Wrath: Assassination (Mutilate: daggers in both hands; haste and hit for the poisons,
+                          # armor penetration worth less than to Combat)
+                          wwotlk=w(MELEE_WOTLK, agi=1.6, str=1.05, arp=0.9, haste=1.45, mhaste=1.45, exp=1.5,
+                                   dps=2.6, odps=1.8, rdps=0.4),
+                          wotlk=dict(name="Assassination")),
     "WARRIOR_ARMS": dict(cls="WARRIOR", name="Arms", role="Melee damage", weapons="2h", ranged="ranged",
                          w=w(MELEE, str=2.0, agi=1.0, dps=12, rdps=0.3),
                          # Armored to the Teeth (3.3.5): armor gives attack power
@@ -179,7 +198,7 @@ CLASS_BIT = {"WARRIOR": 1, "PALADIN": 2, "HUNTER": 4, "ROGUE": 8, "PRIEST": 16, 
              "MAGE": 128, "WARLOCK": 256, "DRUID": 1024}
 WEAPON_SKILL = {
     "WARRIOR": {0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 13, 15, 16, 18}, "PALADIN": {0, 1, 4, 5, 6, 7, 8},
-    "HUNTER": {0, 1, 2, 3, 6, 7, 8, 10, 13, 15, 16, 18}, "ROGUE": {2, 3, 4, 7, 13, 15, 16, 18},
+    "HUNTER": {0, 1, 2, 3, 6, 7, 8, 10, 13, 15, 16, 18}, "ROGUE": {0, 2, 3, 4, 7, 13, 15, 16, 18},
     "PRIEST": {4, 10, 15, 19}, "SHAMAN": {0, 1, 4, 5, 10, 13, 15}, "MAGE": {7, 10, 15, 19},
     "WARLOCK": {7, 10, 15, 19}, "DRUID": {4, 5, 6, 10, 13, 15},
 }
