@@ -652,11 +652,12 @@ function G.Difficulty(src)
 		if c >= 1 / 240 then return 2 end
 		return 3
 	end
-	-- Wrath's raids: a hard mode, a big ask or a heroic mode Hard; a 25-player raid Medium (Hard for a rare drop);
-	-- a 10-player one as a dungeon goes, by how likely the drop is. Its heroics need no key: as its dungeons.
+	-- Wrath's raids: a hard mode, a big ask or a heroic mode Hard; any other raid Medium (Hard for a rare drop), as
+	-- in Classic and The Burning Crusade, so a dungeon's upgrade still leads the way. Its heroics need no key: as its
+	-- dungeons, by how likely the drop is.
 	if P.phase == 2 and (src.kind == "D" or src.kind == "C") then
 		if src.hard or (src.raid and src.heroic) then return 3 end
-		if src.raid and src.size == 25 then return c >= G.MEDIUM and 2 or 3 end
+		if src.raid then return c >= G.MEDIUM and 2 or 3 end
 		if c >= G.EASY then return 1 end
 		if c >= G.MEDIUM then return 2 end
 		return 3
