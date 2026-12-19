@@ -1107,7 +1107,10 @@ for prof, lst in CONSUMABLES.items():
             if pair and k:
                 X.append("\t\t{ %d, %s, false, %d }, -- %s" % (i, lstr(note), opts[0][0], name))
             else:
-                X.append("\t\t{ %d, %s%s }, -- %s" % (i, lstr(note), ", true" if k else "", name))
+                # a weapon imbue (a spell whose effect is a temporary enchant: 54) takes an oil's or a stone's place
+                sp = SPELLS.get(-i) if i < 0 else None
+                imbue = ", imbue = true" if sp and 54 in (sp[71], sp[72], sp[73]) else ""
+                X.append("\t\t{ %d, %s%s%s }, -- %s" % (i, lstr(note), ", true" if k else "", imbue, name))
     X.append("\t},")
 X.append("}")
 

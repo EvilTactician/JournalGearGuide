@@ -2662,15 +2662,16 @@ G.itemsWotLK = {
 	[45451] = { "Frozen Loop", 11, 400, 226, 80, 4, 1503, 0, 0, { haste = 36, hit = 46, int = 46, sp = 74, sta = 49 }, { { "C", 30603, 0.2, "Cache of Winter", 0, 0 } } },
 	[45452] = { "Frostplate Greaves", 7, 404, 226, 80, 4, 3, 0, 0, { armor = 2054, crit = 75, int = 81, mp5 = 34, sp = 124, sta = 99 }, { { "C", 30603, 0.2, "Cache of Winter", 0, 0 } } },
 	[45453] = { "Winter's Icy Embrace", 5, 402, 226, 80, 4, 1103, 0, 0, { agi = 97, ap = 136, armor = 591, arp = 81, exp = 57, sta = 66 }, { { "C", 30603, 0.2, "Cache of Winter", 0, 0 } } },
-	[45454] = { "Frost-bound Chain Bracers", 9, 403, 226, 80, 4, 71, 0, 0, { agi = 46, ap = 126, armor = 575, crit = 36, hit = 33, int = 33, sta = 49 }, { { "C", 20603, 0.2, "Cache of Winter", 0, 0 }, { "C", 30603, 0.2, "Cache of Winter", 0, 0 } } },
+	[45454] = { "Frost-bound Chain Bracers", 9, 403, 226, 80, 4, 71, 0, 0, { agi = 46, ap = 126, armor = 575, crit = 36, hit = 33, int = 33, sta = 49 }, { { "C", 20603, 0.167, "Cache of Winter", 0, 0 }, { "C", 30603, 0.2, "Cache of Winter", 0, 0 } } },
 	[45456] = { "Loop of the Agile", 11, 400, 226, 80, 4, 1503, 0, 0, { agi = 63, ap = 76, crit = 45, haste = 32, sta = 52 }, { { "D", 20603, 0.2, "Steelbreaker", 0, 0 } } },
 	[45457] = { "Staff of Endless Winter", 17, 210, 239, 80, 4, 1493, 0, 0, { crit = 104, int = 128, sp = 587, speed = 2.1, spi = 84, sta = 111, wdps = 165.2 }, { { "C", 30603, 0.167, "Rare Cache of Winter", 0, 1 } } },
-	[45458] = { "Stormedge", 17, 201, 219, 80, 4, 71, 0, 0, { arp = 74, hit = 96, speed = 3.5, sta = 125, str = 106, wdps = 212.3 }, { { "C", 20603, 0.2, "Cache of Winter", 0, 0 } } },
+	[45458] = { "Stormedge", 17, 201, 219, 80, 4, 71, 0, 0, { arp = 74, hit = 96, speed = 3.5, sta = 125, str = 106, wdps = 212.3 }, { { "C", 20603, 0.167, "Cache of Winter", 0, 0 } } },
 	[45459] = { "Frigid Strength of Hodir", 2, 400, 239, 80, 4, 1503, 0, 0, { arp = 48, hit = 40, sta = 81, str = 74 }, { { "C", 30603, 0.167, "Rare Cache of Winter", 0, 1 } } },
 	[45460] = { "Bindings of Winter Gale", 9, 403, 239, 80, 4, 71, 0, 0, { armor = 592, crit = 48, haste = 39, int = 51, sp = 75, sta = 61 }, { { "C", 30603, 0.167, "Rare Cache of Winter", 0, 1 } } },
 	[45461] = { "Drape of Icy Intent", 16, 401, 239, 80, 4, 1503, 0, 0, { agi = 64, ap = 102, armor = 162, haste = 41, hit = 40, sta = 70 }, { { "C", 30603, 0.167, "Rare Cache of Winter", 0, 1 } } },
 	[45462] = { "Gloves of the Frozen Glade", 10, 402, 239, 80, 4, 1103, 0, 0, { armor = 381, crit = 55, int = 69, sp = 92, spi = 56, sta = 84 }, { { "C", 30603, 0.167, "Rare Cache of Winter", 0, 1 } } },
 	[45463] = { "Vulmir, the Northern Tempest", 13, 204, 232, 80, 4, 1115, 0, 0, { agi = 52, ap = 74, exp = 29, hit = 37, speed = 2.6, sta = 51, wdps = 178.8 }, { { "C", 30603, 0.2, "Cache of Storms", 0, 0 }, { "C", 30603, 0.2, "Cache of Storms", 0, 1 } } },
+	[45464] = { "Cowl of Icy Breaths", 1, 401, 219, 80, 4, 1503, 0, 0, { armor = 253, hit = 60, int = 74, sp = 115, spi = 48, sta = 78 }, { { "C", 20603, 0.167, "Cache of Winter", 0, 0 } } },
 	[45466] = { "Scale of Fates", 12, 400, 226, 80, 4, 1503, 0, 1, { sp = 125 }, { { "C", 30603, 0.2, "Cache of Storms", 0, 0 }, { "C", 30603, 0.2, "Cache of Storms", 0, 1 } } },
 	[45467] = { "Belt of the Betrayed", 6, 403, 226, 80, 4, 71, 0, 0, { agi = 57, ap = 170, armor = 739, arp = 56, crit = 44, int = 43, sta = 67 }, { { "C", 30603, 0.2, "Cache of Storms", 0, 0 }, { "C", 30603, 0.2, "Cache of Storms", 0, 1 } } },
 	[45468] = { "Leggings of Lost Love", 7, 401, 226, 80, 4, 1503, 0, 0, { armor = 275, haste = 41, int = 81, sp = 115, spi = 86, sta = 99 }, { { "C", 30603, 0.2, "Cache of Storms", 0, 0 }, { "C", 30603, 0.2, "Cache of Storms", 0, 1 } } },
@@ -2845,9 +2846,9 @@ G.itemsWotLK = {
 	[45869] = { "Fluxing Energy Coils", 9, 402, 226, 80, 4, 1103, 0, 0, { agi = 63, ap = 72, armor = 259, arp = 30, hit = 46, sta = 54 }, { { "D", 20603, 0.2, "XT-002 Deconstructor", 0, 1 } } },
 	[45870] = { "Magnetized Projectile Emitter", 26, 203, 232, 80, 4, 13, 0, 0, { agi = 29, ap = 66, hit = 27, speed = 3, sta = 30, wdps = 187 }, { { "D", 20603, 0.2, "XT-002 Deconstructor", 0, 1 } } },
 	[45871] = { "Seal of Ulduar", 11, 400, 226, 80, 4, 1503, 0, 0, { armor = 448, exp = 22, parry = 35, sta = 72, str = 40 }, { { "D", 20603, 0.2, "XT-002 Deconstructor", 0, 1 } } },
-	[45872] = { "Avalanche", 15, 202, 219, 80, 4, 13, 0, 0, { agi = 26, ap = 66, arp = 17, hit = 16, speed = 2.9, sta = 39, wdps = 147.4 }, { { "C", 20603, 0.2, "Cache of Winter", 0, 0 } } },
-	[45873] = { "Winter's Frigid Embrace", 16, 401, 219, 80, 4, 1503, 0, 0, { agi = 60, ap = 92, armor = 155, crit = 43, haste = 29, sta = 51 }, { { "C", 20603, 0.2, "Cache of Winter", 0, 0 } } },
-	[45874] = { "Signet of Winter", 11, 400, 219, 80, 4, 1503, 0, 0, { armor = 448, dodge = 43, parry = 34, sta = 89, str = 60 }, { { "C", 20603, 0.2, "Cache of Winter", 0, 0 } } },
+	[45872] = { "Avalanche", 15, 202, 219, 80, 4, 13, 0, 0, { agi = 26, ap = 66, arp = 17, hit = 16, speed = 2.9, sta = 39, wdps = 147.4 }, { { "C", 20603, 0.167, "Cache of Winter", 0, 0 } } },
+	[45873] = { "Winter's Frigid Embrace", 16, 401, 219, 80, 4, 1503, 0, 0, { agi = 60, ap = 92, armor = 155, crit = 43, haste = 29, sta = 51 }, { { "C", 20603, 0.167, "Cache of Winter", 0, 0 } } },
+	[45874] = { "Signet of Winter", 11, 400, 219, 80, 4, 1503, 0, 0, { armor = 448, dodge = 43, parry = 34, sta = 89, str = 60 }, { { "C", 20603, 0.167, "Cache of Winter", 0, 0 } } },
 	[45876] = { "Shiver", 13, 204, 232, 80, 4, 1115, 0, 0, { def = 27, hit = 23, parry = 33, speed = 1.6, sta = 78, str = 36, wdps = 178.8 }, { { "C", 20603, 0.2, "Rare Cache of Winter", 0, 1 } } },
 	[45877] = { "The Boreal Guard", 14, 406, 232, 80, 4, 67, 0, 0, { armor = 7960, block = 33, bv = 223, def = 35, parry = 37, sta = 92, str = 39 }, { { "C", 20603, 0.2, "Rare Cache of Winter", 0, 1 } } },
 	[45886] = { "Icecore Staff", 17, 210, 232, 80, 4, 1493, 0, 0, { haste = 93, int = 112, sp = 550, speed = 2.1, spi = 84, sta = 111, wdps = 156.7 }, { { "C", 20603, 0.2, "Rare Cache of Winter", 0, 1 } } },
@@ -6884,6 +6885,7 @@ for k, v in pairs({
 	[45460] = { 8, bonus = 3752 },
 	[45461] = { 4, bonus = 2877 },
 	[45462] = { 4, 8, bonus = 3602 },
+	[45464] = { 1, 4, bonus = 2844 },
 	[45468] = { 2, 8, bonus = 3311 },
 	[45470] = { 8, bonus = 3752 },
 	[45471] = { 4, bonus = 2868 },
@@ -9598,6 +9600,7 @@ G.curatedWotLK = {
 		{ 47748 }, -- Khadgar's Hood of Conquest
 		{ 47774 }, -- Sunstrider's Hood of Conquest
 		{ 49481 }, -- Netherwind Crown
+		{ 45464 }, -- Cowl of Icy Breaths
 		{ 47564 }, -- Gaze of the Unknown
 		{ 45289 }, -- Lifespark Visage
 		{ 50298 }, -- Sightless Crown of Ulmaas
@@ -10124,7 +10127,7 @@ G.curatedWotLK = {
 		{ 39426 }, -- Wand of the Archlich
 		{ 39712 }, -- Gemmed Wand of the Nerubians
 		{ 37177 }, -- Wand of the San'layn
-		{ 45294 }, -- Petrified Ivy Sprig
+		{ 45294, 135 }, -- Petrified Ivy Sprig
 		{ 45713 }, -- Nurturing Touch
 		{ 47658 }, -- Brimstone Igniter
 		{ 45257 }, -- Quartz Crystal Wand
@@ -10162,6 +10165,7 @@ G.curatedWotLK = {
 		{ 47748 }, -- Khadgar's Hood of Conquest
 		{ 47774 }, -- Sunstrider's Hood of Conquest
 		{ 49481 }, -- Netherwind Crown
+		{ 45464 }, -- Cowl of Icy Breaths
 		{ 47564 }, -- Gaze of the Unknown
 		{ 45289 }, -- Lifespark Visage
 		{ 50298 }, -- Sightless Crown of Ulmaas
@@ -10688,7 +10692,7 @@ G.curatedWotLK = {
 		{ 39426 }, -- Wand of the Archlich
 		{ 39712 }, -- Gemmed Wand of the Nerubians
 		{ 37177 }, -- Wand of the San'layn
-		{ 45294 }, -- Petrified Ivy Sprig
+		{ 45294, 130 }, -- Petrified Ivy Sprig
 		{ 45713 }, -- Nurturing Touch
 		{ 47658 }, -- Brimstone Igniter
 		{ 45257 }, -- Quartz Crystal Wand
@@ -10716,7 +10720,7 @@ G.curatedWotLK = {
 		{ 39409 }, -- Cowl of Winged Fear
 		{ 39295 }, -- Cowl of Sheet Lightning
 		{ 45365 }, -- Valorous Kirin Tor Hood
-		{ 46129, 395 }, -- Conqueror's Kirin Tor Hood
+		{ 46129 }, -- Conqueror's Kirin Tor Hood
 		{ 45497 }, -- Crown of Luminescence
 		{ 45150 }, -- Collar of the Wyrmhunter
 		{ 47754 }, -- Khadgar's Hood of Triumph
@@ -10726,6 +10730,7 @@ G.curatedWotLK = {
 		{ 47748 }, -- Khadgar's Hood of Conquest
 		{ 47774 }, -- Sunstrider's Hood of Conquest
 		{ 49481 }, -- Netherwind Crown
+		{ 45464 }, -- Cowl of Icy Breaths
 		{ 47564 }, -- Gaze of the Unknown
 		{ 45289 }, -- Lifespark Visage
 		{ 50298 }, -- Sightless Crown of Ulmaas
@@ -11252,7 +11257,7 @@ G.curatedWotLK = {
 		{ 39426 }, -- Wand of the Archlich
 		{ 39712 }, -- Gemmed Wand of the Nerubians
 		{ 37177 }, -- Wand of the San'layn
-		{ 45294 }, -- Petrified Ivy Sprig
+		{ 45294, 130 }, -- Petrified Ivy Sprig
 		{ 45713 }, -- Nurturing Touch
 		{ 47658 }, -- Brimstone Igniter
 		{ 45257 }, -- Quartz Crystal Wand
@@ -14758,7 +14763,7 @@ G.consumablesWotLK = {
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
 		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
-		{ -42985, "Conjure one before the fight: its mana when you need it, beside your potion." }, -- spell:42985
+		{ -42985, "Conjure one before a fight; it's essentially an extra mana potion." }, -- spell:42985
 	},
 	MAGE_FIRE = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
@@ -14768,7 +14773,7 @@ G.consumablesWotLK = {
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
 		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
-		{ -42985, "Conjure one before the fight: its mana when you need it, beside your potion." }, -- spell:42985
+		{ -42985, "Conjure one before a fight; it's essentially an extra mana potion." }, -- spell:42985
 	},
 	MAGE_FROST = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
@@ -14778,7 +14783,7 @@ G.consumablesWotLK = {
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
 		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
-		{ -42985, "Conjure one before the fight: its mana when you need it, beside your potion." }, -- spell:42985
+		{ -42985, "Conjure one before a fight; it's essentially an extra mana potion." }, -- spell:42985
 	},
 	PRIEST_DISC = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm

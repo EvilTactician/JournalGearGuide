@@ -462,7 +462,7 @@ MAGE_COMMON_WOTLK = [
     "Hood of Rationality", "Enamored Cowl", "Cowl of Winged Fear", "Cowl of Sheet Lightning",
     "Valorous Kirin Tor Hood", "Conqueror's Kirin Tor Hood", "Crown of Luminescence", "Collar of the Wyrmhunter",
     "Khadgar's Hood of Triumph", "Sunstrider's Hood of Triumph", "Khadgar's Hood of Conquest",
-    "Sunstrider's Hood of Conquest", "Netherwind Crown", "Gaze of the Unknown", "Lifespark Visage",
+    "Sunstrider's Hood of Conquest", "Netherwind Crown", "Cowl of Icy Breaths", "Gaze of the Unknown", "Lifespark Visage",
     "Sightless Crown of Ulmaas", "Bloodmage Hood", "Sanctified Bloodmage Hood", "Cowl of Malefic Repose",
     "Corp'rethar Ceremonial Crown", "Thaumaturge's Crackling Cowl",
     # neck
@@ -587,10 +587,12 @@ MAGE_COMMON_WOTLK = [
 ]
 # The guide's picks for each mage spec, by stage, against the values the harness gives their rivals at level 80
 # (each side's name of a Crusader piece alike). Ulduar: Tier 8's shoulders, tunic and leggings, Grasps of Reason,
-# Pharos Gloves, Boots of Fiery Resolution, Nebula Band and Conductive Seal, Flare of the Heavens and Scale of Fates,
-# Scepter of Lost Souls; Arcane and Fire Sapphire Amulet of Renewal and Sunglimmer Cloak, Frost Pendant of Fiery Havoc,
-# Drape of Mortal Downfall, Starwatcher's Binding and Tier 8's hood; Arcane Staff of Endless Winter, Fire and Frost
-# Starshard Edge (with Cosmos, Frost Ironmender). The Trial: Tier 9 (hood, shoulders, gauntlets, leggings), the Val'kyr
+# Pharos Gloves, Boots of Fiery Resolution, Nebula Band and Conductive Seal, Flare of the Heavens and Scale of Fates;
+# Arcane and Fire Sapphire Amulet of Renewal and Sunglimmer Cloak, Frost Pendant of Fiery Havoc,
+# Drape of Mortal Downfall and Starwatcher's Binding; for all three Onyxia's Netherwind Crown (her level 80 lair is
+# open from Naxxramas on, here) over Crown of Luminescence and Tier 8's hood; Petrified Ivy Sprig just above Scepter of
+# Lost Souls (Warcraft Tavern's pick for Ulduar, which still gets its arrow); Arcane Staff of Endless Winter, Fire
+# and Frost Starshard Edge (with Cosmos, Frost Ironmender). The Trial: Tier 9 (hood, shoulders, gauntlets, leggings), the Val'kyr
 # necklace, Jaina's Radiance, the Mourning Widow's boots, Band of Deplorable Violence, Reign of the Unliving; Arcane
 # Flowing Vestments of Ascent, the Ashen Saint's armbands, the Tenebrous Mist's belt, Blade of Tarasque and Chalice of
 # Benedictus; Fire Skyweaver Robes, Bindings of Dark Essence, Cord of Biting Cold, Blade of the Unbroken Covenant and
@@ -619,6 +621,7 @@ MAGE_ARCANE_FLOORS_WOTLK = {
     'Scepter of Lost Souls': 130, 'Shadow Silk Spindle': 260, 'Staff of Endless Winter': 945,
     'Sunglimmer Cloak': 215, "Sunstrider's Gauntlets of Triumph": 305, "Sunstrider's Leggings of Triumph": 425,
     "Sunstrider's Shoulderpads of Triumph": 280, "Wail of the Val'kyr": 215,
+    'Petrified Ivy Sprig': 135,
 }
 MAGE_FIRE_FLOORS_WOTLK = {
     "Aethas' Intensity": 275, 'Ashen Band of Endless Destruction': 310, 'Band of Deplorable Violence': 220,
@@ -638,12 +641,13 @@ MAGE_FIRE_FLOORS_WOTLK = {
     "Sunstrider's Gauntlets of Triumph": 290, "Sunstrider's Leggings of Triumph": 430,
     "Sunstrider's Shoulderpads of Triumph": 285, "Wail of the Val'kyr": 210,
     "Bloodsurge, Kel'Thuzad's Blade of Agony": 1335,
+    'Petrified Ivy Sprig': 130,
 }
 MAGE_FROST_FLOORS_WOTLK = {
     "Aethas' Intensity": 265, 'Ashen Band of Endless Destruction': 300, 'Band of Deplorable Violence': 215,
     'Belt of the Tenebrous Mist': 300, "Blood Queen's Crimson Choker": 275, 'Boots of Fiery Resolution': 240,
     'Boots of the Mourning Widow': 305, 'Chalice of Benedictus': 230, 'Conductive Seal': 245,
-    "Conqueror's Kirin Tor Hood": 395, "Conqueror's Kirin Tor Leggings": 385,
+    "Conqueror's Kirin Tor Leggings": 385,
     "Conqueror's Kirin Tor Shoulderpads": 230, "Conqueror's Kirin Tor Tunic": 335,
     'Cord of the Tenebrous Mist': 300, 'Corpse-Impaling Spike': 140, 'Crushing Coldwraith Belt': 340,
     "Cry of the Val'kyr": 205, 'Dislodged Foreign Object': 225, 'Flare of the Heavens': 215,
@@ -660,6 +664,7 @@ MAGE_FROST_FLOORS_WOTLK = {
     'Blade of Tarasque': 1085,
     'Barb of Tarasque': 1085,
     "Bloodsurge, Kel'Thuzad's Blade of Agony": 1400,
+    'Petrified Ivy Sprig': 130,
 }
 CURATED = {
     "MAGE_ARCANE": _floors(MAGE_COMMON_WOTLK, MAGE_ARCANE_FLOORS_WOTLK),
@@ -722,7 +727,7 @@ _FEAST = ("Fish Feast", "Spell power, for your whole group: any cook makes it.")
 _MAGE = _PRIEST_FLASK + [Cheaper(_FEAST, ("Firecracker Salmon", "Spell power, when you eat alone.")),
                          ("Potion of Wild Magic", "Drink it just before the pull."),
                          ("Potion of Speed", "Your one potion in the fight."),
-                         ("spell:42985", "Conjure one before the fight: its mana when you need it, beside your potion.")]
+                         ("spell:42985", "Conjure one before a fight; it's essentially an extra mana potion.")]
 CONSUMABLES = {
     "MAGE_ARCANE": _MAGE, "MAGE_FIRE": _MAGE, "MAGE_FROST": _MAGE,
     # food: Discipline's haste (Imperial Manta Steak), Holy's (Spicy Blue Nettlefish), Shadow's spell power

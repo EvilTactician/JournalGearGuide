@@ -170,6 +170,16 @@ def group_loot(table):
     return by
 
 
+# Loot the realm's database has and this copy of the core's doesn't: Cowl of Icy Breaths in Hodir's 10-player chest
+# (Cache of Winter's reference 34367, with Stormedge and the rest)
+REALM_LOOT = {"reference_loot_template": [(34367, 45464, 1, "Cowl of Icy Breaths")]}
+for _t, _rows in REALM_LOOT.items():
+    _have = {(r["Entry"], r["Item"]) for r in R(_t)}
+    for _e, _i, _g, _c in _rows:
+        if (_e, _i) not in _have:
+            R(_t).append({"Entry": _e, "Item": _i, "Reference": 0, "Chance": 0, "QuestRequired": 0, "LootMode": 1,
+                          "GroupId": _g, "MinCount": 1, "MaxCount": 1, "Comment": _c})
+
 CLT, RLT, GLT = group_loot("creature_loot_template"), group_loot("reference_loot_template"), group_loot("gameobject_loot_template")
 
 

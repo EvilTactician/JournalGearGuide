@@ -450,11 +450,12 @@ function G.ConsumablesFor()
 		if kind and ammo and kind ~= ammo then
 			-- the other kind of ammo: left out
 		elseif t[1] < 0 then
-			-- a spell of your own (a Shaman's weapon imbue): known when it's in your spellbook (looked up by name)
+			-- a spell of your own (a Shaman's weapon imbue, a Mage's Mana Gem): known when it's in your spellbook
+			-- (looked up by name)
 			local id = -t[1]
 			local name = GetSpellInfo and GetSpellInfo(id)
 			table.insert(out, { spell = id, note = t[2] ~= "" and t[2] or nil, sources = {}, name = name, count = 0,
-				known = name and GetSpellInfo(name) ~= nil })
+				known = name and GetSpellInfo(name) ~= nil, imbue = t.imbue })
 			taken = true
 		elseif not taken then
 			local x = G.extraItems[t[1]]
