@@ -9885,7 +9885,7 @@ G.consumablesTBC = {
 		{ 22861, "" }, -- Flask of Blinding Light
 		{ 28103, "", false, 22861 }, -- Adept's Elixir
 		{ 32067, "With Adept's Elixir, in place of the flask." }, -- Elixir of Draenic Wisdom
-		{ -25489, "Put it on your weapon." }, -- spell:25489
+		{ -25489, "Put it on your weapon.", imbue = true }, -- spell:25489
 		{ 27657, "" }, -- Blackened Basilisk
 		{ 22839, "" }, -- Destruction Potion
 		{ 22832, "" }, -- Super Mana Potion
@@ -9894,7 +9894,7 @@ G.consumablesTBC = {
 		{ 22853, "" }, -- Flask of Mighty Restoration
 		{ 22825, "", false, 22853 }, -- Elixir of Healing Power
 		{ 22840, "With Elixir of Healing Power, in place of the flask." }, -- Elixir of Major Mageblood
-		{ -51993, "Put it on your weapon." }, -- spell:51993
+		{ -51993, "Put it on your weapon.", imbue = true }, -- spell:51993
 		{ 27666, "" }, -- Golden Fish Sticks
 		{ 22832, "" }, -- Super Mana Potion
 		{ 20520, "Drops in Scholomance (its necromancers and dark summoners). Costs some health." }, -- Dark Rune
@@ -9902,7 +9902,7 @@ G.consumablesTBC = {
 	SHAMAN_ENH = {
 		{ 22854, "" }, -- Flask of Relentless Assault
 		{ 22831, "", false, 22854 }, -- Elixir of Major Agility
-		{ -25505, "Put it on your weapon." }, -- spell:25505
+		{ -25505, "Put it on your weapon.", imbue = true }, -- spell:25505
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
 		{ 22832, "" }, -- Super Mana Potion
@@ -9911,8 +9911,8 @@ G.consumablesTBC = {
 	SHAMAN_ENH_DW = {
 		{ 22854, "" }, -- Flask of Relentless Assault
 		{ 22831, "", false, 22854 }, -- Elixir of Major Agility
-		{ -25505, "Put it on your main hand." }, -- spell:25505
-		{ -25489, "Put it on your off hand." }, -- spell:25489
+		{ -25505, "Put it on your main hand.", imbue = true }, -- spell:25505
+		{ -25489, "Put it on your off hand.", imbue = true }, -- spell:25489
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
 		{ 22832, "" }, -- Super Mana Potion

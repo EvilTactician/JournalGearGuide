@@ -662,7 +662,9 @@ local function build(panel)
 				GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
 				GameTooltip:SetHyperlink("spell:" .. c.spell)
 				if c.note then GameTooltip:AddLine(c.note, 0.5, 0.85, 1, true) end
-				GameTooltip:AddLine("Your own spell, in place of an oil or a sharpening stone.", 1, 0.82, 0, true)
+				if c.imbue then
+					GameTooltip:AddLine("Your own spell, in place of an oil or a sharpening stone.", 1, 0.82, 0, true)
+				end
 				if c.known then
 					GameTooltip:AddLine("You know it.", 0.25, 1, 0.25)
 				else
