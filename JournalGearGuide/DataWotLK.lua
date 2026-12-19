@@ -14759,6 +14759,8 @@ G.consumablesWotLK = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
 		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
 		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
+		{ 20749, "Put it on your weapon." }, -- Brilliant Wizard Oil
+		{ 22522, "Put it on your weapon.", true }, -- Superior Wizard Oil
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
@@ -14769,6 +14771,8 @@ G.consumablesWotLK = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
 		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
 		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
+		{ 20749, "Put it on your weapon." }, -- Brilliant Wizard Oil
+		{ 22522, "Put it on your weapon.", true }, -- Superior Wizard Oil
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
@@ -14779,6 +14783,8 @@ G.consumablesWotLK = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
 		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
 		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
+		{ 20749, "Put it on your weapon." }, -- Brilliant Wizard Oil
+		{ 22522, "Put it on your weapon.", true }, -- Superior Wizard Oil
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
@@ -14789,22 +14795,30 @@ G.consumablesWotLK = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
 		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
 		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
+		{ 20749, "Put it on your weapon." }, -- Brilliant Wizard Oil
+		{ 22522, "Put it on your weapon.", true }, -- Superior Wizard Oil
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34769, "Haste, when you eat alone.", false, 43015 }, -- Imperial Manta Steak
 		{ 33448, "" }, -- Runic Mana Potion
+		{ 20520, "Drops in Scholomance (its necromancers and dark summoners). Costs some health." }, -- Dark Rune
 	},
 	PRIEST_HEAL = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
 		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
 		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
+		{ 20749, "Put it on your weapon." }, -- Brilliant Wizard Oil
+		{ 22522, "Put it on your weapon.", true }, -- Superior Wizard Oil
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34768, "When you eat alone.", false, 43015 }, -- Spicy Blue Nettlefish
 		{ 33448, "" }, -- Runic Mana Potion
+		{ 20520, "Drops in Scholomance (its necromancers and dark summoners). Costs some health." }, -- Dark Rune
 	},
 	PRIEST_SHADOW = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
 		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
 		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
+		{ 20749, "Put it on your weapon." }, -- Brilliant Wizard Oil
+		{ 22522, "Put it on your weapon.", true }, -- Superior Wizard Oil
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
@@ -15028,6 +15042,9 @@ for k, v in pairs({
 
 for k, v in pairs({
 	[7676] = { "Thistle Tea", 1, 5, { { "X", "Crafted: Cooking", 185, 60, 13, "from a recipe", 0 } } },
+	[20520] = { "Dark Rune", 2, 0, {  } },
+	[20749] = { "Brilliant Wizard Oil", 1, 45, { { "X", "Crafted: Enchanting", 333, 300, 13, "from a recipe", 0 } } },
+	[22522] = { "Superior Wizard Oil", 1, 58, { { "X", "Crafted: Enchanting", 333, 340, 13, "from a recipe", 0 } } },
 	[33447] = { "Runic Healing Potion", 1, 70, { { "D", 20249, 0.019, "Onyxian Warder", 0, 0 }, { "D", 30249, 0.019, "Onyxian Warder", 0, 0 }, { "D", 602, 0.216, "Titanium Siegebreaker, Titanium Thunderer, Hardened Steel Reaver and others", 0, 0 }, { "D", 10602, 0.216, "Titanium Siegebreaker, Titanium Thunderer, Hardened Steel Reaver and others", 0, 0 }, { "D", 20533, 0.77, "Sludge Belcher, Death Knight Captain, Death Knight and others", 0, 0 }, { "D", 30533, 0.77, "Sludge Belcher, Death Knight Captain, Death Knight and others", 0, 0 }, { "D", 578, 0.078, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 }, { "D", 10578, 0.078, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 }, { "D", 10576, 0.184, "Alliance Berserker, Alliance Ranger, Alliance Cleric and others", 0, 0 }, { "D", 10574, 0.216, "Frenzied Geist, Dragonflayer Bonecrusher, Dragonflayer Heartsplitter and others", 0, 0 }, { "D", 575, 0.167, "Ymirjar Savage, Ymirjar Flesh Hunter, Ymirjar Dusk Shaman and others", 0, 0 }, { "D", 10575, 0.167, "Ymirjar Savage, Ymirjar Flesh Hunter, Ymirjar Dusk Shaman and others", 0, 0 }, { "D", 599, 0.15, "Dark Rune Warrior, Dark Rune Worker, Dark Rune Elementalist and others", 0, 0 }, { "D", 10599, 0.15, "Dark Rune Warrior, Dark Rune Worker, Dark Rune Elementalist and others", 0, 0 }, { "D", 604, 0.167, "Drakkari Lancer, Drakkari God Hunter, Drakkari Fire Weaver and others", 0, 0 }, { "D", 10604, 0.167, "Drakkari Lancer, Drakkari God Hunter, Drakkari Fire Weaver and others", 0, 0 }, { "D", 10600, 0.232, "Wretched Belcher, Scourge Reanimator, Risen Drakkari Warrior and others", 0, 0 }, { "D", 600, 0.078, "Drakkari Guardian, Scourge Brute, Drakkari Shaman and others", 0, 0 }, { "D", 10619, 0.216, "Ahn'kahar Web Winder, Ahn'kahar Slasher, Ahn'kahar Spell Flinger and others", 0, 0 }, { "D", 20631, 0.855, "Frostwarden Handler, Ancient Skeletal Soldier, Servant of the Throne and others", 0, 0 }, { "D", 30631, 0.845, "Frostwarden Handler, Ancient Skeletal Soldier, Servant of the Throne and others", 0, 0 }, { "D", 632, 0.383, "Soulguard Reaper, Soulguard Watchman, Soulguard Bonecaster and others", 0, 0 }, { "D", 10632, 0.383, "Soulguard Reaper, Soulguard Watchman, Soulguard Bonecaster and others", 0, 0 }, { "D", 658, 0.383, "Wrathbone Laborer, Stonespine Gargoyle, Plagueborn Horror and others", 0, 0 }, { "D", 10658, 0.424, "Wrathbone Laborer, Geist Ambusher, Stonespine Gargoyle and others", 0, 0 }, { "D", 20624, 0.02, "Archavon Warder", 0, 0 }, { "D", 595, 0.115, "Crypt Fiend, Devouring Ghoul, Enraging Ghoul and others", 0, 0 }, { "D", 10595, 0.115, "Crypt Fiend, Devouring Ghoul, Enraging Ghoul and others", 0, 0 }, { "D", 668, 0.339, "Shadowy Mercenary, Spectral Footman, Tortured Rifleman and others", 0, 0 }, { "D", 10668, 0.339, "Shadowy Mercenary, Spectral Footman, Tortured Rifleman and others", 0, 0 }, { "Q", 12476, "The Return of the Crusade?", 0, 13, 1101, 73, 71, { 12157, "The Lost Courier", 1, 0, 13 }, { 12476, "The Return of the Crusade?", 1, 0, 1 }, 0 }, { "Q", 12935, "The Amphitheater of Anguish: Tuskarrmageddon!", 0, 13, 0, 77, 75, { 12933, "The Amphitheater of Anguish: Magnataur!", 1, 0, 3 }, { 12933, "The Amphitheater of Anguish: Magnataur!", 1, 0, 3 }, 0 }, { "Q", 13040, "Curing The Incurable", 0, 13, 0, 78, 77, { 13036, "Honor Above All Else", 1, 0, 2 }, { 13036, "Honor Above All Else", 1, 0, 2 }, 0 }, { "Q", 13216, "Battle at Valhalas: The Return of Sigrid Iceborn", 0, 13, 0, 80, 77, { 13043, "The Sum is Greater than the Parts", 0, 0, 10 }, { 13043, "The Sum is Greater than the Parts", 0, 0, 10 }, 0 }, { "V", "Angelique Butler <First Aid Supplies>", 24000, 0, 0, 13 }, { "X", "Crafted: Alchemy", 171, 405, 13, "from a trainer", 0 } } },
 	[33448] = { "Runic Mana Potion", 1, 70, { { "D", 602, 0.113, "Titanium Siegebreaker, Titanium Thunderer, Hardened Steel Reaver and others", 0, 0 }, { "D", 10602, 0.113, "Titanium Siegebreaker, Titanium Thunderer, Hardened Steel Reaver and others", 0, 0 }, { "D", 20533, 0.77, "Sludge Belcher, Death Knight Captain, Death Knight and others", 0, 0 }, { "D", 30533, 0.77, "Sludge Belcher, Death Knight Captain, Death Knight and others", 0, 0 }, { "D", 578, 0.039, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 }, { "D", 10578, 0.039, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 }, { "D", 10576, 0.095, "Alliance Berserker, Alliance Ranger, Alliance Cleric and others", 0, 0 }, { "D", 10574, 0.113, "Frenzied Geist, Dragonflayer Bonecrusher, Dragonflayer Heartsplitter and others", 0, 0 }, { "D", 575, 0.086, "Ymirjar Savage, Ymirjar Flesh Hunter, Ymirjar Dusk Shaman and others", 0, 0 }, { "D", 10575, 0.086, "Ymirjar Savage, Ymirjar Flesh Hunter, Ymirjar Dusk Shaman and others", 0, 0 }, { "D", 599, 0.077, "Dark Rune Warrior, Dark Rune Worker, Dark Rune Elementalist and others", 0, 0 }, { "D", 10599, 0.077, "Dark Rune Warrior, Dark Rune Worker, Dark Rune Elementalist and others", 0, 0 }, { "D", 604, 0.086, "Drakkari Lancer, Drakkari God Hunter, Drakkari Fire Weaver and others", 0, 0 }, { "D", 10604, 0.086, "Drakkari Lancer, Drakkari God Hunter, Drakkari Fire Weaver and others", 0, 0 }, { "D", 10600, 0.121, "Wretched Belcher, Scourge Reanimator, Risen Drakkari Warrior and others", 0, 0 }, { "D", 600, 0.039, "Drakkari Guardian, Scourge Brute, Drakkari Shaman and others", 0, 0 }, { "D", 10619, 0.113, "Ahn'kahar Web Winder, Ahn'kahar Slasher, Ahn'kahar Spell Flinger and others", 0, 0 }, { "D", 20631, 0.855, "Frostwarden Handler, Ancient Skeletal Soldier, Servant of the Throne and others", 0, 0 }, { "D", 30631, 0.845, "Frostwarden Handler, Ancient Skeletal Soldier, Servant of the Throne and others", 0, 0 }, { "D", 632, 0.383, "Soulguard Reaper, Soulguard Watchman, Soulguard Bonecaster and others", 0, 0 }, { "D", 10632, 0.383, "Soulguard Reaper, Soulguard Watchman, Soulguard Bonecaster and others", 0, 0 }, { "D", 658, 0.383, "Wrathbone Laborer, Stonespine Gargoyle, Plagueborn Horror and others", 0, 0 }, { "D", 10658, 0.424, "Wrathbone Laborer, Geist Ambusher, Stonespine Gargoyle and others", 0, 0 }, { "D", 20624, 0.01, "Archavon Warder", 0, 0 }, { "D", 595, 0.058, "Crypt Fiend, Devouring Ghoul, Enraging Ghoul and others", 0, 0 }, { "D", 10595, 0.058, "Crypt Fiend, Devouring Ghoul, Enraging Ghoul and others", 0, 0 }, { "D", 668, 0.339, "Shadowy Mercenary, Spectral Footman, Tortured Rifleman and others", 0, 0 }, { "D", 10668, 0.339, "Shadowy Mercenary, Spectral Footman, Tortured Rifleman and others", 0, 0 }, { "Q", 12935, "The Amphitheater of Anguish: Tuskarrmageddon!", 0, 13, 0, 77, 75, { 12933, "The Amphitheater of Anguish: Magnataur!", 1, 0, 3 }, { 12933, "The Amphitheater of Anguish: Magnataur!", 1, 0, 3 }, 0 }, { "Q", 13040, "Curing The Incurable", 0, 13, 0, 78, 77, { 13036, "Honor Above All Else", 1, 0, 2 }, { 13036, "Honor Above All Else", 1, 0, 2 }, 0 }, { "Q", 13216, "Battle at Valhalas: The Return of Sigrid Iceborn", 0, 13, 0, 80, 77, { 13043, "The Sum is Greater than the Parts", 0, 0, 10 }, { 13043, "The Sum is Greater than the Parts", 0, 0, 10 }, 0 }, { "V", "Endora Moorehead <Magical Goods>", 24000, 0, 0, 13 }, { "V", "Darahir <Reagents & Magical Goods>", 24000, 0, 0, 13 }, { "X", "Crafted: Alchemy", 171, 410, 13, "from a trainer", 0 } } },
 	[34766] = { "Poached Northern Sculpin", 1, 70, { { "X", "Crafted: Cooking", 185, 400, 13, "recipe sold by Misensi", 0 } } },

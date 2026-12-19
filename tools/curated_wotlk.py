@@ -722,9 +722,15 @@ _ROGUE_COMMON = [Cheaper("Flask of Endless Rage", "Elixir of Mighty Agility"), "
 _PRIEST_FLASK = [Cheaper("Flask of the Frost Wyrm", ("Spellpower Elixir", "With Elixir of Mighty Mageblood, instead of a flask.")),
                  ("Elixir of Mighty Mageblood", "With Spellpower Elixir, instead of a flask.")]
 _FEAST = ("Fish Feast", "Spell power, for your whole group: any cook makes it.")
+# The weapon oil Warcraft Tavern's Wrath pages leave out (as Classic and The Burning Crusade have one): spell power
+# does healing too in Wrath, so Brilliant Wizard Oil is every mage's and priest's best (36 spell power, 14 crit
+# rating), Superior Wizard Oil (42 spell power) before it's open
+_OIL = [("Brilliant Wizard Oil", "Put it on your weapon."), ("Superior Wizard Oil", "Put it on your weapon.")]
+# a healer's Dark Rune, as in The Burning Crusade: mana for some health, on a cooldown of its own
+_RUNE = ("Dark Rune", "Drops in Scholomance (its necromancers and dark summoners). Costs some health.")
 # Mages, Warcraft Tavern's: the flask (or the two elixirs), Fish Feast (Firecracker Salmon alone), Potion of Wild
 # Magic before the pull and Potion of Speed in the fight; and a Mana Gem of your own (Conjure Mana Gem)
-_MAGE = _PRIEST_FLASK + [Cheaper(_FEAST, ("Firecracker Salmon", "Spell power, when you eat alone.")),
+_MAGE = _PRIEST_FLASK + [_OIL, Cheaper(_FEAST, ("Firecracker Salmon", "Spell power, when you eat alone.")),
                          ("Potion of Wild Magic", "Drink it just before the pull."),
                          ("Potion of Speed", "Your one potion in the fight."),
                          ("spell:42985", "Conjure one before a fight; it's essentially an extra mana potion.")]
@@ -732,10 +738,11 @@ CONSUMABLES = {
     "MAGE_ARCANE": _MAGE, "MAGE_FIRE": _MAGE, "MAGE_FROST": _MAGE,
     # food: Discipline's haste (Imperial Manta Steak), Holy's (Spicy Blue Nettlefish), Shadow's spell power
     # (Firecracker Salmon) when you eat alone
-    "PRIEST_DISC": _PRIEST_FLASK + [Cheaper(_FEAST, ("Imperial Manta Steak", "Haste, when you eat alone.")),
-                                    "Runic Mana Potion"],
-    "PRIEST_HEAL": _PRIEST_FLASK + [Cheaper(_FEAST, ("Spicy Blue Nettlefish", "When you eat alone.")), "Runic Mana Potion"],
-    "PRIEST_SHADOW": _PRIEST_FLASK + [Cheaper(_FEAST, ("Firecracker Salmon", "Spell power, when you eat alone.")),
+    "PRIEST_DISC": _PRIEST_FLASK + [_OIL, Cheaper(_FEAST, ("Imperial Manta Steak", "Haste, when you eat alone.")),
+                                    "Runic Mana Potion", _RUNE],
+    "PRIEST_HEAL": _PRIEST_FLASK + [_OIL, Cheaper(_FEAST, ("Spicy Blue Nettlefish", "When you eat alone.")),
+                                    "Runic Mana Potion", _RUNE],
+    "PRIEST_SHADOW": _PRIEST_FLASK + [_OIL, Cheaper(_FEAST, ("Firecracker Salmon", "Spell power, when you eat alone.")),
                                       ("Potion of Wild Magic", "Drink it just before the pull."),
                                       ("Potion of Speed", "Your one potion in the fight.")],
     "ROGUE_SWORDS": [("Instant Poison IX", "Put it on your main hand."), ("Deadly Poison IX", "Put it on your off hand.")]
