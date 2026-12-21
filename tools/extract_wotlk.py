@@ -272,7 +272,7 @@ def gem(it):
 
 consumable_names = {o[0] for lst in list(CONSUMABLES.values()) + list(PROFESSION_CONSUMABLES.values())
                     for e in lst for o in consumable_options(e)}
-curated_names = {e if isinstance(e, str) else e[0] for lst in CURATED.values() for e in lst}
+curated_names = {e if isinstance(e, (str, int)) else e[0] for lst in CURATED.values() for e in lst}
 gem_names = {o[0] for g in GEMS.values() for lst in g.values() for e in lst for o in consumable_options(e)}
 curated_ids = {i for i, it in items.items() if (it["name"] in curated_names or i in curated_names)
                and it["InventoryType"] in EQUIP and wotlk_gear(i)}

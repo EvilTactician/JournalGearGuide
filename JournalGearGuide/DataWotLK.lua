@@ -195,7 +195,6 @@ G.itemsWotLK = {
 	[36053] = { "Vizier Robe", 20, 401, 178, 79, 2, 1503, 0, 0, { armor = 216 }, { { "D", 20615, 0.019, "Onyx Brood General", 0, 0 } } },
 	[36055] = { "Vizier Hood", 1, 401, 178, 79, 2, 1503, 0, 0, { armor = 176 }, { { "D", 20615, 0.012, "Onyx Blaze Mistress", 0, 0 } } },
 	[36058] = { "Vizier Bracelets", 9, 401, 178, 79, 2, 1503, 0, 0, { armor = 95 }, { { "D", 20615, 0.018, "Onyx Blaze Mistress", 0, 0 } } },
-	[36059] = { "Coldwraith Sash", 6, 401, 182, 80, 2, 1503, 0, 0, { armor = 124 }, { { "D", 20603, 0.215, "Guardian of Life, Molten Colossus, Forge Construct and others", 0, 0 }, { "D", 30603, 0.366, "Molten Colossus, Forge Construct, Magma Rager and others", 0, 0 } } },
 	[36063] = { "Coldwraith Cowl", 1, 401, 182, 80, 2, 1503, 0, 0, { armor = 180 }, { { "D", 20615, 0.012, "Onyx Blaze Mistress", 0, 0 } } },
 	[36158] = { "Wendigo Gloves", 10, 402, 174, 78, 2, 1103, 0, 0, { armor = 248 }, { { "D", 20615, 0.012, "Onyx Blaze Mistress", 0, 0 } } },
 	[36165] = { "Webspinner Vest", 5, 402, 178, 79, 2, 1103, 0, 0, { armor = 406 }, { { "D", 20615, 0.025, "Onyx Sanctum Guardian, Onyx Blaze Mistress", 0, 0 } } },
@@ -496,6 +495,7 @@ G.itemsWotLK = {
 	[37733] = { "Mojo Masked Crusher", 17, 205, 200, 80, 3, 1091, 0, 0, { agi = 45, haste = 77, speed = 3.6, sta = 84, str = 78, wdps = 169.3 }, { { "D", 10600, 0.25, "The Prophet Tharon'ja", 0, 0 } } },
 	[37734] = { "Talisman of Troll Divinity", 12, 400, 200, 80, 3, 1503, 0, 0, { spi = 73 }, { { "D", 10600, 0.25, "The Prophet Tharon'ja", 0, 0 } } },
 	[37735] = { "Ziggurat Imprinted Chestguard", 5, 404, 200, 80, 3, 3, 0, 0, { armor = 2166, def = 49, parry = 56, sta = 117, str = 76 }, { { "D", 10600, 0.25, "The Prophet Tharon'ja", 0, 0 } } },
+	[37761] = { "Shimmerthread Girdle", 6, 401, 174, 78, 3, 1503, 0, 0, { armor = 149, haste = 33, int = 28, sp = 51, spi = 41 }, { { "W", 0.0002, 75, 82, 1 } } },
 	[37784] = { "Keystone Great-Ring", 11, 400, 200, 80, 4, 1503, 0, 0, { armor = 490, dodge = 49, sta = 75, str = 32 }, { { "D", 10600, 0.25, "The Prophet Tharon'ja", 0, 0 } } },
 	[37788] = { "Limb Regeneration Bracers", 9, 403, 200, 80, 4, 71, 0, 0, { armor = 549, haste = 50, int = 36, sp = 59, sta = 42 }, { { "D", 10600, 0.25, "The Prophet Tharon'ja", 0, 0 } } },
 	[37791] = { "Leggings of the Winged Serpent", 7, 402, 200, 80, 4, 1103, 0, 1, { armor = 494, haste = 90, int = 68, sp = 104, sta = 67 }, { { "D", 10600, 0.25, "The Prophet Tharon'ja", 0, 0 } } },
@@ -564,6 +564,7 @@ G.itemsWotLK = {
 	[38459] = { "Orb of the Eastern Kingdoms", 23, 400, 166, 78, 3, 1503, 1101, 0, { haste = 31, sp = 34, sta = 44 }, { { "V", "Logistics Officer Silverstone <Alliance Vanguard Quartermaster>", 179386, 1037, 6, 13, 0, 1 }, { "V", "Logistics Officer Brighton <Alliance Vanguard Quartermaster>", 179386, 1037, 6, 13, 0, 1 } } },
 	[38462] = { "Warsong Stormshield ", 14, 406, 166, 78, 3, 67, 690, 0, { armor = 6337, bv = 174, int = 35, sp = 37, sta = 39 }, { { "V", "Gara Skullcrush <Horde Expedition Quartermaster>", 375897, 1052, 6, 13, 0, 2 }, { "V", "Sebastian Crane <Horde Expedition Quartermaster>", 375897, 1052, 6, 13, 0, 2 } } },
 	[38463] = { "Lordaeron's Resolve ", 14, 406, 166, 78, 3, 67, 1101, 0, { armor = 6337, bv = 174, int = 35, sp = 37, sta = 39 }, { { "V", "Logistics Officer Silverstone <Alliance Vanguard Quartermaster>", 377358, 1037, 6, 13, 0, 1 }, { "V", "Logistics Officer Brighton <Alliance Vanguard Quartermaster>", 377358, 1037, 6, 13, 0, 1 } } },
+	[38591] = { "Dark Arctic Leggings", 7, 402, 171, 76, 3, 1103, 0, 0, { agi = 44, ap = 110, armor = 428, crit = 43, sta = 82 }, { { "X", "Crafted: Leatherworking", 165, 395, 13, "from a trainer", 0 } } },
 	[38592] = { "Dark Arctic Chestpiece", 5, 402, 175, 77, 3, 1103, 0, 0, { agi = 52, ap = 104, armor = 502, crit = 45, sta = 84 }, { { "X", "Crafted: Leatherworking", 165, 395, 13, "from a trainer", 0 } } },
 	[38611] = { "Ringlet of Repose", 11, 400, 183, 77, 3, 1503, 0, 0, { int = 27, sp = 43, spi = 36, sta = 31 }, { { "D", 599, 0.333, "Maiden of Grief", 0, 0 } } },
 	[38613] = { "Chain of Fiery Orbs", 2, 400, 183, 77, 3, 1503, 0, 0, { int = 25, mp5 = 19, sp = 42, sta = 36 }, { { "D", 599, 0.333, "Maiden of Grief", 0, 0 } } },
@@ -710,7 +711,6 @@ G.itemsWotLK = {
 	[39403] = { "Helm of the Unsubmissive", 1, 404, 200, 80, 4, 3, 0, 0, { armor = 1821, haste = 73, hit = 36, sta = 96, str = 74 }, { { "D", 20533, 0.2, "Sapphiron", 0, 0 } } },
 	[39404] = { "Cloak of Mastery", 16, 401, 200, 80, 4, 1503, 0, 0, { agi = 50, ap = 100, armor = 150, crit = 23, hit = 21, sta = 48 }, { { "D", 20533, 0.2, "Sapphiron", 0, 0 } } },
 	[39405] = { "Helmet of the Inner Sanctum", 1, 403, 200, 80, 4, 71, 0, 0, { armor = 1019, crit = 48, haste = 36, int = 60, sp = 85, sta = 90 }, { { "D", 20533, 0.2, "Sapphiron", 0, 0 } } },
-	[39406] = { "Splattered Zombie Wristguards", 9, 402, 162, 0, 2, 1103, 0, 0, { agi = 22, ap = 66, armor = 162, crit = 23 }, { { "Q", 12561, "An Issue of Trust", 0, 13, 0, 77, 77, { 12803, "Force of Nature", 1, 1, 2 }, { 12803, "Force of Nature", 1, 1, 2 }, 0 } } },
 	[39407] = { "Circle of Life", 11, 400, 200, 80, 4, 1503, 0, 0, { haste = 34, int = 36, mp5 = 16, sp = 59, sta = 42 }, { { "D", 20533, 0.2, "Sapphiron", 0, 0 } } },
 	[39408] = { "Leggings of Sapphiron", 7, 401, 200, 80, 4, 1503, 0, 0, { armor = 263, haste = 41, int = 60, sp = 88, spi = 72, sta = 57 }, { { "D", 20533, 0.2, "Sapphiron", 0, 0 } } },
 	[39409] = { "Cowl of Winged Fear", 1, 401, 200, 80, 4, 1503, 0, 0, { armor = 244, crit = 36, int = 60, sp = 87, spi = 45, sta = 88 }, { { "D", 20533, 0.2, "Sapphiron", 0, 0 } } },
@@ -839,6 +839,7 @@ G.itemsWotLK = {
 	[39653] = { "Choker of Betrayal", 2, 400, 171, 0, 3, 1503, 0, 0, { haste = 24, int = 25, sp = 29, sta = 27 }, { { "Q", 12713, "Betrayal", 0, 13, 0, 76, 74, { 12631, "An Invitation, of Sorts...", 0, 0, 9 }, { 12631, "An Invitation, of Sorts...", 0, 0, 9 }, 0 } } },
 	[39655] = { "Betrayer's Choker", 2, 400, 171, 0, 3, 1503, 0, 0, { def = 17, hit = 19, sta = 49, str = 24 }, { { "Q", 12713, "Betrayal", 0, 13, 0, 76, 74, { 12631, "An Invitation, of Sorts...", 0, 0, 9 }, { 12631, "An Invitation, of Sorts...", 0, 0, 9 }, 0 } } },
 	[39657] = { "Tornado Cuffs", 9, 403, 187, 78, 3, 71, 0, 0, { agi = 28, ap = 78, armor = 512, crit = 39, int = 14, sta = 23 }, { { "D", 602, 0.25, "Ionar", 0, 0 } } },
+	[39673] = { "Lightning Beetle's Cape", 16, 401, 162, 0, 2, 1503, 0, 0, { armor = 99, haste = 25, sp = 40, sta = 29 }, { { "Q", 12573, "Making Peace", 0, 13, 0, 77, 76, { 12528, "Playing Along", 1, 0, 12 }, { 12528, "Playing Along", 1, 0, 12 }, 0 } } },
 	[39674] = { "Cloak of the Buzzing Swarm", 16, 401, 162, 0, 2, 1503, 0, 0, { ap = 44, armor = 99, arp = 35, crit = 22 }, { { "Q", 12573, "Making Peace", 0, 13, 0, 77, 76, { 12528, "Playing Along", 1, 0, 12 }, { 12528, "Playing Along", 1, 0, 12 }, 0 } } },
 	[39675] = { "Cloak of the Hardened Tortoise", 16, 401, 162, 0, 2, 1503, 0, 0, { armor = 99, dodge = 21, sta = 47, str = 24 }, { { "Q", 12573, "Making Peace", 0, 13, 0, 77, 76, { 12528, "Playing Along", 1, 0, 12 }, { 12528, "Playing Along", 1, 0, 12 }, 0 } } },
 	[39676] = { "Wraps of the San'layn", 9, 401, 155, 0, 3, 1503, 0, 0, { armor = 103, int = 21, sp = 34, spi = 28, sta = 21 }, { { "Q", 11272, "A Score to Settle", 574, 13, 690, 71, 68, { 11272, "A Score to Settle", 1, 0, 1 }, { 11270, "War is Hell", 1, 0, 8 }, 0 } } },
@@ -889,13 +890,13 @@ G.itemsWotLK = {
 	[39802] = { "Crusader's Greatblade", 17, 208, 158, 0, 2, 7, 0, 0, { ap = 124, arp = 53, speed = 3.3, wdps = 121.7 }, { { "Q", 12609, "Stocking the Shelves", 0, 13, 0, 76, 74, { 12799, "Siphoning the Spirits", 1, 0, 2 }, { 12799, "Siphoning the Spirits", 1, 0, 2 }, 0 } } },
 	[39804] = { "Braided Bat Sinew", 6, 401, 158, 0, 2, 1503, 0, 0, { armor = 108, haste = 23, hit = 27, sp = 54 }, { { "Q", 12610, "Clipping Their Wings", 0, 13, 0, 76, 74, { 12799, "Siphoning the Spirits", 1, 0, 2 }, { 12799, "Siphoning the Spirits", 1, 0, 2 }, 0 } } },
 	[39811] = { "Badge of the Infiltrator", 12, 400, 158, 0, 2, 1503, 0, 0, { int = 46 }, { { "Q", 12676, "Sabotage", 0, 13, 0, 75, 74, { 12631, "An Invitation, of Sorts...", 0, 0, 8 }, { 12631, "An Invitation, of Sorts...", 0, 0, 8 }, 0 } } },
+	[39816] = { "Medic's Hood", 1, 401, 158, 0, 2, 1503, 0, 0, { armor = 157, haste = 58, sp = 51, spi = 29 }, { { "Q", 12903, "That's What Friends Are For...", 0, 13, 0, 76, 74, { 12902, "In Search Of Answers", 1, 0, 4 }, { 12902, "In Search Of Answers", 1, 0, 4 }, 0 } } },
 	[39827] = { "Vile Tome of Tenets", 23, 400, 158, 0, 2, 1503, 0, 0, { sp = 40, spi = 14, sta = 31 }, { { "Q", 12596, "Pa'Troll", 0, 13, 0, 76, 74, { 12902, "In Search Of Answers", 1, 0, 7 }, { 12902, "In Search Of Answers", 1, 0, 7 }, 0 } } },
 	[39836] = { "Supple Mantle of the Bloodletter", 3, 402, 158, 0, 2, 1103, 0, 0, { agi = 27, ap = 56, armor = 271, exp = 44 }, { { "Q", 12662, "Bringing Down Heb'Jin", 0, 13, 0, 77, 74, { 12507, "Strange Mojo", 0, 0, 8 }, { 12507, "Strange Mojo", 0, 0, 8 }, 0 } } },
 	[39838] = { "Supple Belt of the Bloodletter", 6, 402, 158, 0, 2, 1103, 0, 0, { ap = 86, armor = 203, crit = 28, hit = 26 }, { { "Q", 12622, "The Leaders at Jin'Alai", 0, 13, 0, 77, 74, { 12507, "Strange Mojo", 0, 0, 6 }, { 12507, "Strange Mojo", 0, 0, 6 }, 0 } } },
 	[39844] = { "Ritualistic Shield", 14, 406, 158, 0, 2, 67, 0, 0, { armor = 4833, bv = 154, crit = 24, int = 18, sp = 37 }, { { "Q", 12685, "You Reap What You Sow", 0, 13, 0, 77, 74, { 12507, "Strange Mojo", 0, 0, 21 }, { 12507, "Strange Mojo", 0, 0, 21 }, 0 } } },
 	[39855] = { "Gauntlets of the Gatherer", 10, 404, 158, 0, 2, 3, 0, 0, { armor = 899, exp = 25, haste = 31, str = 42 }, { { "Q", 12610, "Clipping Their Wings", 0, 13, 0, 76, 74, { 12799, "Siphoning the Spirits", 1, 0, 2 }, { 12799, "Siphoning the Spirits", 1, 0, 2 }, 0 } } },
 	[39858] = { "Drape of the Bloodletter", 16, 401, 158, 0, 2, 1503, 0, 0, { ap = 68, armor = 96, crit = 20, haste = 19 }, { { "Q", 12647, "An End to the Suffering", 0, 13, 0, 77, 74, { 12507, "Strange Mojo", 0, 0, 11 }, { 12507, "Strange Mojo", 0, 0, 11 }, 0 } } },
-	[39859] = { "Bloodletter's Skullcap", 1, 402, 158, 0, 2, 1103, 0, 0, { agi = 53, ap = 82, armor = 294, crit = 40 }, { { "Q", 12674, "Hell Hath a Fury", 0, 13, 0, 77, 74, { 12507, "Strange Mojo", 0, 0, 18 }, { 12507, "Strange Mojo", 0, 0, 18 }, 0 } } },
 	[39867] = { "Bat Fur Mitts", 10, 402, 158, 0, 2, 1103, 0, 0, { agi = 45, ap = 52, armor = 226, crit = 26 }, { { "Q", 12610, "Clipping Their Wings", 0, 13, 0, 76, 74, { 12799, "Siphoning the Spirits", 1, 0, 2 }, { 12799, "Siphoning the Spirits", 1, 0, 2 }, 0 } } },
 	[40060] = { "Distorted Limbs", 7, 401, 213, 80, 4, 1503, 0, 0, { armor = 269, haste = 58, int = 77, sp = 118, spi = 72, sta = 75 }, { { "D", 30533, 0.21, "Maexxna, Gluth", 0, 0 } } },
 	[40061] = { "Quivering Tunic", 5, 403, 213, 80, 4, 71, 0, 0, { armor = 1286, haste = 67, int = 77, mp5 = 33, sp = 118, sta = 75 }, { { "D", 30533, 0.21, "Maexxna, Gluth", 0, 0 } } },
@@ -1007,6 +1008,7 @@ G.itemsWotLK = {
 	[40318] = { "Legplates of Double Strikes", 7, 404, 213, 80, 4, 3, 0, 0, { armor = 2011, arp = 78, crit = 64, sta = 120, str = 84 }, { { "D", 30533, 0.21, "Instructor Razuvious, Gluth", 0, 0 } } },
 	[40319] = { "Chestpiece of Suspicion", 5, 402, 213, 80, 4, 1103, 0, 0, { agi = 100, ap = 132, armor = 578, crit = 50, haste = 67, sta = 115 }, { { "D", 30533, 0.21, "Instructor Razuvious, Gluth", 0, 0 } } },
 	[40320] = { "Faithful Steel Sabatons", 8, 404, 213, 80, 4, 3, 0, 0, { armor = 1580, crit = 43, int = 50, mp5 = 28, sp = 88, sta = 73 }, { { "D", 30533, 0.21, "Instructor Razuvious, Gluth", 0, 0 } } },
+	[40321] = { "Idol of the Shooting Star", 28, 408, 213, 80, 4, 1024, 0, 1, {  }, { { "D", 30533, 0.21, "Instructor Razuvious, Gluth", 0, 0 }, { "V", "Ninsianna <Relics>", 0, 0, 0, 13, 0, 0, { { 40753, 25 } } }, { "V", "Arcanist Adurin <Emblem of Valor Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40753, 25 } } }, { "V", "Magister Brasael <Emblem of Valor Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40753, 25 } } } } },
 	[40323] = { "Esteemed Bindings", 9, 402, 213, 80, 4, 1103, 0, 0, { armor = 253, haste = 37, int = 38, sp = 56, spi = 35, sta = 42 }, { { "D", 30533, 0.21, "Instructor Razuvious, Gluth", 0, 0 } } },
 	[40324] = { "Bands of Mutual Respect", 9, 403, 213, 80, 4, 71, 0, 0, { armor = 563, crit = 43, haste = 20, int = 38, sp = 56, sta = 55 }, { { "D", 30533, 0.21, "Instructor Razuvious, Gluth", 0, 0 } } },
 	[40325] = { "Bindings of the Expansive Mind", 9, 401, 213, 80, 4, 1503, 0, 0, { armor = 135, crit = 43, hit = 28, int = 38, sp = 65, sta = 55 }, { { "D", 30533, 0.21, "Instructor Razuvious, Gluth", 0, 0 } } },
@@ -1026,6 +1028,7 @@ G.itemsWotLK = {
 	[40339] = { "Gothik's Cowl", 1, 401, 213, 80, 4, 1503, 0, 0, { armor = 250, crit = 42, haste = 34, int = 72, sp = 99, sta = 75 }, { { "D", 30533, 0.21, "Gothik the Harvester, Gluth", 0, 0 } } },
 	[40340] = { "Helm of Unleashed Energy", 1, 403, 213, 80, 4, 71, 0, 0, { armor = 1045, haste = 33, int = 72, mp5 = 31, sp = 99, sta = 87 }, { { "D", 30533, 0.21, "Gothik the Harvester, Gluth", 0, 0 } } },
 	[40341] = { "Shackled Cinch", 6, 402, 213, 80, 4, 1103, 0, 0, { armor = 325, haste = 57, int = 53, sp = 88, spi = 38, sta = 64 }, { { "D", 30533, 0.21, "Gothik the Harvester, Gluth", 0, 0 } } },
+	[40342] = { "Idol of Awakening", 28, 408, 213, 80, 4, 1024, 0, 1, {  }, { { "D", 30533, 0.21, "Gothik the Harvester, Gluth", 0, 0 }, { "V", "Ninsianna <Relics>", 0, 0, 0, 13, 0, 0, { { 40753, 25 } } }, { "V", "Arcanist Adurin <Emblem of Valor Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40753, 25 } } }, { "V", "Magister Brasael <Emblem of Valor Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40753, 25 } } } } },
 	[40343] = { "Armageddon", 17, 208, 213, 80, 4, 7, 0, 0, { crit = 58, haste = 100, speed = 3.4, sta = 108, str = 101, wdps = 203.7 }, { { "D", 30533, 0.012, "Gluth", 0, 0 }, { "C", 30533, 0.2, "Four Horsemen Chest", 0, 0 } } },
 	[40344] = { "Helm of the Grave", 1, 403, 213, 80, 4, 71, 0, 0, { agi = 51, ap = 170, armor = 1045, arp = 53, crit = 49, int = 52, sta = 78 }, { { "D", 30533, 0.012, "Gluth", 0, 0 }, { "C", 30533, 0.2, "Four Horsemen Chest", 0, 0 } } },
 	[40345] = { "Broken Promise", 13, 207, 213, 80, 4, 399, 0, 0, { def = 43, exp = 20, hit = 16, speed = 2.5, sta = 64, str = 29, wdps = 156.6 }, { { "D", 30533, 0.012, "Gluth", 0, 0 }, { "C", 30533, 0.2, "Four Horsemen Chest", 0, 0 } } },
@@ -1075,6 +1078,7 @@ G.itemsWotLK = {
 	[40406] = { "Inevitable Defeat", 17, 205, 213, 80, 4, 1091, 0, 0, { agi = 80, exp = 78, speed = 3.4, sta = 120, str = 100, wdps = 203.7 }, { { "T", 30533, 0.001, 0 } } },
 	[40407] = { "Silent Crusader", 13, 207, 213, 80, 4, 399, 0, 0, { agi = 21, ap = 86, arp = 25, hit = 31, speed = 2.5, sta = 49, wdps = 156.6 }, { { "T", 30533, 0.001, 0 } } },
 	[40408] = { "Haunting Call", 21, 215, 213, 80, 4, 1501, 0, 1, { hit = 45, int = 41, sp = 461, speed = 1.8, spi = 23, sta = 40, wdps = 90.6 }, { { "T", 30533, 0.001, 0 } } },
+	[40409] = { "Boots of the Escaped Captive", 8, 402, 213, 80, 4, 1103, 0, 0, { armor = 398, haste = 60, int = 57, sp = 88, spi = 38, sta = 46 }, { { "T", 30533, 0.001, 0 } } },
 	[40410] = { "Shadow of the Ghoul", 16, 401, 213, 80, 4, 1503, 0, 0, { armor = 154, block = 29, bv = 54, def = 38, sta = 84, str = 56 }, { { "T", 30533, 0.001, 0 } } },
 	[40414] = { "Shoulderguards of the Undaunted", 3, 404, 213, 80, 4, 3, 0, 0, { armor = 1723, haste = 37, hit = 75, sta = 85, str = 75 }, { { "T", 30533, 0.001, 0 } } },
 	[40415] = { "Valorous Frostfire Gloves", 10, 401, 213, 80, 4, 128, 0, 0, { armor = 192, crit = 53, hit = 38, int = 57, sp = 69, sta = 64 }, { { "D", 30624, 0.038, "Archavon the Stone Watcher", 13, 0 }, { "D", 30615, 0.667, "Sartharion (Gauntlets of the Lost Vanquisher)", 0, 0 } } },
@@ -1239,6 +1243,9 @@ G.itemsWotLK = {
 	[40704] = { "Pride", 22, 213, 200, 80, 4, 1101, 0, 0, { ap = 76, hit = 50, speed = 2.5, sta = 39, wdps = 143.6 }, { { "V", "Bartram Haller <Dagger & Fist Weapon Merchant>", 0, 0, 0, 13, 0, 0, { { 40752, 50 } } }, { "V", "Hexil Garrot <Tools of the Trade>", 0, 0, 0, 13, 0, 0, { { 40752, 50 } } }, { "V", "Arcanist Ivrenne <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40752, 50 } } }, { "V", "Magistrix Lambriesse <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40752, 50 } } } } },
 	[40705] = { "Libram of Renewal", 28, 407, 200, 80, 4, 2, 0, 0, {  }, { { "V", "Ninsianna <Relics>", 0, 0, 0, 13, 0, 0, { { 40752, 15 } } }, { "V", "Arcanist Ivrenne <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40752, 15 } } }, { "V", "Magistrix Lambriesse <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40752, 15 } } } } },
 	[40707] = { "Libram of Obstruction", 28, 407, 200, 80, 4, 2, 0, 0, {  }, { { "V", "Ninsianna <Relics>", 0, 0, 0, 13, 0, 0, { { 40752, 15 } } }, { "V", "Arcanist Ivrenne <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40752, 15 } } }, { "V", "Magistrix Lambriesse <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40752, 15 } } } } },
+	[40711] = { "Idol of Lush Moss", 28, 408, 200, 80, 4, 1024, 0, 1, {  }, { { "V", "Ninsianna <Relics>", 0, 0, 0, 13, 0, 0, { { 40752, 15 } } }, { "V", "Arcanist Ivrenne <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40752, 15 } } }, { "V", "Magistrix Lambriesse <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40752, 15 } } } } },
+	[40712] = { "Idol of Steadfast Renewal", 28, 408, 200, 80, 4, 1024, 0, 1, {  }, { { "V", "Ninsianna <Relics>", 0, 0, 0, 13, 0, 0, { { 40752, 15 } } }, { "V", "Arcanist Ivrenne <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40752, 15 } } }, { "V", "Magistrix Lambriesse <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40752, 15 } } } } },
+	[40713] = { "Idol of the Ravenous Beast", 28, 408, 200, 80, 4, 1024, 0, 1, {  }, { { "V", "Ninsianna <Relics>", 0, 0, 0, 13, 0, 0, { { 40752, 15 } } }, { "V", "Arcanist Ivrenne <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40752, 15 } } }, { "V", "Magistrix Lambriesse <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40752, 15 } } } } },
 	[40716] = { "Lillehoff's Winged Blades", 25, 216, 200, 80, 4, 13, 0, 0, { agi = 19, ap = 56, crit = 27, speed = 1.8, sta = 27, wdps = 186.4 }, { { "V", "Jarold Puller <Specialty Ammunition>", 0, 0, 0, 13, 0, 0, { { 40752, 15 } } }, { "V", "Bartram Haller <Dagger & Fist Weapon Merchant>", 0, 0, 0, 13, 0, 0, { { 40752, 15 } } }, { "V", "Hexil Garrot <Tools of the Trade>", 0, 0, 0, 13, 0, 0, { { 40752, 15 } } }, { "V", "Arcanist Ivrenne <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40752, 15 } } }, { "V", "Magistrix Lambriesse <Emblem of Heroism Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40752, 15 } } } } },
 	[40717] = { "Ring of Invincibility", 11, 400, 213, 80, 4, 1503, 0, 0, { agi = 28, ap = 112, crit = 43, haste = 38, sta = 55 }, { { "V", "Arcanist Adurin <Emblem of Valor Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40753, 25 } } }, { "V", "Magister Brasael <Emblem of Valor Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40753, 25 } } }, { "V", "Harold Winston <Jewelry Vendor>", 0, 0, 0, 13, 0, 0, { { 40753, 25 } } } } },
 	[40718] = { "Signet of the Impregnable Fortress", 11, 400, 213, 80, 4, 1503, 0, 0, { def = 56, exp = 21, hit = 27, sta = 84, str = 38 }, { { "V", "Arcanist Adurin <Emblem of Valor Quartermaster>", 0, 0, 0, 13, 0, 1, { { 40753, 25 } } }, { "V", "Magister Brasael <Emblem of Valor Quartermaster>", 0, 0, 0, 13, 0, 2, { { 40753, 25 } } }, { "V", "Harold Winston <Jewelry Vendor>", 0, 0, 0, 13, 0, 0, { { 40753, 25 } } } } },
@@ -1871,7 +1878,6 @@ G.itemsWotLK = {
 	[42081] = { "Relentless Gladiator's Cloak of Triumph", 16, 401, 245, 80, 4, 1503, 0, 1, { ap = 151, armor = 166, crit = 50, sta = 114 }, { { "D", 30624, 0.026, "Koralon the Flame Watcher", 15, 0 }, { "D", 20624, 0.017, "Toravon the Ice Watcher", 16, 0 }, { "P", "Lieutenant Tristia <Veteran Armor Quartermaster>", 47400, 0, 0, 0, 13, 0, 1, 0, 1750, 7 }, { "P", "Captain Dirgehammer <Apprentice Armor Quartermaster>", 26100, 0, 0, 0, 13, 0, 1, 0, 0, 8 }, { "P", "Doris Volanthius <Veteran Armor Quartermaster>", 47400, 0, 0, 0, 13, 0, 2, 0, 1750, 7 }, { "P", "Sergeant Thunderhorn <Apprentice Armor Quartermaster>", 26100, 0, 0, 0, 13, 0, 2, 0, 0, 8 } } },
 	[42082] = { "Relentless Gladiator's Cloak of Victory", 16, 401, 245, 80, 4, 1503, 0, 1, { ap = 151, armor = 166, hit = 50, sta = 114 }, { { "D", 30624, 0.026, "Koralon the Flame Watcher", 15, 0 }, { "D", 20624, 0.017, "Toravon the Ice Watcher", 16, 0 }, { "P", "Lieutenant Tristia <Veteran Armor Quartermaster>", 47400, 0, 0, 0, 13, 0, 1, 0, 1750, 7 }, { "P", "Captain Dirgehammer <Apprentice Armor Quartermaster>", 26100, 0, 0, 0, 13, 0, 1, 0, 0, 8 }, { "P", "Doris Volanthius <Veteran Armor Quartermaster>", 47400, 0, 0, 0, 13, 0, 2, 0, 1750, 7 }, { "P", "Sergeant Thunderhorn <Apprentice Armor Quartermaster>", 26100, 0, 0, 0, 13, 0, 2, 0, 0, 8 } } },
 	[42093] = { "Frostmoon Pants", 7, 401, 187, 80, 3, 1503, 0, 0, { armor = 245, int = 50, sp = 61, spi = 68, sta = 60 }, { { "X", "Crafted: Tailoring", 197, 425, 13, "from a recipe", 0 } } },
-	[42095] = { "Light Blessed Mittens", 10, 401, 187, 80, 3, 1503, 0, 0, { armor = 175, int = 37, sp = 59, spi = 52, sta = 43 }, { { "X", "Crafted: Tailoring", 197, 420, 13, "from a recipe", 0 } } },
 	[42101] = { "Ebonweave Robe", 20, 401, 200, 80, 4, 1503, 0, 0, { armor = 300, hit = 68, int = 89, sp = 105, sta = 67 }, { { "X", "Crafted: Tailoring", 197, 440, 13, "from a recipe", 0 } } },
 	[42102] = { "Spellweave Robe", 20, 401, 200, 80, 4, 1503, 0, 0, { armor = 300, haste = 90, int = 64, sp = 104, spi = 52 }, { { "X", "Crafted: Tailoring", 197, 440, 13, "from a recipe", 0 } } },
 	[42103] = { "Moonshroud Gloves", 10, 401, 200, 80, 4, 1503, 0, 0, { armor = 188, int = 51, sp = 76, spi = 67, sta = 49 }, { { "X", "Crafted: Tailoring", 197, 435, 13, "from a recipe", 0 } } },
@@ -2030,7 +2036,6 @@ G.itemsWotLK = {
 	[42794] = { "Hardened Vine of the Mauler", 17, 210, 174, 0, 2, 1493, 0, 0, { agi = 71, ap = 124, speed = 3.1, wdps = 132.7 }, { { "Q", 12872, "Norgannon's Shell", 0, 13, 1101, 80, 77, { 12854, "On Brann's Trail", 1, 0, 6 }, { 12872, "Norgannon's Shell", 1, 0, 1 }, 0 }, { "Q", 12928, "Norgannon's Shell", 0, 13, 690, 80, 77, { 12928, "Norgannon's Shell", 1, 0, 1 }, { 12895, "The Missing Bronzebeard", 1, 0, 10 }, 0 } } },
 	[42795] = { "Leggings of Renewed Hope", 7, 401, 174, 0, 2, 1503, 0, 0, { armor = 185, crit = 29, sp = 83, spi = 36 }, { { "Q", 12965, "The Gifts of Loken", 0, 13, 0, 80, 77, { 12930, "Rare Earth", 1, 0, 4 }, { 12930, "Rare Earth", 1, 0, 4 }, 0 } } },
 	[42796] = { "Lantern of Enchanted Flame", 23, 400, 174, 0, 2, 1503, 0, 0, { int = 30, sp = 37, sta = 34 }, { { "Q", 12984, "Valduran the Stormborn", 0, 13, 0, 80, 77, { 12979, "Armor of Darkness", 0, 0, 3 }, { 12979, "Armor of Darkness", 0, 0, 3 }, 0 } } },
-	[42802] = { "Hardened Whipping Belt", 6, 402, 174, 0, 2, 1103, 0, 0, { agi = 55, ap = 62, armor = 224, sta = 38 }, { { "Q", 12865, "Loyal Companions", 0, 13, 1101, 78, 77, { 12863, "Offering Thanks", 1, 0, 2 }, { 12865, "Loyal Companions", 1, 0, 1 }, 0 }, { "Q", 13056, "There's Always Time for Revenge", 0, 13, 690, 80, 77, { 13056, "There's Always Time for Revenge", 1, 0, 1 }, { 13054, "The Missing Tracker", 1, 0, 3 }, 0 } } },
 	[42805] = { "Njormeld's Pauldrons", 3, 402, 174, 0, 2, 1103, 0, 0, { agi = 27, ap = 114, armor = 298, hit = 22 }, { { "Q", 12924, "Forging an Alliance", 0, 13, 0, 80, 77, { 12922, "The Refiner's Fire", 0, 0, 3 }, { 12922, "The Refiner's Fire", 0, 0, 3 }, 0 } } },
 	[42808] = { "Bouldercrag's Pendant", 2, 400, 174, 0, 2, 1503, 0, 0, { ap = 40, arp = 43, sta = 24 }, { { "Q", 12965, "The Gifts of Loken", 0, 13, 0, 80, 77, { 12930, "Rare Earth", 1, 0, 4 }, { 12930, "Rare Earth", 1, 0, 4 }, 0 } } },
 	[42809] = { "Bloodied Leather Gloves", 10, 402, 174, 0, 2, 1103, 0, 0, { ap = 76, armor = 248, exp = 41, sta = 49 }, { { "Q", 12984, "Valduran the Stormborn", 0, 13, 0, 80, 77, { 12979, "Armor of Darkness", 0, 0, 3 }, { 12979, "Armor of Darkness", 0, 0, 3 }, 0 } } },
@@ -2053,6 +2058,7 @@ G.itemsWotLK = {
 	[42863] = { "Sharpened Hyldnir Harpoon", 25, 216, 174, 0, 2, 13, 0, 0, { hit = 16, speed = 1.6, sta = 38, wdps = 132.5 }, { { "Q", 12886, "The Drakkensryd", 0, 13, 0, 80, 77, { 12843, "They Took Our Men!", 1, 0, 22 }, { 12843, "They Took Our Men!", 1, 0, 22 }, 0 } } },
 	[42864] = { "Frozen Mood Ring", 11, 400, 174, 0, 2, 1503, 0, 0, { ap = 32, arp = 41, crit = 25 }, { { "Q", 12843, "They Took Our Men!", 0, 13, 0, 79, 77, { 12843, "They Took Our Men!", 1, 0, 1 }, { 12843, "They Took Our Men!", 1, 0, 1 }, 0 } } },
 	[42869] = { "Yeti Hide Mantle", 3, 402, 174, 0, 2, 1103, 0, 0, { agi = 40, ap = 86, armor = 298, sta = 48 }, { { "Q", 12900, "Making a Harness", 0, 13, 0, 80, 77, { 12843, "They Took Our Men!", 1, 0, 16 }, { 12843, "They Took Our Men!", 1, 0, 16 }, 0 } } },
+	[42871] = { "Bracer of Tarbash", 9, 402, 174, 0, 2, 1103, 0, 0, { agi = 32, ap = 60, armor = 174, sta = 35 }, { { "Q", 13005, "The Earthen Oath", 0, 13, 0, 80, 77, { 12922, "The Refiner's Fire", 0, 0, 9 }, { 12922, "The Refiner's Fire", 0, 0, 9 }, 0 } } },
 	[42872] = { "Proto-Drake Cover", 1, 402, 174, 0, 2, 1103, 0, 0, { agi = 59, ap = 72, armor = 323, sta = 63 }, { { "Q", 12942, "Off With Their Black Wings", 0, 13, 0, 80, 77, { 12942, "Off With Their Black Wings", 1, 0, 1 }, { 12942, "Off With Their Black Wings", 1, 0, 1 }, 0 } } },
 	[42882] = { "Thorim's Grasp", 6, 404, 174, 0, 2, 3, 0, 0, { armor = 889, hit = 28, sta = 44, str = 55 }, { { "Q", 13005, "The Earthen Oath", 0, 13, 0, 80, 77, { 12922, "The Refiner's Fire", 0, 0, 9 }, { 12922, "The Refiner's Fire", 0, 0, 9 }, 0 } } },
 	[42893] = { "Shoulders of Earthen Might", 3, 403, 174, 0, 2, 71, 0, 0, { agi = 27, ap = 44, armor = 663, hit = 57 }, { { "Q", 13005, "The Earthen Oath", 0, 13, 0, 80, 77, { 12922, "The Refiner's Fire", 0, 0, 9 }, { 12922, "The Refiner's Fire", 0, 0, 9 }, 0 } } },
@@ -2148,7 +2154,6 @@ G.itemsWotLK = {
 	[43436] = { "Eviscerator's Gauntlets", 10, 402, 187, 78, 3, 1103, 0, 0, { agi = 51, ap = 68, armor = 329, crit = 34, sta = 51 }, { { "X", "Crafted: Leatherworking", 165, 425, 13, "recipe sold by Braeg Stoutbeard", 0 } } },
 	[43437] = { "Eviscerator's Waistguard", 6, 402, 187, 78, 3, 1103, 0, 0, { agi = 51, ap = 68, armor = 296, crit = 34, sta = 51 }, { { "X", "Crafted: Leatherworking", 165, 425, 13, "recipe sold by Braeg Stoutbeard", 0 } } },
 	[43438] = { "Eviscerator's Legguards", 7, 402, 187, 78, 3, 1103, 0, 0, { agi = 69, ap = 92, armor = 461, crit = 46, sta = 69 }, { { "X", "Crafted: Leatherworking", 165, 425, 13, "recipe sold by Braeg Stoutbeard", 0 } } },
-	[43439] = { "Eviscerator's Treads", 8, 402, 187, 78, 3, 1103, 0, 0, { agi = 51, ap = 58, armor = 362, crit = 34, sta = 51 }, { { "X", "Crafted: Leatherworking", 165, 425, 13, "recipe sold by Braeg Stoutbeard", 0 } } },
 	[43446] = { "Swiftarrow Gauntlets", 10, 403, 187, 78, 3, 71, 0, 0, { agi = 34, ap = 68, armor = 732, crit = 34, int = 34, sta = 51 }, { { "X", "Crafted: Leatherworking", 165, 425, 13, "recipe sold by Braeg Stoutbeard", 0 } } },
 	[43457] = { "Stormhide Shoulders", 3, 403, 187, 78, 3, 71, 0, 0, { armor = 878, int = 34, mp5 = 18, sp = 60, sta = 51 }, { { "X", "Crafted: Leatherworking", 165, 420, 13, "recipe sold by Braeg Stoutbeard", 0 } } },
 	[43458] = { "Giantmaim Legguards", 7, 403, 200, 80, 4, 71, 0, 0, { agi = 90, ap = 128, armor = 1097, arp = 59, int = 52, sta = 63 }, { { "X", "Crafted: Leatherworking", 165, 440, 13, "recipe sold by Braeg Stoutbeard", 0 } } },
@@ -2159,6 +2164,7 @@ G.itemsWotLK = {
 	[43484] = { "Trollwoven Girdle", 6, 402, 200, 80, 4, 1103, 0, 0, { agi = 66, ap = 132, armor = 317, exp = 38, sta = 72 }, { { "X", "Crafted: Leatherworking", 165, 440, 13, "recipe sold by Braeg Stoutbeard", 0 } } },
 	[43495] = { "Earthgiving Legguards", 7, 402, 200, 80, 4, 1103, 0, 0, { armor = 494, int = 64, sp = 105, spi = 89, sta = 78 }, { { "X", "Crafted: Leatherworking", 165, 440, 13, "recipe sold by Braeg Stoutbeard", 0 } } },
 	[43500] = { "Bolstered Legplates", 7, 404, 200, 80, 4, 3, 0, 0, { armor = 1961, def = 81, hit = 45, sta = 123, str = 68 }, { { "D", 10608, 0.25, "Cyanigosa", 0, 0 } } },
+	[43502] = { "Earthgiving Boots", 8, 402, 200, 80, 4, 1103, 0, 0, { armor = 388, int = 48, sp = 77, spi = 66, sta = 57 }, { { "X", "Crafted: Leatherworking", 165, 440, 13, "recipe sold by Braeg Stoutbeard", 0 } } },
 	[43565] = { "Durable Nerubhide Cape", 16, 401, 200, 80, 4, 1503, 0, 0, { armor = 150, dodge = 49, exp = 21, sta = 75, str = 41 }, { { "X", "Crafted: Leatherworking", 165, 440, 13, "from a trainer", 0 } } },
 	[43566] = { "Ice Striker's Cloak", 16, 401, 200, 80, 4, 1503, 0, 0, { agi = 24, ap = 100, armor = 150, haste = 38, sta = 75 }, { { "X", "Crafted: Leatherworking", 165, 440, 13, "from a trainer", 0 } } },
 	[43582] = { "Titanium Frostguard Ring", 11, 400, 213, 80, 4, 1503, 0, 0, { sta = 100 }, { { "X", "Crafted: Jewelcrafting", 755, 420, 13, "recipe sold by Tiffany Cartier", 0 } } },
@@ -2175,7 +2181,6 @@ G.itemsWotLK = {
 	[43844] = { "Ebon Pauldrons", 3, 404, 174, 0, 2, 3, 0, 0, { armor = 1185, dodge = 33, sta = 52, str = 34 }, { { "Q", 12982, "Ebon Blade Prisoners", 0, 13, 0, 80, 77, { 12992, "Crush Dem Vrykuls!", 1, 0, 3 }, { 12992, "Crush Dem Vrykuls!", 1, 0, 3 }, 0 } } },
 	[43847] = { "Demolisher's Grips", 10, 404, 174, 0, 2, 3, 0, 0, { armor = 987, def = 43, sta = 60, str = 32 }, { { "Q", 13305, "Do Your Worst", 0, 13, 690, 80, 77, { 13305, "Do Your Worst", 1, 0, 1 }, { 13258, "Opportunity", 1, 0, 9 }, 0 }, { "Q", 13394, "Do Your Worst", 0, 13, 1101, 80, 77, { 13386, "Exploiting an Opening", 1, 0, 9 }, { 13394, "Do Your Worst", 1, 0, 1 }, 0 } } },
 	[43849] = { "Chain of the Sovereign", 2, 400, 174, 0, 2, 1503, 0, 0, { def = 29, sta = 45, str = 29 }, { { "Q", 12893, "Free Your Mind", 0, 13, 0, 80, 77, { 12887, "It's All Fun and Games", 1, 0, 3 }, { 12892, "It's All Fun and Games", 1, 0, 3 }, 0 } } },
-	[43859] = { "Shadow Vault Cowl", 1, 401, 174, 0, 2, 1503, 0, 0, { armor = 172, int = 39, sp = 56, spi = 68 }, { { "Q", 12982, "Ebon Blade Prisoners", 0, 13, 0, 80, 77, { 12992, "Crush Dem Vrykuls!", 1, 0, 3 }, { 12992, "Crush Dem Vrykuls!", 1, 0, 3 }, 0 } } },
 	[43862] = { "Mantle of the Underhalls", 3, 401, 174, 0, 2, 1503, 0, 0, { armor = 159, hit = 21, int = 36, sp = 50 }, { { "Q", 13059, "Revenge for the Vargul", 0, 13, 0, 80, 77, { 13059, "Revenge for the Vargul", 1, 0, 1 }, { 13059, "Revenge for the Vargul", 1, 0, 1 }, 0 } } },
 	[43866] = { "Lithe Stalker's Cord", 6, 401, 174, 0, 2, 1503, 0, 0, { armor = 119, hit = 33, int = 41, sp = 48 }, { { "Q", 13145, "The Vile Hold", 0, 13, 0, 80, 77, { 13172, "Seeds of Chaos", 1, 0, 4 }, { 13172, "Seeds of Chaos", 1, 0, 4 }, 0 } } },
 	[43871] = { "Saronite Spellblade", 21, 207, 175, 77, 3, 399, 0, 0, { crit = 38, int = 25, sp = 281, speed = 1.4, wdps = 64.3 }, { { "X", "Crafted: Blacksmithing", 164, 410, 13, "from a trainer", 0 } } },
@@ -2198,7 +2203,6 @@ G.itemsWotLK = {
 	[43926] = { "Signet of Baron Sliver", 11, 400, 174, 0, 2, 1503, 0, 0, { ap = 82, hit = 25, sta = 24 }, { { "Q", 12893, "Free Your Mind", 0, 13, 0, 80, 77, { 12887, "It's All Fun and Games", 1, 0, 3 }, { 12892, "It's All Fun and Games", 1, 0, 3 }, 0 } } },
 	[43927] = { "Wrought-Iron Staff", 17, 210, 174, 0, 2, 1493, 0, 0, { crit = 36, int = 72, sp = 242, speed = 3, sta = 62, wdps = 89.3 }, { { "Q", 12992, "Crush Dem Vrykuls!", 0, 13, 0, 80, 77, { 12992, "Crush Dem Vrykuls!", 1, 0, 1 }, { 12992, "Crush Dem Vrykuls!", 1, 0, 1 }, 0 } } },
 	[43929] = { "Vile's Uglystick", 17, 205, 174, 0, 2, 1091, 0, 0, { parry = 53, speed = 3.3, sta = 80, str = 53, wdps = 132.6 }, { { "Q", 12992, "Crush Dem Vrykuls!", 0, 13, 0, 80, 77, { 12992, "Crush Dem Vrykuls!", 1, 0, 1 }, { 12992, "Crush Dem Vrykuls!", 1, 0, 1 }, 0 } } },
-	[43969] = { "Frostsavage Belt", 6, 401, 187, 78, 3, 1503, 0, 0, { armor = 158, crit = 34, int = 34, sp = 60, sta = 51 }, { { "X", "Crafted: Tailoring", 197, 415, 13, "from a trainer", 0 } } },
 	[43971] = { "Frostsavage Cowl", 1, 401, 187, 78, 3, 1503, 0, 0, { armor = 228, crit = 46, int = 46, sp = 81, sta = 69 }, { { "X", "Crafted: Tailoring", 197, 420, 13, "from a trainer", 0 } } },
 	[43973] = { "Frostsavage Shoulders", 3, 401, 187, 78, 3, 1503, 0, 0, { armor = 210, crit = 34, int = 34, sp = 60, sta = 51 }, { { "X", "Crafted: Tailoring", 197, 420, 13, "from a trainer", 0 } } },
 	[43975] = { "Frostsavage Leggings", 7, 401, 187, 78, 3, 1503, 0, 0, { armor = 245, crit = 46, int = 46, sp = 81, sta = 69 }, { { "X", "Crafted: Tailoring", 197, 420, 13, "from a trainer", 0 } } },
@@ -2249,7 +2253,6 @@ G.itemsWotLK = {
 	[44063] = { "Figurine - Monarch Crab", 12, 400, 200, 75, 3, 1503, 0, 0, { sta = 63 }, { { "X", "Crafted: Jewelcrafting", 755, 400, 13, "from a trainer", 0, 1 } }, 755, 400 },
 	[44073] = { "Frenzyheart Insignia of Fury", 12, 400, 200, 70, 4, 1503, 0, 0, { haste = 71 }, { { "V", "Tanak <Frenzyheart Quartermaster>", 429375, 1104, 7, 13 } } },
 	[44074] = { "Oracle Talisman of Ablution", 12, 400, 200, 70, 4, 1503, 0, 0, { crit = 71 }, { { "V", "Geen <Oracles Quartermaster>", 429375, 1105, 7, 13 } } },
-	[44104] = { "Fishy Cinch", 6, 401, 187, 78, 3, 1503, 0, 0, { armor = 158, int = 37, sp = 60, spi = 51, sta = 42 }, { { "V", "Geen <Oracles Quartermaster>", 144777, 1105, 6, 13 } } },
 	[44106] = { "Glitterscale Wrap", 6, 402, 187, 78, 3, 1103, 0, 0, { agi = 51, ap = 102, armor = 296, arp = 25, sta = 60 }, { { "V", "Geen <Oracles Quartermaster>", 164960, 1105, 6, 13 } } },
 	[44108] = { "Shinygem Rod", 26, 219, 187, 78, 3, 400, 0, 0, { crit = 16, sp = 26, speed = 1.8, sta = 31, wdps = 220.6 }, { { "V", "Geen <Oracles Quartermaster>", 498712, 1105, 6, 13 } } },
 	[44109] = { "Toothslice Helm", 1, 403, 187, 78, 3, 71, 0, 0, { agi = 34, ap = 138, armor = 952, crit = 34, int = 52, sta = 80 }, { { "V", "Geen <Oracles Quartermaster>", 300376, 1105, 6, 13 } } },
@@ -2311,6 +2314,7 @@ G.itemsWotLK = {
 	[44302] = { "Belt of Dark Mending", 6, 401, 200, 80, 4, 1503, 0, 0, { armor = 169, haste = 55, int = 50, sp = 77, sta = 64 }, { { "V", "Duchess Mynx <Ebon Blade Quartermaster>", 187027, 1098, 7, 13 } } },
 	[44303] = { "Darkheart Chestguard", 5, 402, 200, 80, 4, 1103, 0, 0, { agi = 88, ap = 180, armor = 564, arp = 68, sta = 67 }, { { "V", "Duchess Mynx <Ebon Blade Quartermaster>", 488648, 1098, 7, 13 } } },
 	[44305] = { "Kilt of Dark Mercy", 7, 403, 200, 80, 4, 71, 0, 0, { armor = 1097, int = 67, mp5 = 36, sp = 104, sta = 69 }, { { "V", "Duchess Mynx <Ebon Blade Quartermaster>", 590731, 1098, 7, 13 } } },
+	[44309] = { "Sash of Jordan", 6, 401, 200, 80, 4, 1503, 0, 0, { armor = 169, int = 55, sp = 66, spi = 55, sta = 44 }, { { "W", 1.1e-05, 78, 82, 1 } } },
 	[44313] = { "Zom's Crackling Bulwark", 14, 406, 200, 80, 4, 67, 0, 0, { armor = 7530, bv = 211, int = 36, mp5 = 25, sp = 58, sta = 44 }, { { "W", 1.1e-05, 78, 82, 1 } } },
 	[44322] = { "Mercurial Alchemist Stone", 12, 711, 200, 75, 3, 1503, 0, 1, { haste = 50, sp = 59 }, { { "X", "Crafted: Alchemy", 171, 400, 13, "from a trainer", 0, 1 } }, 171, 400 },
 	[44323] = { "Indestructible Alchemist's Stone", 12, 711, 200, 75, 3, 1503, 0, 1, { dodge = 50, sta = 75 }, { { "X", "Crafted: Alchemy", 171, 400, 13, "from a trainer", 0, 1 } }, 171, 400 },
@@ -2554,6 +2558,7 @@ G.itemsWotLK = {
 	[45267] = { "Saronite Plated Legguards", 7, 404, 226, 80, 4, 3, 0, 0, { armor = 2880, def = 52, dodge = 51, sta = 147, str = 113 }, { { "C", 30603, 0.2, "Cache of Living Stone", 0, 0 } } },
 	[45268] = { "Gloves of the Pythonic Guardian", 10, 404, 226, 80, 4, 3, 0, 0, { armor = 1467, crit = 49, int = 65, mp5 = 30, sp = 99, sta = 64 }, { { "C", 30603, 0.2, "Cache of Living Stone", 0, 0 } } },
 	[45269] = { "Unfaltering Armguards", 9, 404, 226, 80, 4, 3, 0, 0, { armor = 1027, haste = 28, int = 49, mp5 = 18, sp = 64, sta = 46 }, { { "C", 30603, 0.2, "Cache of Living Stone", 0, 0 } } },
+	[45270] = { "Idol of the Crying Wind", 28, 408, 226, 80, 4, 1024, 0, 1, {  }, { { "C", 30603, 0.2, "Cache of Living Stone", 0, 0 }, { "V", "Magister Sarien <Emblem of Conquest Quartermaster>", 0, 0, 0, 14, 0, 2, { { 45624, 19 } } }, { "V", "Arcanist Firael <Emblem of Conquest Quartermaster>", 0, 0, 0, 14, 0, 1, { { 45624, 19 } } } } },
 	[45271] = { "Ironmender", 23, 400, 226, 80, 4, 1503, 0, 0, { haste = 36, int = 47, sp = 74, spi = 45, sta = 54 }, { { "C", 30603, 0.2, "Cache of Living Stone", 0, 0 } } },
 	[45272] = { "Robes of the Umbral Brute", 20, 401, 226, 80, 4, 1503, 0, 0, { armor = 314, crit = 58, haste = 82, int = 86, sp = 123, sta = 85 }, { { "C", 30603, 0.2, "Cache of Living Stone", 0, 0 } } },
 	[45273] = { "Handwraps of Plentiful Recovery", 10, 401, 226, 80, 4, 1503, 0, 0, { armor = 197, haste = 56, int = 62, sp = 99, spi = 56, sta = 73 }, { { "C", 30603, 0.2, "Cache of Living Stone", 0, 0 } } },
@@ -2760,6 +2765,7 @@ G.itemsWotLK = {
 	[45505] = { "Belt of Clinging Hope", 6, 404, 226, 80, 4, 3, 0, 0, { armor = 1321, haste = 56, int = 65, mp5 = 28, sp = 99, sta = 64 }, { { "D", 30603, 0.231, "General Vezax", 0, 0 } } },
 	[45507] = { "The General's Heart", 12, 400, 226, 80, 4, 1503, 0, 1, { dodge = 107 }, { { "D", 30603, 0.231, "General Vezax", 0, 0 } } },
 	[45508] = { "Belt of the Darkspeaker", 6, 401, 226, 80, 4, 1503, 0, 0, { armor = 177, hit = 56, int = 63, sp = 90, spi = 49, sta = 64 }, { { "D", 30603, 0.231, "General Vezax", 0, 0 } } },
+	[45509] = { "Idol of the Corruptor", 28, 408, 226, 80, 4, 1024, 0, 1, {  }, { { "D", 30603, 0.231, "General Vezax", 0, 0 }, { "V", "Magister Sarien <Emblem of Conquest Quartermaster>", 0, 0, 0, 14, 0, 2, { { 45624, 19 } } }, { "V", "Arcanist Firael <Emblem of Conquest Quartermaster>", 0, 0, 0, 14, 0, 1, { { 45624, 19 } } } } },
 	[45510] = { "Libram of Discord", 28, 407, 226, 80, 4, 2, 0, 0, {  }, { { "D", 30603, 0.2, "Razorscale", 0, 0 }, { "V", "Magister Sarien <Emblem of Conquest Quartermaster>", 0, 0, 0, 14, 0, 2, { { 45624, 19 } } }, { "V", "Arcanist Firael <Emblem of Conquest Quartermaster>", 0, 0, 0, 14, 0, 1, { { 45624, 19 } } } } },
 	[45511] = { "Scepter of Lost Souls", 26, 219, 232, 80, 4, 400, 0, 0, { crit = 18, haste = 29, int = 26, sp = 44, speed = 1.8, sta = 37, wdps = 328.6 }, { { "D", 30603, 0.143, "General Vezax", 0, 1 } } },
 	[45512] = { "Grips of the Unbroken", 10, 402, 226, 80, 4, 1103, 0, 0, { armor = 369, haste = 34, int = 65, sp = 90, spi = 64, sta = 64 }, { { "D", 30603, 0.231, "General Vezax", 0, 0 } } },
@@ -2787,8 +2793,10 @@ G.itemsWotLK = {
 	[45536] = { "Legguards of Cunning Deception", 7, 402, 239, 80, 4, 1103, 0, 0, { agi = 112, ap = 152, armor = 533, arp = 66, crit = 78, sta = 127 }, { { "D", 30603, 0.2, "Yogg-Saron", 0, 1 } } },
 	[45537] = { "Treads of the False Oracle", 8, 401, 239, 80, 4, 1503, 0, 0, { armor = 223, crit = 61, haste = 47, int = 69, sp = 92, sta = 82 }, { { "D", 30603, 0.2, "Yogg-Saron", 0, 1 } } },
 	[45538] = { "Titanstone Pendant", 2, 400, 226, 80, 4, 1503, 0, 0, { def = 41, dodge = 43, exp = 36, sta = 94, str = 46 }, { { "T", 20603, 0.002, 0 } } },
+	[45541] = { "Shroud of Alteration", 16, 401, 226, 80, 4, 1503, 0, 0, { armor = 157, haste = 36, int = 49, mp5 = 23, sp = 74, sta = 46 }, { { "T", 20603, 0.002, 0 } } },
 	[45542] = { "Greaves of the Stonewarder", 8, 404, 226, 80, 4, 3, 0, 0, { armor = 1614, bv = 135, def = 44, parry = 36, sta = 115, str = 84 }, { { "T", 20603, 0.002, 0 } } },
 	[45547] = { "Relic Hunter's Cord", 6, 402, 226, 80, 4, 1103, 0, 0, { agi = 85, ap = 120, armor = 333, arp = 49, hit = 57, sta = 84 }, { { "T", 20603, 0.002, 0 } } },
+	[45548] = { "Belt of the Sleeper", 6, 402, 226, 80, 4, 1103, 0, 0, { armor = 333, haste = 49, int = 65, sp = 99, spi = 60, sta = 64 }, { { "T", 20603, 0.002, 0 } } },
 	[45550] = { "Belt of the Titans", 6, 404, 226, 80, 4, 3, 0, 0, { armor = 1321, crit = 57, exp = 40, sta = 126, str = 69 }, { { "X", "Crafted: Blacksmithing", 164, 450, 14, "recipe drops in Ulduar (25) or Ulduar (10)", 30603 } } },
 	[45551] = { "Indestructible Plate Girdle", 6, 404, 226, 80, 4, 3, 0, 0, { armor = 1321, def = 36, dodge = 45, parry = 37, sta = 103, str = 84 }, { { "X", "Crafted: Blacksmithing", 164, 450, 14, "recipe drops in Ulduar (25) or Ulduar (10)", 30603 } } },
 	[45552] = { "Plate Girdle of Righteousness", 6, 404, 226, 80, 4, 3, 0, 0, { armor = 1321, haste = 40, int = 62, mp5 = 28, sp = 81, sta = 49 }, { { "X", "Crafted: Blacksmithing", 164, 450, 14, "recipe drops in Ulduar (25) or Ulduar (10)", 30603 } } },
@@ -3051,6 +3059,7 @@ G.itemsWotLK = {
 	[46135] = { "Conqueror's Deathbringer Gloves", 10, 401, 226, 80, 4, 256, 0, 0, { armor = 197, hit = 65, int = 62, sp = 99, spi = 27, sta = 74 }, { { "D", 30624, 0.034, "Emalon the Storm Watcher", 14, 0 }, { "D", 30603, 0.667, "Cache of Innovation (Gauntlets of the Wayward Conqueror)", 0, 0 } } },
 	[46136] = { "Conqueror's Deathbringer Shoulderpads", 3, 401, 226, 80, 4, 256, 0, 0, { armor = 236, crit = 58, haste = 41, int = 62, sp = 99, sta = 68 }, { { "D", 30603, 0.667, "Yogg-Saron (Mantle of the Wayward Conqueror)", 0, 0 } } },
 	[46137] = { "Conqueror's Deathbringer Robe", 20, 401, 226, 80, 4, 256, 0, 0, { armor = 314, crit = 66, hit = 73, int = 76, sp = 124, sta = 83 }, { { "D", 30603, 0.333, "Cache of Winter (Breastplate of the Wayward Conqueror)", 0, 0 } } },
+	[46138] = { "Idol of the Flourishing Life", 28, 408, 226, 80, 4, 1024, 0, 1, {  }, { { "V", "Magister Sarien <Emblem of Conquest Quartermaster>", 0, 0, 0, 14, 0, 2, { { 45624, 19 } } }, { "V", "Arcanist Firael <Emblem of Conquest Quartermaster>", 0, 0, 0, 14, 0, 1, { { 45624, 19 } } } } },
 	[46139] = { "Conqueror's Deathbringer Leggings", 7, 401, 226, 80, 4, 256, 0, 0, { armor = 275, haste = 66, int = 86, sp = 132, spi = 49, sta = 86 }, { { "D", 30624, 0.034, "Emalon the Storm Watcher", 14, 0 }, { "D", 30603, 0.667, "Freya's Gift (Legplates of the Wayward Conqueror)", 0, 0 } } },
 	[46140] = { "Conqueror's Deathbringer Hood", 1, 401, 226, 80, 4, 256, 0, 0, { armor = 256, crit = 86, int = 76, sp = 113, spi = 41, sta = 89 }, { { "D", 30603, 0.667, "Cache of Storms (Crown of the Wayward Conqueror)", 0, 0 } } },
 	[46141] = { "Conqueror's Scourgestalker Tunic", 5, 403, 226, 80, 4, 4, 0, 0, { agi = 86, ap = 194, armor = 1314, crit = 59, hit = 57, int = 60, sta = 65 }, { { "D", 30603, 0.333, "Cache of Winter (Breastplate of the Wayward Protector)", 0, 0 } } },
@@ -3612,7 +3621,10 @@ G.itemsWotLK = {
 	[47661] = { "Libram of Valiance", 28, 407, 245, 80, 4, 2, 0, 0, {  }, { { "V", "Arcanist Miluria <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 25 } } }, { "V", "Magistrix Vesara <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 25 } } }, { "V", "Arcanist Asarina <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 25 } } }, { "V", "Magistrix Iruvia <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 25 } } } } },
 	[47663] = { "Felspark Bindings", 9, 401, 232, 80, 4, 1503, 1101, 0, { armor = 139, haste = 50, hit = 36, int = 51, sp = 78, sta = 49 }, { { "D", 20649, 0.154, "Lord Jaraxxus", 0, 0 } } },
 	[47664] = { "Libram of Defiance", 28, 407, 245, 80, 4, 2, 0, 0, {  }, { { "V", "Arcanist Miluria <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 25 } } }, { "V", "Magistrix Vesara <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 25 } } }, { "V", "Arcanist Asarina <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 25 } } }, { "V", "Magistrix Iruvia <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 25 } } } } },
+	[47668] = { "Idol of Mutilation", 28, 408, 245, 80, 4, 1024, 0, 1, {  }, { { "V", "Arcanist Miluria <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 25 } } }, { "V", "Magistrix Vesara <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 25 } } }, { "V", "Arcanist Asarina <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 25 } } }, { "V", "Magistrix Iruvia <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 25 } } } } },
 	[47669] = { "Belt of the Winter Solstice", 6, 402, 232, 80, 4, 1103, 1101, 0, { armor = 335, crit = 48, int = 68, sp = 96, spi = 60, sta = 68 }, { { "D", 20649, 0.154, "Lord Jaraxxus", 0, 0 } } },
+	[47670] = { "Idol of Lunar Fury", 28, 408, 245, 80, 4, 1024, 0, 1, {  }, { { "V", "Arcanist Miluria <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 25 } } }, { "V", "Magistrix Vesara <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 25 } } }, { "V", "Arcanist Asarina <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 25 } } }, { "V", "Magistrix Iruvia <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 25 } } } } },
+	[47671] = { "Idol of Flaring Growth", 28, 408, 245, 80, 4, 1024, 0, 1, {  }, { { "V", "Arcanist Miluria <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 25 } } }, { "V", "Magistrix Vesara <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 25 } } }, { "V", "Arcanist Asarina <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 25 } } }, { "V", "Magistrix Iruvia <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 25 } } } } },
 	[47674] = { "Helm of Thunderous Rampage", 1, 404, 245, 80, 4, 3, 1101, 0, { armor = 2009, arp = 82, crit = 74, sta = 155, str = 131 }, { { "V", "Arcanist Miluria <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 75 } } }, { "V", "Arcanist Asarina <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 1, { { 47241, 75 } } } } },
 	[47675] = { "Faceplate of Thunderous Rampage", 1, 404, 245, 80, 4, 3, 690, 0, { armor = 2009, arp = 82, crit = 74, sta = 155, str = 131 }, { { "V", "Magistrix Vesara <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 75 } } }, { "V", "Magistrix Iruvia <Emblem of Triumph Quartermaster>", 0, 0, 0, 15, 0, 2, { { 47241, 75 } } } } },
 	[47676] = { "Dirk of the Night Watch", 13, 215, 232, 80, 4, 1501, 1101, 0, { agi = 52, ap = 62, haste = 22, hit = 37, speed = 1.4, sta = 52, wdps = 178.9 }, { { "D", 20649, 0.154, "Lord Jaraxxus", 0, 0 } } },
@@ -4919,7 +4931,10 @@ G.itemsWotLK = {
 	[50451] = { "Belt of the Lonely Noble", 6, 404, 264, 80, 4, 3, 0, 0, { armor = 1485, crit = 80, haste = 64, int = 92, sp = 122, sta = 92 }, { { "D", 20631, 0.148, "Frostwarden Handler, Ancient Skeletal Soldier, Servant of the Throne and others", 0, 0 }, { "D", 30631, 0.143, "Frostwarden Handler, Ancient Skeletal Soldier, Servant of the Throne and others", 0, 0 } } },
 	[50452] = { "Wodin's Lucky Necklace", 2, 400, 264, 80, 4, 1503, 0, 0, { agi = 90, ap = 105, crit = 69, hit = 38, sta = 90 }, { { "D", 20631, 0.199, "Sister Svalna, Frostwarden Handler, Ancient Skeletal Soldier and others", 0, 0 }, { "D", 30631, 0.194, "Sister Svalna, Frostwarden Handler, Ancient Skeletal Soldier and others", 0, 0 } } },
 	[50453] = { "Ring of Rotting Sinew", 11, 400, 264, 80, 4, 1503, 0, 0, { crit = 69, hit = 38, sta = 103, str = 95 }, { { "D", 20631, 0.191, "Sister Svalna, Frostwarden Handler, Ancient Skeletal Soldier and others", 0, 0 }, { "D", 30631, 0.186, "Sister Svalna, Frostwarden Handler, Ancient Skeletal Soldier and others", 0, 0 } } },
+	[50454] = { "Idol of the Black Willow", 28, 408, 264, 80, 4, 1024, 0, 1, {  }, { { "V", "Magister Arlan <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 2, { { 49426, 30 } } }, { "V", "Arcanist Uovril <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 1, { { 49426, 30 } } }, { "V", "Goodman the \"Closer\" <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 0, { { 49426, 30 } } } } },
 	[50455] = { "Libram of Three Truths", 28, 407, 264, 80, 4, 2, 0, 0, {  }, { { "V", "Magister Arlan <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 2, { { 49426, 30 } } }, { "V", "Arcanist Uovril <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 1, { { 49426, 30 } } }, { "V", "Goodman the \"Closer\" <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 0, { { 49426, 30 } } } } },
+	[50456] = { "Idol of the Crying Moon", 28, 408, 264, 80, 4, 1024, 0, 1, {  }, { { "V", "Magister Arlan <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 2, { { 49426, 30 } } }, { "V", "Arcanist Uovril <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 1, { { 49426, 30 } } }, { "V", "Goodman the \"Closer\" <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 0, { { 49426, 30 } } } } },
+	[50457] = { "Idol of the Lunar Eclipse", 28, 408, 264, 80, 4, 1024, 0, 1, {  }, { { "V", "Magister Arlan <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 2, { { 49426, 30 } } }, { "V", "Arcanist Uovril <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 1, { { 49426, 30 } } }, { "V", "Goodman the \"Closer\" <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 0, { { 49426, 30 } } } } },
 	[50461] = { "Libram of the Eternal Tower", 28, 407, 264, 80, 4, 2, 0, 0, {  }, { { "V", "Magister Arlan <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 2, { { 49426, 30 } } }, { "V", "Arcanist Uovril <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 1, { { 49426, 30 } } }, { "V", "Goodman the \"Closer\" <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 0, { { 49426, 30 } } } } },
 	[50466] = { "Sentinel's Winter Cloak", 16, 401, 264, 80, 4, 1503, 0, 0, { armor = 737, def = 48, dodge = 48, sta = 124, str = 90 }, { { "V", "Magister Arlan <Emblem of Frost Quartermaster>", 0, 0, 1, 16, 0, 2, { { 49426, 50 } } }, { "V", "Arcanist Uovril <Emblem of Frost Quartermaster>", 0, 0, 1, 16, 0, 1, { { 49426, 50 } } }, { "V", "Goodman the \"Closer\" <Emblem of Frost Quartermaster>", 0, 0, 1, 16, 0, 0, { { 49426, 50 } } } } },
 	[50467] = { "Might of the Ocean Serpent", 16, 401, 264, 80, 4, 1503, 0, 0, { armor = 177, arp = 65, exp = 45, sta = 103, str = 95 }, { { "V", "Magister Arlan <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 2, { { 49426, 50 } } }, { "V", "Arcanist Uovril <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 1, { { 49426, 50 } } }, { "V", "Goodman the \"Closer\" <Emblem of Frost Quartermaster>", 0, 0, 0, 16, 0, 0, { { 49426, 50 } } } } },
@@ -6773,6 +6788,7 @@ for k, v in pairs({
 	[44295] = { 4, bonus = 2873 },
 	[44296] = { 1, 8, bonus = 3353 },
 	[44305] = { 8, bonus = 2865 },
+	[44309] = { 2, bonus = 3596 },
 	[44421] = { 2, 8, bonus = 3602 },
 	[44422] = { 2, 8, bonus = 3602 },
 	[44423] = { 2, 8, bonus = 3602 },
@@ -9715,6 +9731,1511 @@ for k, v in pairs({
 	[52030] = { 51230, 51231, 51232, 51233, 51234, 51255, 51256, 51257, 51258, 51259, 51260, 51261, 51262, 51263, 51264, 51265, 51266, 51267, 51268, 51269, 51270, 51271, 51272, 51273, 51274, 51275, 51276, 51277, 51278, 51279 }, -- Conqueror's Mark of Sanctification
 }) do if G.tokens[k] == nil then G.tokens[k] = v end end
 G.curatedWotLK = {
+	DRUID_BALANCE = {
+		{ 39545 }, -- Heroes' Dreamwalker Cover
+		{ 43995 }, -- Enamored Cowl
+		{ 42554 }, -- Greensight Gogs
+		{ 40467, 365 }, -- Valorous Dreamwalker Cover
+		{ 40339 }, -- Gothik's Cowl
+		{ 46313 }, -- Valorous Nightsong Cover
+		{ 46191, 380 }, -- Conqueror's Nightsong Cover
+		{ 45497 }, -- Crown of Luminescence
+		{ 48164 }, -- Malfurion's Cover of Triumph
+		{ 48171 }, -- Malfurion's Cover of Triumph
+		{ 48174 }, -- Runetotem's Cover of Triumph
+		{ 48181 }, -- Runetotem's Cover of Triumph
+		{ 49472 }, -- Stormrage Crown
+		{ 50821 }, -- Lasherweave Cover
+		{ 51149 }, -- Sanctified Lasherweave Cover
+		{ 51290 }, -- Sanctified Lasherweave Cover
+		{ 44658 }, -- Chain of the Ancient Wyrm
+		{ 40486 }, -- Necklace of the Glittering Chamber
+		{ 40427 }, -- Circle of Arcane Streams
+		{ 39472 }, -- Chain of Latent Energies
+		{ 45933, 225 }, -- Pendant of the Shallow Grave
+		{ 44661 }, -- Wyrmrest Necklace of Power
+		{ 40374 }, -- Cosmic Lights
+		{ 40064 }, -- Thunderstorm Amulet
+		{ 45133 }, -- Pendant of Fiery Havoc
+		{ 45243 }, -- Sapphire Amulet of Renewal
+		{ 45236 }, -- Unblinking Eye
+		{ 47307, 205 }, -- Cry of the Val'kyr
+		{ 47468, 233 }, -- Cry of the Val'kyr
+		{ 47139, 205 }, -- Wail of the Val'kyr
+		{ 47144, 233 }, -- Wail of the Val'kyr
+		{ 50182 }, -- Blood Queen's Crimson Choker
+		{ 50724 }, -- Blood Queen's Crimson Choker
+		{ 50005 }, -- Amulet of the Silent Eulogy
+		{ 50658 }, -- Amulet of the Silent Eulogy
+		{ 49975 }, -- Bone Sentinel's Amulet
+		{ 50609 }, -- Bone Sentinel's Amulet
+		{ 39548 }, -- Heroes' Dreamwalker Mantle
+		{ 39284 }, -- Miasma Mantle
+		{ 39230 }, -- Spaulders of the Monstrosity
+		{ 40470, 225 }, -- Valorous Dreamwalker Mantle
+		{ 40286 }, -- Mantle of the Corrupted
+		{ 46068 }, -- Amice of Inconceivable Horror
+		{ 45352 }, -- Valorous Nightsong Mantle
+		{ 45136 }, -- Shoulderpads of Dormant Energies
+		{ 46196, 230 }, -- Conqueror's Nightsong Mantle
+		{ 48167, 240 }, -- Malfurion's Mantle of Triumph
+		{ 48168, 273 }, -- Malfurion's Mantle of Triumph
+		{ 48177, 273 }, -- Runetotem's Mantle of Triumph
+		{ 48178, 240 }, -- Runetotem's Mantle of Triumph
+		{ 50819 }, -- Lasherweave Mantle
+		{ 51147 }, -- Sanctified Lasherweave Mantle
+		{ 51292 }, -- Sanctified Lasherweave Mantle
+		{ 40723 }, -- Disguise of the Kumiho
+		{ 41610 }, -- Deathchill Cloak
+		{ 39415 }, -- Shroud of the Citadel
+		{ 39241 }, -- Dark Shroud of the Scourge
+		{ 46042 }, -- Drape of the Messenger
+		{ 44005 }, -- Pennant Cloak
+		{ 40405 }, -- Cape of the Unworthy Wizard
+		{ 40251 }, -- Shroud of Luminosity
+		{ 45242 }, -- Drape of Mortal Downfall
+		{ 45618 }, -- Sunglimmer Cloak
+		{ 47551 }, -- Aethas' Intensity
+		{ 47552 }, -- Jaina's Radiance
+		{ 48666 }, -- Drape of the Sunreavers
+		{ 48671 }, -- Drape of Bitter Incantation
+		{ 47291 }, -- Shroud of Displacement
+		{ 47452 }, -- Shroud of Displacement
+		{ 47089 }, -- Cloak of Displacement
+		{ 47095 }, -- Cloak of Displacement
+		{ 50205 }, -- Frostbinder's Shredded Cape
+		{ 50628 }, -- Frostbinder's Shredded Cape
+		{ 50014 }, -- Greatcloak of the Turned Champion
+		{ 50668 }, -- Greatcloak of the Turned Champion
+		{ 53489 }, -- Cloak of Burning Dusk
+		{ 54583 }, -- Cloak of Burning Dusk
+		{ 39547 }, -- Heroes' Dreamwalker Vestments
+		{ 40526 }, -- Gown of the Spell-Weaver
+		{ 39396 }, -- Gown of Blaumeux
+		{ 40469 }, -- Valorous Dreamwalker Vestments
+		{ 45354 }, -- Valorous Nightsong Vestments
+		{ 45519 }, -- Vestments of the Blind Denizen
+		{ 45240 }, -- Raiments of the Iron Council
+		{ 46194 }, -- Conqueror's Nightsong Vestments
+		{ 48166 }, -- Malfurion's Vestments of Triumph
+		{ 48169 }, -- Malfurion's Vestments of Triumph
+		{ 48176 }, -- Runetotem's Vestments of Triumph
+		{ 48179 }, -- Runetotem's Vestments of Triumph
+		{ 50823 }, -- Lasherweave Vestment
+		{ 51145 }, -- Sanctified Lasherweave Vestment
+		{ 51294 }, -- Sanctified Lasherweave Vestment
+		{ 45291 }, -- Combustion Bracers
+		{ 40740 }, -- Wraps of the Astral Traveler
+		{ 39252 }, -- Preceptor's Bindings
+		{ 39390 }, -- Resurgent Phantom Bindings
+		{ 40323 }, -- Esteemed Bindings
+		{ 44008 }, -- Unsullied Cuffs
+		{ 40325 }, -- Bindings of the Expansive Mind
+		{ 45446 }, -- Grasps of Reason
+		{ 45149 }, -- Bracers of the Broodmother
+		{ 45275 }, -- Bracers of Unleashed Magic
+		{ 47585 }, -- Bejeweled Wizard's Bracers
+		{ 47586 }, -- Bejeweled Wizard's Bracers
+		{ 47277, 225 }, -- Bindings of the Autumn Willow
+		{ 47438, 256 }, -- Bindings of the Autumn Willow
+		{ 47055, 225 }, -- Bracers of the Autumn Willow
+		{ 47066, 256 }, -- Bracers of the Autumn Willow
+		{ 47306 }, -- Dark Essence Bindings
+		{ 47467 }, -- Dark Essence Bindings
+		{ 47141 }, -- Bindings of Dark Essence
+		{ 47143 }, -- Bindings of Dark Essence
+		{ 47324 }, -- Bindings of the Ashen Saint
+		{ 47485 }, -- Bindings of the Ashen Saint
+		{ 47203 }, -- Armbands of the Ashen Saint
+		{ 47208 }, -- Armbands of the Ashen Saint
+		{ 49994 }, -- The Lady's Brittle Bracers
+		{ 50651 }, -- The Lady's Brittle Bracers
+		{ 50417, 270 }, -- Bracers of Eternal Dreaming
+		{ 50630, 304 }, -- Bracers of Eternal Dreaming
+		{ 51007 }, -- Ether-Soaked Bracers
+		{ 51872 }, -- Ether-Soaked Bracers
+		{ 53486, 280 }, -- Bracers of Fiery Night
+		{ 54582, 315 }, -- Bracers of Fiery Night
+		{ 53134 }, -- Phaseshifter's Bracers
+		{ 54584 }, -- Phaseshifter's Bracers
+		{ 46045 }, -- Pulsar Gloves
+		{ 39544 }, -- Heroes' Dreamwalker Gloves
+		{ 42111 }, -- Ebonweave Gloves
+		{ 39192 }, -- Gloves of Dark Gestures
+		{ 37172 }, -- Gloves of Glistening Runes
+		{ 40466 }, -- Valorous Dreamwalker Gloves
+		{ 40380 }, -- Gloves of Grandeur
+		{ 45665, 285 }, -- Pharos Gloves
+		{ 45462 }, -- Gloves of the Frozen Glade
+		{ 48163, 260 }, -- Malfurion's Gloves of Triumph
+		{ 48172, 296 }, -- Malfurion's Gloves of Triumph
+		{ 48173, 296 }, -- Runetotem's Gloves of Triumph
+		{ 48182, 260 }, -- Runetotem's Gloves of Triumph
+		{ 50822 }, -- Lasherweave Gloves
+		{ 51148, 375 }, -- Sanctified Lasherweave Gloves
+		{ 51291, 423 }, -- Sanctified Lasherweave Gloves
+		{ 50011 }, -- Gunship Captain's Mittens
+		{ 50663 }, -- Gunship Captain's Mittens
+		{ 50176 }, -- San'layn Ritualist Gloves
+		{ 50722 }, -- San'layn Ritualist Gloves
+		{ 53117 }, -- Changeling Gloves
+		{ 54560 }, -- Changeling Gloves
+		{ 45306 }, -- Binding of the Dragon Matriarch
+		{ 40696 }, -- Plush Sash of Guzbah
+		{ 39190 }, -- Agonal Sash
+		{ 39216 }, -- Sash of Mortal Desire
+		{ 40561 }, -- Leash of Heedless Magic
+		{ 40301 }, -- Cincture of Polarity
+		{ 39735 }, -- Belt of False Dignity
+		{ 45619, 255 }, -- Starwatcher's Binding
+		{ 45557 }, -- Sash of Ancient Power
+		{ 45616 }, -- Star-beaded Clutch
+		{ 47286 }, -- Belt of Biting Cold
+		{ 47447 }, -- Belt of Biting Cold
+		{ 47081 }, -- Cord of Biting Cold
+		{ 47084 }, -- Cord of Biting Cold
+		{ 47308 }, -- Belt of Pale Thorns
+		{ 47469 }, -- Belt of Pale Thorns
+		{ 47140 }, -- Cord of Pale Thorns
+		{ 47145 }, -- Cord of Pale Thorns
+		{ 47258 }, -- Belt of the Tenebrous Mist
+		{ 47419 }, -- Belt of the Tenebrous Mist
+		{ 46972 }, -- Cord of the Tenebrous Mist
+		{ 46973 }, -- Cord of the Tenebrous Mist
+		{ 50069 }, -- Professor's Bloodied Smock
+		{ 50705 }, -- Professor's Bloodied Smock
+		{ 49978 }, -- Crushing Coldwraith Belt
+		{ 50613 }, -- Crushing Coldwraith Belt
+		{ 39546 }, -- Heroes' Dreamwalker Trousers
+		{ 39408 }, -- Leggings of Sapphiron
+		{ 39309 }, -- Leggings of the Instructor
+		{ 40560 }, -- Leggings of the Wanton Spellcaster
+		{ 39720 }, -- Leggings of Atrophy
+		{ 40468 }, -- Valorous Dreamwalker Trousers
+		{ 40379 }, -- Legguards of the Boneyard
+		{ 45353 }, -- Valorous Nightsong Trousers
+		{ 46192, 385 }, -- Conqueror's Nightsong Trousers
+		{ 45488 }, -- Leggings of the Enslaved Idol
+		{ 47318 }, -- Leggings of the Awakening
+		{ 47479 }, -- Leggings of the Awakening
+		{ 47186 }, -- Legwraps of the Awakening
+		{ 47190 }, -- Legwraps of the Awakening
+		{ 47274 }, -- Pants of the Soothing Touch
+		{ 47435 }, -- Pants of the Soothing Touch
+		{ 47051 }, -- Leggings of the Soothing Touch
+		{ 47062 }, -- Leggings of the Soothing Touch
+		{ 48165 }, -- Malfurion's Trousers of Triumph
+		{ 48170 }, -- Malfurion's Trousers of Triumph
+		{ 48175 }, -- Runetotem's Trousers of Triumph
+		{ 48180 }, -- Runetotem's Trousers of Triumph
+		{ 49891 }, -- Leggings of Woven Death
+		{ 50056 }, -- Plaguebringer's Stained Pants
+		{ 50694 }, -- Plaguebringer's Stained Pants
+		{ 50820 }, -- Lasherweave Trousers
+		{ 51146, 505 }, -- Sanctified Lasherweave Trousers
+		{ 51293, 569 }, -- Sanctified Lasherweave Trousers
+		{ 45537 }, -- Treads of the False Oracle
+		{ 40519 }, -- Footsteps of Malygos
+		{ 40750 }, -- Xintor's Expeditionary Boots
+		{ 44202 }, -- Sandals of Crimson Fury
+		{ 40558 }, -- Arcanic Tramplers
+		{ 40246 }, -- Boots of Impetuous Ideals
+		{ 40326 }, -- Boots of Forlorn Wishes
+		{ 45566 }, -- Spellslinger's Slippers
+		{ 46050 }, -- Starlight Treads
+		{ 45135 }, -- Boots of Fiery Resolution
+		{ 47293, 310 }, -- Sandals of the Mourning Widow
+		{ 47454, 353 }, -- Sandals of the Mourning Widow
+		{ 47092, 310 }, -- Boots of the Mourning Widow
+		{ 47097, 353 }, -- Boots of the Mourning Widow
+		{ 47321 }, -- Boots of the Icy Floe
+		{ 47482 }, -- Boots of the Icy Floe
+		{ 47194 }, -- Footpads of the Icy Floe
+		{ 47205 }, -- Footpads of the Icy Floe
+		{ 47262 }, -- Boots of the Harsh Winter
+		{ 47423 }, -- Boots of the Harsh Winter
+		{ 46988 }, -- Boots of the Unrelenting Storm
+		{ 46989 }, -- Boots of the Unrelenting Storm
+		{ 49890 }, -- Deathfrost Boots
+		{ 50062 }, -- Plague Scientist's Boots
+		{ 50699 }, -- Plague Scientist's Boots
+		{ 50783 }, -- Boots of the Frozen Seed
+		{ 51920 }, -- Boots of the Frozen Seed
+		{ 46046, 190 }, -- Nebula Band
+		{ 45297 }, -- Shimmering Seal
+		{ 46096 }, -- Signet of Soft Lament
+		{ 39389 }, -- Signet of the Malevolent
+		{ 40719 }, -- Band of Channeled Magic
+		{ 39244 }, -- Ring of the Fated
+		{ 42644 }, -- Titanium Spellshock Ring
+		{ 40080 }, -- Lost Jewel
+		{ 40399 }, -- Signet of Manifested Pain
+		{ 40375 }, -- Ring of Decaying Beauty
+		{ 45495, 190 }, -- Conductive Seal
+		{ 45168 }, -- Pyrelight Circle
+		{ 45691 }, -- Inscribed Signet of the Kirin Tor
+		{ 47327 }, -- Lurid Manifestation
+		{ 47489 }, -- Lurid Manifestation
+		{ 47054 }, -- Band of Deplorable Violence
+		{ 47237 }, -- Band of Deplorable Violence
+		{ 47862 }, -- Firestorm Band
+		{ 48001 }, -- Firestorm Band
+		{ 47618 }, -- Firestorm Ring
+		{ 47928 }, -- Firestorm Ring
+		{ 47732 }, -- Band of the Invoker
+		{ 50398, 305 }, -- Ashen Band of Endless Destruction
+		{ 50008, 270 }, -- Ring of Rapid Ascent
+		{ 50664, 304 }, -- Ring of Rapid Ascent
+		{ 50170 }, -- Valanar's Other Signet Ring
+		{ 50714 }, -- Valanar's Other Signet Ring
+		{ 49977 }, -- Loop of the Endless Labyrinth
+		{ 50614 }, -- Loop of the Endless Labyrinth
+		{ 53116, 270 }, -- Saviana's Tribute
+		{ 54563, 305 }, -- Saviana's Tribute
+		{ 45308 }, -- Eye of the Broodmother
+		{ 39229 }, -- Embrace of the Spider
+		{ 40682 }, -- Sundial of the Exiled
+		{ 37873 }, -- Mark of the War Prisoner
+		{ 37264 }, -- Pendulum of Telluric Currents
+		{ 37835 }, -- Je'Tze's Bell
+		{ 40255 }, -- Dying Curse
+		{ 40373 }, -- Extract of Necromantic Power
+		{ 40432 }, -- Illustration of the Dragon Soul
+		{ 45466, 160 }, -- Scale of Fates
+		{ 45518, 170 }, -- Flare of the Heavens
+		{ 45148 }, -- Living Flame
+		{ 45866 }, -- Elemental Focus Stone
+		{ 45490 }, -- Pandora's Plea
+		{ 47316 }, -- Reign of the Dead
+		{ 47477 }, -- Reign of the Dead
+		{ 47182 }, -- Reign of the Unliving
+		{ 47188 }, -- Reign of the Unliving
+		{ 50348, 231 }, -- Dislodged Foreign Object
+		{ 50353, 205 }, -- Dislodged Foreign Object
+		{ 50360, 200 }, -- Phylactery of the Nameless Lich
+		{ 50365, 226 }, -- Phylactery of the Nameless Lich
+		{ 54572, 215 }, -- Charred Twilight Scale
+		{ 54588, 242 }, -- Charred Twilight Scale
+		{ 50340, 195 }, -- Muradin's Spyglass
+		{ 50345, 221 }, -- Muradin's Spyglass
+		{ 46035 }, -- Aesuga, Hand of the Ardent Champion
+		{ 45886 }, -- Icecore Staff
+		{ 39423 }, -- Hammer of the Astral Plane
+		{ 39424 }, -- The Soulblade
+		{ 39271 }, -- Blade of Dormant Memories
+		{ 40489 }, -- Greatstaff of the Nexus
+		{ 40395 }, -- Torch of Holy Fire
+		{ 40408 }, -- Haunting Call
+		{ 40348 }, -- Damnation
+		{ 46017 }, -- Val'anyr, Hammer of Ancient Kings
+		{ 45620 }, -- Starshard Edge
+		{ 45457 }, -- Staff of Endless Winter
+		{ 45527 }, -- Soulscribe
+		{ 47322 }, -- Suffering's End
+		{ 47483 }, -- Suffering's End
+		{ 47193 }, -- Misery's End
+		{ 47206 }, -- Misery's End
+		{ 47261 }, -- Barb of Tarasque
+		{ 47422 }, -- Barb of Tarasque
+		{ 46979 }, -- Blade of Tarasque
+		{ 46980 }, -- Blade of Tarasque
+		{ 48693 }, -- Heartsmasher
+		{ 48709 }, -- Heartcrusher
+		{ 50428 }, -- Royal Scepter of Terenas II
+		{ 50734 }, -- Royal Scepter of Terenas II
+		{ 51803 }, -- Tel'thas, Dagger of the Blood King
+		{ 51939 }, -- Tel'thas, Dagger of the Blood King
+		{ 49968 }, -- Frozen Bonespike
+		{ 50608 }, -- Frozen Bonespike
+		{ 50429 }, -- Archus, Greatstaff of Antonidas
+		{ 50731 }, -- Archus, Greatstaff of Antonidas
+		{ 49992 }, -- Nibelung
+		{ 50648 }, -- Nibelung
+		{ 51799 }, -- Halion, Staff of Forgotten Love
+		{ 51943 }, -- Halion, Staff of Forgotten Love
+		{ 45314 }, -- Igniter Rod
+		{ 40698 }, -- Ward of the Violet Citadel
+		{ 39199 }, -- Watchful Eye
+		{ 40192 }, -- Accursed Spine
+		{ 40273 }, -- Surplus Limb
+		{ 45617 }, -- Cosmos
+		{ 45271 }, -- Ironmender
+		{ 47276 }, -- Talisman of Heedless Sins
+		{ 47437 }, -- Talisman of Heedless Sins
+		{ 47053 }, -- Symbol of Transgression
+		{ 47064 }, -- Symbol of Transgression
+		{ 47309 }, -- Mystifying Charm
+		{ 47470 }, -- Mystifying Charm
+		{ 47138 }, -- Chalice of Searing Light
+		{ 47146 }, -- Chalice of Searing Light
+		{ 47913 }, -- Lightbane Focus
+		{ 48032 }, -- Lightbane Focus
+		{ 47742 }, -- Chalice of Benedictus
+		{ 47958 }, -- Chalice of Benedictus
+		{ 50173 }, -- Shadow Silk Spindle
+		{ 50719 }, -- Shadow Silk Spindle
+		{ 50423, 255 }, -- Sundial of Eternal Dusk
+		{ 50635, 288 }, -- Sundial of Eternal Dusk
+		{ 50781 }, -- Scourgelord's Baton
+		{ 51922 }, -- Scourgelord's Baton
+		{ 40712, 40 }, -- Idol of Steadfast Renewal
+		{ 47670, 60 }, -- Idol of Lunar Fury
+		{ 40321, 80 }, -- Idol of the Shooting Star
+		{ 45270, 70 }, -- Idol of the Crying Wind
+		{ 50457, 110 }, -- Idol of the Lunar Eclipse
+	},
+	DRUID_CAT = {
+		{ 39553 }, -- Heroes' Dreamwalker Headguard
+		{ 39399 }, -- Helm of the Vast Legions
+		{ 42550 }, -- Weakness Spectralizers
+		{ 40473, 675 }, -- Valorous Dreamwalker Headguard
+		{ 40329 }, -- Hood of the Exodus
+		{ 45356 }, -- Valorous Nightsong Headguard
+		{ 45993 }, -- Mimiron's Flight Goggles
+		{ 45893 }, -- Guise of the Midgard Serpent
+		{ 47529 }, -- Mask of Distant Memory
+		{ 46161, 700 }, -- Conqueror's Nightsong Headguard
+		{ 45523 }, -- Garona's Guise
+		{ 48204 }, -- Malfurion's Headguard of Triumph
+		{ 48211 }, -- Malfurion's Headguard of Triumph
+		{ 48194 }, -- Runetotem's Headguard of Triumph
+		{ 48201 }, -- Runetotem's Headguard of Triumph
+		{ 47689 }, -- Hood of Lethal Intent
+		{ 47688 }, -- Mask of Lethal Intent
+		{ 49471 }, -- Stormrage Coverlet
+		{ 50206 }, -- Frayed Scoundrel's Cap
+		{ 50826 }, -- Lasherweave Headguard
+		{ 51143, 790 }, -- Sanctified Lasherweave Headguard
+		{ 51296, 891 }, -- Sanctified Lasherweave Headguard
+		{ 51013 }, -- Discarded Bag of Entrails
+		{ 51866 }, -- Discarded Bag of Entrails
+		{ 50073 }, -- Geistlord's Punishment Sack
+		{ 50713 }, -- Geistlord's Punishment Sack
+		{ 44659 }, -- Pendant of the Dragonsworn
+		{ 39421 }, -- Gem of Imprisoned Vassals
+		{ 39146 }, -- Collar of Dissolution
+		{ 42645 }, -- Titanium Impact Choker
+		{ 40678 }, -- Pendant of the Outcast Hero
+		{ 45945 }, -- Seed of Budding Carnage
+		{ 45285 }, -- Might of the Leviathan
+		{ 47494 }, -- Ancient Pendant of Arathor
+		{ 44664 }, -- Favor of the Dragon Queen
+		{ 40065 }, -- Fool's Trial
+		{ 45517 }, -- Pendulum of Infinity
+		{ 45459 }, -- Frigid Strength of Hodir
+		{ 45820 }, -- Broach of the Wailing Night
+		{ 47043 }, -- Charge of the Demon Lord
+		{ 47060 }, -- Charge of the Demon Lord
+		{ 47272 }, -- Charge of the Eredar
+		{ 47433 }, -- Charge of the Eredar
+		{ 47607 }, -- Collar of Ceaseless Torment
+		{ 47915 }, -- Collar of Ceaseless Torment
+		{ 47849 }, -- Collar of Unending Torment
+		{ 47988 }, -- Collar of Unending Torment
+		{ 50452 }, -- Wodin's Lucky Necklace
+		{ 50228 }, -- Barbed Ymirheim Choker
+		{ 50421, 425 }, -- Sindragosa's Cruel Claw
+		{ 50633, 479 }, -- Sindragosa's Cruel Claw
+		{ 51779 }, -- Rimetooth Pendant
+		{ 51822 }, -- Rimetooth Pendant
+		{ 50852 }, -- Precious's Putrid Collar
+		{ 51890 }, -- Precious's Putrid Collar
+		{ 39556 }, -- Heroes' Dreamwalker Shoulderpads
+		{ 43481 }, -- Trollwoven Spaulders
+		{ 39237 }, -- Spaulders of Resumed Battle
+		{ 40494, 360 }, -- Valorous Dreamwalker Shoulderpads
+		{ 40437 }, -- Concealment Shoulderpads
+		{ 40305 }, -- Spaulders of Egotism
+		{ 45359 }, -- Valorous Nightsong Shoulderpads
+		{ 45677 }, -- Treacherous Shoulderpads
+		{ 47221 }, -- Shoulderpads of the Infamous Knave
+		{ 49785 }, -- Bewildering Shoulderpads
+		{ 45245 }, -- Shoulderpads of the Intruder
+		{ 46157, 490 }, -- Conqueror's Nightsong Shoulderpads
+		{ 45265 }, -- Shoulderpads of the Monolith
+		{ 48207, 518 }, -- Malfurion's Shoulderpads of Triumph
+		{ 48208, 455 }, -- Malfurion's Shoulderpads of Triumph
+		{ 48197, 455 }, -- Runetotem's Shoulderpads of Triumph
+		{ 48198, 518 }, -- Runetotem's Shoulderpads of Triumph
+		{ 47832 }, -- Spaulders of the Snow Bandit
+		{ 47972 }, -- Spaulders of the Snow Bandit
+		{ 47904 }, -- Shoulderpads of the Snow Bandit
+		{ 48049 }, -- Shoulderpads of the Snow Bandit
+		{ 47708 }, -- Duskstalker Shoulderpads
+		{ 47709 }, -- Duskstalker Pauldrons
+		{ 50293 }, -- Spaulders of Black Betrayal
+		{ 50824 }, -- Lasherweave Shoulderpads
+		{ 51140, 595 }, -- Sanctified Lasherweave Shoulderpads
+		{ 51299, 671 }, -- Sanctified Lasherweave Shoulderpads
+		{ 51565 }, -- Skinned Whelp Shoulders
+		{ 51830 }, -- Skinned Whelp Shoulders
+		{ 49987 }, -- Cultist's Bloodsoaked Spaulders
+		{ 50646 }, -- Cultist's Bloodsoaked Spaulders
+		{ 39404 }, -- Cloak of Mastery
+		{ 39297 }, -- Cloak of Darkening
+		{ 43406 }, -- Cloak of the Gushing Wound
+		{ 43566 }, -- Ice Striker's Cloak
+		{ 46032, 360 }, -- Drape of the Faceless General
+		{ 45704 }, -- Shawl of the Shattered Giant
+		{ 47232 }, -- Drape of the Undefeated
+		{ 40403 }, -- Drape of the Deadly Foe
+		{ 40250 }, -- Aged Winter Cloak
+		{ 40721 }, -- Hammerhead Sharkskin Cloak
+		{ 45461 }, -- Drape of Icy Intent
+		{ 45588 }, -- Drape of the Skyborn
+		{ 45224 }, -- Drape of the Lithe
+		{ 47545, 420 }, -- Vereesa's Dexterity
+		{ 47546, 420 }, -- Sylvanas' Cunning
+		{ 48673 }, -- Cloak of the Silver Covenant
+		{ 48668 }, -- Cloak of Serrated Blades
+		{ 46970 }, -- Drape of the Untamed Predator
+		{ 46971 }, -- Drape of the Untamed Predator
+		{ 47257 }, -- Cloak of the Untamed Predator
+		{ 47418 }, -- Cloak of the Untamed Predator
+		{ 49792 }, -- Accursed Crawling Cape
+		{ 50470 }, -- Recovered Scarlet Onslaught Cape
+		{ 49998 }, -- Shadowvault Slayer's Cloak
+		{ 50653 }, -- Shadowvault Slayer's Cloak
+		{ 50764 }, -- Shawl of Nerubian Silk
+		{ 51933 }, -- Shawl of Nerubian Silk
+		{ 43990 }, -- Blade-Scarred Tunic
+		{ 39554 }, -- Heroes' Dreamwalker Raiments
+		{ 39386 }, -- Tunic of Dislocation
+		{ 40539 }, -- Chestguard of the Recluse
+		{ 40471 }, -- Valorous Dreamwalker Raiments
+		{ 40277 }, -- Tunic of Indulgence
+		{ 45473 }, -- Embrace of the Gladiator
+		{ 45453 }, -- Winter's Icy Embrace
+		{ 45358 }, -- Valorous Nightsong Raiments
+		{ 46159 }, -- Conqueror's Nightsong Raiments
+		{ 45940 }, -- Tunic of the Limber Stalker
+		{ 48206, 762 }, -- Malfurion's Raiments of Triumph
+		{ 48209, 670 }, -- Malfurion's Raiments of Triumph
+		{ 48196, 670 }, -- Runetotem's Raiments of Triumph
+		{ 48199, 762 }, -- Runetotem's Raiments of Triumph
+		{ 47000 }, -- Cuirass of Calamitous Fate
+		{ 47004 }, -- Cuirass of Calamitous Fate
+		{ 47270 }, -- Vest of Calamitous Fate
+		{ 47431 }, -- Vest of Calamitous Fate
+		{ 47739 }, -- Armor of Shifting Shadows
+		{ 47954 }, -- Armor of Shifting Shadows
+		{ 47887 }, -- Vest of Shifting Shadows
+		{ 48026 }, -- Vest of Shifting Shadows
+		{ 47599 }, -- Knightbane Carapace
+		{ 47600 }, -- Knightbane Carapace
+		{ 50828 }, -- Lasherweave Raiment
+		{ 51141, 855 }, -- Sanctified Lasherweave Raiment
+		{ 51298, 964 }, -- Sanctified Lasherweave Raiment
+		{ 50780 }, -- Chestguard of the Frigid Noose
+		{ 51923 }, -- Chestguard of the Frigid Noose
+		{ 50001 }, -- Ikfirus's Sack of Wonder
+		{ 50656 }, -- Ikfirus's Sack of Wonder
+		{ 39247 }, -- Cuffs of Dark Shadows
+		{ 40738 }, -- Wristwraps of the Cutthroat
+		{ 44203 }, -- Dragonfriend Bracers
+		{ 37853 }, -- Advanced Tooled-Leather Bands
+		{ 37366 }, -- Drake-Champion's Bracers
+		{ 40186 }, -- Thrusting Bands
+		{ 39765 }, -- Sinner's Bindings
+		{ 45869, 370 }, -- Fluxing Energy Coils
+		{ 45611 }, -- Solar Bindings
+		{ 45108 }, -- Mechanist's Bindings
+		{ 47496 }, -- Armbands of the Wary Lookout
+		{ 47151 }, -- Bracers of Dark Determination
+		{ 47155 }, -- Bracers of Dark Determination
+		{ 47313 }, -- Armbands of Dark Determination
+		{ 47474 }, -- Armbands of Dark Determination
+		{ 47581 }, -- Bracers of Swift Death
+		{ 47582 }, -- Bracers of Swift Death
+		{ 50333, 470 }, -- Toskk's Maximized Wristguards
+		{ 50670, 530 }, -- Toskk's Maximized Wristguards
+		{ 51783 }, -- Vambraces of the Frost Wyrm Queen
+		{ 51820 }, -- Vambraces of the Frost Wyrm Queen
+		{ 53126 }, -- Umbrage Armbands
+		{ 54580 }, -- Umbrage Armbands
+		{ 39299 }, -- Rapid Attack Gloves
+		{ 39557 }, -- Heroes' Dreamwalker Handgrips
+		{ 37409 }, -- Gilt-Edged Leather Gauntlets
+		{ 37846 }, -- Charged-Bolt Grips
+		{ 40541 }, -- Frosted Adroit Handguards
+		{ 39727 }, -- Dislocating Handguards
+		{ 40362 }, -- Gloves of Fast Reactions
+		{ 40472 }, -- Valorous Dreamwalker Handgrips
+		{ 45355 }, -- Valorous Nightsong Handgrips
+		{ 46158 }, -- Conqueror's Nightsong Handgrips
+		{ 46043 }, -- Gloves of the Endless Dark
+		{ 45325 }, -- Gloves of the Stonereaper
+		{ 45312 }, -- Gloves of Smoldering Touch
+		{ 47177 }, -- Gloves of the Argent Fanatic
+		{ 48203 }, -- Malfurion's Handgrips of Triumph
+		{ 48212 }, -- Malfurion's Handgrips of Triumph
+		{ 48193 }, -- Runetotem's Handgrips of Triumph
+		{ 48202 }, -- Runetotem's Handgrips of Triumph
+		{ 47719 }, -- Gloves of the Silver Assassin
+		{ 47945 }, -- Gloves of the Silver Assassin
+		{ 47878 }, -- Sunreaver Assassin's Gloves
+		{ 48017 }, -- Sunreaver Assassin's Gloves
+		{ 50021 }, -- Aldriana's Gloves of Secrecy
+		{ 50675 }, -- Aldriana's Gloves of Secrecy
+		{ 50827 }, -- Lasherweave Handgrips
+		{ 51144, 525 }, -- Sanctified Lasherweave Handgrips
+		{ 51295, 592 }, -- Sanctified Lasherweave Handgrips
+		{ 50799 }, -- Scourge Stranglers
+		{ 51904 }, -- Scourge Stranglers
+		{ 40694 }, -- Jorach's Crocolisk Skin Belt
+		{ 37194 }, -- Sharp-Barbed Leather Belt
+		{ 40205 }, -- Stalk-Skin Belt
+		{ 40260 }, -- Belt of the Tortured
+		{ 46095 }, -- Soul-Devouring Cinch
+		{ 45547 }, -- Relic Hunter's Cord
+		{ 45555 }, -- Death-warmed Belt
+		{ 45829 }, -- Belt of the Twilight Assassin
+		{ 47107 }, -- Belt of the Merciless Killer
+		{ 47112 }, -- Belt of the Merciless Killer
+		{ 47299 }, -- Belt of the Pitiless Killer
+		{ 47460 }, -- Belt of the Pitiless Killer
+		{ 45709 }, -- Nimble Climber's Belt
+		{ 49806 }, -- Flayer's Black Belt
+		{ 50067, 550 }, -- Astrylian's Sutured Cinch
+		{ 50707, 620 }, -- Astrylian's Sutured Cinch
+		{ 50995 }, -- Vengeful Noose
+		{ 50778 }, -- Soulthief's Braided Belt
+		{ 51925 }, -- Soulthief's Braided Belt
+		{ 39555 }, -- Heroes' Dreamwalker Legguards
+		{ 37644 }, -- Gored Hide Legguards
+		{ 44179 }, -- Mind-Expanding Leggings
+		{ 44011 }, -- Leggings of the Honored
+		{ 40493 }, -- Valorous Dreamwalker Legguards
+		{ 45536, 580 }, -- Legguards of Cunning Deception
+		{ 46160 }, -- Conqueror's Nightsong Legguards
+		{ 45846 }, -- Leggings of Wavering Shadow
+		{ 45357 }, -- Valorous Nightsong Legguards
+		{ 45324 }, -- Leggings of Swift Reflexes
+		{ 47202 }, -- Leggings of Brazen Trespass
+		{ 48205 }, -- Malfurion's Legguards of Triumph
+		{ 48210 }, -- Malfurion's Legguards of Triumph
+		{ 48195 }, -- Runetotem's Legguards of Triumph
+		{ 48200 }, -- Runetotem's Legguards of Triumph
+		{ 46974 }, -- Leggings of the Broken Beast
+		{ 46975 }, -- Leggings of the Broken Beast
+		{ 49899 }, -- Bladeborn Leggings
+		{ 50269 }, -- Fleshwerk Leggings
+		{ 50825 }, -- Lasherweave Legguards
+		{ 51142, 815 }, -- Sanctified Lasherweave Legguards
+		{ 51297, 919 }, -- Sanctified Lasherweave Legguards
+		{ 51550 }, -- Ivory-Inlaid Leggings
+		{ 51841 }, -- Ivory-Inlaid Leggings
+		{ 50042 }, -- Gangrenous Leggings
+		{ 50697 }, -- Gangrenous Leggings
+		{ 39196 }, -- Boots of the Worshiper
+		{ 44297 }, -- Boots of the Neverending Path
+		{ 37666 }, -- Boots of the Whirling Mist
+		{ 40243 }, -- Footwraps of Vile Deceit
+		{ 39701 }, -- Dawnwalkers
+		{ 40748 }, -- Boots of Captain Ellis
+		{ 45564 }, -- Footpads of Silence
+		{ 45232 }, -- Runed Ironhide Boots
+		{ 45162 }, -- Flamestalker Boots
+		{ 47248 }, -- Treads of Dismal Fortune
+		{ 45302 }, -- Treads of the Invader
+		{ 47071, 475 }, -- Treads of the Icewalker
+		{ 47077, 541 }, -- Treads of the Icewalker
+		{ 47284, 475 }, -- Icewalker Treads
+		{ 47445, 541 }, -- Icewalker Treads
+		{ 47608 }, -- Acidmaw Boots
+		{ 47919 }, -- Acidmaw Boots
+		{ 47853 }, -- Acidmaw Treads
+		{ 47992 }, -- Acidmaw Treads
+		{ 49895 }, -- Footpads of Impending Death
+		{ 50308 }, -- Blighted Leather Footpads
+		{ 49950, 540 }, -- Frostbitten Fur Boots
+		{ 50607, 609 }, -- Frostbitten Fur Boots
+		{ 51023 }, -- Taldaram's Soft Slippers
+		{ 51856 }, -- Taldaram's Soft Slippers
+		{ 40474 }, -- Surge Needle Ring
+		{ 43993 }, -- Greatring of Collision
+		{ 45688 }, -- Inscribed Band of the Kirin Tor
+		{ 42642 }, -- Titanium Impact Band
+		{ 39401 }, -- Circle of Death
+		{ 40074 }, -- Strong-Handed Ring
+		{ 40717 }, -- Ring of Invincibility
+		{ 45608, 310 }, -- Brann's Signet Ring
+		{ 46048 }, -- Band of Lights
+		{ 46322 }, -- Brann's Sealing Ring
+		{ 45157 }, -- Cindershard Ring
+		{ 45534 }, -- Seal of the Betrayed King
+		{ 45456 }, -- Loop of the Agile
+		{ 45303 }, -- Band of Draconic Guile
+		{ 47222 }, -- Uruka's Band of Zeal
+		{ 47070 }, -- Ring of Callous Aggression
+		{ 47075 }, -- Ring of Callous Aggression
+		{ 47282 }, -- Band of Callous Aggression
+		{ 47443 }, -- Band of Callous Aggression
+		{ 47703 }, -- Planestalker Signet
+		{ 47934 }, -- Planestalker Signet
+		{ 47868 }, -- Planestalker Band
+		{ 48007 }, -- Planestalker Band
+		{ 47730 }, -- Dexterous Brightstone Ring
+		{ 50402, 515 }, -- Ashen Band of Endless Vengeance
+		{ 49949 }, -- Band of the Bone Colossus
+		{ 50604 }, -- Band of the Bone Colossus
+		{ 50186 }, -- Frostbrood Sapphire Ring
+		{ 50618 }, -- Frostbrood Sapphire Ring
+		{ 50803 }, -- Saurfang's Cold-Forged Band
+		{ 51900 }, -- Saurfang's Cold-Forged Band
+		{ 53133 }, -- Signet of Twilight
+		{ 54576 }, -- Signet of Twilight
+		{ 44253, 170 }, -- Darkmoon Card: Greatness
+		{ 40684, 165 }, -- Mirror of Truth
+		{ 39257 }, -- Loatheb's Shadow
+		{ 37390 }, -- Meteorite Whetstone
+		{ 37723 }, -- Incisor Fragment
+		{ 40256 }, -- Grim Toll
+		{ 45931, 250 }, -- Mjolnir Runestone
+		{ 45609 }, -- Comet's Trail
+		{ 46038 }, -- Dark Matter
+		{ 45263 }, -- Wrathstone
+		{ 47115 }, -- Death's Verdict
+		{ 47131 }, -- Death's Verdict
+		{ 47303 }, -- Death's Choice
+		{ 47464 }, -- Death's Choice
+		{ 50362, 300 }, -- Deathbringer's Will
+		{ 50363, 338 }, -- Deathbringer's Will
+		{ 50342, 295 }, -- Whispering Fanged Skull
+		{ 50343, 335 }, -- Whispering Fanged Skull
+		{ 54569, 330 }, -- Sharpened Twilight Scale
+		{ 54590, 371 }, -- Sharpened Twilight Scale
+		{ 40497 }, -- Black Ice
+		{ 39255 }, -- Staff of the Plague Beast
+		{ 39221 }, -- Wraith Spear
+		{ 39245 }, -- Demise
+		{ 41257 }, -- Titansteel Destroyer
+		{ 40388 }, -- Journey's End
+		{ 40406 }, -- Inevitable Defeat
+		{ 40208 }, -- Cryptfiend's Bite
+		{ 45613, 3370 }, -- Dreambinder
+		{ 45533 }, -- Dark Edge of Depravity
+		{ 46033 }, -- Tortured Earth
+		{ 46067 }, -- Hammer of Crushing Whispers
+		{ 45996 }, -- Hoperender
+		{ 45695 }, -- Spire of Withering Dreams
+		{ 45128 }, -- Silvery Sylvan Stave
+		{ 45212 }, -- Staff of Feral Furies
+		{ 45498 }, -- Lotrafen, Spear of the Damned
+		{ 47114 }, -- Lupine Longstaff
+		{ 47130 }, -- Lupine Longstaff
+		{ 47302 }, -- Twin's Pact
+		{ 47463 }, -- Twin's Pact
+		{ 47233, 3480 }, -- Archon Glaive
+		{ 47239, 3960 }, -- Archon Glaive
+		{ 47329, 3480 }, -- Hellion Glaive
+		{ 47491, 3960 }, -- Hellion Glaive
+		{ 50425 }, -- Oathbinder, Charge of the Ranger-General
+		{ 50735 }, -- Oathbinder, Charge of the Ranger-General
+		{ 50040 }, -- Distant Land
+		{ 50695 }, -- Distant Land
+		{ 49919 }, -- Cryptmaker
+		{ 50603 }, -- Cryptmaker
+		{ 40713, 60 }, -- Idol of the Ravenous Beast
+		{ 47668, 130 }, -- Idol of Mutilation
+		{ 50456, 190 }, -- Idol of the Crying Moon
+	},
+	DRUID_BEAR = {
+		{ 42550 }, -- Weakness Spectralizers
+		{ 39399 }, -- Helm of the Vast Legions
+		{ 39553 }, -- Heroes' Dreamwalker Headguard
+		{ 40329 }, -- Hood of the Exodus
+		{ 40473, 395 }, -- Valorous Dreamwalker Headguard
+		{ 40296 }, -- Cover of Silence
+		{ 45993, 410 }, -- Mimiron's Flight Goggles
+		{ 45523 }, -- Garona's Guise
+		{ 46161 }, -- Conqueror's Nightsong Headguard
+		{ 45356 }, -- Valorous Nightsong Headguard
+		{ 45893 }, -- Guise of the Midgard Serpent
+		{ 47529 }, -- Mask of Distant Memory
+		{ 48204 }, -- Malfurion's Headguard of Triumph
+		{ 48211 }, -- Malfurion's Headguard of Triumph
+		{ 48194 }, -- Runetotem's Headguard of Triumph
+		{ 48201 }, -- Runetotem's Headguard of Triumph
+		{ 47689 }, -- Hood of Lethal Intent
+		{ 47688 }, -- Mask of Lethal Intent
+		{ 50826 }, -- Lasherweave Headguard
+		{ 51143, 510 }, -- Sanctified Lasherweave Headguard
+		{ 51296, 575 }, -- Sanctified Lasherweave Headguard
+		{ 50073 }, -- Geistlord's Punishment Sack
+		{ 50713 }, -- Geistlord's Punishment Sack
+		{ 40678 }, -- Pendant of the Outcast Hero
+		{ 42646 }, -- Titanium Earthguard Chain
+		{ 39246 }, -- Amulet of Autopsy
+		{ 40679 }, -- Chained Military Gorget
+		{ 40387 }, -- Boundless Ambition
+		{ 44664 }, -- Favor of the Dragon Queen
+		{ 45517 }, -- Pendulum of Infinity
+		{ 45485 }, -- Bronze Pendant of the Vanir
+		{ 45459 }, -- Frigid Strength of Hodir
+		{ 45945 }, -- Seed of Budding Carnage
+		{ 45696 }, -- Mark of the Unyielding
+		{ 47679 }, -- Endurance of the Infernal
+		{ 47939 }, -- Endurance of the Infernal
+		{ 47872 }, -- Fortitude of the Infernal
+		{ 48011 }, -- Fortitude of the Infernal
+		{ 47043 }, -- Charge of the Demon Lord
+		{ 47060 }, -- Charge of the Demon Lord
+		{ 47272 }, -- Charge of the Eredar
+		{ 47433 }, -- Charge of the Eredar
+		{ 50023 }, -- Bile-Encrusted Medallion
+		{ 50682 }, -- Bile-Encrusted Medallion
+		{ 50852 }, -- Precious's Putrid Collar
+		{ 51890 }, -- Precious's Putrid Collar
+		{ 50421 }, -- Sindragosa's Cruel Claw
+		{ 50633 }, -- Sindragosa's Cruel Claw
+		{ 43481 }, -- Trollwoven Spaulders
+		{ 39556 }, -- Heroes' Dreamwalker Shoulderpads
+		{ 39237 }, -- Spaulders of Resumed Battle
+		{ 40494, 325 }, -- Valorous Dreamwalker Shoulderpads
+		{ 40437 }, -- Concealment Shoulderpads
+		{ 45245 }, -- Shoulderpads of the Intruder
+		{ 46157, 375 }, -- Conqueror's Nightsong Shoulderpads
+		{ 45359 }, -- Valorous Nightsong Shoulderpads
+		{ 45677 }, -- Treacherous Shoulderpads
+		{ 48207, 393 }, -- Malfurion's Shoulderpads of Triumph
+		{ 48208, 345 }, -- Malfurion's Shoulderpads of Triumph
+		{ 48197, 345 }, -- Runetotem's Shoulderpads of Triumph
+		{ 48198, 393 }, -- Runetotem's Shoulderpads of Triumph
+		{ 47832 }, -- Spaulders of the Snow Bandit
+		{ 47972 }, -- Spaulders of the Snow Bandit
+		{ 47904 }, -- Shoulderpads of the Snow Bandit
+		{ 48049 }, -- Shoulderpads of the Snow Bandit
+		{ 47708 }, -- Duskstalker Shoulderpads
+		{ 47709 }, -- Duskstalker Pauldrons
+		{ 50824 }, -- Lasherweave Shoulderpads
+		{ 51140, 410 }, -- Sanctified Lasherweave Shoulderpads
+		{ 51299, 462 }, -- Sanctified Lasherweave Shoulderpads
+		{ 49987 }, -- Cultist's Bloodsoaked Spaulders
+		{ 50646 }, -- Cultist's Bloodsoaked Spaulders
+		{ 51565 }, -- Skinned Whelp Shoulders
+		{ 51830 }, -- Skinned Whelp Shoulders
+		{ 43406 }, -- Cloak of the Gushing Wound
+		{ 43988 }, -- Gale-Proof Cloak
+		{ 43566 }, -- Ice Striker's Cloak
+		{ 40252 }, -- Cloak of the Shadowed Sun
+		{ 40722 }, -- Platinum Mesh Cloak
+		{ 40403 }, -- Drape of the Deadly Foe
+		{ 45496, 235 }, -- Titanskin Cloak
+		{ 45461 }, -- Drape of Icy Intent
+		{ 45588 }, -- Drape of the Skyborn
+		{ 46032 }, -- Drape of the Faceless General
+		{ 46320 }, -- Drape of the Skyherald
+		{ 47549 }, -- Magni's Resolution
+		{ 47550 }, -- Cairne's Endurance
+		{ 47545 }, -- Vereesa's Dexterity
+		{ 47546 }, -- Sylvanas' Cunning
+		{ 47042 }, -- Pride of the Eredar
+		{ 47063 }, -- Pride of the Eredar
+		{ 47275 }, -- Pride of the Demon Lord
+		{ 47436 }, -- Pride of the Demon Lord
+		{ 48675 }, -- Cloak of the Unmoving Guardian
+		{ 48670 }, -- Cloak of the Unflinching Guardian
+		{ 48673 }, -- Cloak of the Silver Covenant
+		{ 48668 }, -- Cloak of Serrated Blades
+		{ 50466 }, -- Sentinel's Winter Cloak
+		{ 50074 }, -- Royal Crimson Cloak
+		{ 50718 }, -- Royal Crimson Cloak
+		{ 49998 }, -- Shadowvault Slayer's Cloak
+		{ 50653 }, -- Shadowvault Slayer's Cloak
+		{ 39554 }, -- Heroes' Dreamwalker Raiments
+		{ 43590 }, -- Polar Vest
+		{ 43990 }, -- Blade-Scarred Tunic
+		{ 39386 }, -- Tunic of Dislocation
+		{ 40471 }, -- Valorous Dreamwalker Raiments
+		{ 40539 }, -- Chestguard of the Recluse
+		{ 40277 }, -- Tunic of Indulgence
+		{ 45473 }, -- Embrace of the Gladiator
+		{ 46159, 455 }, -- Conqueror's Nightsong Raiments
+		{ 45358 }, -- Valorous Nightsong Raiments
+		{ 45940 }, -- Tunic of the Limber Stalker
+		{ 48206, 541 }, -- Malfurion's Raiments of Triumph
+		{ 48209, 475 }, -- Malfurion's Raiments of Triumph
+		{ 48196, 475 }, -- Runetotem's Raiments of Triumph
+		{ 48199, 541 }, -- Runetotem's Raiments of Triumph
+		{ 47000 }, -- Cuirass of Calamitous Fate
+		{ 47004 }, -- Cuirass of Calamitous Fate
+		{ 47270 }, -- Vest of Calamitous Fate
+		{ 47431 }, -- Vest of Calamitous Fate
+		{ 47599 }, -- Knightbane Carapace
+		{ 47600 }, -- Knightbane Carapace
+		{ 50001 }, -- Ikfirus's Sack of Wonder
+		{ 50656 }, -- Ikfirus's Sack of Wonder
+		{ 53114 }, -- Gloaming Sark
+		{ 54561 }, -- Gloaming Sark
+		{ 50972 }, -- Shadow Seeker's Tunic
+		{ 50828 }, -- Lasherweave Raiment
+		{ 51141, 620 }, -- Sanctified Lasherweave Raiment
+		{ 51298, 699 }, -- Sanctified Lasherweave Raiment
+		{ 50780 }, -- Chestguard of the Frigid Noose
+		{ 51923 }, -- Chestguard of the Frigid Noose
+		{ 44203 }, -- Dragonfriend Bracers
+		{ 37183 }, -- Bindings of the Tunneler
+		{ 39247 }, -- Cuffs of Dark Shadows
+		{ 40186 }, -- Thrusting Bands
+		{ 39765 }, -- Sinner's Bindings
+		{ 45611 }, -- Solar Bindings
+		{ 45869 }, -- Fluxing Energy Coils
+		{ 45108 }, -- Mechanist's Bindings
+		{ 47496 }, -- Armbands of the Wary Lookout
+		{ 47151 }, -- Bracers of Dark Determination
+		{ 47155 }, -- Bracers of Dark Determination
+		{ 47313 }, -- Armbands of Dark Determination
+		{ 47474 }, -- Armbands of Dark Determination
+		{ 47581 }, -- Bracers of Swift Death
+		{ 47582 }, -- Bracers of Swift Death
+		{ 50333 }, -- Toskk's Maximized Wristguards
+		{ 50670 }, -- Toskk's Maximized Wristguards
+		{ 51783 }, -- Vambraces of the Frost Wyrm Queen
+		{ 51820 }, -- Vambraces of the Frost Wyrm Queen
+		{ 53126 }, -- Umbrage Armbands
+		{ 54580 }, -- Umbrage Armbands
+		{ 37409 }, -- Gilt-Edged Leather Gauntlets
+		{ 39557 }, -- Heroes' Dreamwalker Handgrips
+		{ 39299 }, -- Rapid Attack Gloves
+		{ 37846 }, -- Charged-Bolt Grips
+		{ 40472 }, -- Valorous Dreamwalker Handgrips
+		{ 40362 }, -- Gloves of Fast Reactions
+		{ 39727 }, -- Dislocating Handguards
+		{ 46043 }, -- Gloves of the Endless Dark
+		{ 45325 }, -- Gloves of the Stonereaper
+		{ 46158 }, -- Conqueror's Nightsong Handgrips
+		{ 45355 }, -- Valorous Nightsong Handgrips
+		{ 45312 }, -- Gloves of Smoldering Touch
+		{ 47177 }, -- Gloves of the Argent Fanatic
+		{ 48203 }, -- Malfurion's Handgrips of Triumph
+		{ 48212 }, -- Malfurion's Handgrips of Triumph
+		{ 48193 }, -- Runetotem's Handgrips of Triumph
+		{ 48202 }, -- Runetotem's Handgrips of Triumph
+		{ 47719 }, -- Gloves of the Silver Assassin
+		{ 47945 }, -- Gloves of the Silver Assassin
+		{ 47878 }, -- Sunreaver Assassin's Gloves
+		{ 48017 }, -- Sunreaver Assassin's Gloves
+		{ 50021 }, -- Aldriana's Gloves of Secrecy
+		{ 50675 }, -- Aldriana's Gloves of Secrecy
+		{ 50827 }, -- Lasherweave Handgrips
+		{ 51144 }, -- Sanctified Lasherweave Handgrips
+		{ 51295 }, -- Sanctified Lasherweave Handgrips
+		{ 50799 }, -- Scourge Stranglers
+		{ 51904 }, -- Scourge Stranglers
+		{ 40694 }, -- Jorach's Crocolisk Skin Belt
+		{ 43591 }, -- Polar Cord
+		{ 37194 }, -- Sharp-Barbed Leather Belt
+		{ 40260 }, -- Belt of the Tortured
+		{ 46095 }, -- Soul-Devouring Cinch
+		{ 45555 }, -- Death-warmed Belt
+		{ 45829 }, -- Belt of the Twilight Assassin
+		{ 45491 }, -- Waistguard of the Creator
+		{ 47107 }, -- Belt of the Merciless Killer
+		{ 47112 }, -- Belt of the Merciless Killer
+		{ 47299 }, -- Belt of the Pitiless Killer
+		{ 47460 }, -- Belt of the Pitiless Killer
+		{ 50067 }, -- Astrylian's Sutured Cinch
+		{ 50707 }, -- Astrylian's Sutured Cinch
+		{ 50995 }, -- Vengeful Noose
+		{ 50778 }, -- Soulthief's Braided Belt
+		{ 51925 }, -- Soulthief's Braided Belt
+		{ 37644 }, -- Gored Hide Legguards
+		{ 39555 }, -- Heroes' Dreamwalker Legguards
+		{ 44011 }, -- Leggings of the Honored
+		{ 40493 }, -- Valorous Dreamwalker Legguards
+		{ 45536 }, -- Legguards of Cunning Deception
+		{ 45846 }, -- Leggings of Wavering Shadow
+		{ 46160 }, -- Conqueror's Nightsong Legguards
+		{ 45357 }, -- Valorous Nightsong Legguards
+		{ 45324 }, -- Leggings of Swift Reflexes
+		{ 48205 }, -- Malfurion's Legguards of Triumph
+		{ 48210 }, -- Malfurion's Legguards of Triumph
+		{ 48195 }, -- Runetotem's Legguards of Triumph
+		{ 48200 }, -- Runetotem's Legguards of Triumph
+		{ 49899 }, -- Bladeborn Leggings
+		{ 50825 }, -- Lasherweave Legguards
+		{ 51142, 575 }, -- Sanctified Lasherweave Legguards
+		{ 51297, 648 }, -- Sanctified Lasherweave Legguards
+		{ 50042 }, -- Gangrenous Leggings
+		{ 50697 }, -- Gangrenous Leggings
+		{ 44297 }, -- Boots of the Neverending Path
+		{ 43592 }, -- Polar Boots
+		{ 37841 }, -- Slag Footguards
+		{ 40243 }, -- Footwraps of Vile Deceit
+		{ 40748 }, -- Boots of Captain Ellis
+		{ 45232 }, -- Runed Ironhide Boots
+		{ 45564 }, -- Footpads of Silence
+		{ 45302 }, -- Treads of the Invader
+		{ 47071 }, -- Treads of the Icewalker
+		{ 47077 }, -- Treads of the Icewalker
+		{ 47284 }, -- Icewalker Treads
+		{ 47445 }, -- Icewalker Treads
+		{ 47608 }, -- Acidmaw Boots
+		{ 47919 }, -- Acidmaw Boots
+		{ 47853 }, -- Acidmaw Treads
+		{ 47992 }, -- Acidmaw Treads
+		{ 49895 }, -- Footpads of Impending Death
+		{ 49950 }, -- Frostbitten Fur Boots
+		{ 50607 }, -- Frostbitten Fur Boots
+		{ 51023 }, -- Taldaram's Soft Slippers
+		{ 51856 }, -- Taldaram's Soft Slippers
+		{ 40586 }, -- Band of the Kirin Tor
+		{ 37642 }, -- Hemorrhaging Circle
+		{ 43582 }, -- Titanium Frostguard Ring
+		{ 37784 }, -- Keystone Great-Ring
+		{ 43993 }, -- Greatring of Collision
+		{ 42643 }, -- Titanium Earthguard Ring
+		{ 40370 }, -- Gatekeeper
+		{ 40718 }, -- Signet of the Impregnable Fortress
+		{ 45471 }, -- Fate's Clutch
+		{ 45112 }, -- The Leviathan's Coil
+		{ 45608 }, -- Brann's Signet Ring
+		{ 45874 }, -- Signet of Winter
+		{ 45871 }, -- Seal of Ulduar
+		{ 45456 }, -- Loop of the Agile
+		{ 47243 }, -- Mark of the Relentless
+		{ 47700 }, -- Loop of the Twin Val'kyr
+		{ 47955 }, -- Loop of the Twin Val'kyr
+		{ 47888 }, -- Band of the Twin Val'kyr
+		{ 48027 }, -- Band of the Twin Val'kyr
+		{ 47731 }, -- Clutch of Fortification
+		{ 49309 }, -- Runed Ring of Binding
+		{ 47149 }, -- Signet of the Traitor King
+		{ 47157 }, -- Signet of the Traitor King
+		{ 50447 }, -- Harbinger's Bone Band
+		{ 50404, 400 }, -- Ashen Band of Endless Courage
+		{ 50185 }, -- Devium's Eternally Cold Ring
+		{ 50622 }, -- Devium's Eternally Cold Ring
+		{ 50402 }, -- Ashen Band of Endless Vengeance
+		{ 50186 }, -- Frostbrood Sapphire Ring
+		{ 50618 }, -- Frostbrood Sapphire Ring
+		{ 50803 }, -- Saurfang's Cold-Forged Band
+		{ 51900 }, -- Saurfang's Cold-Forged Band
+		{ 44253 }, -- Darkmoon Card: Greatness
+		{ 44063 }, -- Figurine - Monarch Crab
+		{ 37220 }, -- Essence of Gossamer
+		{ 42341 }, -- Figurine - Ruby Hare
+		{ 40767 }, -- Sonic Booster
+		{ 47216 }, -- The Black Heart
+		{ 46021 }, -- Royal Seal of King Llane
+		{ 45158 }, -- Heart of Iron
+		{ 47080 }, -- Satrina's Impeding Scarab
+		{ 47088 }, -- Satrina's Impeding Scarab
+		{ 47290 }, -- Juggernaut's Vitality
+		{ 47451 }, -- Juggernaut's Vitality
+		{ 47115 }, -- Death's Verdict
+		{ 47131 }, -- Death's Verdict
+		{ 47303 }, -- Death's Choice
+		{ 47464 }, -- Death's Choice
+		{ 47735 }, -- Glyph of Indomitability
+		{ 50361 }, -- Sindragosa's Flawless Fang
+		{ 50364 }, -- Sindragosa's Flawless Fang
+		{ 50341 }, -- Unidentifiable Organ
+		{ 50344 }, -- Unidentifiable Organ
+		{ 50356 }, -- Corroded Skeleton Key
+		{ 54571 }, -- Petrified Twilight Scale
+		{ 54591 }, -- Petrified Twilight Scale
+		{ 39255 }, -- Staff of the Plague Beast
+		{ 40497 }, -- Black Ice
+		{ 37883 }, -- Staff of Trickery
+		{ 40280 }, -- Origin of Nightmares
+		{ 40388 }, -- Journey's End
+		{ 40233 }, -- The Undeath Carrier
+		{ 45533 }, -- Dark Edge of Depravity
+		{ 45613 }, -- Dreambinder
+		{ 46033 }, -- Tortured Earth
+		{ 45128 }, -- Silvery Sylvan Stave
+		{ 45212 }, -- Staff of Feral Furies
+		{ 47114 }, -- Lupine Longstaff
+		{ 47130 }, -- Lupine Longstaff
+		{ 47302 }, -- Twin's Pact
+		{ 47463 }, -- Twin's Pact
+		{ 47233 }, -- Archon Glaive
+		{ 47239 }, -- Archon Glaive
+		{ 47329 }, -- Hellion Glaive
+		{ 47491 }, -- Hellion Glaive
+		{ 50425 }, -- Oathbinder, Charge of the Ranger-General
+		{ 50735 }, -- Oathbinder, Charge of the Ranger-General
+		{ 50178, 1035 }, -- Bloodfall
+		{ 50727, 1167 }, -- Bloodfall
+		{ 45509, 90 }, -- Idol of the Corruptor
+		{ 47668, 110 }, -- Idol of Mutilation
+		{ 50456, 160 }, -- Idol of the Crying Moon
+	},
+	DRUID_RESTO = {
+		{ 42554 }, -- Greensight Gogs
+		{ 37149 }, -- Helm of Anomalus
+		{ 39240 }, -- Noth's Curse
+		{ 39295 }, -- Cowl of Sheet Lightning
+		{ 39531 }, -- Heroes' Dreamwalker Headpiece
+		{ 43995 }, -- Enamored Cowl
+		{ 37294 }, -- Crown of Unbridled Magic
+		{ 44007 }, -- Headpiece of Reconciliation
+		{ 40287 }, -- Cowl of Vanity
+		{ 40304 }, -- Headpiece of Fungal Bloom
+		{ 40461, 330 }, -- Valorous Dreamwalker Headpiece
+		{ 45346 }, -- Valorous Nightsong Headpiece
+		{ 46184, 340 }, -- Conqueror's Nightsong Headpiece
+		{ 45439 }, -- Unwavering Stare
+		{ 45289 }, -- Lifespark Visage
+		{ 45150 }, -- Collar of the Wyrmhunter
+		{ 45864 }, -- Cover of the Keepers
+		{ 45464 }, -- Cowl of Icy Breaths
+		{ 48134, 315 }, -- Malfurion's Headpiece of Triumph
+		{ 48141, 358 }, -- Malfurion's Headpiece of Triumph
+		{ 48144, 358 }, -- Runetotem's Headpiece of Triumph
+		{ 48151, 315 }, -- Runetotem's Headpiece of Triumph
+		{ 49472 }, -- Stormrage Crown
+		{ 47690 }, -- Helm of Abundant Growth
+		{ 47691 }, -- Mask of Abundant Growth
+		{ 50298 }, -- Sightless Crown of Ulmaas
+		{ 50108 }, -- Lasherweave Helmet
+		{ 51137 }, -- Sanctified Lasherweave Helmet
+		{ 51302 }, -- Sanctified Lasherweave Helmet
+		{ 50807 }, -- Thaumaturge's Crackling Cowl
+		{ 51896 }, -- Thaumaturge's Crackling Cowl
+		{ 42647 }, -- Titanium Spellshock Necklace
+		{ 39392 }, -- Veiled Amulet of Life
+		{ 44658 }, -- Chain of the Ancient Wyrm
+		{ 39232 }, -- Pendant of Lost Vocations
+		{ 39472 }, -- Chain of Latent Energies
+		{ 44657 }, -- Torque of the Red Dragonflight
+		{ 37683 }, -- Necromancer's Amulet
+		{ 39653 }, -- Choker of Betrayal
+		{ 44661 }, -- Wyrmrest Necklace of Power
+		{ 40071 }, -- Chains of Adoration
+		{ 40374 }, -- Cosmic Lights
+		{ 45243 }, -- Sapphire Amulet of Renewal
+		{ 45447 }, -- Watchful Eye of Fate
+		{ 45443 }, -- Charm of Meticulous Timing
+		{ 45822 }, -- Evoker's Charm
+		{ 45116 }, -- Freya's Choker of Warding
+		{ 40486 }, -- Necklace of the Glittering Chamber
+		{ 47562 }, -- Symbol of Redemption
+		{ 46015 }, -- Pendant of Endless Despair
+		{ 47139 }, -- Wail of the Val'kyr
+		{ 47144 }, -- Wail of the Val'kyr
+		{ 47307 }, -- Cry of the Val'kyr
+		{ 47468 }, -- Cry of the Val'kyr
+		{ 50182 }, -- Blood Queen's Crimson Choker
+		{ 50724 }, -- Blood Queen's Crimson Choker
+		{ 45133 }, -- Pendant of Fiery Havoc
+		{ 50196 }, -- Love's Prisoner
+		{ 50211 }, -- Arcane Loops of Anger
+		{ 49975 }, -- Bone Sentinel's Amulet
+		{ 50609 }, -- Bone Sentinel's Amulet
+		{ 51008 }, -- Choker of Filthy Diamonds
+		{ 51871 }, -- Choker of Filthy Diamonds
+		{ 39542 }, -- Heroes' Dreamwalker Spaulders
+		{ 39310 }, -- Mantle of the Extensive Mind
+		{ 37673 }, -- Dark Runic Mantle
+		{ 39230 }, -- Spaulders of the Monstrosity
+		{ 39719 }, -- Mantle of the Locusts
+		{ 40063 }, -- Mantle of Shattered Kinship
+		{ 40465, 210 }, -- Valorous Dreamwalker Spaulders
+		{ 45349 }, -- Valorous Nightsong Spaulders
+		{ 46187, 255 }, -- Conqueror's Nightsong Spaulders
+		{ 46068 }, -- Amice of Inconceivable Horror
+		{ 45492 }, -- Malleable Steelweave Mantle
+		{ 46013 }, -- Underworld Mantle
+		{ 45974 }, -- Shoulderguards of Assimilation
+		{ 45253 }, -- Mantle of Wavering Calm
+		{ 48137 }, -- Malfurion's Spaulders of Triumph
+		{ 48138 }, -- Malfurion's Spaulders of Triumph
+		{ 48147 }, -- Runetotem's Spaulders of Triumph
+		{ 48148 }, -- Runetotem's Spaulders of Triumph
+		{ 47715 }, -- Pauldrons of Revered Mortality
+		{ 47716 }, -- Mantle of Revered Mortality
+		{ 47613 }, -- Shoulderpads of the Glacial Wilds
+		{ 47923 }, -- Shoulderpads of the Glacial Wilds
+		{ 47857 }, -- Pauldrons of the Glacial Wilds
+		{ 47996 }, -- Pauldrons of the Glacial Wilds
+		{ 50193 }, -- Very Fashionable Shoulders
+		{ 50113 }, -- Lasherweave Pauldrons
+		{ 51135, 340 }, -- Sanctified Lasherweave Pauldrons
+		{ 51304, 383 }, -- Sanctified Lasherweave Pauldrons
+		{ 50171 }, -- Shoulders of Frost-Tipped Thorns
+		{ 50715 }, -- Shoulders of Frost-Tipped Thorns
+		{ 41609 }, -- Wispcloak
+		{ 37630 }, -- Shroud of Moorabi
+		{ 40723 }, -- Disguise of the Kumiho
+		{ 40724 }, -- Cloak of Kea Feathers
+		{ 39415 }, -- Shroud of the Citadel
+		{ 39425 }, -- Cloak of the Dying
+		{ 41610 }, -- Deathchill Cloak
+		{ 37291 }, -- Ancient Dragon Spirit Cape
+		{ 44005 }, -- Pennant Cloak
+		{ 40251 }, -- Shroud of Luminosity
+		{ 45618 }, -- Sunglimmer Cloak
+		{ 46321 }, -- Sunglimmer Drape
+		{ 45541 }, -- Shroud of Alteration
+		{ 45317 }, -- Shawl of the Caretaker
+		{ 45493 }, -- Asimov's Drape
+		{ 46341 }, -- Drape of the Spellweaver
+		{ 46347 }, -- Cloak of the Dormant Blaze
+		{ 47553 }, -- Bolvar's Devotion
+		{ 47554 }, -- Lady Liadrin's Conviction
+		{ 47552 }, -- Jaina's Radiance
+		{ 47551 }, -- Aethas' Intensity
+		{ 46976 }, -- Shawl of the Refreshing Winds
+		{ 46977 }, -- Shawl of the Refreshing Winds
+		{ 47256 }, -- Drape of the Refreshing Winds
+		{ 47417 }, -- Drape of the Refreshing Winds
+		{ 48672 }, -- Shawl of Fervent Crusader
+		{ 48667 }, -- Shawl of the Devout Crusader
+		{ 45486 }, -- Drape of the Sullen Goddess
+		{ 50014 }, -- Greatcloak of the Turned Champion
+		{ 50668 }, -- Greatcloak of the Turned Champion
+		{ 50205 }, -- Frostbinder's Shredded Cape
+		{ 50628 }, -- Frostbinder's Shredded Cape
+		{ 51382 }, -- Heartsick Mender's Cape
+		{ 51848 }, -- Heartsick Mender's Cape
+		{ 42102 }, -- Spellweave Robe
+		{ 37236 }, -- Insect Vestments
+		{ 39538 }, -- Heroes' Dreamwalker Robe
+		{ 44002 }, -- The Sanctum's Flowing Vestments
+		{ 40463 }, -- Valorous Dreamwalker Robe
+		{ 39756 }, -- Tunic of Prejudice
+		{ 45519 }, -- Vestments of the Blind Denizen
+		{ 45272 }, -- Robes of the Umbral Brute
+		{ 45240 }, -- Raiments of the Iron Council
+		{ 47603 }, -- Merlin's Robe
+		{ 47604 }, -- Merlin's Robe
+		{ 47605 }, -- Royal Moonshroud Robe
+		{ 47606 }, -- Royal Moonshroud Robe
+		{ 47601 }, -- Lunar Eclipse Robes
+		{ 47602 }, -- Lunar Eclipse Robes
+		{ 45348 }, -- Valorous Nightsong Robe
+		{ 46186 }, -- Conqueror's Nightsong Robe
+		{ 46194 }, -- Conqueror's Nightsong Vestments
+		{ 45354 }, -- Valorous Nightsong Vestments
+		{ 48166, 380 }, -- Malfurion's Vestments of Triumph
+		{ 48169, 432 }, -- Malfurion's Vestments of Triumph
+		{ 48176, 432 }, -- Runetotem's Vestments of Triumph
+		{ 48179, 380 }, -- Runetotem's Vestments of Triumph
+		{ 46992 }, -- Flowing Vestments of Ascent
+		{ 46993 }, -- Flowing Vestments of Ascent
+		{ 47264 }, -- Flowing Robes of Ascent
+		{ 47425 }, -- Flowing Robes of Ascent
+		{ 47094 }, -- Vestments of the Shattered Fellowship
+		{ 47096 }, -- Vestments of the Shattered Fellowship
+		{ 47292 }, -- Robes of the Shattered Fellowship
+		{ 47453 }, -- Robes of the Shattered Fellowship
+		{ 50312 }, -- Chestguard of Broken Branches
+		{ 50172 }, -- Sanguine Silk Robes
+		{ 50717 }, -- Sanguine Silk Robes
+		{ 50973 }, -- Vestments of Spruce and Fir
+		{ 51379 }, -- Bloodsoul Raiment
+		{ 51851 }, -- Bloodsoul Raiment
+		{ 37696 }, -- Plague-Infected Bracers
+		{ 40741 }, -- Cuffs of the Shadow Ascendant
+		{ 40739 }, -- Bands of the Great Tree
+		{ 39390 }, -- Resurgent Phantom Bindings
+		{ 39283 }, -- Putrescent Bands
+		{ 37725 }, -- Savage Wound Wrap
+		{ 44008 }, -- Unsullied Cuffs
+		{ 40323 }, -- Esteemed Bindings
+		{ 39731 }, -- Punctilious Bindings
+		{ 45446 }, -- Grasps of Reason
+		{ 45149 }, -- Bracers of the Broodmother
+		{ 47585 }, -- Bejeweled Wizard's Bracers
+		{ 47586 }, -- Bejeweled Wizard's Bracers
+		{ 47583 }, -- Moonshadow Armguards
+		{ 47584 }, -- Moonshadow Armguards
+		{ 47587 }, -- Royal Moonshroud Bracers
+		{ 47588 }, -- Royal Moonshroud Bracers
+		{ 46009 }, -- Bindings of the Depths
+		{ 45423 }, -- Runetouch Wristwraps
+		{ 45291 }, -- Combustion Bracers
+		{ 47055 }, -- Bracers of the Autumn Willow
+		{ 47066 }, -- Bracers of the Autumn Willow
+		{ 47277 }, -- Bindings of the Autumn Willow
+		{ 47438 }, -- Bindings of the Autumn Willow
+		{ 47203 }, -- Armbands of the Ashen Saint
+		{ 47208 }, -- Armbands of the Ashen Saint
+		{ 47324 }, -- Bindings of the Ashen Saint
+		{ 47485 }, -- Bindings of the Ashen Saint
+		{ 49809 }, -- Wristguards of Subterranean Moss
+		{ 50417, 225 }, -- Bracers of Eternal Dreaming
+		{ 50630, 254 }, -- Bracers of Eternal Dreaming
+		{ 50032 }, -- Death Surgeon's Sleeves
+		{ 50686 }, -- Death Surgeon's Sleeves
+		{ 53486 }, -- Bracers of Fiery Night
+		{ 54582 }, -- Bracers of Fiery Night
+		{ 37230 }, -- Grotto Mist Gloves
+		{ 42113 }, -- Spellweave Gloves
+		{ 39543 }, -- Heroes' Dreamwalker Handguards
+		{ 39285 }, -- Handgrips of Turmoil
+		{ 43287 }, -- Silken Bridge Handwraps
+		{ 39275 }, -- Contagion Gloves
+		{ 40460 }, -- Valorous Dreamwalker Handguards
+		{ 39733 }, -- Gloves of Token Respect
+		{ 40349 }, -- Gloves of Peaceful Death
+		{ 46183 }, -- Conqueror's Nightsong Handguards
+		{ 45665 }, -- Pharos Gloves
+		{ 45273 }, -- Handwraps of Plentiful Recovery
+		{ 45512 }, -- Grips of the Unbroken
+		{ 46045 }, -- Pulsar Gloves
+		{ 45840 }, -- Touch of the Occult
+		{ 45345 }, -- Valorous Nightsong Handguards
+		{ 45927 }, -- Handwraps of Resonance
+		{ 47498 }, -- Gloves of Dismal Fortune
+		{ 47230 }, -- Handwraps of Surrendered Hope
+		{ 48133, 260 }, -- Malfurion's Handguards of Triumph
+		{ 48142, 296 }, -- Malfurion's Handguards of Triumph
+		{ 48143, 296 }, -- Runetotem's Handguards of Triumph
+		{ 48152, 260 }, -- Runetotem's Handguards of Triumph
+		{ 47235 }, -- Gloves of the Lifeless Touch
+		{ 47236 }, -- Gloves of the Lifeless Touch
+		{ 47326 }, -- Handwraps of the Lifeless Touch
+		{ 47487 }, -- Handwraps of the Lifeless Touch
+		{ 50212 }, -- Essence of Desire
+		{ 50107 }, -- Lasherweave Gauntlets
+		{ 51138, 335 }, -- Sanctified Lasherweave Gauntlets
+		{ 51301, 378 }, -- Sanctified Lasherweave Gauntlets
+		{ 50176 }, -- San'layn Ritualist Gloves
+		{ 50722 }, -- San'layn Ritualist Gloves
+		{ 37643 }, -- Sash of Blood Removal
+		{ 39308 }, -- Girdle of Lenience
+		{ 39190 }, -- Agonal Sash
+		{ 44302 }, -- Belt of Dark Mending
+		{ 37289 }, -- Sash of Phantasmal Images
+		{ 37761 }, -- Shimmerthread Girdle
+		{ 40561 }, -- Leash of Heedless Magic
+		{ 40341 }, -- Shackled Cinch
+		{ 45616 }, -- Star-beaded Clutch
+		{ 45556 }, -- Belt of Arctic Life
+		{ 45558 }, -- Cord of the White Dawn
+		{ 45557 }, -- Sash of Ancient Power
+		{ 45306 }, -- Binding of the Dragon Matriarch
+		{ 45694 }, -- Conductive Cord
+		{ 47174 }, -- Binding of the Tranquil Glade
+		{ 39216 }, -- Sash of Mortal Desire
+		{ 44309 }, -- Sash of Jordan
+		{ 45119 }, -- Embrace of the Leviathan
+		{ 45548 }, -- Belt of the Sleeper
+		{ 45830 }, -- Belt of the Living Thicket
+		{ 47140 }, -- Cord of Pale Thorns
+		{ 47145 }, -- Cord of Pale Thorns
+		{ 47308 }, -- Belt of Pale Thorns
+		{ 47469 }, -- Belt of Pale Thorns
+		{ 46972 }, -- Cord of the Tenebrous Mist
+		{ 46973 }, -- Cord of the Tenebrous Mist
+		{ 47258 }, -- Belt of the Tenebrous Mist
+		{ 47419 }, -- Belt of the Tenebrous Mist
+		{ 50263 }, -- Braid of Salt and Fire
+		{ 50069 }, -- Professor's Bloodied Smock
+		{ 50705 }, -- Professor's Bloodied Smock
+		{ 49978 }, -- Crushing Coldwraith Belt
+		{ 50613 }, -- Crushing Coldwraith Belt
+		{ 50997 }, -- Circle of Ossus
+		{ 50773 }, -- Cord of the Patronizing Practitioner
+		{ 51930 }, -- Cord of the Patronizing Practitioner
+		{ 37791 }, -- Leggings of the Winged Serpent
+		{ 39408 }, -- Leggings of Sapphiron
+		{ 39191 }, -- Splint-Bound Leggings
+		{ 41553 }, -- Black Duskweave Leggings
+		{ 43375 }, -- Trousers of the Arakkoa
+		{ 40379 }, -- Legguards of the Boneyard
+		{ 40060 }, -- Distorted Limbs
+		{ 40560 }, -- Leggings of the Wanton Spellcaster
+		{ 46185 }, -- Conqueror's Nightsong Leggings
+		{ 46049 }, -- Zodiac Leggings
+		{ 45482 }, -- Leggings of the Lifetender
+		{ 45347 }, -- Valorous Nightsong Leggings
+		{ 45468 }, -- Leggings of Lost Love
+		{ 45894 }, -- Leggings of Unstable Discharge
+		{ 40462 }, -- Valorous Dreamwalker Leggings
+		{ 47249 }, -- Leggings of the Snowy Bramble
+		{ 48135 }, -- Malfurion's Leggings of Triumph
+		{ 48140 }, -- Malfurion's Leggings of Triumph
+		{ 48145 }, -- Runetotem's Leggings of Triumph
+		{ 48150 }, -- Runetotem's Leggings of Triumph
+		{ 47051 }, -- Leggings of the Soothing Touch
+		{ 47062 }, -- Leggings of the Soothing Touch
+		{ 47274 }, -- Pants of the Soothing Touch
+		{ 47435 }, -- Pants of the Soothing Touch
+		{ 47186 }, -- Legwraps of the Awakening
+		{ 47190 }, -- Legwraps of the Awakening
+		{ 47318 }, -- Leggings of the Awakening
+		{ 47479 }, -- Leggings of the Awakening
+		{ 49891 }, -- Leggings of Woven Death
+		{ 49892 }, -- Lightweave Leggings
+		{ 49898 }, -- Legwraps of Unleashed Nature
+		{ 50109 }, -- Lasherweave Legplates
+		{ 51136, 455 }, -- Sanctified Lasherweave Legplates
+		{ 51303, 513 }, -- Sanctified Lasherweave Legplates
+		{ 50041 }, -- Leather of Stitched Scourge Parts
+		{ 50696 }, -- Leather of Stitched Scourge Parts
+		{ 43502 }, -- Earthgiving Boots
+		{ 37640 }, -- Boots of Transformation
+		{ 37730 }, -- Cleric's Linen Shoes
+		{ 39215 }, -- Boots of the Follower
+		{ 40519 }, -- Footsteps of Malygos
+		{ 39254 }, -- Saltarello Shoes
+		{ 40558 }, -- Arcanic Tramplers
+		{ 40409 }, -- Boots of the Escaped Captive
+		{ 40326 }, -- Boots of Forlorn Wishes
+		{ 40751 }, -- Slippers of the Holy Light
+		{ 45135 }, -- Boots of Fiery Resolution
+		{ 45537 }, -- Treads of the False Oracle
+		{ 45566 }, -- Spellslinger's Slippers
+		{ 45483 }, -- Boots of the Servant
+		{ 45378 }, -- Boots of the Petrified Forest
+		{ 45565 }, -- Boots of Wintry Endurance
+		{ 46030 }, -- Treads of the Dragon Council
+		{ 47092 }, -- Boots of the Mourning Widow
+		{ 47097 }, -- Boots of the Mourning Widow
+		{ 47293 }, -- Sandals of the Mourning Widow
+		{ 47454 }, -- Sandals of the Mourning Widow
+		{ 49894 }, -- Blessed Cenarion Boots
+		{ 50286 }, -- Prelate's Snowshoes
+		{ 50062 }, -- Plague Scientist's Boots
+		{ 50699 }, -- Plague Scientist's Boots
+		{ 50783 }, -- Boots of the Frozen Seed
+		{ 51920 }, -- Boots of the Frozen Seed
+		{ 37694 }, -- Band of Guile
+		{ 37192 }, -- Annhylde's Ring
+		{ 39407 }, -- Circle of Life
+		{ 39250 }, -- Ring of Holy Cleansing
+		{ 44283 }, -- Signet of Hopeful Light
+		{ 37371 }, -- Ring of the Frenzied Wolvar
+		{ 43408 }, -- Solitaire of Reflecting Beams
+		{ 40719 }, -- Band of Channeled Magic
+		{ 40375 }, -- Ring of Decaying Beauty
+		{ 40433 }, -- Wyrmrest Band
+		{ 45495 }, -- Conductive Seal
+		{ 45614 }, -- Starshine Circle
+		{ 45418 }, -- Lady Maye's Sapphire Ring
+		{ 46046 }, -- Nebula Band
+		{ 45946 }, -- Fire Orchid Signet
+		{ 47223 }, -- Ring of the Darkmender
+		{ 47224 }, -- Ring of the Darkmender
+		{ 47278 }, -- Circle of the Darkmender
+		{ 47439 }, -- Circle of the Darkmender
+		{ 48955 }, -- Etched Loop of the Kirin Tor
+		{ 45702 }, -- Emerald Signet Ring
+		{ 42644 }, -- Titanium Spellshock Ring
+		{ 47732 }, -- Band of the Invoker
+		{ 49800 }, -- Spiteful Signet
+		{ 53490 }, -- Ring of Phased Regeneration
+		{ 54585 }, -- Ring of Phased Regeneration
+		{ 50400, 290 }, -- Ashen Band of Endless Wisdom
+		{ 50424, 260 }, -- Memory of Malygos
+		{ 50636, 293 }, -- Memory of Malygos
+		{ 50399 }, -- Ashen Band of Unmatched Wisdom
+		{ 49967 }, -- Marrowgar's Frigid Eye
+		{ 50610 }, -- Marrowgar's Frigid Eye
+		{ 50008 }, -- Ring of Rapid Ascent
+		{ 50664 }, -- Ring of Rapid Ascent
+		{ 50986 }, -- Signet of Putrefaction
+		{ 51884 }, -- Signet of Putrefaction
+		{ 40685 }, -- The Egg of Mortal Essence
+		{ 39229 }, -- Embrace of the Spider
+		{ 37657 }, -- Spark of Life
+		{ 36972 }, -- Tome of Arcane Phenomena
+		{ 40432 }, -- Illustration of the Dragon Soul
+		{ 40258 }, -- Forethought Talisman
+		{ 40382 }, -- Soul of the Dead
+		{ 45535 }, -- Show of Faith
+		{ 45929, 130 }, -- Sif's Remembrance
+		{ 45490 }, -- Pandora's Plea
+		{ 45703 }, -- Spark of Hope
+		{ 45466 }, -- Scale of Fates
+		{ 46051 }, -- Meteorite Crystal
+		{ 45308 }, -- Eye of the Broodmother
+		{ 42988 }, -- Darkmoon Card: Illusion
+		{ 37835 }, -- Je'Tze's Bell
+		{ 47041 }, -- Solace of the Defeated
+		{ 47059 }, -- Solace of the Defeated
+		{ 47271 }, -- Solace of the Fallen
+		{ 47432 }, -- Solace of the Fallen
+		{ 50359 }, -- Althor's Abacus
+		{ 50366 }, -- Althor's Abacus
+		{ 50358 }, -- Purified Lunar Dust
+		{ 50339 }, -- Sliver of Pure Ice
+		{ 50346 }, -- Sliver of Pure Ice
+		{ 54573 }, -- Glowing Twilight Scale
+		{ 54589 }, -- Glowing Twilight Scale
+		{ 40488 }, -- Ice Spire Scepter
+		{ 39281 }, -- Infection Repulser
+		{ 37169 }, -- War Mace of Unrequited Love
+		{ 39394 }, -- Charmed Cierge
+		{ 37718 }, -- Temple Crystal Fragment
+		{ 39311 }, -- Scepter of Murmuring Spirits
+		{ 40395 }, -- Torch of Holy Fire
+		{ 39763 }, -- Wraith Strike
+		{ 40244 }, -- The Impossible Dream
+		{ 40300 }, -- Spire of Sunset
+		{ 37360 }, -- Staff of Draconic Combat
+		{ 44210 }, -- Faces of Doom
+		{ 41384 }, -- Titansteel Guardian
+		{ 37681 }, -- Gavel of the Fleshcrafter
+		{ 46017 }, -- Val'anyr, Hammer of Ancient Kings
+		{ 45886 }, -- Icecore Staff
+		{ 45479 }, -- The Lifebinder
+		{ 45612 }, -- Constellus
+		{ 46035 }, -- Aesuga, Hand of the Ardent Champion
+		{ 45332 }, -- Stormtip
+		{ 45685 }, -- Plasma Foil
+		{ 45972 }, -- Pulse Baton
+		{ 39423 }, -- Hammer of the Astral Plane
+		{ 45085 }, -- Titansteel Spellblade
+		{ 45457 }, -- Staff of Endless Winter
+		{ 45147 }, -- Guiding Star
+		{ 45527 }, -- Soulscribe
+		{ 47193 }, -- Misery's End
+		{ 47206 }, -- Misery's End
+		{ 47322 }, -- Suffering's End
+		{ 47483 }, -- Suffering's End
+		{ 46979 }, -- Blade of Tarasque
+		{ 46980 }, -- Blade of Tarasque
+		{ 47261 }, -- Barb of Tarasque
+		{ 47422 }, -- Barb of Tarasque
+		{ 47724 }, -- Blade of the Silver Disciple
+		{ 47941 }, -- Blade of the Silver Disciple
+		{ 47874 }, -- Sunreaver Disciple's Blade
+		{ 48013 }, -- Sunreaver Disciple's Blade
+		{ 48709 }, -- Heartcrusher
+		{ 48693 }, -- Heartsmasher
+		{ 50051 }, -- Hammer of Purified Flame
+		{ 50227 }, -- Surgeon's Needle
+		{ 47569 }, -- Spectral Kris
+		{ 50028, 1190 }, -- Trauma
+		{ 50685, 1342 }, -- Trauma
+		{ 50428 }, -- Royal Scepter of Terenas II
+		{ 50734 }, -- Royal Scepter of Terenas II
+		{ 51803 }, -- Tel'thas, Dagger of the Blood King
+		{ 51939 }, -- Tel'thas, Dagger of the Blood King
+		{ 49968 }, -- Frozen Bonespike
+		{ 50608 }, -- Frozen Bonespike
+		{ 45314 }, -- Igniter Rod
+		{ 40699 }, -- Handbook of Obscure Remedies
+		{ 39199 }, -- Watchful Eye
+		{ 39766 }, -- Matriarch's Spawn
+		{ 40273 }, -- Surplus Limb
+		{ 45271 }, -- Ironmender
+		{ 45617 }, -- Cosmos
+		{ 47742 }, -- Chalice of Benedictus
+		{ 47958 }, -- Chalice of Benedictus
+		{ 47913 }, -- Lightbane Focus
+		{ 48032 }, -- Lightbane Focus
+		{ 47138 }, -- Chalice of Searing Light
+		{ 47146 }, -- Chalice of Searing Light
+		{ 47309 }, -- Mystifying Charm
+		{ 47470 }, -- Mystifying Charm
+		{ 50309 }, -- Shriveled Heart
+		{ 50423 }, -- Sundial of Eternal Dusk
+		{ 50635 }, -- Sundial of Eternal Dusk
+		{ 50173 }, -- Shadow Silk Spindle
+		{ 50719 }, -- Shadow Silk Spindle
+		{ 46138, 50 }, -- Idol of the Flourishing Life
+		{ 40711, 60 }, -- Idol of Lush Moss
+		{ 40342, 70 }, -- Idol of Awakening
+		{ 47671, 90 }, -- Idol of Flaring Growth
+		{ 50454, 120 }, -- Idol of the Black Willow
+	},
 	HUNTER_BM = {
 		{ 39578 }, -- Heroes' Cryptstalker Headpiece
 		{ 42551 }, -- Truesight Ice Blinders
@@ -16537,7 +18058,7 @@ G.curatedWotLK = {
 for k, v in pairs({
 }) do if G.curatedNotes[k] == nil then G.curatedNotes[k] = v end end
 
-G.wotlkReady = { HUNTER = true, MAGE = true, PALADIN = true, PRIEST = true, ROGUE = true }
+G.wotlkReady = { DRUID = true, HUNTER = true, MAGE = true, PALADIN = true, PRIEST = true, ROGUE = true }
 
 G.enchantsWotLK = {
 	BACK = {
@@ -17663,12 +19184,12 @@ for k, v in pairs({
 }) do if G.enchantNames[k] == nil then G.enchantNames[k] = v end end
 
 for k, v in pairs({
-	[2673] = { PALADIN_PROT = 25 }, -- Mongoose
-	[3604] = { HUNTER_BM = 92, HUNTER_MM = 92, HUNTER_SV = 92, MAGE_ARCANE = 68, MAGE_FIRE = 58, MAGE_FROST = 51, PALADIN_HOLY = 51, PALADIN_RET = 92, PRIEST_DISC = 41, PRIEST_HEAL = 51, PRIEST_SHADOW = 58, ROGUE_DAGGERS = 92, ROGUE_SWORDS = 92 }, -- Hyperspeed Accelerators
-	[3722] = { MAGE_ARCANE = 68, MAGE_FIRE = 68, MAGE_FROST = 68, PALADIN_HOLY = 68, PRIEST_DISC = 68, PRIEST_HEAL = 68, PRIEST_SHADOW = 68 }, -- Lightweave Embroidery
-	[3730] = { HUNTER_BM = 105, HUNTER_MM = 105, HUNTER_SV = 105, PALADIN_RET = 105, ROGUE_DAGGERS = 105, ROGUE_SWORDS = 105 }, -- Swordguard Embroidery
-	[3789] = { PALADIN_RET = 120 }, -- Berserking
-	[3790] = { MAGE_ARCANE = 175, MAGE_FIRE = 150, MAGE_FROST = 130, PRIEST_SHADOW = 150 }, -- Black Magic
+	[2673] = { DRUID_BEAR = 50, DRUID_CAT = 95, PALADIN_PROT = 25 }, -- Mongoose
+	[3604] = { DRUID_BALANCE = 58, DRUID_CAT = 92, DRUID_RESTO = 51, HUNTER_BM = 92, HUNTER_MM = 92, HUNTER_SV = 92, MAGE_ARCANE = 68, MAGE_FIRE = 58, MAGE_FROST = 51, PALADIN_HOLY = 51, PALADIN_RET = 92, PRIEST_DISC = 41, PRIEST_HEAL = 51, PRIEST_SHADOW = 58, ROGUE_DAGGERS = 92, ROGUE_SWORDS = 92 }, -- Hyperspeed Accelerators
+	[3722] = { DRUID_BALANCE = 68, DRUID_RESTO = 68, MAGE_ARCANE = 68, MAGE_FIRE = 68, MAGE_FROST = 68, PALADIN_HOLY = 68, PRIEST_DISC = 68, PRIEST_HEAL = 68, PRIEST_SHADOW = 68 }, -- Lightweave Embroidery
+	[3730] = { DRUID_CAT = 105, HUNTER_BM = 105, HUNTER_MM = 105, HUNTER_SV = 105, PALADIN_RET = 105, ROGUE_DAGGERS = 105, ROGUE_SWORDS = 105 }, -- Swordguard Embroidery
+	[3789] = { DRUID_CAT = 120, PALADIN_RET = 120 }, -- Berserking
+	[3790] = { DRUID_BALANCE = 150, MAGE_ARCANE = 175, MAGE_FIRE = 150, MAGE_FROST = 130, PRIEST_SHADOW = 150 }, -- Black Magic
 }) do if G.enchantProcs[k] == nil then G.enchantProcs[k] = v end end
 
 G.consumablesWotLK = {
@@ -17702,6 +19223,46 @@ G.consumablesWotLK = {
 		{ 43015, "Stamina, for your whole group: any cook makes it.", false, 42994, feast = true }, -- Fish Feast
 		{ 40093, "The recommended one potion per fight." }, -- Indestructible Potion
 		{ 33447, "One potion per fight." }, -- Runic Healing Potion
+	},
+	DRUID_BALANCE = {
+		{ 46376, "" }, -- Flask of the Frost Wyrm
+		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
+		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
+		{ 20749, "Put it on your weapon." }, -- Brilliant Wizard Oil
+		{ 22522, "Put it on your weapon.", true }, -- Superior Wizard Oil
+		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
+		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
+		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
+		{ 33448, "One potion per fight. For mana intensive fights only." }, -- Runic Mana Potion
+	},
+	DRUID_CAT = {
+		{ 46377, "" }, -- Flask of Endless Rage
+		{ 39666, "", false, 46377 }, -- Elixir of Mighty Agility
+		{ 42995, "Armor penetration: until you reach its cap, then Fish Feast." }, -- Hearty Rhino
+		{ 43015, "Attack power, for your whole group: any cook makes it.", false, 42995, feast = true }, -- Fish Feast
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
+		{ 33447, "One potion per fight." }, -- Runic Healing Potion
+	},
+	DRUID_BEAR = {
+		{ 46379, "" }, -- Flask of Stoneblood
+		{ 40076, "With Gift of Arthas, instead of a flask.", false, 46379 }, -- Guru's Elixir
+		{ 9088, "With Guru's Elixir, instead of a flask." }, -- Gift of Arthas
+		{ 42999, "" }, -- Blackened Dragonfin
+		{ 43015, "Stamina, for your whole group: any cook makes it.", false, 42999, feast = true }, -- Fish Feast
+		{ 40093, "The recommended one potion per fight." }, -- Indestructible Potion
+		{ 33447, "One potion per fight." }, -- Runic Healing Potion
+	},
+	DRUID_RESTO = {
+		{ 46376, "" }, -- Flask of the Frost Wyrm
+		{ 40070, "With Elixir of Mighty Mageblood, instead of a flask.", false, 46376 }, -- Spellpower Elixir
+		{ 40109, "With Spellpower Elixir, instead of a flask." }, -- Elixir of Mighty Mageblood
+		{ 20749, "Put it on your weapon." }, -- Brilliant Wizard Oil
+		{ 22522, "Put it on your weapon.", true }, -- Superior Wizard Oil
+		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
+		{ 34769, "Haste, when you eat alone.", false, 43015 }, -- Imperial Manta Steak
+		{ 33448, "" }, -- Runic Mana Potion
+		{ 20520, "Drops in Scholomance (its necromancers and dark summoners). Costs some health." }, -- Dark Rune
 	},
 	HUNTER_BM = {
 		{ 46377, "" }, -- Flask of Endless Rage
@@ -17845,9 +19406,11 @@ G.consumablesWotLK = {
 }
 
 for k, v in pairs({
+	[9088] = 2, -- Gift of Arthas
 	[39666] = 1, -- Elixir of Mighty Agility
 	[40070] = 1, -- Spellpower Elixir
 	[40073] = 1, -- Elixir of Mighty Strength
+	[40076] = 1, -- Guru's Elixir
 	[40078] = 2, -- Elixir of Mighty Fortitude
 	[40109] = 2, -- Elixir of Mighty Mageblood
 	[44331] = 1, -- Elixir of Lightning Speed
@@ -17933,6 +19496,74 @@ G.gemsWotLK = {
 		},
 		meta = {
 			{ 41380, "" }, -- Austere Earthsiege Diamond
+		},
+	},
+	DRUID_BALANCE = {
+		red = {
+			{ 42144, "" }, -- Runed Dragon's Eye
+			{ 40113, "" }, -- Runed Cardinal Ruby
+			{ 39998, "", false, 40113 }, -- Runed Scarlet Ruby
+		},
+		yellow = {
+			{ 40152, "" }, -- Potent Ametrine
+			{ 40048, "", false, 40152 }, -- Potent Monarch Topaz
+		},
+		blue = {
+			{ 40133, "" }, -- Purified Dreadstone
+			{ 40026, "", false, 40133 }, -- Purified Twilight Opal
+		},
+		meta = {
+			{ 41285, "" }, -- Chaotic Skyflare Diamond
+		},
+	},
+	DRUID_CAT = {
+		red = {
+			{ 42143, "" }, -- Delicate Dragon's Eye
+			{ 40112, "" }, -- Delicate Cardinal Ruby
+			{ 39997, "", false, 40112 }, -- Delicate Scarlet Ruby
+		},
+		yellow = {
+			{ 40147, "" }, -- Deadly Ametrine
+			{ 40043, "", false, 40147 }, -- Deadly Monarch Topaz
+		},
+		blue = {
+			{ 49110, "" }, -- Nightmare Tear
+			{ 42702, "", false, 49110 }, -- Enchanted Tear
+		},
+		meta = {
+			{ 41398, "" }, -- Relentless Earthsiege Diamond
+		},
+	},
+	DRUID_BEAR = {
+		red = {
+		},
+		yellow = {
+		},
+		blue = {
+			{ 36767, "" }, -- Solid Dragon's Eye
+			{ 40119, "" }, -- Solid Majestic Zircon
+			{ 40008, "", false, 40119 }, -- Solid Sky Sapphire
+		},
+		meta = {
+			{ 41380, "" }, -- Austere Earthsiege Diamond
+		},
+	},
+	DRUID_RESTO = {
+		red = {
+			{ 42144, "" }, -- Runed Dragon's Eye
+			{ 40113, "" }, -- Runed Cardinal Ruby
+			{ 39998, "", false, 40113 }, -- Runed Scarlet Ruby
+		},
+		yellow = {
+			{ 40155, "" }, -- Reckless Ametrine
+			{ 40051, "", false, 40155 }, -- Reckless Monarch Topaz
+		},
+		blue = {
+			{ 49110, "" }, -- Nightmare Tear
+			{ 42702, "", false, 49110 }, -- Enchanted Tear
+		},
+		meta = {
+			{ 41376, "" }, -- Revitalizing Skyflare Diamond
 		},
 	},
 	HUNTER_BM = {
@@ -18147,6 +19778,7 @@ for k, v in pairs({
 	[40012] = { 4, 3458, { int = 16 } }, -- Brilliant Autumn's Glow
 	[40026] = { 10, 3472, { sp = 9, spi = 8 } }, -- Purified Twilight Opal
 	[40037] = { 6, 3477, { crit = 8, str = 8 } }, -- Inscribed Monarch Topaz
+	[40043] = { 6, 3482, { agi = 8, crit = 8 } }, -- Deadly Monarch Topaz
 	[40044] = { 6, 3483, { agi = 8, hit = 8 } }, -- Glinting Monarch Topaz
 	[40048] = { 6, 3487, { crit = 8, sp = 9 } }, -- Potent Monarch Topaz
 	[40051] = { 6, 3490, { haste = 8, sp = 9 } }, -- Reckless Monarch Topaz
@@ -18162,12 +19794,14 @@ for k, v in pairs({
 	[40123] = { 4, 3526, { int = 20 } }, -- Brilliant King's Amber
 	[40133] = { 10, 3545, { sp = 12, spi = 10 } }, -- Purified Dreadstone
 	[40142] = { 6, 3549, { crit = 10, str = 10 } }, -- Inscribed Ametrine
+	[40147] = { 6, 3554, { agi = 10, crit = 10 } }, -- Deadly Ametrine
 	[40148] = { 6, 3555, { agi = 10, hit = 10 } }, -- Glinting Ametrine
 	[40152] = { 6, 3559, { crit = 10, sp = 12 } }, -- Potent Ametrine
 	[40155] = { 6, 3563, { haste = 10, sp = 12 } }, -- Reckless Ametrine
 	[40157] = { 6, 3565, { ap = 20, hit = 10 } }, -- Pristine Ametrine
 	[40162] = { 6, 3570, { exp = 10, hit = 10 } }, -- Accurate Ametrine
 	[41285] = { 1, 3621, { crit = 21 }, meta = { { 4, 5, 0, 2 } } }, -- Chaotic Skyflare Diamond
+	[41376] = { 1, 3633, { mp5 = 11 }, meta = { { 2, 5, 0, 2 } } }, -- Revitalizing Skyflare Diamond
 	[41380] = { 1, 3637, { sta = 32 }, meta = { { 4, 5, 0, 2 }, { 2, 5, 0, 1 } } }, -- Austere Earthsiege Diamond
 	[41398] = { 1, 3628, { agi = 21 }, meta = { { 2, 5, 0, 1 }, { 3, 5, 0, 1 }, { 4, 5, 0, 1 } } }, -- Relentless Earthsiege Diamond
 	[41401] = { 1, 3627, { int = 21 }, meta = { { 2, 5, 0, 1 }, { 3, 5, 0, 1 }, { 4, 5, 0, 1 } } }, -- Insightful Earthsiege Diamond
@@ -18182,6 +19816,7 @@ for k, v in pairs({
 
 for k, v in pairs({
 	[7676] = { "Thistle Tea", 1, 5, { { "X", "Crafted: Cooking", 185, 60, 13, "from a recipe", 0 } } },
+	[9088] = { "Gift of Arthas", 1, 38, { { "X", "Crafted: Alchemy", 171, 240, 13, "from a recipe", 0 } } },
 	[20520] = { "Dark Rune", 2, 0, {  } },
 	[20749] = { "Brilliant Wizard Oil", 1, 45, { { "X", "Crafted: Enchanting", 333, 300, 13, "from a recipe", 0 } } },
 	[22522] = { "Superior Wizard Oil", 1, 58, { { "X", "Crafted: Enchanting", 333, 340, 13, "from a recipe", 0 } } },
@@ -18214,6 +19849,7 @@ for k, v in pairs({
 	[40012] = { "Brilliant Autumn's Glow", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 13, "from a trainer", 0 } } },
 	[40026] = { "Purified Twilight Opal", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 14, "recipe drops from trash in Ulduar (10)", 20603 } } },
 	[40037] = { "Inscribed Monarch Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 14, "recipe drops from trash in Ulduar (10)", 20603 } } },
+	[40043] = { "Deadly Monarch Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 13, "recipe drops from Keristrasza in The Nexus (Heroic)", 10576 } } },
 	[40044] = { "Glinting Monarch Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 13, "recipe sold by Tiffany Cartier", 0 } } },
 	[40048] = { "Potent Monarch Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 13, "recipe sold by Tiffany Cartier", 0 } } },
 	[40051] = { "Reckless Monarch Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 13, "recipe sold by Tiffany Cartier", 0 } } },
@@ -18221,6 +19857,7 @@ for k, v in pairs({
 	[40058] = { "Accurate Monarch Topaz", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 390, 13, "from a recipe", 0 } } },
 	[40070] = { "Spellpower Elixir", 1, 70, { { "X", "Crafted: Alchemy", 171, 365, 13, "from a trainer", 0 } } },
 	[40073] = { "Elixir of Mighty Strength", 1, 70, { { "X", "Crafted: Alchemy", 171, 385, 13, "from a trainer", 0 } } },
+	[40076] = { "Guru's Elixir", 1, 70, { { "X", "Crafted: Alchemy", 171, 375, 13, "from a trainer", 0 } } },
 	[40078] = { "Elixir of Mighty Fortitude", 1, 70, { { "X", "Crafted: Alchemy", 171, 390, 13, "from a trainer", 0 } } },
 	[40093] = { "Indestructible Potion", 1, 70, { { "X", "Crafted: Alchemy", 171, 395, 13, "from a trainer", 0 } } },
 	[40109] = { "Elixir of Mighty Mageblood", 1, 70, { { "X", "Crafted: Alchemy", 171, 400, 13, "discovered while crafting", 0 } } },
@@ -18234,6 +19871,7 @@ for k, v in pairs({
 	[40123] = { "Brilliant King's Amber", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
 	[40133] = { "Purified Dreadstone", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
 	[40142] = { "Inscribed Ametrine", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
+	[40147] = { "Deadly Ametrine", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
 	[40148] = { "Glinting Ametrine", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
 	[40152] = { "Potent Ametrine", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
 	[40155] = { "Reckless Ametrine", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
@@ -18246,6 +19884,7 @@ for k, v in pairs({
 	[41165] = { "Saronite Razorheads", 3, 72, { { "X", "Crafted: Engineering", 202, 415, 13, "from a trainer", 0 } } },
 	[41167] = { "Heartseeker Scope", 3, 70, { { "X", "Crafted: Engineering", 202, 430, 13, "from a trainer", 0 } } },
 	[41285] = { "Chaotic Skyflare Diamond", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 420, 13, "recipe sold by Tiffany Cartier", 0 } } },
+	[41376] = { "Revitalizing Skyflare Diamond", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 420, 13, "recipe sold by Tiffany Cartier", 0 } } },
 	[41380] = { "Austere Earthsiege Diamond", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 420, 13, "recipe drops from King Ymiron in Utgarde Pinnacle or King Ymiron in Utgarde Pinnacle (Heroic)", 575 } } },
 	[41398] = { "Relentless Earthsiege Diamond", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 420, 13, "recipe sold by Tiffany Cartier", 0 } } },
 	[41401] = { "Insightful Earthsiege Diamond", 3, 0, { { "X", "Crafted: Jewelcrafting", 755, 420, 13, "recipe sold by Tiffany Cartier", 0 } } },

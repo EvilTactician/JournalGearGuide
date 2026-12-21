@@ -222,7 +222,7 @@ for prof, lst in CURATED.items():
     out = []
     pcls = CLASS_BIT[PROFILES[prof]["cls"]]
     for e in lst:
-        name, value, ohv = (e, None, None) if isinstance(e, str) else (tuple(e) + (None,))[:3]
+        name, value, ohv = (e, None, None) if isinstance(e, (str, int)) else (tuple(e) + (None,))[:3]
         # an item id names one item where several share a name (Mark of the Champion: melee and caster)
         placed, usable = False, False
         # (Wrath: one name for an item's normal and heroic versions: a value is the lowest version's, and a higher
