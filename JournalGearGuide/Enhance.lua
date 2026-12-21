@@ -438,17 +438,33 @@ local function wornAmmo()
 	end
 end
 
+-- The weapon type (subclass) of the main-hand weapon you have on; nil with none on, or one the client can't name.
+local function wornWeaponSub()
+	local w = P.worn and P.worn[16]
+	if not w or not w.id then return nil end
+	-- (a list's item: its class and subclass, 2xx for weapons)
+	local t = G.Item(w.id)
+	if t and t.sub then return t.sub >= 200 and t.sub < 300 and t.sub - 200 or nil end
+	local sub = GetItemInfo and select(7, GetItemInfo(w.id))
+	return sub and WEAPON_SUBCLASS[sub]
+end
+
 function G.ConsumablesFor()
 	local list = phased("consumables") and phased("consumables")[P.profileKey]
 	if not list then return nil end
 	local out, taken = {}, false
 	-- ammo for the ranged weapon you have on (both kinds when you have none, or one Gear Guide doesn't know)
 	local ammo = wornAmmo()
+	-- and the stone for the weapon you have on (a sharpening stone for a sword, a weightstone for a mace)
+	local weapon = wornWeaponSub()
 	for _, t in ipairs(list) do
 		if not t[3] then taken = false end
 		local kind = t[1] > 0 and G.ammo and G.ammo[t[1]]
+		local fits = t[1] > 0 and G.whet and G.whet[t[1]]
 		if kind and ammo and kind ~= ammo then
 			-- the other kind of ammo: left out
+		elseif fits and weapon and G.band(fits, 2 ^ weapon) == 0 then
+			-- a stone for another kind of weapon: left out (its alternative for yours takes its place)
 		elseif t[1] < 0 then
 			-- a spell of your own (a Shaman's weapon imbue, a Mage's Mana Gem): known when it's in your spellbook
 			-- (looked up by name)

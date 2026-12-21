@@ -1107,21 +1107,26 @@ _MAGE = _PRIEST_FLASK + [_OIL, Cheaper(_FEAST, ("Firecracker Salmon", "Spell pow
 # healing potion for Retribution and Protection, a healer's Dark Rune). Holy: Flask of the Frost Wyrm (Warcraft
 # Tavern's Elixir of Mighty Thoughts and Elixir of Lightning Speed the cheaper choice: the flask is worth more),
 # Brilliant Wizard Oil, Imperial Manta Steak, Runic Mana Potion. Retribution: Flask of Endless Rage (Elixir of Mighty
-# Strength), Adamantite Sharpening Stone, Dragonfin Filet, Potion of Speed. Protection: Flask of Stoneblood (Elixir of
-# Mighty Strength with Elixir of Mighty Fortitude), Superior Wizard Oil (its damage is mostly spells), Rhinolicious
-# Wormsteak (expertise), Indestructible Potion
+# Strength), Adamantite Sharpening Stone (a weightstone on a mace), Dragonfin Filet, Potion of Speed. Protection: Flask
+# of Stoneblood (Elixir of Mighty Strength with Elixir of Mighty Fortitude), Superior Wizard Oil (its damage is mostly
+# spells), Rhinolicious Wormsteak (expertise), Indestructible Potion. Each with Fish Feast for a group: first for Holy
+# (its spell power), after the spec's own food for Retribution and Protection
 _PALADIN_CONSUMABLES = {
     "PALADIN_HOLY": [Cheaper("Flask of the Frost Wyrm",
                              ("Elixir of Mighty Thoughts", "With Elixir of Lightning Speed, instead of a flask.")),
                      ("Elixir of Lightning Speed", "With Elixir of Mighty Thoughts, instead of a flask."),
-                     _OIL, "Imperial Manta Steak", "Runic Mana Potion", _RUNE],
+                     _OIL, Cheaper(_FEAST, ("Imperial Manta Steak", "Haste, when you eat alone.")), "Runic Mana Potion",
+                     _RUNE],
     "PALADIN_RET": [Cheaper("Flask of Endless Rage", "Elixir of Mighty Strength"),
-                    ("Adamantite Sharpening Stone", "Put it on your weapon."), "Dragonfin Filet", "Potion of Speed",
-                    "Runic Healing Potion"],
+                    [("Adamantite Sharpening Stone", "Put it on your weapon."),
+                     ("Adamantite Weightstone", "Put it on your weapon.")],
+                    Cheaper("Dragonfin Filet", ("Fish Feast", "Attack power, for your whole group: any cook makes it.")),
+                    "Potion of Speed", "Runic Healing Potion"],
     "PALADIN_PROT": [Cheaper("Flask of Stoneblood",
                              ("Elixir of Mighty Strength", "With Elixir of Mighty Fortitude, instead of a flask.")),
                      ("Elixir of Mighty Fortitude", "With Elixir of Mighty Strength, instead of a flask."),
-                     ("Superior Wizard Oil", "Put it on your weapon."), "Rhinolicious Wormsteak",
+                     ("Superior Wizard Oil", "Put it on your weapon."),
+                     Cheaper("Rhinolicious Wormsteak", ("Fish Feast", "Stamina, for your whole group: any cook makes it.")),
                      "Indestructible Potion", "Runic Healing Potion"],
 }
 CONSUMABLES = {

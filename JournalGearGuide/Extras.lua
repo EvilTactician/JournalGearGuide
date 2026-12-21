@@ -1114,7 +1114,8 @@ G.consumables = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
-		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
+		{ 12404, "Put it on your weapon.", true }, -- Dense Sharpening Stone
+		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
@@ -1124,7 +1125,8 @@ G.consumables = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
-		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
+		{ 12404, "Put it on your weapon.", true }, -- Dense Sharpening Stone
+		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
@@ -1134,7 +1136,8 @@ G.consumables = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
-		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
+		{ 12404, "Put it on your weapon.", true }, -- Dense Sharpening Stone
+		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
 		{ 13442, "" }, -- Mighty Rage Potion
@@ -1226,7 +1229,8 @@ G.consumables = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
-		{ 12404, "Put it on your weapon; a mace takes a Dense Weightstone instead.", true }, -- Dense Sharpening Stone
+		{ 12404, "Put it on your weapon.", true }, -- Dense Sharpening Stone
+		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 33004, "" }, -- Clamlette Magnifique
 		{ 13444, "" }, -- Major Mana Potion
 		{ 13446, "" }, -- Major Healing Potion
@@ -1279,6 +1283,13 @@ G.ammo = {
 	[15997] = 3, -- Thorium Shells
 	[18042] = 2, -- Thorium Headed Arrow
 }
+G.whet = {
+	[8928] = 173555, -- Instant Poison VI
+	[12404] = 33219, -- Dense Sharpening Stone
+	[12643] = 9264, -- Dense Weightstone
+	[18262] = 42483, -- Elemental Sharpening Stone
+	[20844] = 173555, -- Deadly Poison V
+}
 
 G.professionConsumables = {
 	[202] = { -- Engineering
@@ -1322,6 +1333,7 @@ G.extraItems = {
 	[11649] = { "Lesser Arcanum of Voracity", 2, 0, { { "Q", 4484, "Libram of Voracity", 0, 0, 0, 55, 50, { 4484, "Libram of Voracity", 1, 0, 1 }, { 4484, "Libram of Voracity", 1, 0, 1 }, 0 } } },
 	[12216] = { "Spiced Chili Crab", 1, 40, { { "X", "Crafted: Cooking", 185, 225, 0, "recipe sold by Banalash", 0 } } },
 	[12404] = { "Dense Sharpening Stone", 1, 35, { { "X", "Crafted: Blacksmithing", 164, 250, 0, "from a trainer", 0 } } },
+	[12643] = { "Dense Weightstone", 1, 35, { { "X", "Crafted: Blacksmithing", 164, 250, 0, "from a trainer", 0 } } },
 	[12645] = { "Thorium Shield Spike", 2, 0, { { "X", "Crafted: Blacksmithing", 164, 275, 0, "from a recipe", 0 } } },
 	[12662] = { "Demonic Rune", 2, 0, { { "D", 229, 0.1, "Burning Felguard" }, { "D", 309, 0.163, "Mad Servant" }, { "D", 429, 0.549, "Wildspawn Trickster, Wildspawn Rogue, Wildspawn Shadowstalker and others" }, { "D", 329, 0.08, "Balnazzar" }, { "B", "Lord Kazzak", "the Blasted Lands", 0.626, 0 } } },
 	[12820] = { "Winterfall Firewater", 1, 45, {  } },

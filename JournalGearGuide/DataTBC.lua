@@ -9836,6 +9836,7 @@ G.consumablesTBC = {
 		{ 22854, "" }, -- Flask of Relentless Assault
 		{ 22824, "", false, 22854 }, -- Elixir of Major Strength
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
+		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
 		{ 22829, "" }, -- Super Healing Potion
@@ -9951,6 +9952,7 @@ G.consumablesTBC = {
 		{ 22854, "" }, -- Flask of Relentless Assault
 		{ 22824, "", false, 22854 }, -- Elixir of Major Strength
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
+		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
 		{ 22829, "" }, -- Super Healing Potion
@@ -9959,6 +9961,7 @@ G.consumablesTBC = {
 		{ 22854, "" }, -- Flask of Relentless Assault
 		{ 22824, "", false, 22854 }, -- Elixir of Major Strength
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
+		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
 		{ 22829, "" }, -- Super Healing Potion
@@ -9967,6 +9970,7 @@ G.consumablesTBC = {
 		{ 22854, "" }, -- Flask of Relentless Assault
 		{ 22824, "", false, 22854 }, -- Elixir of Major Strength
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
+		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 27658, "" }, -- Roasted Clefthoof
 		{ 22838, "" }, -- Haste Potion
 		{ 22829, "" }, -- Super Healing Potion
@@ -9975,6 +9979,7 @@ G.consumablesTBC = {
 		{ 22851, "" }, -- Flask of Fortification
 		{ 22834, "", false, 22851 }, -- Elixir of Major Defense
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
+		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 33052, "" }, -- Fisherman's Feast
 		{ 22849, "" }, -- Ironshield Potion
 		{ 22829, "" }, -- Super Healing Potion
@@ -10060,6 +10065,12 @@ for k, v in pairs({
 	[32882] = 3, -- Hellfire Shot
 	[32883] = 3, -- Felbane Slugs
 }) do if G.ammo[k] == nil then G.ammo[k] = v end end
+for k, v in pairs({
+	[21927] = 173555, -- Instant Poison VII
+	[22054] = 173555, -- Deadly Poison VII
+	[23529] = 33219, -- Adamantite Sharpening Stone
+	[28421] = 9264, -- Adamantite Weightstone
+}) do if G.whet[k] == nil then G.whet[k] = v end end
 
 G.professionConsumablesTBC = {
 }
@@ -10736,6 +10747,7 @@ for k, v in pairs({
 	[28056] = { "Blackflight Arrow", 1, 65, { { "V", "Floyd Pinkus <Innkeeper>", 3000, 0, 0, 8, 0, 2 }, { "V", "Sid Limbardi <Innkeeper>", 3000, 0, 0, 8, 0, 1 }, { "V", "Zurai <Merchant>", 3000, 0, 0, 8, 0, 2 }, { "V", "Innkeeper Coryth Stoktron <Innkeeper>", 3000, 0, 0, 8 }, { "V", "Dod'ss <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Matron Qualia <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Nancila <General Goods>", 3000, 0, 0, 8, 0, 1 }, { "V", "Fabian Lanzonelli <General Goods & Bags>", 3000, 0, 0, 8, 0, 1 }, { "V", "Eral <General Goods>", 3000, 0, 0, 8 }, { "V", "Nalama the Merchant <General Goods>", 3000, 0, 0, 8 }, { "V", "Supply Officer Shandria <General Goods & Repairs>", 3000, 0, 0, 8, 0, 1 }, { "V", "Supply Officer Isabel <General Goods & Repairs>", 3000, 0, 0, 8, 0, 2 }, { "V", "Korthul <Bowyer & Gunsmith>", 3000, 0, 0, 8, 0, 2 }, { "V", "Trop Rendlimb <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Daggle Ironshaper <Guns & Ammunition>", 3000, 0, 0, 8, 0, 1 }, { "V", "Salle Sunforge <General Goods>", 3000, 0, 0, 8, 0, 1 }, { "V", "Supply Master Broog <Supplies>", 3000, 0, 0, 8, 0, 2 }, { "V", "Quartermaster Drake <Supplies>", 3000, 0, 0, 8, 0, 1 }, { "V", "Raiza <Throwing Weapons & Ammunition>", 3000, 0, 0, 8, 0, 2 }, { "V", "Karnaze <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Tanaide <General Goods>", 3000, 0, 0, 8, 0, 1 }, { "V", "Dealer Digriz <General Goods>", 3000, 0, 0, 8 }, { "V", "Lukra <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Kizzie <General Supplies>", 3000, 0, 0, 8 }, { "V", "Alorya <General Goods>", 3000, 0, 0, 8 }, { "V", "Dorni <General Goods>", 3000, 0, 0, 8 }, { "V", "\"Slim\" <Shady Dealer>", 3000, 0, 0, 8 }, { "V", "Loolruna <Armorer>", 3000, 0, 0, 8, 0, 1 }, { "V", "Provisioner Tsaalt", 3000, 0, 0, 8 }, { "V", "Galgrom <Provisioner>", 3000, 0, 0, 8 }, { "V", "Dealer Hazzin <General Provisioner>", 3000, 0, 0, 8 }, { "V", "Dealer Dunar <General Provisioner>", 3000, 0, 0, 8 }, { "V", "Supply Officer Pestle <General Goods & Repairs>", 3000, 0, 0, 8, 0, 1 }, { "V", "Cymbre Starsong <General Goods>", 3000, 0, 0, 8 }, { "V", "Ruogo <General Goods>", 3000, 0, 0, 8 }, { "V", "Krugash <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Bembil Knockhammer <General Goods>", 3000, 0, 0, 8, 0, 1 }, { "V", "Sarinei Whitestar <General Goods>", 3000, 0, 0, 8 }, { "V", "Oronok Torn-heart <Hermit & Trader>", 3000, 0, 0, 8 }, { "V", "Tasaldan <Ammunition>", 3000, 0, 0, 8, 0, 2 }, { "V", "Banro <Ammunition>", 3000, 0, 0, 8, 0, 1 }, { "V", "Wyrmcult Provisioner", 3000, 0, 0, 8 }, { "V", "Ogri'la Merchant <General Goods>", 3000, 0, 0, 8 }, { "V", "Horus <Innkeeper>", 3000, 0, 0, 8 }, { "V", "Mortog Steamhead", 3000, 0, 0, 8 }, { "V", "Tyrael Flamekissed <General Goods>", 3000, 0, 0, 12 }, { "V", "Marksman Bova <Specialty Ammunition Vendor>", 3000, 0, 0, 8 }, { "V", "Archer Delvinar <Specialty Ammunition Vendor>", 3000, 0, 0, 8 }, { "V", "Gangrenus <General Goods>", 3000, 0, 0, 8 } } },
 	[28061] = { "Ironbite Shell", 1, 65, { { "V", "Floyd Pinkus <Innkeeper>", 3000, 0, 0, 8, 0, 2 }, { "V", "Sid Limbardi <Innkeeper>", 3000, 0, 0, 8, 0, 1 }, { "V", "Zurai <Merchant>", 3000, 0, 0, 8, 0, 2 }, { "V", "Innkeeper Coryth Stoktron <Innkeeper>", 3000, 0, 0, 8 }, { "V", "Dod'ss <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Matron Qualia <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Nancila <General Goods>", 3000, 0, 0, 8, 0, 1 }, { "V", "Fabian Lanzonelli <General Goods & Bags>", 3000, 0, 0, 8, 0, 1 }, { "V", "Eral <General Goods>", 3000, 0, 0, 8 }, { "V", "Nalama the Merchant <General Goods>", 3000, 0, 0, 8 }, { "V", "Supply Officer Shandria <General Goods & Repairs>", 3000, 0, 0, 8, 0, 1 }, { "V", "Supply Officer Isabel <General Goods & Repairs>", 3000, 0, 0, 8, 0, 2 }, { "V", "Korthul <Bowyer & Gunsmith>", 3000, 0, 0, 8, 0, 2 }, { "V", "Trop Rendlimb <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Daggle Ironshaper <Guns & Ammunition>", 3000, 0, 0, 8, 0, 1 }, { "V", "Salle Sunforge <General Goods>", 3000, 0, 0, 8, 0, 1 }, { "V", "Supply Master Broog <Supplies>", 3000, 0, 0, 8, 0, 2 }, { "V", "Quartermaster Drake <Supplies>", 3000, 0, 0, 8, 0, 1 }, { "V", "Raiza <Throwing Weapons & Ammunition>", 3000, 0, 0, 8, 0, 2 }, { "V", "Karnaze <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Tanaide <General Goods>", 3000, 0, 0, 8, 0, 1 }, { "V", "Dealer Digriz <General Goods>", 3000, 0, 0, 8 }, { "V", "Lukra <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Kizzie <General Supplies>", 3000, 0, 0, 8 }, { "V", "Alorya <General Goods>", 3000, 0, 0, 8 }, { "V", "Dorni <General Goods>", 3000, 0, 0, 8 }, { "V", "\"Slim\" <Shady Dealer>", 3000, 0, 0, 8 }, { "V", "Loolruna <Armorer>", 3000, 0, 0, 8, 0, 1 }, { "V", "Provisioner Tsaalt", 3000, 0, 0, 8 }, { "V", "Mixie Farshot <Gun Merchant>", 3000, 0, 0, 8, 0, 2 }, { "V", "Galgrom <Provisioner>", 3000, 0, 0, 8 }, { "V", "Dealer Hazzin <General Provisioner>", 3000, 0, 0, 8 }, { "V", "Dealer Dunar <General Provisioner>", 3000, 0, 0, 8 }, { "V", "Supply Officer Pestle <General Goods & Repairs>", 3000, 0, 0, 8, 0, 1 }, { "V", "Cymbre Starsong <General Goods>", 3000, 0, 0, 8 }, { "V", "Ruogo <General Goods>", 3000, 0, 0, 8 }, { "V", "Krugash <General Goods>", 3000, 0, 0, 8, 0, 2 }, { "V", "Bembil Knockhammer <General Goods>", 3000, 0, 0, 8, 0, 1 }, { "V", "Sarinei Whitestar <General Goods>", 3000, 0, 0, 8 }, { "V", "Oronok Torn-heart <Hermit & Trader>", 3000, 0, 0, 8 }, { "V", "Tasaldan <Ammunition>", 3000, 0, 0, 8, 0, 2 }, { "V", "Banro <Ammunition>", 3000, 0, 0, 8, 0, 1 }, { "V", "Wyrmcult Provisioner", 3000, 0, 0, 8 }, { "V", "Ogri'la Merchant <General Goods>", 3000, 0, 0, 8 }, { "V", "Kerpow Blastwrench <Weapon Merchant>", 3000, 0, 0, 8 }, { "V", "Horus <Innkeeper>", 3000, 0, 0, 8 }, { "V", "Mortog Steamhead", 3000, 0, 0, 8 }, { "V", "Tyrael Flamekissed <General Goods>", 3000, 0, 0, 12 }, { "V", "Marksman Bova <Specialty Ammunition Vendor>", 3000, 0, 0, 8 }, { "V", "Archer Delvinar <Specialty Ammunition Vendor>", 3000, 0, 0, 8 }, { "V", "Gangrenus <General Goods>", 3000, 0, 0, 8 } } },
 	[28103] = { "Adept's Elixir", 1, 50, { { "Q", 9903, "The Biggest of Them All", 0, 8, 690, 64, 62, { 9903, "The Biggest of Them All", 1, 1, 1 }, { 9845, "Angling to Beat the Competition", 1, 1, 2 }, 0 }, { "Q", 9905, "Maktu's Revenge", 0, 8, 0, 64, 62, { 9834, "Natural Armor", 1, 0, 2 }, { 9905, "Maktu's Revenge", 1, 0, 1 }, 0 }, { "Q", 11093, "Hungry Nether Rays", 0, 8, 0, 70, 70, { 11093, "Hungry Nether Rays", 1, 0, 1 }, { 11093, "Hungry Nether Rays", 1, 0, 1 }, 0 }, { "X", "Crafted: Alchemy", 171, 300, 0, "from a trainer", 0 } } },
+	[28421] = { "Adamantite Weightstone", 2, 60, { { "X", "Crafted: Blacksmithing", 164, 350, 8, "recipe sold by Fedryen Swiftspear (Honored)", 0 } } },
 	[29186] = { "Arcanum of the Defender", 2, 70, { { "V", "Alurmi <Keepers of Time Quartermaster>", 1000000, 989, 6, 8 } } },
 	[29187] = { "Inscription of Endurance", 2, 70, { { "V", "Apprentice Darius", 300000, 967, 5, 8 } } },
 	[29189] = { "Arcanum of Renewal", 2, 70, { { "V", "Logistics Officer Ulrike <Honor Hold Quartermaster>", 1000000, 946, 6, 8, 0, 1 } } },

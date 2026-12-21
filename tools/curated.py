@@ -627,7 +627,7 @@ WARLOCK_CONSUMABLES = [[("Brilliant Wizard Oil", "Put it on your weapon."), ("Wi
 MAGE_CONSUMABLES = WARLOCK_CONSUMABLES + [("Demonic Rune", "Costs some health.")]
 WARRIOR_DPS_CONSUMABLES = ["Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
                            [("Elemental Sharpening Stone", "Put it on your weapon."),
-                            ("Dense Sharpening Stone", "Put it on your weapon; a mace takes a Dense Weightstone instead.")],
+                            ("Dense Sharpening Stone", "Put it on your weapon."), ("Dense Weightstone", "Put it on your weapon.")],
                            # +20 Strength is +40 attack power for a warrior: more than Clamlette, for 15 minutes
                            [("Smoked Desert Dumplings", "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique "
                                                         "(an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)."),
@@ -703,7 +703,7 @@ CONSUMABLES = {
                      "Major Healing Potion", "Major Mana Potion"],
     "PALADIN_RET": ["Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
                     [("Elemental Sharpening Stone", "Put it on your weapon."),
-                     ("Dense Sharpening Stone", "Put it on your weapon; a mace takes a Dense Weightstone instead.")],
+                     ("Dense Sharpening Stone", "Put it on your weapon."), ("Dense Weightstone", "Put it on your weapon.")],
                     "Clamlette Magnifique", "Major Mana Potion", "Major Healing Potion"],
     "WARRIOR_PROT": ["Flask of the Titans", "Elixir of Superior Defense",
                      ["Dirge's Kickin' Chimaerok Chops", "Spiced Chili Crab"], "Greater Stoneshield Potion",

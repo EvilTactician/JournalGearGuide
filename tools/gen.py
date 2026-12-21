@@ -1129,6 +1129,14 @@ for i in sorted(extra_items):
     if items[i]["class"] == 6 and items[i]["subclass"] in (2, 3) and items[i]["name"] in _cons:
         X.append("\t[%d] = %d, -- %s" % (i, items[i]["subclass"], items[i]["name"]))
 X.append(merge_close("ammo"))
+# stones and the like: the weapon types they go on (Spell.dbc's weapon subclass mask: a sharpening stone's swords,
+# axes, polearms and daggers, a weightstone's maces, staves and fist weapons), shown only for the one you have on
+X.append(merge_open("whet"))
+for i in sorted(extra_items):
+    sp = SPELLS.get(items[i].get("spellid_1") or 0)
+    if sp and sp[68] == 2 and sp[69] and items[i]["name"] in _cons:
+        X.append("\t[%d] = %d, -- %s" % (i, sp[69], items[i]["name"]))
+X.append(merge_close("whet"))
 X.append("")
 X.append(("G.professionConsumables%s = {" % SFX) if TBC else "G.professionConsumables = {")
 for prof, lst in PROFESSION_CONSUMABLES.items():
