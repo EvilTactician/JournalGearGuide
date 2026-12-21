@@ -166,7 +166,9 @@ local function item(id)
 	if not t then return nil end
 	if not t.id then
 		t.id, t.name, t.inv, t.sub, t.ilvl, t.req, t.quality, t.classes, t.races, t.unique, t.stats, t.sources =
-			id, t[1], t[2], t[3], t[4], t[5], t[6], t[7], t[8], t[9] == 1, t[10], t[11]
+			id, t[1], t[2], t[3], t[4], t[5], t[6], t[7], t[8], (t[9] or 0) >= 1, t[10], t[11]
+		-- a ring or trinket sharing a limit category with another (a normal and a heroic version): one of them worn
+		t.limit = (t[9] or 0) >= 2 and t[9] or nil
 		-- the profession and skill needed to wear it (Engineering goggles)
 		t.prof, t.profRank = t[12], t[13]
 		t.class, t.subclass = math.floor(t.sub / 100), t.sub % 100
@@ -1349,10 +1351,18 @@ function G.BuildPairRow(row, prof, profileKey)
 
 	-- the two best in slot; the two best you can get now (you wear two), and before them the best of the easiest
 	-- ones (Easy, else Medium, else Hard) when it's easier to get than both
+	-- (never two that share a limit category: a normal and a heroic Deathbringer's Will can't be worn together)
+	local function clash(list, c)
+		if not c.item.limit then return false end
+		for _, o in ipairs(list) do
+			if o.item.limit == c.item.limit then return true end
+		end
+		return false
+	end
 	local finals, now, top = {}, {}, {}
 	for _, c in ipairs(pool) do
-		if #finals < 2 then table.insert(finals, c) end
-		if c.open and #top < 2 then table.insert(top, c) end
+		if #finals < 2 and not clash(finals, c) then table.insert(finals, c) end
+		if c.open and #top < 2 and not clash(top, c) then table.insert(top, c) end
 	end
 	local first, band
 	if #top > 0 then

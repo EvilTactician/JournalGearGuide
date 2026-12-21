@@ -579,7 +579,8 @@ CL.append("-- are the files to change.")
 CL.append("--")
 CL.append("--   instances[key] = { name, raid, players, stage (progression stage that opens it), level, map }")
 CL.append("--   items[id] = { name, inventory type, class*100+subclass, item level, required level, quality,")
-CL.append("--                 classes (bit mask of classes that can use it), races (bit mask, 0 = all), unique,")
+CL.append("--                 classes (bit mask of classes that can use it), races (bit mask, 0 = all), unique (1,")
+CL.append("--                 or a limit category plus one: one of them worn),")
 CL.append("--                 stats = { ... }, sources = { ... } }")
 CL.append("--   a source:  { \"D\", instance, chance (all its bosses together), \"who\" }   a drop")
 CL.append("--              { \"C\", instance, chance, \"chest\" }                         a chest")
@@ -610,6 +611,10 @@ for i in sorted(keep):
     if WOTLK and not races and (it.get("FlagsExtra") or 0) & 3 in (1, 2):
         races = 690 if it["FlagsExtra"] & 1 else 1101
     uniq = 1 if (it.get("maxcount") or 0) == 1 else 0
+    # (Wrath: a ring or trinket whose normal and heroic versions share a limit category, so only one is worn: its
+    # category, plus one, in place of the 1: Deathbringer's Will, the Ashen Verdict's rings)
+    if it["InventoryType"] in (11, 12) and (it.get("ItemLimitCategory") or 0):
+        uniq = it["ItemLimitCategory"] + 1
     prof = ", %d, %d" % (it["RequiredSkill"], it["RequiredSkillRank"]) if (it.get("RequiredSkill") or 0) else ""
     L.append("\t[%d] = { %s, %d, %d, %d, %d, %d, %d, %d, %d, %s, %s%s }," % (
         i, lstr(it["name"]), it["InventoryType"], it["class"] * 100 + it["subclass"], it["ItemLevel"], it["RequiredLevel"],
