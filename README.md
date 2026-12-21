@@ -1,10 +1,10 @@
-# Journal: Gear Guide 2.5.2-alpha
+# Journal: Gear Guide 2.5.3-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-2.5.2--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-2.5.3--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -274,7 +274,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **2.5.2-alpha** (in development) | Hunter's Wrath lists for levels 71 to 80 (Beast Mastery, Marksmanship and Survival), checked against Warcraft Tavern for every phase, with gems, enchants, ammo and consumables. A Pet section for Hunters in every expansion: your pet's level, happiness and talents, which pet to have and where to tame one; in Wrath, the Ferocity talent build, saved to DragonUI where it keeps pet builds. Retribution's Darkmoon Card: Greatness is the strength one. |
+| **2.5.3-alpha** (in development) | Hunter's Wrath lists for levels 71 to 80 (Beast Mastery, Marksmanship and Survival), checked against Warcraft Tavern for every phase, with gems, enchants, ammo and consumables. A Pet section for Hunters in every expansion: your pet's level, happiness and talents, which pet to have and where to tame one; in Wrath, the Ferocity talent build, saved to DragonUI where it keeps pet builds. Retribution's Darkmoon Card: Greatness is the strength one. Where a list has more than one potion, each in-fight potion's tooltip says you get one per fight, and which is the recommended one (in every expansion). |
 | **2.4.0** (now) | Paladin's Wrath lists for levels 71 to 80 (Holy, Protection and Retribution), checked against Warcraft Tavern for every phase, with gems, enchants, librams and consumables. The Culling of Stratholme's wave bosses, Chrono-Lord Epoch and Gundrak's Drakkari Elemental now count as sources for every class. A sharpening stone or a weightstone is recommended for the weapon you have on (in every expansion). |
 | 2.3.0 | Mage's Wrath lists for levels 71 to 80 (Arcane, Fire and Frost), checked against Warcraft Tavern for every phase, with gems, enchants and consumables (including a Mana Gem to conjure before the fight). Mages and priests in Wrath get their weapon oil back (Brilliant Wizard Oil, Superior Wizard Oil before it), and Holy and Discipline their Dark Rune. |
 | 2.2.0 | Priest's Wrath lists for levels 71 to 80, checked against Warcraft Tavern for every phase: Discipline and Holy each get their own (they share one in Classic and The Burning Crusade), and Shadow. Halls of Stone's Tribunal chest and the Violet Hold's Cyanigosa now count as sources, and a weapon enchant's proc counts for the specs that want it (Black Magic for Shadow). In Wrath, the enchants only a profession can put on its own gear are suggested when you have it (a tailor's embroidery, an enchanter's ring enchants, a leatherworker's fur lining, an engineer's tinkers, a scribe's shoulder inscription, and a blacksmith's extra socket beside the enchant), and engineers get their injector kits and sapper charges. |

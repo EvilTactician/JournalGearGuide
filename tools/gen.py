@@ -1099,6 +1099,18 @@ for prof, lst in CONSUMABLES.items():
             opts.append((ids[0], note, name))
         if opts:
             rows.append((0 if opts[0][0] > 0 and _groups.get(items[opts[0][0]].get("spellid_1") or 0) else 1, n, opts))
+    # Potions: one per fight (one drunk just before the pull doesn't count). Where a list has two or more, each
+    # in-fight one says so: the first the recommended one, a mana potion only for fights heavy on mana.
+    def _potion(i):
+        return i > 0 and items[i]["class"] == 0 and items[i]["subclass"] == 1
+    _pots = [r for r in rows if _potion(r[2][0][0])]
+    if len(_pots) >= 2:
+        _fight = sorted([r for r in _pots if r[2][0][1] != "Drink it just before the pull."], key=lambda r: r[1])
+        for k, r in enumerate(_fight):
+            note = ("The recommended one potion per fight." if k == 0 else
+                    "One potion per fight. For mana intensive fights only." if "Mana" in r[2][0][2] else
+                    "One potion per fight.")
+            r[2][:] = [(i, note, name) for i, _, name in r[2]]
     # { id, note, alternative: the entry's later options, shown when the ones before them aren't open yet,
     #   the item it's the cheaper choice for (a Cheaper pair: both shown) }; a negative id is a spell of your own
     for _, n, opts in sorted(rows, key=lambda r: r[0]):

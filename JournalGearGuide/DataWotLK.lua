@@ -17690,8 +17690,8 @@ G.consumablesWotLK = {
 		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 43000, "" }, -- Dragonfin Filet
 		{ 43015, "Attack power, for your whole group: any cook makes it.", false, 43000, feast = true }, -- Fish Feast
-		{ 40211, "" }, -- Potion of Speed
-		{ 33447, "" }, -- Runic Healing Potion
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
+		{ 33447, "One potion per fight." }, -- Runic Healing Potion
 	},
 	PALADIN_PROT = {
 		{ 46379, "" }, -- Flask of Stoneblood
@@ -17700,8 +17700,8 @@ G.consumablesWotLK = {
 		{ 22522, "Put it on your weapon." }, -- Superior Wizard Oil
 		{ 42994, "" }, -- Rhinolicious Wormsteak
 		{ 43015, "Stamina, for your whole group: any cook makes it.", false, 42994, feast = true }, -- Fish Feast
-		{ 40093, "" }, -- Indestructible Potion
-		{ 33447, "" }, -- Runic Healing Potion
+		{ 40093, "The recommended one potion per fight." }, -- Indestructible Potion
+		{ 33447, "One potion per fight." }, -- Runic Healing Potion
 	},
 	HUNTER_BM = {
 		{ 46377, "" }, -- Flask of Endless Rage
@@ -17716,8 +17716,8 @@ G.consumablesWotLK = {
 		{ 43015, "Attack power, for your whole group: any cook makes it.", false, 34754, feast = true }, -- Fish Feast
 		{ 43005, "Feed it to your pet: 30 Strength and Stamina for an hour. Its recipe costs Dalaran Cooking Awards, from the daily cooking quests in Dalaran." }, -- Spiced Mammoth Treats
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
-		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
-		{ 33448, "" }, -- Runic Mana Potion
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
+		{ 33448, "One potion per fight. For mana intensive fights only." }, -- Runic Mana Potion
 	},
 	HUNTER_MM = {
 		{ 46377, "" }, -- Flask of Endless Rage
@@ -17732,8 +17732,8 @@ G.consumablesWotLK = {
 		{ 43015, "Attack power, for your whole group: any cook makes it.", false, 42999, feast = true }, -- Fish Feast
 		{ 43005, "Feed it to your pet: 30 Strength and Stamina for an hour. Its recipe costs Dalaran Cooking Awards, from the daily cooking quests in Dalaran." }, -- Spiced Mammoth Treats
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
-		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
-		{ 33448, "" }, -- Runic Mana Potion
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
+		{ 33448, "One potion per fight. For mana intensive fights only." }, -- Runic Mana Potion
 	},
 	HUNTER_SV = {
 		{ 46377, "" }, -- Flask of Endless Rage
@@ -17748,8 +17748,8 @@ G.consumablesWotLK = {
 		{ 43015, "Attack power, for your whole group: any cook makes it.", false, 42999, feast = true }, -- Fish Feast
 		{ 43005, "Feed it to your pet: 30 Strength and Stamina for an hour. Its recipe costs Dalaran Cooking Awards, from the daily cooking quests in Dalaran." }, -- Spiced Mammoth Treats
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
-		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
-		{ 33448, "" }, -- Runic Mana Potion
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
+		{ 33448, "One potion per fight. For mana intensive fights only." }, -- Runic Mana Potion
 	},
 	MAGE_ARCANE = {
 		{ 46376, "" }, -- Flask of the Frost Wyrm
@@ -17760,7 +17760,7 @@ G.consumablesWotLK = {
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
-		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
 		{ -42985, "Conjure one before a fight; it's essentially an extra mana potion." }, -- spell:42985
 	},
 	MAGE_FIRE = {
@@ -17772,7 +17772,7 @@ G.consumablesWotLK = {
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
-		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
 		{ -42985, "Conjure one before a fight; it's essentially an extra mana potion." }, -- spell:42985
 	},
 	MAGE_FROST = {
@@ -17784,7 +17784,7 @@ G.consumablesWotLK = {
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
-		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
 		{ -42985, "Conjure one before a fight; it's essentially an extra mana potion." }, -- spell:42985
 	},
 	PRIEST_DISC = {
@@ -17818,7 +17818,7 @@ G.consumablesWotLK = {
 		{ 43015, "Spell power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34767, "Spell power, when you eat alone.", false, 43015 }, -- Firecracker Salmon
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
-		{ 40211, "Your one potion in the fight." }, -- Potion of Speed
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
 	},
 	ROGUE_SWORDS = {
 		{ 46377, "" }, -- Flask of Endless Rage
@@ -17827,8 +17827,8 @@ G.consumablesWotLK = {
 		{ 43233, "Put it on your off hand." }, -- Deadly Poison IX
 		{ 42995, "Armor penetration: until you reach its cap, then Fish Feast." }, -- Hearty Rhino
 		{ 43015, "Attack power, for your whole group: any cook makes it.", false, 42995, feast = true }, -- Fish Feast
-		{ 40211, "" }, -- Potion of Speed
-		{ 33447, "" }, -- Runic Healing Potion
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
+		{ 33447, "One potion per fight." }, -- Runic Healing Potion
 		{ 7676, "" }, -- Thistle Tea
 	},
 	ROGUE_DAGGERS = {
@@ -17838,8 +17838,8 @@ G.consumablesWotLK = {
 		{ 43233, "Put it on your off hand." }, -- Deadly Poison IX
 		{ 43015, "Attack power, for your whole group: any cook makes it." }, -- Fish Feast
 		{ 34766, "", false, 43015 }, -- Poached Northern Sculpin
-		{ 40211, "" }, -- Potion of Speed
-		{ 33447, "" }, -- Runic Healing Potion
+		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
+		{ 33447, "One potion per fight." }, -- Runic Healing Potion
 		{ 7676, "" }, -- Thistle Tea
 	},
 }

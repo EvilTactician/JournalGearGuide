@@ -1118,8 +1118,8 @@ G.consumables = {
 		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
-		{ 13442, "" }, -- Mighty Rage Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13442, "The recommended one potion per fight." }, -- Mighty Rage Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	WARRIOR_FURY = {
 		{ 13452, "" }, -- Elixir of the Mongoose
@@ -1129,8 +1129,8 @@ G.consumables = {
 		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
-		{ 13442, "" }, -- Mighty Rage Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13442, "The recommended one potion per fight." }, -- Mighty Rage Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	WARRIOR_FURY_TG = {
 		{ 13452, "" }, -- Elixir of the Mongoose
@@ -1140,8 +1140,8 @@ G.consumables = {
 		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
-		{ 13442, "" }, -- Mighty Rage Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13442, "The recommended one potion per fight." }, -- Mighty Rage Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	SHAMAN_ELE = {
 		{ 13512, "" }, -- Flask of Supreme Power
@@ -1156,15 +1156,15 @@ G.consumables = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 33004, "" }, -- Clamlette Magnifique
-		{ 13444, "" }, -- Major Mana Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13444, "The recommended one potion per fight." }, -- Major Mana Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	SHAMAN_ENH_DW = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 33004, "" }, -- Clamlette Magnifique
-		{ 13444, "" }, -- Major Mana Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13444, "The recommended one potion per fight." }, -- Major Mana Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	SHAMAN_RESTO = {
 		{ 13511, "" }, -- Flask of Distilled Wisdom
@@ -1221,9 +1221,9 @@ G.consumables = {
 		{ 20750, "Put it on your weapon.", true }, -- Wizard Oil
 		{ 21023, "" }, -- Dirge's Kickin' Chimaerok Chops
 		{ 12216, "", true }, -- Spiced Chili Crab
-		{ 13455, "" }, -- Greater Stoneshield Potion
-		{ 13446, "" }, -- Major Healing Potion
-		{ 13444, "" }, -- Major Mana Potion
+		{ 13455, "The recommended one potion per fight." }, -- Greater Stoneshield Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
+		{ 13444, "One potion per fight. For mana intensive fights only." }, -- Major Mana Potion
 	},
 	PALADIN_RET = {
 		{ 13452, "" }, -- Elixir of the Mongoose
@@ -1232,17 +1232,17 @@ G.consumables = {
 		{ 12404, "Put it on your weapon.", true }, -- Dense Sharpening Stone
 		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 33004, "" }, -- Clamlette Magnifique
-		{ 13444, "" }, -- Major Mana Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13444, "The recommended one potion per fight." }, -- Major Mana Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	WARRIOR_PROT = {
 		{ 13510, "" }, -- Flask of the Titans
 		{ 13445, "" }, -- Elixir of Superior Defense
 		{ 21023, "" }, -- Dirge's Kickin' Chimaerok Chops
 		{ 12216, "", true }, -- Spiced Chili Crab
-		{ 13455, "" }, -- Greater Stoneshield Potion
-		{ 13446, "" }, -- Major Healing Potion
-		{ 13442, "" }, -- Mighty Rage Potion
+		{ 13455, "The recommended one potion per fight." }, -- Greater Stoneshield Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
+		{ 13442, "One potion per fight." }, -- Mighty Rage Potion
 	},
 	DRUID_BEAR = {
 		{ 13510, "" }, -- Flask of the Titans

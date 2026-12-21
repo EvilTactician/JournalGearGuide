@@ -9774,8 +9774,8 @@ G.consumablesTBC = {
 		{ 21927, "Put it on your main hand." }, -- Instant Poison VII
 		{ 22054, "Put it on your off hand, the faster weapon." }, -- Deadly Poison VII
 		{ 33872, "" }, -- Spicy Hot Talbuk
-		{ 22838, "" }, -- Haste Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 		{ 7676, "" }, -- Thistle Tea
 	},
 	ROGUE_DAGGERS = {
@@ -9784,8 +9784,8 @@ G.consumablesTBC = {
 		{ 21927, "Put it on your main hand." }, -- Instant Poison VII
 		{ 22054, "Put it on your off hand, the faster dagger." }, -- Deadly Poison VII
 		{ 33872, "" }, -- Spicy Hot Talbuk
-		{ 22838, "" }, -- Haste Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 		{ 7676, "" }, -- Thistle Tea
 	},
 	PRIEST_HEAL = {
@@ -9803,8 +9803,8 @@ G.consumablesTBC = {
 		{ 32067, "With Adept's Elixir, in place of the flask." }, -- Elixir of Draenic Wisdom
 		{ 22522, "Put it on your weapon." }, -- Superior Wizard Oil
 		{ 27657, "" }, -- Blackened Basilisk
-		{ 22839, "" }, -- Destruction Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22839, "The recommended one potion per fight." }, -- Destruction Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 	},
 	MAGE_FIRE = {
 		{ 22866, "" }, -- Flask of Pure Death
@@ -9812,8 +9812,8 @@ G.consumablesTBC = {
 		{ 32067, "With Elixir of Major Firepower, in place of the flask." }, -- Elixir of Draenic Wisdom
 		{ 22522, "Put it on your weapon." }, -- Superior Wizard Oil
 		{ 27657, "" }, -- Blackened Basilisk
-		{ 22839, "" }, -- Destruction Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22839, "The recommended one potion per fight." }, -- Destruction Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 	},
 	MAGE_FROST = {
 		{ 22866, "" }, -- Flask of Pure Death
@@ -9821,16 +9821,16 @@ G.consumablesTBC = {
 		{ 32067, "With Elixir of Major Frost Power, in place of the flask." }, -- Elixir of Draenic Wisdom
 		{ 22522, "Put it on your weapon." }, -- Superior Wizard Oil
 		{ 27657, "" }, -- Blackened Basilisk
-		{ 22839, "" }, -- Destruction Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22839, "The recommended one potion per fight." }, -- Destruction Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 	},
 	PALADIN_PROT = {
 		{ 22851, "" }, -- Flask of Fortification
 		{ 22834, "", false, 22851 }, -- Elixir of Major Defense
 		{ 22522, "Put it on your weapon." }, -- Superior Wizard Oil
 		{ 33052, "" }, -- Fisherman's Feast
-		{ 22849, "" }, -- Ironshield Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22849, "The recommended one potion per fight." }, -- Ironshield Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 	},
 	PALADIN_RET = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -9838,8 +9838,8 @@ G.consumablesTBC = {
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
 		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 27658, "" }, -- Roasted Clefthoof
-		{ 22838, "" }, -- Haste Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 	},
 	PRIEST_SHADOW = {
 		{ 22866, "" }, -- Flask of Pure Death
@@ -9847,8 +9847,8 @@ G.consumablesTBC = {
 		{ 32067, "With Elixir of Major Shadow Power, in place of the flask." }, -- Elixir of Draenic Wisdom
 		{ 22522, "Put it on your weapon." }, -- Superior Wizard Oil
 		{ 31673, "" }, -- Crunchy Serpent
-		{ 22839, "" }, -- Destruction Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22839, "The recommended one potion per fight." }, -- Destruction Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 	},
 	DRUID_BALANCE = {
 		{ 22861, "" }, -- Flask of Blinding Light
@@ -9856,8 +9856,8 @@ G.consumablesTBC = {
 		{ 32067, "With Adept's Elixir, in place of the flask." }, -- Elixir of Draenic Wisdom
 		{ 22522, "Put it on your weapon." }, -- Superior Wizard Oil
 		{ 27657, "" }, -- Blackened Basilisk
-		{ 22839, "" }, -- Destruction Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22839, "The recommended one potion per fight." }, -- Destruction Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 	},
 	DRUID_RESTO = {
 		{ 22853, "" }, -- Flask of Mighty Restoration
@@ -9872,15 +9872,15 @@ G.consumablesTBC = {
 		{ 22854, "" }, -- Flask of Relentless Assault
 		{ 22831, "", false, 22854 }, -- Elixir of Major Agility
 		{ 33872, "" }, -- Spicy Hot Talbuk
-		{ 22838, "" }, -- Haste Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 	},
 	DRUID_BEAR = {
 		{ 22851, "" }, -- Flask of Fortification
 		{ 22831, "", false, 22851 }, -- Elixir of Major Agility
 		{ 33052, "" }, -- Fisherman's Feast
-		{ 22849, "" }, -- Ironshield Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22849, "The recommended one potion per fight." }, -- Ironshield Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 	},
 	SHAMAN_ELE = {
 		{ 22861, "" }, -- Flask of Blinding Light
@@ -9888,8 +9888,8 @@ G.consumablesTBC = {
 		{ 32067, "With Adept's Elixir, in place of the flask." }, -- Elixir of Draenic Wisdom
 		{ -25489, "Put it on your weapon.", imbue = true }, -- spell:25489
 		{ 27657, "" }, -- Blackened Basilisk
-		{ 22839, "" }, -- Destruction Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22839, "The recommended one potion per fight." }, -- Destruction Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 	},
 	SHAMAN_RESTO = {
 		{ 22853, "" }, -- Flask of Mighty Restoration
@@ -9905,9 +9905,9 @@ G.consumablesTBC = {
 		{ 22831, "", false, 22854 }, -- Elixir of Major Agility
 		{ -25505, "Put it on your weapon.", imbue = true }, -- spell:25505
 		{ 27658, "" }, -- Roasted Clefthoof
-		{ 22838, "" }, -- Haste Potion
-		{ 22832, "" }, -- Super Mana Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 	},
 	SHAMAN_ENH_DW = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -9915,9 +9915,9 @@ G.consumablesTBC = {
 		{ -25505, "Put it on your main hand.", imbue = true }, -- spell:25505
 		{ -25489, "Put it on your off hand.", imbue = true }, -- spell:25489
 		{ 27658, "" }, -- Roasted Clefthoof
-		{ 22838, "" }, -- Haste Potion
-		{ 22832, "" }, -- Super Mana Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 	},
 	WARLOCK_SHADOW = {
 		{ 22866, "" }, -- Flask of Pure Death
@@ -9925,8 +9925,8 @@ G.consumablesTBC = {
 		{ 32067, "With Elixir of Major Shadow Power, in place of the flask." }, -- Elixir of Draenic Wisdom
 		{ 41194, "Make it with Create Spellstone and put it on your weapon." }, -- Master Spellstone
 		{ 27657, "" }, -- Blackened Basilisk
-		{ 22839, "" }, -- Destruction Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22839, "The recommended one potion per fight." }, -- Destruction Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 		{ 19337, "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, then put your usual trinkets back on." }, -- The Black Book
 	},
 	WARLOCK_FIRE = {
@@ -9935,8 +9935,8 @@ G.consumablesTBC = {
 		{ 32067, "With Elixir of Major Firepower, in place of the flask." }, -- Elixir of Draenic Wisdom
 		{ 40773, "Make it with Create Firestone and put it on your weapon." }, -- Master Firestone
 		{ 27657, "" }, -- Blackened Basilisk
-		{ 22839, "" }, -- Destruction Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22839, "The recommended one potion per fight." }, -- Destruction Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 		{ 19337, "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, then put your usual trinkets back on." }, -- The Black Book
 	},
 	PALADIN_HOLY = {
@@ -9954,8 +9954,8 @@ G.consumablesTBC = {
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
 		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 27658, "" }, -- Roasted Clefthoof
-		{ 22838, "" }, -- Haste Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 	},
 	WARRIOR_FURY = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -9963,8 +9963,8 @@ G.consumablesTBC = {
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
 		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 27658, "" }, -- Roasted Clefthoof
-		{ 22838, "" }, -- Haste Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 	},
 	WARRIOR_FURY_TG = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -9972,8 +9972,8 @@ G.consumablesTBC = {
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
 		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 27658, "" }, -- Roasted Clefthoof
-		{ 22838, "" }, -- Haste Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 	},
 	WARRIOR_PROT = {
 		{ 22851, "" }, -- Flask of Fortification
@@ -9981,8 +9981,8 @@ G.consumablesTBC = {
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
 		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 33052, "" }, -- Fisherman's Feast
-		{ 22849, "" }, -- Ironshield Potion
-		{ 22829, "" }, -- Super Healing Potion
+		{ 22849, "The recommended one potion per fight." }, -- Ironshield Potion
+		{ 22829, "One potion per fight." }, -- Super Healing Potion
 	},
 	HUNTER_BM = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -9998,8 +9998,8 @@ G.consumablesTBC = {
 		{ 28061, "", true }, -- Ironbite Shell
 		{ 27659, "" }, -- Warp Burger
 		{ 33874, "Feed it to your pet: 20 Strength and Stamina for an hour. Its recipe comes in the Barrel of Fish and Crate of Meat from The Rokk's daily cooking quests in Lower City, Shattrath." }, -- Kibler's Bits
-		{ 22838, "" }, -- Haste Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 	},
 	HUNTER_MM = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -10015,8 +10015,8 @@ G.consumablesTBC = {
 		{ 28061, "", true }, -- Ironbite Shell
 		{ 27659, "" }, -- Warp Burger
 		{ 33874, "Feed it to your pet: 20 Strength and Stamina for an hour. Its recipe comes in the Barrel of Fish and Crate of Meat from The Rokk's daily cooking quests in Lower City, Shattrath." }, -- Kibler's Bits
-		{ 22838, "" }, -- Haste Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 	},
 	HUNTER_SV = {
 		{ 22854, "" }, -- Flask of Relentless Assault
@@ -10032,8 +10032,8 @@ G.consumablesTBC = {
 		{ 28061, "", true }, -- Ironbite Shell
 		{ 27659, "" }, -- Warp Burger
 		{ 33874, "Feed it to your pet: 20 Strength and Stamina for an hour. Its recipe comes in the Barrel of Fish and Crate of Meat from The Rokk's daily cooking quests in Lower City, Shattrath." }, -- Kibler's Bits
-		{ 22838, "" }, -- Haste Potion
-		{ 22832, "" }, -- Super Mana Potion
+		{ 22838, "The recommended one potion per fight." }, -- Haste Potion
+		{ 22832, "One potion per fight. For mana intensive fights only." }, -- Super Mana Potion
 	},
 }
 
