@@ -671,6 +671,23 @@ local function build(panel)
 		end
 		return out
 	end
+	local function petHasBuild(b)
+		local at = petCells()
+		if not at then return false end
+		local want, got = {}, 0
+		for _, x in ipairs(b.cells) do
+			local cell = at[x[1] .. ":" .. x[2]]
+			if not cell then return false end
+			want[cell[1]] = x[3]
+		end
+		for i = 1, (GetNumTalents(1, false, true) or 0) do
+			local _, _, _, _, rank = GetTalentInfo(1, i, false, true)
+			local link = GetTalentLink(1, i, false, true)
+			local id = link and tonumber(link:match("Htalent:(%d+)"))
+			if id and (rank or 0) ~= (want[id] or 0) then return false end
+		end
+		return true
+	end
 	local function petSaved(b)
 		local api, talents = dragonPetAPI(), petTalents(b)
 		return api and talents and type(api.HasPetTalentBuild) == "function" and api.HasPetTalentBuild(b.tree, b.name, talents)
@@ -712,7 +729,7 @@ local function build(panel)
 	petButton:SetSize(20, 20)
 	petButton.icon = petButton:CreateTexture(nil, "ARTWORK")
 	petButton.icon:SetAllPoints(petButton)
-	petButton.icon:SetTexture("Interface\\Icons\\INV_Misc_Book_07")
+	petButton.icon:SetTexture("Interface\\Icons\\Ability_Hunter_BeastTraining")
 	petButton:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
 	petButton:SetScript("OnEnter", function (self) if self.build then petBuildTip(self, self.build) end end)
 	petButton:SetScript("OnLeave", function () GameTooltip:Hide() end)
@@ -742,7 +759,7 @@ local function build(panel)
 		if has then
 			local pl = UnitLevel("pet") or 0
 			local kind = {}
-			if family then table.insert(kind, family) end
+			if family and family ~= UnitName("pet") then table.insert(kind, family) end
 			if tree then table.insert(kind, tree) end
 			r.portrait = true
 			r.name = "|cffffffff" .. (UnitName("pet") or "?") .. "|r" .. (#kind > 0 and ("  |cff9d9d9d(" .. table.concat(kind, ", ") .. ")|r") or "")
@@ -769,6 +786,7 @@ local function build(panel)
 		table.insert(rows, r)
 		-- its talents
 		local t = { num = "Talents", icon = "Interface\\Icons\\Ability_Hunter_BeastTraining" }
+		local applied = false
 		local unspent = has and GetUnspentTalentPoints and GetUnspentTalentPoints(false, true) or 0
 		if wrath then
 			local b = petBuild(v)
@@ -785,12 +803,10 @@ local function build(panel)
 					or "16 points, a pet's at level 80 (Beast Mastery's last talent gives 4 more)."),
 				"A pet gets its first talent point at level 20 and another every 4 levels." }
 			if b and dragonPetAPI() then
-				t.click = function () savePetBuild(b) end
-				t.how = petSaved(b) and "|cff40ff40In DragonUI's pet builds|r"
-					or (petCells() and "|cff9d9d9dClick to save it to DragonUI|r" or "|cff9d9d9dA Ferocity pet out saves it|r")
-				table.insert(t.tip, petSaved(b) and "Already in DragonUI's pet builds."
-					or "Click to save it to DragonUI's pet builds (with a Ferocity pet out), then load it onto your pet from its talent page.")
+				table.insert(t.tip, "The pet book by the title saves it to DragonUI's pet builds (with a Ferocity pet out): "
+					.. "load it onto your pet from its talent page.")
 			end
+			applied = has and b and petHasBuild(b)
 		else
 			t.name = "|cffffffffPet talents|r"
 			t.source = "Your pet gets a talent point at level 20 and another every 4 levels: spend them on its talent page."
@@ -801,6 +817,8 @@ local function build(panel)
 			if unspent > 0 then
 				t.state = "|cffff9933" .. unspent .. " to spend|r"
 				todo = todo + 1
+			elseif applied then
+				t.state = "|cff40ff40Applied|r"
 			elseif (UnitLevel("pet") or 0) >= 20 then
 				t.state = "|cff40ff40All spent|r"
 			else
@@ -1246,11 +1264,11 @@ local function build(panel)
 		r:SetHeight(34)
 		r.num = r:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
 		r.num:SetPoint("TOPLEFT", r, "TOPLEFT", 4, -4)
-		r.num:SetWidth(36)
+		r.num:SetWidth(50)
 		r.num:SetJustifyH("LEFT")
 		r.icon = r:CreateTexture(nil, "ARTWORK")
 		r.icon:SetSize(28, 28)
-		r.icon:SetPoint("TOPLEFT", r, "TOPLEFT", 38, -3)
+		r.icon:SetPoint("TOPLEFT", r, "TOPLEFT", 52, -3)
 		r.name = r:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 		r.name:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 6, -1)
 		r.name:SetJustifyH("LEFT")
@@ -1728,7 +1746,7 @@ local function build(panel)
 					st.icon:SetDesaturated(not e.open)
 					-- the main hand mixes one- and two-handers: which this one is
 					-- (a long name like Atiesh's gets the shorter wording, so "better" isn't cut off)
-					st.name:SetWidth(width - 230)
+					st.name:SetWidth(width - 244)
 					st.name:SetText(itemName(e.item))
 					if r.mixedHands or e.handsCompare then
 						local cmp = e.handsCompare
@@ -1740,13 +1758,13 @@ local function build(panel)
 							kind .. (wins and ": better" or ""), wins and "better" or kind }
 						for _, t in ipairs(tries) do
 							st.name:SetText(itemName(e.item) .. "  |cff9d9d9d(" .. t .. ")|r")
-							if st.name:GetStringWidth() <= width - 230 then break end
+							if st.name:GetStringWidth() <= width - 244 then break end
 						end
 					end
 					-- an optional extra (Manual Crowd Pummeler) says so on its line too, not just in its tooltip
 					local note = G.curatedNotes and G.curatedNotes[e.item.id]
 					st.source:SetText(G.SourceText(e.src) .. ((note and note:find("^Optional")) and hint("optional") or ""))
-					st.source:SetWidth(width - 230)
+					st.source:SetWidth(width - 244)
 					-- a source that wraps makes its row taller, and the rows below move down
 					local extra = math.max(0, math.ceil(st.source:GetStringHeight()) - 13)
 					st:SetHeight(34 + extra)
@@ -1788,9 +1806,9 @@ local function build(panel)
 				st.num:SetText("")
 				st.icon:SetTexture(CAP_ICONS[cl.key] or "Interface\\Icons\\INV_Misc_QuestionMark")
 				st.icon:SetDesaturated(false)
-				st.name:SetWidth(width - 230)
+				st.name:SetWidth(width - 244)
 				st.name:SetText("|cffffffff" .. cl.name .. "|r")
-				st.source:SetWidth(width - 230)
+				st.source:SetWidth(width - 244)
 				st.source:SetText(string.format("You: |cffffffff%d|r   This list: |cffffffff%d|r   Cap: |cffffffff%d|r", cl.now, cl.list, cl.need)
 					.. (cl.dual and string.format("   Auto attacks: |cffffffff%d|r", cl.dual) or ""))
 				-- the verdict is on what you have now (the list's total is there to read, not judged): top, against the
@@ -1859,9 +1877,9 @@ local function build(panel)
 					local name = GetItemInfo(g.item)
 					if not name then J.QueryItem(g.item) end
 					st.name:SetText("|cffffffff" .. (name or g.name) .. "|r")
-					st.name:SetWidth(width - 230)
+					st.name:SetWidth(width - 244)
 					st.source:SetText("Crafted: Inscription (" .. g.rank .. ")" .. (gs.hint and hint(gs.hint) or ""))
-					st.source:SetWidth(width - 230)
+					st.source:SetWidth(width - 244)
 					-- a source that wraps makes its row taller, and the rows below move down
 					local extra = math.max(0, math.ceil(st.source:GetStringHeight()) - 13)
 					st:SetHeight(34 + extra)
@@ -1912,9 +1930,9 @@ local function build(panel)
 				st.num:SetText(pr.num)
 				if pr.portrait then SetPortraitTexture(st.icon, "pet") else st.icon:SetTexture(pr.icon) end
 				st.icon:SetDesaturated(false)
-				st.name:SetWidth(width - 230)
+				st.name:SetWidth(width - 244)
 				st.name:SetText(pr.name)
-				st.source:SetWidth(width - 230)
+				st.source:SetWidth(width - 244)
 				st.source:SetText(pr.source or "")
 				local extra = math.max(0, math.ceil(st.source:GetStringHeight()) - 13)
 				st:SetHeight(34 + extra)
