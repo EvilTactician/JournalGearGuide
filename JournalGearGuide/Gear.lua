@@ -713,12 +713,19 @@ local function build(panel)
 				end
 				return (GetItemInfo(id)) or "?"
 			end
-			if c.cheaperOf then
+			if c.cheaperOf and c.feast then
+				-- (a group feast after the spec's own food: not cheaper, just what to eat when it's set out)
+				GameTooltip:AddLine(nameOf(c.cheaperOf) .. " is the stronger choice, but if someone sets out a "
+					.. nameOf(c.id) .. " you can eat from it instead.", 1, 0.6, 0.2, true)
+			elseif c.cheaperOf then
 				if not covered[c.cheaperOf] then GameTooltip:AddLine("The cheaper choice: use it when you can't get " .. nameOf(c.cheaperOf) .. ".",
 					1, 0.6, 0.2, true) end
 			else
 				for _, o in ipairs(self.list or {}) do
-					if o.cheaperOf == c.id and not covered[o.id] then
+					if o.cheaperOf == c.id and o.feast then
+						GameTooltip:AddLine("The stronger choice. If someone sets out a " .. nameOf(o.id)
+							.. ", you can eat from that instead.", 0.25, 1, 0.25, true)
+					elseif o.cheaperOf == c.id and not covered[o.id] then
 						GameTooltip:AddLine("The best choice, but it takes effort. " .. nameOf(o.id) .. " is the cheaper choice.",
 							0.25, 1, 0.25, true)
 					end

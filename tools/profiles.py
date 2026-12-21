@@ -37,6 +37,10 @@ MELEE_WOTLK = dict(ap=1.0, hit=1.9, mhit=1.9, crit=1.15, mcrit=1.15, haste=1.35,
 # Casters and healers at level 80: spell power is the yardstick, hit counts up to its cap (Enhance.lua's caps).
 CASTER_WOTLK = dict(sp=1.0, dmg=1.0, hit=1.6, shit=1.6, crit=0.7, scrit=0.7, haste=0.85, shaste=0.85, sta=0.05, spen=0.05)
 HEALER_WOTLK = dict(sp=1.0, heal=1.0, crit=0.5, scrit=0.5, haste=0.7, shaste=0.7, int=0.45, spi=0.4, mp5=0.5, sta=0.05)
+# Wrath tanks: flat weights, as The Burning Crusade's (no cap maths): defense (to 540 a raid tank's first need),
+# stamina, then avoidance, block value, expertise and hit for threat
+TANK_WOTLK = dict(sta=1.0, armor=0.05, **{"def": 1.3}, dodge=1.0, parry=0.9, block=0.5, bv=0.5, hit=0.5, mhit=0.5,
+                  exp=0.7, agi=0.5, str=0.5)
 
 
 def w(base, **extra):
@@ -97,14 +101,20 @@ PROFILES = {
     "PALADIN_HOLY": dict(cls="PALADIN", name="Holy", role="Healer", weapons="caster", onehand=True, ranged="relic",
                          w=w(HEALER, int=0.9, spi=0.15),
                          # Holy Guidance turns intellect into spell power; Illumination refunds mana on crits
-                         wtbc=w(HEALER_TBC, int=1.0, mp5=1.0, crit=0.6, scrit=0.6, haste=0.5, shaste=0.5, spi=0.1)),
+                         wtbc=w(HEALER_TBC, int=1.0, mp5=1.0, crit=0.6, scrit=0.6, haste=0.5, shaste=0.5, spi=0.1),
+                         # Wrath: intellect first (Divine Intellect, Illumination, Divine Plea), then spell power,
+                         # crit, haste; spirit next to nothing
+                         wwotlk=w(HEALER_WOTLK, int=1.1, crit=0.6, scrit=0.6, haste=0.5, shaste=0.5, mp5=0.6, spi=0.05)),
     "PALADIN_PROT": dict(cls="PALADIN", name="Protection", role="Tank", weapons="tank", ranged="relic",
                          w=w(TANK, sp=0.4, dmg=0.4, str=0.3, agi=0.4, int=0.1, dps=2),
                          # Touched by the Light turns strength into spell power, so spell damage gear counts for less
-                         wtbc=w(TANK_TBC, sp=0.3, dmg=0.3, int=0.1, dps=2)),
+                         wtbc=w(TANK_TBC, sp=0.3, dmg=0.3, int=0.1, dps=2),
+                         wwotlk=w(TANK_WOTLK, sp=0.2, dmg=0.2, int=0.05, dps=2)),
     "PALADIN_RET": dict(cls="PALADIN", name="Retribution", role="Melee damage", weapons="2h", ranged="relic",
                         w=w(MELEE, str=2.0, agi=1.0, int=0.2, sp=0.2, dps=12),
-                        wtbc=w(MELEE_TBC, str=2.2, agi=0.8, int=0.1, sp=0.2, dps=9)),
+                        wtbc=w(MELEE_TBC, str=2.2, agi=0.8, int=0.1, sp=0.2, dps=9),
+                        # Wrath: strength (Divine Strength, Kings), hit to its cap, expertise, crit, haste
+                        wwotlk=w(MELEE_WOTLK, str=2.3, agi=1.0, int=0.1, sp=0.3, arp=0.8, haste=1.0, mhaste=1.0, dps=9)),
     # Hunters: one gear base, a list per spec for its glyphs and talents. Steady, Aimed and Multi-Shot hit for a
     # whole swing of the ranged weapon, so a slow one, slightly. Survival's talents turn agility into attack power.
     "HUNTER_BM": dict(cls="HUNTER", name="Beast Mastery", role="Ranged damage", weapons="hunter", ranged="ranged",

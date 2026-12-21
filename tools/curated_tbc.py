@@ -776,7 +776,7 @@ CONSUMABLES = {
                      ("Superior Wizard Oil", "Put it on your weapon."), "Fisherman's Feast", "Ironshield Potion",
                      "Super Healing Potion"],
     "PALADIN_RET": [Cheaper("Flask of Relentless Assault", "Elixir of Major Strength"),
-                    ("Adamantite Sharpening Stone", "Put it on your weapon."), "Roasted Clefthoof", "Haste Potion",
+                    [("Adamantite Sharpening Stone", "Put it on your weapon."), ("Adamantite Weightstone", "Put it on your weapon.")], "Roasted Clefthoof", "Haste Potion",
                     "Super Healing Potion"],
     "PRIEST_SHADOW": [Cheaper("Flask of Pure Death", "Elixir of Major Shadow Power"),
                       ("Elixir of Draenic Wisdom", "With Elixir of Major Shadow Power, in place of the flask."),
@@ -834,7 +834,7 @@ CONSUMABLES["PALADIN_HOLY"] = CONSUMABLES["PRIEST_HEAL"]
 for _k in ("WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_FURY_TG"):
     CONSUMABLES[_k] = CONSUMABLES["PALADIN_RET"]
 CONSUMABLES["WARRIOR_PROT"] = [Cheaper("Flask of Fortification", "Elixir of Major Defense"),
-                               ("Adamantite Sharpening Stone", "Put it on your weapon."), "Fisherman's Feast",
+                               [("Adamantite Sharpening Stone", "Put it on your weapon."), ("Adamantite Weightstone", "Put it on your weapon.")], "Fisherman's Feast",
                                "Ironshield Potion", "Super Healing Potion"]
 for _k in ("HUNTER_BM", "HUNTER_MM", "HUNTER_SV"):
     CONSUMABLES[_k] = CONSUMABLES["HUNTER"]

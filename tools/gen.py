@@ -855,7 +855,7 @@ print("done", file=sys.stderr)
 
 # ---------------------------------------------------------------- Extras.lua: enchants, glyphs, consumables
 from crafts import Crafts, CLASSIC_CAP
-from curated import GLYPHS, consumable_options, Cheaper
+from curated import GLYPHS, consumable_options, Cheaper, Feast
 if WOTLK:
     from curated_wotlk import CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES, GEMS
 elif TBC:
@@ -1105,7 +1105,9 @@ for prof, lst in CONSUMABLES.items():
         pair = isinstance(lst[n], Cheaper) and len(opts) == 2
         for k, (i, note, name) in enumerate(opts):
             if pair and k:
-                X.append("\t\t{ %d, %s, false, %d }, -- %s" % (i, lstr(note), opts[0][0], name))
+                # (a feast after the spec's own food: the one to eat when someone sets it out)
+                feast = ", feast = true" if isinstance(lst[n], Feast) else ""
+                X.append("\t\t{ %d, %s, false, %d%s }, -- %s" % (i, lstr(note), opts[0][0], feast, name))
             else:
                 # a weapon imbue (a spell whose effect is a temporary enchant: 54) takes an oil's or a stone's place
                 sp = SPELLS.get(-i) if i < 0 else None
@@ -1129,6 +1131,14 @@ for i in sorted(extra_items):
     if items[i]["class"] == 6 and items[i]["subclass"] in (2, 3) and items[i]["name"] in _cons:
         X.append("\t[%d] = %d, -- %s" % (i, items[i]["subclass"], items[i]["name"]))
 X.append(merge_close("ammo"))
+# stones and the like: the weapon types they go on (Spell.dbc's weapon subclass mask: a sharpening stone's swords,
+# axes, polearms and daggers, a weightstone's maces, staves and fist weapons), shown only for the one you have on
+X.append(merge_open("whet"))
+for i in sorted(extra_items):
+    sp = SPELLS.get(items[i].get("spellid_1") or 0)
+    if sp and sp[68] == 2 and sp[69] and items[i]["name"] in _cons:
+        X.append("\t[%d] = %d, -- %s" % (i, sp[69], items[i]["name"]))
+X.append(merge_close("whet"))
 X.append("")
 X.append(("G.professionConsumables%s = {" % SFX) if TBC else "G.professionConsumables = {")
 for prof, lst in PROFESSION_CONSUMABLES.items():
