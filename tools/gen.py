@@ -1099,6 +1099,18 @@ for prof, lst in CONSUMABLES.items():
             opts.append((ids[0], note, name))
         if opts:
             rows.append((0 if opts[0][0] > 0 and _groups.get(items[opts[0][0]].get("spellid_1") or 0) else 1, n, opts))
+    # Potions: one per fight (one drunk just before the pull doesn't count). Where a list has two or more, each
+    # in-fight one says so: the first the recommended one, a mana potion only for fights heavy on mana.
+    def _potion(i):
+        return i > 0 and items[i]["class"] == 0 and items[i]["subclass"] == 1
+    _pots = [r for r in rows if _potion(r[2][0][0])]
+    if len(_pots) >= 2:
+        _fight = sorted([r for r in _pots if r[2][0][1] != "Drink it just before the pull."], key=lambda r: r[1])
+        for k, r in enumerate(_fight):
+            note = ("The recommended one potion per fight." if k == 0 else
+                    "One potion per fight. For mana intensive fights only." if "Mana" in r[2][0][2] else
+                    "One potion per fight.")
+            r[2][:] = [(i, note, name) for i, _, name in r[2]]
     # { id, note, alternative: the entry's later options, shown when the ones before them aren't open yet,
     #   the item it's the cheaper choice for (a Cheaper pair: both shown) }; a negative id is a spell of your own
     for _, n, opts in sorted(rows, key=lambda r: r[0]):
@@ -1251,6 +1263,20 @@ for key, (cls, name, trees) in all_builds().items():
     for t in trees:
         X.append("\t\t{ " + ", ".join("{ %d, %d, %d }" % x for x in t) + " },")
     X.append("\t} },")
+X.append("}")
+
+# hunter pets (tools/pets.py): the Ferocity build by the pet's points, and where to tame a wolf
+from pets import pet_builds, wolves
+X.append("")
+X.append("-- petBuilds[points] = { { tier, column, rank } }: the Ferocity tree's")
+X.append("G.petBuilds = {")
+for points, b in sorted(pet_builds().items()):
+    X.append("\t[%d] = { %s }," % (points, ", ".join("{ %d, %d, %d }" % x for x in b)))
+X.append("}")
+X.append("-- petWolves = { { name, min level, max level, zone, kind (\"\", \"rare\" or \"spirit\": a spirit beast) } }")
+X.append("G.petWolves = {")
+for w in wolves(db):
+    X.append("\t{ %s, %d, %d, %s, %s }," % (lstr(w[0]), w[1], w[2], lstr(w[3]), lstr(w[4])))
 X.append("}")
 
 # talents that add spell hit, for the hit cap (tools/talentbuilds.py talent_hit)

@@ -1118,8 +1118,8 @@ G.consumables = {
 		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
-		{ 13442, "" }, -- Mighty Rage Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13442, "The recommended one potion per fight." }, -- Mighty Rage Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	WARRIOR_FURY = {
 		{ 13452, "" }, -- Elixir of the Mongoose
@@ -1129,8 +1129,8 @@ G.consumables = {
 		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
-		{ 13442, "" }, -- Mighty Rage Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13442, "The recommended one potion per fight." }, -- Mighty Rage Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	WARRIOR_FURY_TG = {
 		{ 13452, "" }, -- Elixir of the Mongoose
@@ -1140,8 +1140,8 @@ G.consumables = {
 		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
 		{ 33004, "", true }, -- Clamlette Magnifique
-		{ 13442, "" }, -- Mighty Rage Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13442, "The recommended one potion per fight." }, -- Mighty Rage Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	SHAMAN_ELE = {
 		{ 13512, "" }, -- Flask of Supreme Power
@@ -1156,15 +1156,15 @@ G.consumables = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 33004, "" }, -- Clamlette Magnifique
-		{ 13444, "" }, -- Major Mana Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13444, "The recommended one potion per fight." }, -- Major Mana Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	SHAMAN_ENH_DW = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
 		{ 33004, "" }, -- Clamlette Magnifique
-		{ 13444, "" }, -- Major Mana Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13444, "The recommended one potion per fight." }, -- Major Mana Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	SHAMAN_RESTO = {
 		{ 13511, "" }, -- Flask of Distilled Wisdom
@@ -1221,9 +1221,9 @@ G.consumables = {
 		{ 20750, "Put it on your weapon.", true }, -- Wizard Oil
 		{ 21023, "" }, -- Dirge's Kickin' Chimaerok Chops
 		{ 12216, "", true }, -- Spiced Chili Crab
-		{ 13455, "" }, -- Greater Stoneshield Potion
-		{ 13446, "" }, -- Major Healing Potion
-		{ 13444, "" }, -- Major Mana Potion
+		{ 13455, "The recommended one potion per fight." }, -- Greater Stoneshield Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
+		{ 13444, "One potion per fight. For mana intensive fights only." }, -- Major Mana Potion
 	},
 	PALADIN_RET = {
 		{ 13452, "" }, -- Elixir of the Mongoose
@@ -1232,17 +1232,17 @@ G.consumables = {
 		{ 12404, "Put it on your weapon.", true }, -- Dense Sharpening Stone
 		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
 		{ 33004, "" }, -- Clamlette Magnifique
-		{ 13444, "" }, -- Major Mana Potion
-		{ 13446, "" }, -- Major Healing Potion
+		{ 13444, "The recommended one potion per fight." }, -- Major Mana Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
 	},
 	WARRIOR_PROT = {
 		{ 13510, "" }, -- Flask of the Titans
 		{ 13445, "" }, -- Elixir of Superior Defense
 		{ 21023, "" }, -- Dirge's Kickin' Chimaerok Chops
 		{ 12216, "", true }, -- Spiced Chili Crab
-		{ 13455, "" }, -- Greater Stoneshield Potion
-		{ 13446, "" }, -- Major Healing Potion
-		{ 13442, "" }, -- Mighty Rage Potion
+		{ 13455, "The recommended one potion per fight." }, -- Greater Stoneshield Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
+		{ 13442, "One potion per fight." }, -- Mighty Rage Potion
 	},
 	DRUID_BEAR = {
 		{ 13510, "" }, -- Flask of the Titans
@@ -1540,6 +1540,104 @@ G.talentBuilds = {
 		{  },
 		{ { 1, 2, 5 }, { 1, 3, 3 }, { 2, 1, 3 }, { 2, 3, 3 }, { 3, 1, 3 }, { 3, 2, 1 }, { 4, 1, 2 }, { 4, 2, 3 }, { 4, 3, 3 }, { 5, 2, 1 }, { 6, 3, 3 }, { 7, 2, 1 }, { 7, 3, 5 }, { 8, 2, 2 }, { 8, 3, 2 }, { 9, 1, 3 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 5 }, { 11, 2, 1 } },
 	} },
+}
+
+-- petBuilds[points] = { { tier, column, rank } }: the Ferocity tree's
+G.petBuilds = {
+	[16] = { { 1, 1, 2 }, { 1, 2, 1 }, { 2, 2, 1 }, { 2, 3, 3 }, { 3, 1, 3 }, { 4, 3, 3 }, { 5, 1, 1 }, { 5, 3, 1 }, { 6, 3, 1 } },
+	[20] = { { 1, 1, 2 }, { 1, 2, 1 }, { 2, 2, 1 }, { 2, 3, 3 }, { 2, 4, 1 }, { 3, 1, 3 }, { 4, 3, 3 }, { 5, 1, 1 }, { 5, 3, 1 }, { 6, 1, 2 }, { 6, 3, 2 } },
+}
+-- petWolves = { { name, min level, max level, zone, kind ("", "rare" or "spirit": a spirit beast) } }
+G.petWolves = {
+	{ "Ragged Young Wolf", 1, 1, "Dun Morogh", "" },
+	{ "Young Scavenger", 1, 1, "Tirisfal Glades", "" },
+	{ "Young Wolf", 1, 1, "Elwynn Forest", "" },
+	{ "Ragged Scavenger", 2, 3, "Tirisfal Glades", "" },
+	{ "Ragged Timber Wolf", 2, 2, "Dun Morogh", "" },
+	{ "Timber Wolf", 2, 2, "Elwynn Forest", "" },
+	{ "Mangy Wolf", 5, 6, "Elwynn Forest", "" },
+	{ "Prairie Wolf", 5, 6, "Desolace", "" },
+	{ "Prairie Wolf", 5, 6, "Mulgore", "" },
+	{ "Snow Tracker Wolf", 6, 7, "Dun Morogh", "" },
+	{ "Gray Forest Wolf", 7, 8, "Elwynn Forest", "" },
+	{ "Prairie Stalker", 7, 8, "Mulgore", "" },
+	{ "Winter Wolf", 7, 8, "Dun Morogh", "" },
+	{ "Prairie Wolf Alpha", 9, 10, "Mulgore", "" },
+	{ "Prowler", 9, 10, "Duskwood", "" },
+	{ "Prowler", 9, 10, "Elwynn Forest", "" },
+	{ "Coyote", 10, 11, "Elwynn Forest", "" },
+	{ "Coyote", 10, 11, "Westfall", "" },
+	{ "Timber", 10, 10, "Dun Morogh", "rare" },
+	{ "Coyote Packleader", 11, 12, "Elwynn Forest", "" },
+	{ "Coyote Packleader", 11, 12, "Westfall", "" },
+	{ "Mottled Worg", 11, 12, "Silverpine Forest", "" },
+	{ "Gorefang", 13, 13, "Silverpine Forest", "rare" },
+	{ "Bloodsnout Worg", 16, 17, "Silverpine Forest", "" },
+	{ "Ghostpaw Runner", 19, 20, "Felwood", "" },
+	{ "Ghostpaw Runner", 19, 20, "Stonetalon Mountains", "" },
+	{ "Starving Dire Wolf", 19, 20, "Duskwood", "" },
+	{ "Rabid Dire Wolf", 20, 21, "Duskwood", "" },
+	{ "Mist Howler", 22, 22, "Ashenvale", "rare" },
+	{ "Ghostpaw Howler", 23, 24, "Ashenvale", "" },
+	{ "Ghostpaw Howler", 23, 24, "Stonetalon Mountains", "" },
+	{ "Lupos", 23, 23, "Duskwood", "rare" },
+	{ "Young Black Ravager", 23, 24, "Duskwood", "" },
+	{ "Black Ravager", 24, 25, "Deadwind Pass", "" },
+	{ "Black Ravager", 24, 25, "Duskwood", "" },
+	{ "Black Ravager Mastiff", 25, 26, "Deadwind Pass", "" },
+	{ "Ghostpaw Alpha", 27, 28, "Ashenvale", "" },
+	{ "Crag Coyote", 35, 36, "Badlands", "" },
+	{ "Feral Crag Coyote", 37, 38, "Badlands", "" },
+	{ "Barnabus", 38, 38, "Badlands", "rare" },
+	{ "Elder Crag Coyote", 39, 40, "Badlands", "" },
+	{ "Longtooth Runner", 40, 41, "Feralas", "" },
+	{ "Mangy Silvermane", 41, 42, "The Hinterlands", "" },
+	{ "Old Cliff Jumper", 42, 42, "Hillsbrad Foothills", "rare" },
+	{ "Rabid Crag Coyote", 42, 43, "Badlands", "" },
+	{ "Snarler", 42, 42, "Feralas", "rare" },
+	{ "Longtooth Howler", 43, 44, "Feralas", "" },
+	{ "Silvermane Wolf", 43, 44, "The Hinterlands", "" },
+	{ "Silvermane Howler", 45, 46, "The Hinterlands", "" },
+	{ "Vilebranch Wolf Pup", 46, 47, "Arathi Highlands", "" },
+	{ "Felpaw Wolf", 47, 48, "Felwood", "" },
+	{ "Rabid Longtooth", 47, 48, "Feralas", "" },
+	{ "Silvermane Stalker", 47, 48, "The Hinterlands", "" },
+	{ "Death Howl", 49, 49, "Felwood", "rare" },
+	{ "Felpaw Scavenger", 49, 50, "Felwood", "" },
+	{ "Vilebranch Raiding Wolf", 50, 51, "Arathi Highlands", "" },
+	{ "Ember Worg", 51, 52, "Burning Steppes", "" },
+	{ "Felpaw Ravager", 51, 52, "Felwood", "" },
+	{ "Deathmaw", 53, 53, "Burning Steppes", "rare" },
+	{ "Diseased Wolf", 53, 54, "Western Plaguelands", "" },
+	{ "Slavering Ember Worg", 53, 54, "Burning Steppes", "" },
+	{ "Blackrock Worg", 54, 55, "Burning Steppes", "" },
+	{ "Bleeding Hollow Worg", 60, 60, "Hellfire Peninsula", "" },
+	{ "Timber Worg", 62, 63, "Terokkar Forest", "" },
+	{ "Timber Worg Alpha", 63, 64, "Terokkar Forest", "" },
+	{ "Dark Worg", 64, 65, "Terokkar Forest", "" },
+	{ "Bloodmaul Dire Wolf", 65, 65, "Zangarmarsh", "" },
+	{ "Thunderlord Dire Wolf", 65, 66, "Blade's Edge Mountains", "" },
+	{ "Thunderlord Dire Wolf", 65, 66, "Zangarmarsh", "" },
+	{ "Bloodmaul Battle Worg", 66, 67, "Blade's Edge Mountains", "" },
+	{ "Tundra Wolf", 68, 68, "Borean Tundra", "" },
+	{ "Wild Worg", 68, 69, "Howling Fjord", "" },
+	{ "Winterskorn Worg", 68, 69, "Howling Fjord", "" },
+	{ "Fanggore Worg", 70, 71, "Grizzly Hills", "" },
+	{ "Fanggore Worg", 70, 71, "Howling Fjord", "" },
+	{ "Oil-stained Wolf", 70, 71, "Borean Tundra", "" },
+	{ "Spearfang Worg", 70, 71, "Howling Fjord", "" },
+	{ "Duskhowl Prowler", 72, 73, "Grizzly Hills", "" },
+	{ "Duskhowl Prowler", 72, 73, "Zul'Drak", "" },
+	{ "Graymist Hunter", 73, 74, "Grizzly Hills", "" },
+	{ "Arcturis", 74, 74, "Grizzly Hills", "spirit" },
+	{ "Vargul Blighthound", 74, 75, "Zul'Drak", "" },
+	{ "Loque'nahak", 76, 76, "Sholazar Basin", "spirit" },
+	{ "Gondria", 77, 77, "Zul'Drak", "spirit" },
+	{ "Sentry Worg", 77, 78, "Icecrown", "" },
+	{ "Sinewy Wolf", 78, 78, "Crystalsong Forest", "" },
+	{ "Cavedweller Worg", 79, 80, "The Storm Peaks", "" },
+	{ "Frostworg", 79, 80, "Zul'Drak", "" },
+	{ "Skoll", 80, 80, "The Storm Peaks", "spirit" },
 }
 
 -- talentHit[class] = { { tree, tier, column, % per rank, school mask, kind } }

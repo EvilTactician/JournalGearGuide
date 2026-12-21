@@ -619,6 +619,260 @@ local function build(panel)
 	local talentButtons = { newTalentButton("Interface\\Icons\\INV_Misc_Book_11"),
 		newTalentButton("Interface\\Icons\\INV_Misc_Book_09") }
 
+	-- Hunter pets: Warcraft Tavern's Ferocity build for the pet out (20 points with Beast Mastery's last talent, 16
+	-- without), saved to DragonUI's pet builds where DragonUI offers that (DragonUI.API.version 2).
+	local function dragonPetAPI()
+		local api = dragonAPI()
+		if api and (tonumber(api.version) or 0) >= 2 and type(api.SavePetTalentBuild) == "function" then return api end
+		return nil
+	end
+	-- the pet's tree from its background art, the same in every client language: "Ferocity", "Tenacity", "Cunning"
+	local function petTree()
+		if not UnitExists("pet") or (GetNumTalentTabs(false, true) or 0) < 1 then return nil end
+		local _, _, _, art = GetTalentTabInfo(1, false, true)
+		return type(art) == "string" and art:match("^HunterPet(%a+)$") or nil
+	end
+	-- the build's talents in English, by tier and column, when no Ferocity pet is out to name them
+	local PET_TALENT_NAMES = { ["1:1"] = "Cobra Reflexes", ["1:2"] = "Dash (Dive for a flying pet)",
+		["2:2"] = "Bloodthirsty", ["2:3"] = "Spiked Collar", ["2:4"] = "Boar's Speed", ["3:1"] = "Culling the Herd",
+		["4:3"] = "Spider's Bite", ["5:1"] = "Rabid", ["5:3"] = "Call of the Wild", ["6:1"] = "Shark Attack",
+		["6:3"] = "Wild Hunt" }
+	local function petBuild(v)
+		local points = v.profileKey == "HUNTER_BM" and 20 or 16
+		local cells = G.petBuilds and G.petBuilds[points]
+		if not cells then return nil end
+		local family = UnitExists("pet") and UnitCreatureFamily and UnitCreatureFamily("pet") or nil
+		local extra = points == 20 and "Beast Mastery" or nil
+		local inside = family and (extra and (family .. ", " .. extra) or family) or extra
+		return { points = points, cells = cells, tree = "Ferocity",
+			name = "Gear Guide: Ferocity" .. (inside and (" (" .. inside .. ")") or "") }
+	end
+	-- the pet's Ferocity talents by tier and column: { ["tier:column"] = { id, name } }; nil for another tree
+	local function petCells()
+		if petTree() ~= "Ferocity" then return nil end
+		local at = {}
+		for i = 1, (GetNumTalents(1, false, true) or 0) do
+			local name, _, tier, column = GetTalentInfo(1, i, false, true)
+			local link = GetTalentLink(1, i, false, true)
+			local id = link and tonumber(link:match("Htalent:(%d+)"))
+			if tier and id then at[tier .. ":" .. column] = { id, name } end
+		end
+		return at
+	end
+	-- the build by the pet's own talent ids: { [id] = rank }; nil without a Ferocity pet out
+	local function petTalents(b)
+		local at = petCells()
+		if not (at and b) then return nil end
+		local out = {}
+		for _, x in ipairs(b.cells) do
+			local cell = at[x[1] .. ":" .. x[2]]
+			if not cell then return nil end
+			out[cell[1]] = x[3]
+		end
+		return out
+	end
+	local function petHasBuild(b)
+		local at = petCells()
+		if not at then return false end
+		local want, got = {}, 0
+		for _, x in ipairs(b.cells) do
+			local cell = at[x[1] .. ":" .. x[2]]
+			if not cell then return false end
+			want[cell[1]] = x[3]
+		end
+		for i = 1, (GetNumTalents(1, false, true) or 0) do
+			local _, _, _, _, rank = GetTalentInfo(1, i, false, true)
+			local link = GetTalentLink(1, i, false, true)
+			local id = link and tonumber(link:match("Htalent:(%d+)"))
+			if id and (rank or 0) ~= (want[id] or 0) then return false end
+		end
+		return true
+	end
+	local function petSaved(b)
+		local api, talents = dragonPetAPI(), petTalents(b)
+		return api and talents and type(api.HasPetTalentBuild) == "function" and api.HasPetTalentBuild(b.tree, b.name, talents)
+	end
+	local function savePetBuild(b)
+		local api, tag = dragonPetAPI(), "|cffffd100Gear Guide:|r "
+		if not (api and b) then return end
+		local talents = petTalents(b)
+		if not talents then
+			DEFAULT_CHAT_FRAME:AddMessage(tag .. "call a Ferocity pet (a wolf, say) to save its build.")
+			return
+		end
+		local result, err = api.SavePetTalentBuild(b.tree, b.name, talents)
+		if result == "exists" then
+			DEFAULT_CHAT_FRAME:AddMessage(tag .. b.name .. " is already in DragonUI's pet builds.")
+		elseif result then
+			DEFAULT_CHAT_FRAME:AddMessage(tag .. "Saved " .. b.name .. " to DragonUI's pet builds.")
+		else
+			DEFAULT_CHAT_FRAME:AddMessage(tag .. "DragonUI didn't save the build" .. (err and (": " .. err) or "") .. ".")
+		end
+		if render then render() end
+	end
+	local function petBuildTip(owner, b)
+		GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+		GameTooltip:AddLine("Pet talent build: " .. b.name)
+		if not petCells() then
+			GameTooltip:AddLine("Call a Ferocity pet (a wolf, say) to save its build: it's saved for that pet's talents.",
+				1, 0.4, 0.4, true)
+		elseif petSaved(b) then
+			GameTooltip:AddLine("Already in DragonUI's pet builds.", 0.25, 1, 0.25, true)
+		else
+			GameTooltip:AddLine("Click to save this build to DragonUI's pet builds, then load it onto your pet from "
+				.. "the pet's talent page.", 1, 1, 1, true)
+		end
+		GameTooltip:AddLine("From Warcraft Tavern's guide for the spec.", 0.6, 0.6, 0.6, true)
+		GameTooltip:Show()
+	end
+	local petButton = CreateFrame("Button", nil, body)
+	petButton:SetSize(20, 20)
+	petButton.icon = petButton:CreateTexture(nil, "ARTWORK")
+	petButton.icon:SetAllPoints(petButton)
+	petButton.icon:SetTexture("Interface\\Icons\\Ability_Hunter_BeastTraining")
+	petButton:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+	petButton:SetScript("OnEnter", function (self) if self.build then petBuildTip(self, self.build) end end)
+	petButton:SetScript("OnLeave", function () GameTooltip:Hide() end)
+	petButton:SetScript("OnClick", function (self) savePetBuild(self.build) end)
+	petButton:Hide()
+
+	-- The Pet section's rows (a Hunter's lists): your pet's level and happiness, its talents (Wrath: the build),
+	-- which pet to have, and where to tame one near your level. The realm runs Wrath's pet rules everywhere.
+	local HAPPINESS = { "|cffff6060Unhappy: 25% less damage|r", "|cffffd200Content|r", "|cff40ff40Happy: 25% more damage|r" }
+	local PET_FOOD = { [1] = "Kibler's Bits", [2] = "Spiced Mammoth Treats" }
+	local function wolfText(list, most)
+		local out = {}
+		for k = #list, math.max(1, #list - most + 1), -1 do
+			local w = list[k]
+			table.insert(out, string.format("%s |cff9d9d9d(%s)|r, %s", w[1], w[2] == w[3] and w[2] or (w[2] .. "-" .. w[3]), w[4]))
+		end
+		return table.concat(out, ";  ")
+	end
+	local function petRows(v)
+		local rows, wrath, level = {}, v.phase == 2, UnitLevel("player")
+		local has = UnitExists("pet") and true or false
+		local tree = petTree()
+		local family = has and UnitCreatureFamily and UnitCreatureFamily("pet") or nil
+		local todo = 0
+		-- your pet
+		local r = { num = "Yours", icon = "Interface\\Icons\\Ability_Hunter_BeastCall" }
+		if has then
+			local pl = UnitLevel("pet") or 0
+			local kind = {}
+			if family and family ~= UnitName("pet") then table.insert(kind, family) end
+			if tree then table.insert(kind, tree) end
+			r.portrait = true
+			r.name = "|cffffffff" .. (UnitName("pet") or "?") .. "|r" .. (#kind > 0 and ("  |cff9d9d9d(" .. table.concat(kind, ", ") .. ")|r") or "")
+			local food = PET_FOOD[v.phase or 0]
+			r.source = "Happy pets do 25% more damage and unhappy ones 25% less: feed it to keep it happy"
+				.. (food and (" (" .. food .. " add a buff too).") or ".")
+			if pl >= level then
+				r.state = "|cff40ff40Level " .. pl .. "|r"
+			else
+				r.state = "|cffff9933" .. (level - pl) .. (level - pl == 1 and " level" or " levels") .. " below you|r"
+				todo = todo + 1
+			end
+			local happy = GetPetHappiness and GetPetHappiness()
+			r.how = happy and HAPPINESS[happy] or ""
+			if happy and happy < 3 then todo = todo + 1 end
+			r.tip = { "Your pet", "A pet below your level gains experience as you do, faster the further behind it is.",
+				"Happiness: happy pets do 25% more damage, content ones normal damage, unhappy ones 25% less. Feeding raises it." }
+		else
+			r.name = "|cffffffffNo pet out|r"
+			r.source = "Call your pet to see its level, happiness and talents here."
+			r.state = "|cff9d9d9dNo pet|r"
+			r.tip = { "Your pet", "Call your pet to see its level, happiness and talents here." }
+		end
+		table.insert(rows, r)
+		-- its talents
+		local t = { num = "Talents", icon = "Interface\\Icons\\Ability_Hunter_BeastTraining" }
+		local applied = false
+		local unspent = has and GetUnspentTalentPoints and GetUnspentTalentPoints(false, true) or 0
+		if wrath then
+			local b = petBuild(v)
+			local at = petCells() or {}
+			local parts = {}
+			for _, x in ipairs(b and b.cells or {}) do
+				local key = x[1] .. ":" .. x[2]
+				table.insert(parts, ((at[key] and at[key][2]) or PET_TALENT_NAMES[key] or "?") .. " " .. x[3])
+			end
+			t.name = "|cffffffffFerocity, " .. (b and b.points or 16) .. " points|r"
+			t.source = table.concat(parts, ", ")
+			t.tip = { "Pet talents", "Warcraft Tavern's Ferocity build: "
+				.. (b and b.points == 20 and "20 points, with Beast Mastery's last talent (it gives your pet 4 more)."
+					or "16 points, a pet's at level 80 (Beast Mastery's last talent gives 4 more)."),
+				"A pet gets its first talent point at level 20 and another every 4 levels." }
+			if b and dragonPetAPI() then
+				table.insert(t.tip, "The pet book by the title saves it to DragonUI's pet builds (with a Ferocity pet out): "
+					.. "load it onto your pet from its talent page.")
+			end
+			applied = has and b and petHasBuild(b)
+		else
+			t.name = "|cffffffffPet talents|r"
+			t.source = "Your pet gets a talent point at level 20 and another every 4 levels: spend them on its talent page."
+			t.tip = { "Pet talents", "Your pet gets a talent point at level 20 and another every 4 levels.",
+				"A Ferocity pet's damage talents first: Cobra Reflexes, Spiked Collar, then Culling the Herd and Spider's Bite." }
+		end
+		if has then
+			if unspent > 0 then
+				t.state = "|cffff9933" .. unspent .. " to spend|r"
+				todo = todo + 1
+			elseif applied then
+				t.state = "|cff40ff40Applied|r"
+			elseif (UnitLevel("pet") or 0) >= 20 then
+				t.state = "|cff40ff40All spent|r"
+			else
+				t.state = "|cff9d9d9dFrom pet level 20|r"
+			end
+		end
+		table.insert(rows, t)
+		-- which pet
+		local p = { num = "Pick", icon = "Interface\\Icons\\Ability_Hunter_Pet_Wolf" }
+		if wrath then
+			p.name = "|cffffffffA wolf|r"
+			p.source = "Its Furious Howl gives you and your group more attack power: every spec's pick."
+			p.tip = { "Which pet", "A wolf: its Furious Howl gives you and your group more attack power, so it's every spec's pick." }
+			if v.profileKey == "HUNTER_BM" then
+				p.source = p.source .. " Or a spirit beast: about the same damage, without Furious Howl."
+				table.insert(p.tip, "Beast Mastery can tame exotic pets: a spirit beast does about as much damage, but has no Furious Howl.")
+			end
+			p.good = family == "Wolf" or (v.profileKey == "HUNTER_BM" and family == "Spirit Beast")
+		else
+			p.name = "|cffffffffA wolf or a cat|r"
+			p.source = "Ferocity pets do the most damage while you level; a Tenacity pet (a bear, say) takes hits better when you solo hard fights."
+			p.tip = { "Which pet", "A Ferocity pet (a wolf or a cat) does the most damage while you level.",
+				"A Tenacity pet (a bear, say) takes hits better when you solo hard fights." }
+			p.good = tree == "Ferocity"
+		end
+		if has then p.state = p.good and "|cff40ff40Yours is one|r" or "|cffff9933Yours isn't|r" end
+		table.insert(rows, p)
+		-- where to tame one: wolves near your level (a pet can't be above yours), the rares, the spirit beasts
+		local near, rare, spirit = {}, {}, {}
+		for _, w in ipairs(G.petWolves or {}) do
+			if w[2] <= level then
+				if w[5] == "spirit" then table.insert(spirit, w)
+				elseif w[5] == "rare" then table.insert(rare, w)
+				elseif w[3] >= level - 12 then table.insert(near, w) end
+			end
+		end
+		if #near > 0 then
+			table.insert(rows, { num = "Tame", icon = "Interface\\Icons\\Ability_Hunter_BeastTaming",
+				name = "|cffffffffWolves near your level|r", source = wolfText(near, 6),
+				tip = { "Wolves near your level", "Tame one at or below your level: it levels up with you from there." } })
+		end
+		if #rare > 0 then
+			table.insert(rows, { num = "Rare", icon = "Interface\\Icons\\Ability_Hunter_BeastTaming",
+				name = "|cffffffffRare wolves|r", source = wolfText(rare, #rare),
+				tip = { "Rare wolves", "Rare wolves with a look of their own: the same Furious Howl as any wolf." } })
+		end
+		if wrath and v.profileKey == "HUNTER_BM" and #spirit > 0 then
+			table.insert(rows, { num = "Exotic", icon = "Interface\\Icons\\Ability_Druid_PrimalPrecision",
+				name = "|cffffffffSpirit beasts|r", source = wolfText(spirit, #spirit),
+				tip = { "Spirit beasts", "Rare spirit beasts of Northrend: Beast Mastery's exotic pets. They roam, and others hunt them too." } })
+		end
+		return rows, todo
+	end
+
 	-- consumables: a row of icons at the top right, each with how to get it on hover
 	local consumables = CreateFrame("Frame", nil, body)
 	consumables:SetSize(10, 20)
@@ -1010,11 +1264,11 @@ local function build(panel)
 		r:SetHeight(34)
 		r.num = r:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
 		r.num:SetPoint("TOPLEFT", r, "TOPLEFT", 4, -4)
-		r.num:SetWidth(36)
+		r.num:SetWidth(50)
 		r.num:SetJustifyH("LEFT")
 		r.icon = r:CreateTexture(nil, "ARTWORK")
 		r.icon:SetSize(28, 28)
-		r.icon:SetPoint("TOPLEFT", r, "TOPLEFT", 38, -3)
+		r.icon:SetPoint("TOPLEFT", r, "TOPLEFT", 52, -3)
 		r.name = r:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 		r.name:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 6, -1)
 		r.name:SetJustifyH("LEFT")
@@ -1037,6 +1291,10 @@ local function build(panel)
 		hl:SetAllPoints(r)
 		r:SetScript("OnClick", function (self)
 			local e = self.entry
+			if e and e.pet then
+				if e.pet.click then e.pet.click() end
+				return
+			end
 			if not e or e.cap then return end
 			if e.glyph then
 				J.HandleItemClick(e.glyph.item, GetItemInfo(e.glyph.item))
@@ -1049,6 +1307,15 @@ local function build(panel)
 			local e = self.entry
 			if not e then return end
 			if e.glyph then return glyphTooltip(self, e) end
+			-- a pet row: what it says, a line at a time
+			if e.pet then
+				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+				local tip = e.pet.tip or {}
+				GameTooltip:SetText(tip[1] or "", 1, 1, 1)
+				for k = 2, #tip do GameTooltip:AddLine(tip[k], 0.8, 0.8, 0.8, true) end
+				GameTooltip:Show()
+				return
+			end
 			-- a stat cap's row: its breakdown
 			if e.cap then
 				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
@@ -1324,6 +1591,13 @@ local function build(panel)
 				anchor = talentButton
 			end
 		end
+		-- a Hunter's pet build, after them (Wrath's list, with a DragonUI that keeps pet builds)
+		local pb = (cls == "HUNTER" and v.phase == 2 and dragonPetAPI()) and petBuild(v) or nil
+		petButton.build = pb
+		setShown(petButton, pb ~= nil)
+		petButton:ClearAllPoints()
+		petButton:SetPoint("LEFT", anchor, "RIGHT", anchor == titleTail and 8 or 4, 0)
+		if pb then petButton.icon:SetDesaturated(petSaved(pb) and true or false) end
 
 		-- consumables, left of the menu when it's there
 		local list = {}
@@ -1472,7 +1746,7 @@ local function build(panel)
 					st.icon:SetDesaturated(not e.open)
 					-- the main hand mixes one- and two-handers: which this one is
 					-- (a long name like Atiesh's gets the shorter wording, so "better" isn't cut off)
-					st.name:SetWidth(width - 230)
+					st.name:SetWidth(width - 244)
 					st.name:SetText(itemName(e.item))
 					if r.mixedHands or e.handsCompare then
 						local cmp = e.handsCompare
@@ -1484,13 +1758,13 @@ local function build(panel)
 							kind .. (wins and ": better" or ""), wins and "better" or kind }
 						for _, t in ipairs(tries) do
 							st.name:SetText(itemName(e.item) .. "  |cff9d9d9d(" .. t .. ")|r")
-							if st.name:GetStringWidth() <= width - 230 then break end
+							if st.name:GetStringWidth() <= width - 244 then break end
 						end
 					end
 					-- an optional extra (Manual Crowd Pummeler) says so on its line too, not just in its tooltip
 					local note = G.curatedNotes and G.curatedNotes[e.item.id]
 					st.source:SetText(G.SourceText(e.src) .. ((note and note:find("^Optional")) and hint("optional") or ""))
-					st.source:SetWidth(width - 230)
+					st.source:SetWidth(width - 244)
 					-- a source that wraps makes its row taller, and the rows below move down
 					local extra = math.max(0, math.ceil(st.source:GetStringHeight()) - 13)
 					st:SetHeight(34 + extra)
@@ -1532,9 +1806,9 @@ local function build(panel)
 				st.num:SetText("")
 				st.icon:SetTexture(CAP_ICONS[cl.key] or "Interface\\Icons\\INV_Misc_QuestionMark")
 				st.icon:SetDesaturated(false)
-				st.name:SetWidth(width - 230)
+				st.name:SetWidth(width - 244)
 				st.name:SetText("|cffffffff" .. cl.name .. "|r")
-				st.source:SetWidth(width - 230)
+				st.source:SetWidth(width - 244)
 				st.source:SetText(string.format("You: |cffffffff%d|r   This list: |cffffffff%d|r   Cap: |cffffffff%d|r", cl.now, cl.list, cl.need)
 					.. (cl.dual and string.format("   Auto attacks: |cffffffff%d|r", cl.dual) or ""))
 				-- the verdict is on what you have now (the list's total is there to read, not judged): top, against the
@@ -1603,9 +1877,9 @@ local function build(panel)
 					local name = GetItemInfo(g.item)
 					if not name then J.QueryItem(g.item) end
 					st.name:SetText("|cffffffff" .. (name or g.name) .. "|r")
-					st.name:SetWidth(width - 230)
+					st.name:SetWidth(width - 244)
 					st.source:SetText("Crafted: Inscription (" .. g.rank .. ")" .. (gs.hint and hint(gs.hint) or ""))
-					st.source:SetWidth(width - 230)
+					st.source:SetWidth(width - 244)
 					-- a source that wraps makes its row taller, and the rows below move down
 					local extra = math.max(0, math.ceil(st.source:GetStringHeight()) - 13)
 					st:SetHeight(34 + extra)
@@ -1632,6 +1906,43 @@ local function build(panel)
 			end
 			y = y + 6
 		end
+		-- a Hunter's pet
+		if class == "HUNTER" and #v.rows > 0 then
+			local h = headers:Get()
+			h:ClearAllPoints()
+			h:SetPoint("TOPLEFT", c, "TOPLEFT", 0, -y)
+			h:SetWidth(width)
+			h.slot:SetText("Pet")
+			h.link, h.ench.enchant, h.capTip = nil, nil, nil
+			h.icon:Hide()
+			h.ench:Hide()
+			for _, b in ipairs(h.sock) do b:Hide() end
+			local prow, todo = petRows(v)
+			h.have:SetText("")
+			h.state:SetText(UnitExists("pet") and (todo == 0 and "|cff40ff40All set|r" or (todo .. " to see to")) or "")
+			y = y + 26
+			for _, pr in ipairs(prow) do
+				local st = steps:Get()
+				st.entry = { pet = pr }
+				st:ClearAllPoints()
+				st:SetPoint("TOPLEFT", c, "TOPLEFT", 0, -y)
+				st:SetWidth(width)
+				st.num:SetText(pr.num)
+				if pr.portrait then SetPortraitTexture(st.icon, "pet") else st.icon:SetTexture(pr.icon) end
+				st.icon:SetDesaturated(false)
+				st.name:SetWidth(width - 244)
+				st.name:SetText(pr.name)
+				st.source:SetWidth(width - 244)
+				st.source:SetText(pr.source or "")
+				local extra = math.max(0, math.ceil(st.source:GetStringHeight()) - 13)
+				st:SetHeight(34 + extra)
+				st.state:SetText(pr.state or "")
+				st.how:SetText(pr.how or "")
+				st.band:SetTexture(1, 1, 1, 0.03)
+				y = y + 36 + extra
+			end
+			y = y + 6
+		end
 		area:SetContentHeight(y)
 		setShown(empty, #v.rows == 0)
 	end
@@ -1653,7 +1964,7 @@ local function build(panel)
 	local events = CreateFrame("Frame")
 	for _, e in ipairs({ "PLAYER_EQUIPMENT_CHANGED", "BAG_UPDATE", "PLAYER_LEVEL_UP", "ACTIVE_TALENT_GROUP_CHANGED",
 			"CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE", "QUEST_QUERY_COMPLETE", "UNIT_INVENTORY_CHANGED",
-			"GLYPH_ADDED", "GLYPH_REMOVED", "GLYPH_UPDATED" }) do
+			"GLYPH_ADDED", "GLYPH_REMOVED", "GLYPH_UPDATED", "UNIT_PET", "PET_TALENT_UPDATE", "UNIT_HAPPINESS" }) do
 		events:RegisterEvent(e)
 	end
 	events:SetScript("OnEvent", function (self, event, unit)

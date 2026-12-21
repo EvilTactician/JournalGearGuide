@@ -142,7 +142,7 @@ def _floors(lst, values):
     for the off hand): the guide's pick for its stage, where the stats alone put something else first (a tier
     piece's set bonus, hit or expertise past what the guide counts)."""
     def name(e):
-        return e if isinstance(e, str) else e[0]
+        return e if isinstance(e, (str, int)) else e[0]
     missing = set(values) - {name(e) for e in lst}
     assert not missing, missing
     out = []
@@ -751,6 +751,7 @@ PALADIN_HOLY_WOTLK = [
     ("Libram of Renewal", 40),
 ]
 # Retribution:
+# (Darkmoon Card: Greatness by its item id, 42987: the strength one of the four cards of that name)
 PALADIN_RET_WOTLK = [
     "Spiked Titansteel Helm", "Charged Titanium Specs", "Heroes' Redemption Helm", "Helm of the Unsubmissive",
     "Helm of the Vast Legions", "Titan's Outlook", "Planetary Helm", "Obsidian Greathelm", "Blue Aspect Helm",
@@ -857,7 +858,7 @@ PALADIN_RET_WOTLK = [
     "Purloined Wedding Ring", "Ashen Band of Endless Vengeance", "Ashen Band of Unmatched Vengeance",
     "Skeleton Lord's Circle", "Seal of Many Mouths", "Band of the Bone Colossus", "Might of Blight",
     "Frostbrood Sapphire Ring", "Rotface's Rupturing Ring", "Thrice Fanged Signet", "Ring of Rotting Sinew",
-    "Signet of Twilight", "Zarithrian's Offering", "Darkmoon Card: Greatness", "Mirror of Truth", "Loatheb's Shadow",
+    "Signet of Twilight", "Zarithrian's Offering", 42987, "Mirror of Truth", "Loatheb's Shadow",
     "Meteorite Whetstone", "Sphere of Red Dragon's Blood", "Fury of the Five Flights", "Grim Toll", "Comet's Trail",
     "Dark Matter", "Wrathstone", "Mjolnir Runestone", "Pyrite Infuser", "Needle-Encrusted Scorpion",
     "Death's Verdict", "Death's Choice", "Blood of the Old God", "Victor's Call", "Vengeance of the Forsaken",
@@ -997,7 +998,7 @@ PALADIN_HOLY_FLOORS_WOTLK = {
 }
 PALADIN_RET_FLOORS_WOTLK = {
     "Armbands of Bedlam": 335, "Ashen Band of Endless Vengeance": 505, "Astrylian's Sutured Cinch": 545,
-    "Band of Callous Aggression": 325, "Brann's Signet Ring": 325, "Darkmoon Card: Greatness": 230,
+    "Band of Callous Aggression": 325, "Brann's Signet Ring": 325, 42987: 230,
     "Drape of the Faceless General": 340, "Embrace of the Gladiator": 570, "Fleshrending Gauntlets": 605,
     "Frostbitten Fur Boots": 560, "Legguards of Ascension": 675, "Legplates of Ascension": 675,
     "Liadrin's Battleplate of Triumph": 710, "Melancholy Sabatons": 365, "Pendulum of Infinity": 340,
@@ -1016,7 +1017,199 @@ PALADIN_PROT_FLOORS_WOTLK = {
     "Stormpike Cleaver": 625, "Unbreakable Chestguard": 580,
 }
 
+# Hunter: Warcraft Tavern's Wrath sets for Beast Mastery, Marksmanship and Survival, from the first dungeons (fresh
+# 80) through each tier. The three specs' lists are nearly the same, so they share one; their weights tell them
+# apart. Tier 9 comes as Windrunner's Battlegear (Alliance) and Windrunner's Pursuit (Horde), each side seeing
+# its own. The melee weapon only carries stats. Darkmoon Card: Greatness by its item id (44253): the agility one of
+# the four cards of that name.
+HUNTER_COMMON_WOTLK = [
+    # head
+    "Heroes' Cryptstalker Headpiece", "Truesight Ice Blinders", "Arc-Scorched Helmet", "Helm of the Vast Legions",
+    "Plunderer's Helmet", "King Dred's Helm", "Valorous Cryptstalker Headpiece", "Blue Aspect Helm",
+    "Helm of the Grave", "Hyaline Helm of the Sniper", "Boundless Gaze", "Conqueror's Scourgestalker Headpiece",
+    "Valorous Scourgestalker Headpiece", "Helm of the Furnace Master", "Windrunner's Headpiece of Triumph",
+    "Windrunner's Headpiece of Conquest", "Dragonstalker's Helm", "Sunreaver Ranger's Helm",
+    "Helm of the Silver Ranger", "Coif of the Brooding Dragon", "Helm of the Brooding Dragon",
+    "Ahn'Kahar Blood Hunter's Headpiece", "Sanctified Ahn'Kahar Blood Hunter's Headpiece", "Snowserpent Mail Helm",
+    "Taldron's Short-Sighted Helm",
+    # neck
+    "Gem of Imprisoned Vassals", "Pendant of the Outcast Hero", "Titanium Impact Choker",
+    "Necklace of Arcane Spheres", "Necklace of the Chrono-Lord", "Favor of the Dragon Queen",
+    "Pendant of the Dragonsworn", "Icy Blast Amulet", "Fool's Trial", "Pendulum of Infinity",
+    "Seed of Budding Carnage", "Nymph Heart Charm", "Charge of the Eredar", "Charge of the Demon Lord",
+    "Collar of Unending Torment", "Collar of Ceaseless Torment", "Wodin's Lucky Necklace", "Choker of the Abyss",
+    "Sindragosa's Cruel Claw", "Rimetooth Pendant",
+    # shoulders
+    "Spaulders of Egotism", "Pauldrons of Havoc", "Heroes' Cryptstalker Spaulders",
+    "Spaulders of the Careless Thief", "Spaulders of the Abomination", "Spaulders of the Black Arrow",
+    "Spaulders of Lost Secrets", "Valorous Cryptstalker Spaulders", "Upstanding Spaulders",
+    "Pauldrons of the Abandoned", "Shoulderpads of Secret Arts", "Conqueror's Scourgestalker Spaulders",
+    "Valorous Scourgestalker Spaulders", "Mantle of Fiery Vengeance", "Shoulderpads of the Monolith",
+    "Windrunner's Spaulders of Triumph", "Windrunner's Spaulders of Conquest", "Pauldrons of the Devourer",
+    "Epaulets of the Devourer", "Pauldrons of the Shadow Hunter", "Pauldrons of the Timeless Hunter",
+    "Ironaya's Discarded Mantle", "Treacherous Shoulderpads", "Ahn'Kahar Blood Hunter's Spaulders",
+    "Sanctified Ahn'Kahar Blood Hunter's Spaulders", "Dual-Bladed Pauldrons",
+    # back
+    "Shawl of the Shattered Giant", "Cloak of Mastery", "Cloak of Darkening", "Ice Striker's Cloak",
+    "Cloak of the Gushing Wound", "Embrace of Sorrow", "Drape of the Deadly Foe", "Aged Winter Cloak",
+    "Hammerhead Sharkskin Cloak", "Drape of the Faceless General", "Drape of Icy Intent", "Drape of the Lithe",
+    "Sylvanas' Cunning", "Vereesa's Dexterity", "Cloak of Serrated Blades", "Cloak of the Silver Covenant",
+    "Cloak of the Untamed Predator", "Drape of the Untamed Predator", "Shadowvault Slayer's Cloak",
+    "Recovered Scarlet Onslaught Cape",
+    # chest
+    "Tunic of the Lost Pack", "Heroes' Cryptstalker Tunic", "Darkheart Chestguard", "Aviary Guardsman's Hauberk",
+    "Razorstrike Breastplate", "Hauberk of the Arcane Wraith", "Tunic of Masked Suffering",
+    "Chestguard of Flagrant Prowess", "Valorous Cryptstalker Tunic", "Tunic of Indulgence",
+    "Embrace of the Gladiator", "Conqueror's Scourgestalker Tunic", "Valorous Scourgestalker Tunic",
+    "Chestguard of Insidious Intent", "Tunic of the Limber Stalker", "Cuirass of Cruel Intent",
+    "Breastplate of Cruel Intent", "Windrunner's Tunic of Triumph", "Windrunner's Tunic of Conquest",
+    "Vest of Shifting Shadows", "Armor of Shifting Shadows", "Crusader's Dragonscale Breastplate",
+    "Vest of Calamitous Fate", "Cuirass of Calamitous Fate", "Ahn'Kahar Blood Hunter's Tunic",
+    "Sanctified Ahn'Kahar Blood Hunter's Tunic", "Longstrider's Vest", "Carapace of Forgotten Kings",
+    # wrists
+    "Armguard of the Tower Archer", "Bands of Anxiety", "Advanced Tooled-Leather Bands", "Cuffs of Dark Shadows",
+    "Dragonfriend Bracers", "Interwoven Scale Bracers", "Bracers of the Smothering Inferno", "Slime Stream Bands",
+    "Sinner's Bindings", "Arachnoid Gold Band", "Fluxing Energy Coils", "Frost-bound Chain Bracers",
+    "Solar Bindings", "Bracers of the Silent Massacre", "Bracers of the Untold Massacre",
+    "Armbands of Dark Determination", "Bracers of Dark Determination", "Crusader's Dragonscale Bracers",
+    "Scourge Hunter's Vambraces", "Toskk's Maximized Wristguards", "Icecrown Rampart Bracers", "Umbrage Armbands",
+    # hands
+    "Rusted-Link Spiked Gauntlets", "Heroes' Cryptstalker Handguards", "Handgrips of the Savage Emissary",
+    "Grips of the Beast God", "Frosted Adroit Handguards", "Gloves of Calculated Risk",
+    "Valorous Cryptstalker Handguards", "Gloves of Fast Reactions", "Gloves of the Steady Hand",
+    "Conqueror's Scourgestalker Handguards", "Valorous Scourgestalker Handguards", "Gloves of the Stonereaper",
+    "Gloves of the Endless Dark", "Gloves of Unerring Aim", "Gloves of Taut Grip",
+    "Windrunner's Handguards of Triumph", "Windrunner's Handguards of Conquest", "Sunreaver Assassin's Gloves",
+    "Gloves of the Silver Assassin", "Gloves of the Dark Exile", "Ahn'Kahar Blood Hunter's Handguards",
+    "Sanctified Ahn'Kahar Blood Hunter's Handguards", "Anub'ar Stalker's Gloves", "Scourge Stranglers",
+    "Logsplitters",
+    # waist
+    "Belt of Dragons", "Death-warmed Belt", "Spectral Rider's Girdle", "Blistered Belt of Decay",
+    "Vereesa's Silver Chain Belt", "Sovereign's Belt", "Belt of Tasseled Lanterns", "Depraved Linked Belt",
+    "Torn Web Wrapping", "Stalk-Skin Belt", "Soul-Devouring Cinch", "Belt of the Betrayed", "Relic Hunter's Cord",
+    "Belt of the Ardent Marksman", "Belt of the Blood Pit", "Waistguard of Deathly Dominion",
+    "Belt of Deathly Dominion", "Belt of the Pitiless Killer", "Belt of the Merciless Killer",
+    "Nerub'ar Stalker's Cord", "Astrylian's Sutured Cinch", "Band of the Night Raven", "Linked Scourge Vertebrae",
+    # legs
+    "Heroes' Cryptstalker Legguards", "Giantmaim Legguards", "Leggings of the Stone Halls",
+    "Azure Ringmail Leggings", "Ravenous Leggings of the Furbolg", "Leggings of Failed Escape",
+    "Valorous Cryptstalker Legguards", "Leggings of the Honored", "Leggings of Colossal Strides",
+    "Leggings of Fleeting Moments", "Legguards of Cunning Deception", "Conqueror's Scourgestalker Legguards",
+    "Valorous Scourgestalker Legguards", "Saronite Mesh Legguards", "Leggings of the Tireless Sentry",
+    "Darkcore Leggings", "Windrunner's Legguards of Triumph", "Windrunner's Legguards of Conquest",
+    "Leggings of the Lurking Threat", "Legguards of the Lurking Threat", "Draconic Bonesplinter Legguards",
+    "Leggings of Swift Reflexes", "Leggings of Northern Lights", "Ahn'Kahar Blood Hunter's Legguards",
+    "Sanctified Ahn'Kahar Blood Hunter's Legguards",
+    # feet
+    "Boots of the Worshiper", "Trespasser's Boots", "Twin-Headed Boots", "Slag Footguards",
+    "Dragon Slayer's Sabatons", "Footpads of Silence", "Boots of the Renewed Flight", "Crippled Treads",
+    "Pack-Ice Striders", "Dawnwalkers", "Boots of Captain Ellis", "Greaves of Swift Vengeance",
+    "Boots of Living Scale", "Brass-lined Boots", "Tempered Mercury Greaves", "Greaves of Ruthless Judgment",
+    "Sabatons of Ruthless Judgment", "Icewalker Treads", "Treads of the Icewalker", "Warsong Poacher's Greaves",
+    "Sentinel Scouting Greaves", "Rock-Steady Treads", "Treads of the Invader", "Frostbitten Fur Boots",
+    "Treads of the Wasteland", "Taldron's Long Neglected Boots", "Returning Footfalls",
+    # rings
+    "Surge Needle Ring", "Greatring of Collision", "Band of the Kirin Tor", "Sealing Ring of Grobbulus",
+    "Titanium Impact Band", "Stained-Glass Shard Ring", "Mobius Band", "Strong-Handed Ring",
+    "Ring of Invincibility", "Inscribed Band of the Kirin Tor", "Brann's Signet Ring", "Brann's Sealing Ring",
+    "Loop of the Agile", "Band of Lights", "Cindershard Ring", "Metallic Loop of the Sufferer",
+    "Band of Callous Aggression", "Ring of Callous Aggression", "Planestalker Band", "Planestalker Signet",
+    "Dexterous Brightstone Ring", "Inscribed Signet of the Kirin Tor", "Band of Draconic Guile",
+    "Circlet of True Sight", "Ashen Band of Endless Vengeance", "Frostbrood Sapphire Ring",
+    "Saurfang's Cold-Forged Band", "Signet of Twilight",
+    # trinkets
+    44253, "Mirror of Truth", "Sphere of Red Dragon's Blood", "Incisor Fragment",
+    "Meteorite Whetstone", "Grim Toll", "Fury of the Five Flights", "Dark Matter", "Mjolnir Runestone",
+    "Comet's Trail", "Pyrite Infuser", "Death's Choice", "Death's Verdict", "Wrathstone",
+    "Needle-Encrusted Scorpion", "Mark of Supremacy", "Banner of Victory", "Deathbringer's Will",
+    "Whispering Fanged Skull", "Herkuml War Token", "Sharpened Twilight Scale",
+    # weapons (stat sticks)
+    "Black Ice", "Wraith Spear", "Claymore of Ancient Power", "Staff of the Plague Beast", "Staff of Trickery",
+    "Lightning Giant Staff", "Runeblade of Demonstrable Power", "Journey's End", "Betrayer of Humanity",
+    "The Undeath Carrier", "Cryptfiend's Bite", "Origin of Nightmares", "Dreambinder",
+    "Lotrafen, Spear of the Damned", "Stormrune Edge", "Dark Edge of Depravity", "Hoperender", "Hellion Glaive",
+    "Archon Glaive", "Twin's Pact", "Lupine Longstaff", "Fleshrender", "Decimation", "Edge of Agony", "Reckoning",
+    "Oathbinder, Charge of the Ranger-General", "Tainted Twig of Nordrassil", "Hersir's Greatspear", "Bloodfall",
+    # ranged
+    "Nerubian Conquerer", "Drake-Mounted Crossbow", "Accursed Bow of the Elite", "Nesingwary 4000",
+    "Pierce's Pistol", "Envoy of Mortality", "Arrowsong", "Skyforge Crossbow", "Magnetized Projectile Emitter",
+    "Giant's Bane", "Siren's Cry", "Fezzik's Autocannon", "BRK-1000", "Death's Head Crossbow", "Talonstrike",
+    "Widebarrel Flintlock", "The Diplomat", "Rowan's Rifle of Silver Bullets", "Deliverance", "Avalanche",
+    "Rifle of the Platinum Guard", "Fal'inrush, Defender of Quel'thalas", "Zod's Repeating Longbow",
+    "Windrunner's Heartseeker", "Njorndar Bone Bow",
+]
+
+
+
+
+
+
+
+
+
+
+
+
+# The guide's picks for each hunter spec, by stage, against the values the harness gives their rivals at level 80
+# (each side's name of a Trial of the Crusader piece alike): Naxxramas's, Ulduar's, the Trial's Tier 9 and the
+# rest, Icecrown's Tier 10 and the Ruby Sanctum's. Trinkets with a proc carry what it adds.
+HUNTER_BM_FLOORS_WOTLK = {
+    "Archon Glaive": 915, "Ashen Band of Endless Vengeance": 565, "Belt of Deathly Dominion": 585,
+    "Bracers of the Silent Massacre": 445, "Bracers of the Untold Massacre": 445, "Brann's Signet Ring": 420,
+    "Breastplate of Cruel Intent": 770, "Conqueror's Scourgestalker Spaulders": 475, "Cuirass of Cruel Intent": 770,
+    "Dark Matter": 295, 44253: 300, "Death's Choice": 300, "Death's Verdict": 300, "Deathbringer's Will": 370,
+    "Drape of the Faceless General": 410, "Dreambinder": 830, "Envoy of Mortality": 2855,
+    "Favor of the Dragon Queen": 370, "Fluxing Energy Coils": 350, "Frostbitten Fur Boots": 700,
+    "Greaves of Ruthless Judgment": 540, "Greaves of Swift Vengeance": 505, "Hellion Glaive": 915,
+    "Leggings of Failed Escape": 635, "Leggings of Northern Lights": 890, "Legguards of Cunning Deception": 655,
+    "Loop of the Agile": 365, "Mirror of Truth": 200, "Mjolnir Runestone": 290, "Nerub'ar Stalker's Cord": 620,
+    "Oathbinder, Charge of the Ranger-General": 1070, "Returning Footfalls": 725,
+    "Sabatons of Ruthless Judgment": 540, "Sanctified Ahn'Kahar Blood Hunter's Headpiece": 920,
+    "Sanctified Ahn'Kahar Blood Hunter's Spaulders": 670, "Sanctified Ahn'Kahar Blood Hunter's Tunic": 940,
+    "Scourge Hunter's Vambraces": 470, "Sharpened Twilight Scale": 390, "Sindragosa's Cruel Claw": 465,
+    "Soul-Devouring Cinch": 490, "Sylvanas' Cunning": 570, "Tunic of Masked Suffering": 570,
+    "Valorous Cryptstalker Headpiece": 660, "Vereesa's Dexterity": 570, "Waistguard of Deathly Dominion": 585,
+    "Whispering Fanged Skull": 345, "Windrunner's Headpiece of Triumph": 690,
+    "Windrunner's Legguards of Triumph": 685,
+}
+HUNTER_MM_FLOORS_WOTLK = {
+    "Archon Glaive": 915, "Ashen Band of Endless Vengeance": 565, "Belt of Deathly Dominion": 575,
+    "Belt of the Betrayed": 505, "Blue Aspect Helm": 725, "Bracers of the Silent Massacre": 445,
+    "Bracers of the Untold Massacre": 445, "Brann's Signet Ring": 425, "Conqueror's Scourgestalker Headpiece": 765,
+    "Conqueror's Scourgestalker Legguards": 680, "Dark Matter": 295, 44253: 300, "Death's Choice": 300,
+    "Death's Verdict": 300, "Deathbringer's Will": 370, "Drape of the Faceless General": 415,
+    "Envoy of Mortality": 2855, "Favor of the Dragon Queen": 365, "Fluxing Energy Coils": 380,
+    "Frostbitten Fur Boots": 760, "Hellion Glaive": 915, "Leggings of Northern Lights": 975,
+    "Loop of the Agile": 355, "Lotrafen, Spear of the Damned": 830, "Mirror of Truth": 200, "Mjolnir Runestone": 290,
+    "Nerub'ar Stalker's Cord": 675, "Oathbinder, Charge of the Ranger-General": 1065, "Returning Footfalls": 765,
+    "Sanctified Ahn'Kahar Blood Hunter's Headpiece": 1000, "Sanctified Ahn'Kahar Blood Hunter's Spaulders": 730,
+    "Sanctified Ahn'Kahar Blood Hunter's Tunic": 1015, "Sharpened Twilight Scale": 390,
+    "Sindragosa's Cruel Claw": 470, "Sylvanas' Cunning": 575, "Tunic of Masked Suffering": 595,
+    "Valorous Cryptstalker Legguards": 635, "Vereesa's Dexterity": 575, "Waistguard of Deathly Dominion": 575,
+    "Whispering Fanged Skull": 345, "Windrunner's Legguards of Triumph": 785,
+}
+HUNTER_SV_FLOORS_WOTLK = {
+    "Archon Glaive": 1020, "Ashen Band of Endless Vengeance": 625, "Belt of Deathly Dominion": 660,
+    "Blue Aspect Helm": 735, "Bracers of the Silent Massacre": 505, "Bracers of the Untold Massacre": 505,
+    "Brann's Signet Ring": 470, "Breastplate of Cruel Intent": 860, "Conqueror's Scourgestalker Spaulders": 525,
+    "Cuirass of Cruel Intent": 860, "Dark Matter": 295, 44253: 300, "Death's Choice": 300, "Death's Verdict": 300,
+    "Deathbringer's Will": 370, "Drape of the Faceless General": 455, "Dreambinder": 925, "Envoy of Mortality": 2875,
+    "Favor of the Dragon Queen": 410, "Frostbitten Fur Boots": 775, "Greaves of Ruthless Judgment": 610,
+    "Greaves of Swift Vengeance": 560, "Hellion Glaive": 1020, "Leggings of Failed Escape": 710,
+    "Leggings of Northern Lights": 1000, "Loop of the Agile": 405, "Mirror of Truth": 200, "Mjolnir Runestone": 290,
+    "Nerub'ar Stalker's Cord": 710, "Oathbinder, Charge of the Ranger-General": 1195,
+    "Recovered Scarlet Onslaught Cape": 640, "Returning Footfalls": 780, "Sabatons of Ruthless Judgment": 610,
+    "Sanctified Ahn'Kahar Blood Hunter's Headpiece": 1020, "Sanctified Ahn'Kahar Blood Hunter's Spaulders": 750,
+    "Sanctified Ahn'Kahar Blood Hunter's Tunic": 1055, "Scourge Hunter's Vambraces": 525,
+    "Sharpened Twilight Scale": 390, "Sindragosa's Cruel Claw": 520, "Soul-Devouring Cinch": 550,
+    "Tunic of Masked Suffering": 640, "Valorous Cryptstalker Spaulders": 455, "Waistguard of Deathly Dominion": 660,
+    "Whispering Fanged Skull": 345,
+}
+
 CURATED = {
+    "HUNTER_BM": _floors(HUNTER_COMMON_WOTLK, HUNTER_BM_FLOORS_WOTLK),
+    "HUNTER_MM": _floors(HUNTER_COMMON_WOTLK, HUNTER_MM_FLOORS_WOTLK),
+    "HUNTER_SV": _floors(HUNTER_COMMON_WOTLK, HUNTER_SV_FLOORS_WOTLK),
     "PALADIN_HOLY": _floors(PALADIN_HOLY_WOTLK, PALADIN_HOLY_FLOORS_WOTLK),
     "PALADIN_PROT": _floors(PALADIN_PROT_WOTLK, PALADIN_PROT_FLOORS_WOTLK),
     "PALADIN_RET": _floors(PALADIN_RET_WOTLK, PALADIN_RET_FLOORS_WOTLK),
@@ -1071,8 +1264,19 @@ _PALADIN_GEMS = {
                      "yellow": [Cheaper("Accurate Ametrine", "Accurate Monarch Topaz")],
                      "meta": ["Austere Earthsiege Diamond"]},
 }
+# Hunters, Warcraft Tavern's: Relentless Earthsiege Diamond; Beast Mastery's attack power in red (Bright) and hit
+# with it in yellow (Pristine); Marksmanship's armor penetration in red (Fractured) and agility with hit in yellow
+# (Glinting); Survival's agility in red (Delicate) and yellow (Glinting); a Tear for the meta's blue
+_HUNTER_GEMS = {"blue": [Cheaper("Nightmare Tear", "Enchanted Tear")], "meta": ["Relentless Earthsiege Diamond"]}
+_HUNTER_YELLOW = [Cheaper("Glinting Ametrine", "Glinting Monarch Topaz")]
 GEMS = {
     **_PALADIN_GEMS,
+    "HUNTER_BM": dict(_HUNTER_GEMS, red=["Bright Dragon's Eye", Cheaper("Bright Cardinal Ruby", "Bright Scarlet Ruby")],
+                      yellow=[Cheaper("Pristine Ametrine", "Pristine Monarch Topaz")]),
+    "HUNTER_MM": dict(_HUNTER_GEMS, red=["Fractured Dragon's Eye", Cheaper("Fractured Cardinal Ruby", "Fractured Scarlet Ruby")],
+                      yellow=_HUNTER_YELLOW),
+    "HUNTER_SV": dict(_HUNTER_GEMS, red=["Delicate Dragon's Eye", Cheaper("Delicate Cardinal Ruby", "Delicate Scarlet Ruby")],
+                      yellow=_HUNTER_YELLOW),
     "MAGE_ARCANE": _MAGE_GEMS, "MAGE_FIRE": _MAGE_GEMS, "MAGE_FROST": _MAGE_GEMS,
     "PRIEST_DISC": dict(_PRIEST_GEMS, meta=["Insightful Earthsiege Diamond"]),
     "PRIEST_HEAL": dict(_PRIEST_GEMS, meta=["Insightful Earthsiege Diamond"]),
@@ -1129,8 +1333,30 @@ _PALADIN_CONSUMABLES = {
                      Feast("Rhinolicious Wormsteak", ("Fish Feast", "Stamina, for your whole group: any cook makes it.")),
                      "Indestructible Potion", "Runic Healing Potion"],
 }
+# Hunters, Warcraft Tavern's, keeping what The Burning Crusade's list carries (a flask, arrows and bullets, food,
+# the pet's food, a haste potion and a mana potion): Flask of Endless Rage (Elixir of Mighty Agility the cheaper
+# choice), the best arrows and bullets open (Iceblade Arrow and Shatter Rounds at 80), Fish Feast after the spec's
+# own food (Beast Mastery's attack power, Mega Mammoth Meal; Marksmanship's and Survival's agility, Blackened
+# Dragonfin), Spiced Mammoth Treats for the pet, Potion of Wild Magic before the pull and Potion of Speed in the
+# fight, Runic Mana Potion
+_HUNTER_FEAST = ("Fish Feast", "Attack power, for your whole group: any cook makes it.")
+
+
+def _hunter(food):
+    return [Cheaper("Flask of Endless Rage", "Elixir of Mighty Agility"),
+            ["Iceblade Arrow", "Saronite Razorheads", "Terrorshaft Arrow"],
+            ["Shatter Rounds", "Mammoth Cutters", "Frostbite Bullets"],
+            Feast(food, _HUNTER_FEAST),
+            ("Spiced Mammoth Treats", "Feed it to your pet: 30 Strength and Stamina for an hour. Its recipe costs "
+                                      "Dalaran Cooking Awards, from the daily cooking quests in Dalaran."),
+            ("Potion of Wild Magic", "Drink it just before the pull."),
+            ("Potion of Speed", "Your one potion in the fight."), "Runic Mana Potion"]
+
+
 CONSUMABLES = {
     **_PALADIN_CONSUMABLES,
+    "HUNTER_BM": _hunter("Mega Mammoth Meal"),
+    "HUNTER_MM": _hunter("Blackened Dragonfin"), "HUNTER_SV": _hunter("Blackened Dragonfin"),
     "MAGE_ARCANE": _MAGE, "MAGE_FIRE": _MAGE, "MAGE_FROST": _MAGE,
     # food: Discipline's haste (Imperial Manta Steak), Holy's (Spicy Blue Nettlefish), Shadow's spell power
     # (Firecracker Salmon) when you eat alone
@@ -1182,6 +1408,10 @@ ENCHANT_PROCS.setdefault("Mongoose", {})["PALADIN_PROT"] = 25
 ENCHANT_PROCS["Lightweave Embroidery"]["PALADIN_HOLY"] = 68
 ENCHANT_PROCS["Swordguard Embroidery"]["PALADIN_RET"] = 105
 ENCHANT_PROCS["Hyperspeed Accelerators"].update(PALADIN_HOLY=51, PALADIN_RET=92)
+# Hunters: a tailor's Swordguard Embroidery and an engineer's gloves, as a rogue's
+for _h in ("HUNTER_BM", "HUNTER_MM", "HUNTER_SV"):
+    ENCHANT_PROCS["Swordguard Embroidery"][_h] = 105
+    ENCHANT_PROCS["Hyperspeed Accelerators"][_h] = 92
 for _m in ("MAGE_ARCANE", "MAGE_FIRE", "MAGE_FROST"):
     ENCHANT_PROCS["Lightweave Embroidery"][_m] = 68
     ENCHANT_PROCS["Black Magic"][_m] = {"MAGE_ARCANE": 175, "MAGE_FIRE": 150, "MAGE_FROST": 130}[_m]
