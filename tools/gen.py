@@ -1253,6 +1253,20 @@ for key, (cls, name, trees) in all_builds().items():
     X.append("\t} },")
 X.append("}")
 
+# hunter pets (tools/pets.py): the Ferocity build by the pet's points, and where to tame a wolf
+from pets import pet_builds, wolves
+X.append("")
+X.append("-- petBuilds[points] = { { tier, column, rank } }: the Ferocity tree's")
+X.append("G.petBuilds = {")
+for points, b in sorted(pet_builds().items()):
+    X.append("\t[%d] = { %s }," % (points, ", ".join("{ %d, %d, %d }" % x for x in b)))
+X.append("}")
+X.append("-- petWolves = { { name, min level, max level, zone, kind (\"\", \"rare\" or \"spirit\": a spirit beast) } }")
+X.append("G.petWolves = {")
+for w in wolves(db):
+    X.append("\t{ %s, %d, %d, %s, %s }," % (lstr(w[0]), w[1], w[2], lstr(w[3]), lstr(w[4])))
+X.append("}")
+
 # talents that add spell hit, for the hit cap (tools/talentbuilds.py talent_hit)
 from talentbuilds import talent_hit
 X.append("")

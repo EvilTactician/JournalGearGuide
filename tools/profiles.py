@@ -41,6 +41,10 @@ HEALER_WOTLK = dict(sp=1.0, heal=1.0, crit=0.5, scrit=0.5, haste=0.7, shaste=0.7
 # stamina, then avoidance, block value, expertise and hit for threat
 TANK_WOTLK = dict(sta=1.0, armor=0.05, **{"def": 1.3}, dodge=1.0, parry=0.9, block=0.5, bv=0.5, hit=0.5, mhit=0.5,
                   exp=0.7, agi=0.5, str=0.5)
+# Wrath hunters: ranged attack power is the yardstick. Hit counts up to its cap, armor penetration grows with gear
+# (most for Marksmanship), the ranged weapon's damage counts most; the melee weapon only carries stats.
+HUNTER_WOTLK = dict(agi=1.4, ap=1.0, rap=1.0, hit=1.9, mhit=1.9, crit=0.95, mcrit=0.95, haste=0.8, mhaste=0.8, arp=1.0,
+                    int=0.25, sta=0.05, mp5=0.4, rdps=12, dps=0.3, odps=0.2)
 
 
 def w(base, **extra):
@@ -118,15 +122,18 @@ PROFILES = {
     # Hunters: one gear base, a list per spec for its glyphs and talents. Steady, Aimed and Multi-Shot hit for a
     # whole swing of the ranged weapon, so a slow one, slightly. Survival's talents turn agility into attack power.
     "HUNTER_BM": dict(cls="HUNTER", name="Beast Mastery", role="Ranged damage", weapons="hunter", ranged="ranged",
-                      speed={"ranged": (2.8, 0.05, "slow")}, w=HUNTER_W, wtbc=HUNTER_TBC),
+                      speed={"ranged": (2.8, 0.05, "slow")}, w=HUNTER_W, wtbc=HUNTER_TBC, wwotlk=HUNTER_WOTLK),
     "HUNTER_MM": dict(cls="HUNTER", name="Marksmanship", role="Ranged damage", weapons="hunter", ranged="ranged",
                       speed={"ranged": (2.8, 0.05, "slow")}, w=w(HUNTER_W, arp=0.5, crit=1.0),
                       # Careful Aim (3.3.5): intellect gives ranged attack power
-                      wtbc=w(HUNTER_TBC, int=1.1, arp=0.4)),
+                      wtbc=w(HUNTER_TBC, int=1.1, arp=0.4),
+                      wwotlk=w(HUNTER_WOTLK, agi=1.3, arp=1.5, crit=1.0, mcrit=1.0, int=0.35)),
     "HUNTER_SV": dict(cls="HUNTER", name="Survival", role="Ranged damage", weapons="hunter", ranged="ranged",
                       speed={"ranged": (2.8, 0.05, "slow")}, w=w(HUNTER_W, agi=1.9),
                       # Lightning Reflexes (more agility) and Hunter vs. Wild (stamina gives attack power)
-                      wtbc=w(HUNTER_TBC, agi=2.5, sta=0.4)),
+                      wtbc=w(HUNTER_TBC, agi=2.5, sta=0.4),
+                      # Wrath: Hunter vs. Wild, stamina into attack power; Expose Weakness, agility into attack power
+                      wwotlk=w(HUNTER_WOTLK, agi=1.8, arp=0.6, crit=0.9, mcrit=0.9, haste=0.95, mhaste=0.95, sta=0.3)),
     # Classic and The Burning Crusade: one healing list for Holy and Discipline. Wrath's Holy (Warcraft Tavern's
     # priority: spell power, haste, crit, intellect, spirit, mp5) has its own, and Discipline another (phase 2 only).
     "PRIEST_HEAL": dict(cls="PRIEST", name="Holy & Discipline", role="Healer", weapons="caster", ranged="wand",
