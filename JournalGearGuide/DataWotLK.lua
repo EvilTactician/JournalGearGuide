@@ -16267,7 +16267,7 @@ G.consumablesWotLK = {
 		{ 23529, "Put it on your weapon." }, -- Adamantite Sharpening Stone
 		{ 28421, "Put it on your weapon.", true }, -- Adamantite Weightstone
 		{ 43000, "" }, -- Dragonfin Filet
-		{ 43015, "Attack power, for your whole group: any cook makes it.", false, 43000 }, -- Fish Feast
+		{ 43015, "Attack power, for your whole group: any cook makes it.", false, 43000, feast = true }, -- Fish Feast
 		{ 40211, "" }, -- Potion of Speed
 		{ 33447, "" }, -- Runic Healing Potion
 	},
@@ -16277,7 +16277,7 @@ G.consumablesWotLK = {
 		{ 40078, "With Elixir of Mighty Strength, instead of a flask." }, -- Elixir of Mighty Fortitude
 		{ 22522, "Put it on your weapon." }, -- Superior Wizard Oil
 		{ 42994, "" }, -- Rhinolicious Wormsteak
-		{ 43015, "Stamina, for your whole group: any cook makes it.", false, 42994 }, -- Fish Feast
+		{ 43015, "Stamina, for your whole group: any cook makes it.", false, 42994, feast = true }, -- Fish Feast
 		{ 40093, "" }, -- Indestructible Potion
 		{ 33447, "" }, -- Runic Healing Potion
 	},

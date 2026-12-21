@@ -1,7 +1,7 @@
 """Hand-picked Wrath of the Lich King lists, by spec profile, in curated.py's formats: best-in-slot items and key
 upgrades, consumables, gems, notes. A class shows its Wrath list once it has one here (gen.py wotlk writes
 G.wotlkReady)."""
-from curated import Cheaper, consumable_options  # noqa: F401 (shared formats)
+from curated import Cheaper, Feast, consumable_options  # noqa: F401 (shared formats)
 
 # Rogue: Warcraft Tavern's Wrath sets for Combat and Assassination, from the first dungeons (fresh 80) through
 # each tier (Naxxramas, Ulduar, the Trial of the Crusader, Icecrown Citadel, the Ruby Sanctum). The armour and
@@ -1120,13 +1120,13 @@ _PALADIN_CONSUMABLES = {
     "PALADIN_RET": [Cheaper("Flask of Endless Rage", "Elixir of Mighty Strength"),
                     [("Adamantite Sharpening Stone", "Put it on your weapon."),
                      ("Adamantite Weightstone", "Put it on your weapon.")],
-                    Cheaper("Dragonfin Filet", ("Fish Feast", "Attack power, for your whole group: any cook makes it.")),
+                    Feast("Dragonfin Filet", ("Fish Feast", "Attack power, for your whole group: any cook makes it.")),
                     "Potion of Speed", "Runic Healing Potion"],
     "PALADIN_PROT": [Cheaper("Flask of Stoneblood",
                              ("Elixir of Mighty Strength", "With Elixir of Mighty Fortitude, instead of a flask.")),
                      ("Elixir of Mighty Fortitude", "With Elixir of Mighty Strength, instead of a flask."),
                      ("Superior Wizard Oil", "Put it on your weapon."),
-                     Cheaper("Rhinolicious Wormsteak", ("Fish Feast", "Stamina, for your whole group: any cook makes it.")),
+                     Feast("Rhinolicious Wormsteak", ("Fish Feast", "Stamina, for your whole group: any cook makes it.")),
                      "Indestructible Potion", "Runic Healing Potion"],
 }
 CONSUMABLES = {

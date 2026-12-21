@@ -641,6 +641,11 @@ class Cheaper(tuple):
         return super().__new__(cls, (best, cheaper))
 
 
+class Feast(Cheaper):
+    """A spec's own food and the group feast it beats, both shown: the feast is the one to eat when someone sets it out
+    (not a cheaper stand-in), and the tooltips say so."""
+
+
 def consumable_options(entry):
     """[(name, note)] for an entry: a name, (name, note), a list of those (best first: the first open one shows) or
     a Cheaper pair (both show)."""

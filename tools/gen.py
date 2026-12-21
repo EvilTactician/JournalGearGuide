@@ -855,7 +855,7 @@ print("done", file=sys.stderr)
 
 # ---------------------------------------------------------------- Extras.lua: enchants, glyphs, consumables
 from crafts import Crafts, CLASSIC_CAP
-from curated import GLYPHS, consumable_options, Cheaper
+from curated import GLYPHS, consumable_options, Cheaper, Feast
 if WOTLK:
     from curated_wotlk import CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES, GEMS
 elif TBC:
@@ -1105,7 +1105,9 @@ for prof, lst in CONSUMABLES.items():
         pair = isinstance(lst[n], Cheaper) and len(opts) == 2
         for k, (i, note, name) in enumerate(opts):
             if pair and k:
-                X.append("\t\t{ %d, %s, false, %d }, -- %s" % (i, lstr(note), opts[0][0], name))
+                # (a feast after the spec's own food: the one to eat when someone sets it out)
+                feast = ", feast = true" if isinstance(lst[n], Feast) else ""
+                X.append("\t\t{ %d, %s, false, %d%s }, -- %s" % (i, lstr(note), opts[0][0], feast, name))
             else:
                 # a weapon imbue (a spell whose effect is a temporary enchant: 54) takes an oil's or a stone's place
                 sp = SPELLS.get(-i) if i < 0 else None
