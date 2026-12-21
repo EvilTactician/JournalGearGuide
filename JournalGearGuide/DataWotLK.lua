@@ -16356,7 +16356,7 @@ G.consumablesWotLK = {
 		{ 43231, "Put it on your main hand." }, -- Instant Poison IX
 		{ 43233, "Put it on your off hand." }, -- Deadly Poison IX
 		{ 42995, "Armor penetration: until you reach its cap, then Fish Feast." }, -- Hearty Rhino
-		{ 43015, "Attack power, for your whole group: any cook makes it.", false, 42995 }, -- Fish Feast
+		{ 43015, "Attack power, for your whole group: any cook makes it.", false, 42995, feast = true }, -- Fish Feast
 		{ 40211, "" }, -- Potion of Speed
 		{ 33447, "" }, -- Runic Healing Potion
 		{ 7676, "" }, -- Thistle Tea

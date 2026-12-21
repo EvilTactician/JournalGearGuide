@@ -1142,7 +1142,7 @@ CONSUMABLES = {
                                       ("Potion of Wild Magic", "Drink it just before the pull."),
                                       ("Potion of Speed", "Your one potion in the fight.")],
     "ROGUE_SWORDS": [("Instant Poison IX", "Put it on your main hand."), ("Deadly Poison IX", "Put it on your off hand.")]
-    + _ROGUE_COMMON[:1] + [Cheaper(("Hearty Rhino", "Armor penetration: until you reach its cap, then Fish Feast."),
+    + _ROGUE_COMMON[:1] + [Feast(("Hearty Rhino", "Armor penetration: until you reach its cap, then Fish Feast."),
                                    ("Fish Feast", "Attack power, for your whole group: any cook makes it."))] + _ROGUE_COMMON[1:],
     "ROGUE_DAGGERS": [("Instant Poison IX", "Put it on your main hand."), ("Deadly Poison IX", "Put it on your off hand.")]
     + _ROGUE_COMMON[:1] + [Cheaper(("Fish Feast", "Attack power, for your whole group: any cook makes it."),
