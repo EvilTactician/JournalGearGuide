@@ -1,10 +1,10 @@
-# Journal: Gear Guide 2.3.0
+# Journal: Gear Guide 2.4.1-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-2.3.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-2.4.1--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -15,7 +15,7 @@ running [mod-individual-progression](https://github.com/Grimfeather/mod-individu
 > [!NOTE]
 > **Classic** (levels 1 to 60) and **The Burning Crusade** (61 to 70) are complete for every class, though
 > both may still change as the rest of the addon grows. **Wrath of the Lich King** (71 to 80) is in beta: Rogue,
-> Priest and Mage have their lists, the other classes (and Death Knight) follow one by one, and until then a character
+> Priest, Mage and Paladin have their lists, the other classes (and Death Knight) follow one by one, and until then a character
 > above level 70 sees a note that its lists come in a later version.
 
 It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows the steps
@@ -211,7 +211,7 @@ Each list covers levelling through its expansion and that expansion's level cap.
 | --- | --- |
 | up to 60 | Classic |
 | 61 to 70 | The Burning Crusade |
-| 71 to 80 | Wrath of the Lich King (beta: Rogue, Priest and Mage so far) |
+| 71 to 80 | Wrath of the Lich King (beta: Rogue, Priest, Mage and Paladin so far) |
 
 Reaching 61 means you've moved on to Outland (mod-individual-progression keeps you at 60 until then), so
 Classic gear stops being the goal. Anyone still after Classic gear is at 60 and sees the Classic list.
@@ -270,6 +270,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
+| **2.4.0** (in development) | Paladin's Wrath lists for levels 71 to 80 (Holy, Protection and Retribution), checked against Warcraft Tavern for every phase, with gems, enchants, librams and consumables. The Culling of Stratholme's wave bosses, Chrono-Lord Epoch and Gundrak's Drakkari Elemental now count as sources for every class. |
 | **2.3.0** (now) | Mage's Wrath lists for levels 71 to 80 (Arcane, Fire and Frost), checked against Warcraft Tavern for every phase, with gems, enchants and consumables (including a Mana Gem to conjure before the fight). Mages and priests in Wrath get their weapon oil back (Brilliant Wizard Oil, Superior Wizard Oil before it), and Holy and Discipline their Dark Rune. |
 | 2.2.0 | Priest's Wrath lists for levels 71 to 80, checked against Warcraft Tavern for every phase: Discipline and Holy each get their own (they share one in Classic and The Burning Crusade), and Shadow. Halls of Stone's Tribunal chest and the Violet Hold's Cyanigosa now count as sources, and a weapon enchant's proc counts for the specs that want it (Black Magic for Shadow). In Wrath, the enchants only a profession can put on its own gear are suggested when you have it (a tailor's embroidery, an enchanter's ring enchants, a leatherworker's fur lining, an engineer's tinkers, a scribe's shoulder inscription, and a blacksmith's extra socket beside the enchant), and engineers get their injector kits and sapper charges. |
 | 2.1.0 | Wrath of the Lich King in beta, with Rogue's lists for levels 71 to 80 (Assassination and Combat), checked against Warcraft Tavern for every phase. Its gear steps follow the order you'd go through it: normal dungeons, then heroics, then raids. Combat prefers swords in every expansion (axes still count), and upgrade arrows know The Burning Crusade's and Wrath's items. |

@@ -89,6 +89,9 @@ SUMMONED = {
     # The Culling of Stratholme's Infinite Corruptor, Halls of Reflection's Falric and Marwyn, the Violet Hold's
     # Cyanigosa (the last wave's)
     32273: 595, 38112: 668, 38113: 668, 31134: 608,
+    # The Culling of Stratholme's wave bosses (Meathook, Salramm the Fleshcrafter) and Chrono-Lord Epoch; Gundrak's
+    # Drakkari Elemental (it leaves the Drakkari Colossus)
+    26529: 595, 26530: 595, 26532: 595, 29573: 604,
     # Onyxia (her lair's script brings her in), Yogg-Saron (Sara's phase), Sindragosa (once her drakes are down)
     10184: 249, 33288: 603, 36853: 631,
     # Scourgelord Tyrannus (Pit of Saron: he lands for the last fight)
