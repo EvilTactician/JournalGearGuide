@@ -199,21 +199,32 @@ PROFILES = {
                           w=w(CASTER, int=0.4, spi=0.1, mp5=0.4, nature=0.6, arcane=0.6),
                           # Starfire (arcane) and Wrath (nature) both: each school in full
                           wtbc=w(CASTER_TBC, int=0.4, spi=0.25, mp5=0.3, crit=0.7, scrit=0.7, haste=0.8, shaste=0.8,
-                                 nature=1.0, arcane=1.0)),
+                                 nature=1.0, arcane=1.0),
+                          # Wrath: haste first (Eclipse turns on crits too), Improved Moonkin Form's spirit as spell power
+                          wwotlk=w(CASTER_WOTLK, haste=1.0, shaste=1.0, crit=0.75, scrit=0.75, int=0.3, spi=0.3,
+                                   nature=1.0, arcane=1.0)),
     "DRUID_CAT": dict(cls="DRUID", name="Feral (cat)", role="Melee damage", weapons="2h", ranged="relic",
                       w=w(MELEE, str=2.0, agi=1.6, fap=1.0),
                       # 3.3.5's cat: strength gives two attack power, agility one and crit
-                      wtbc=w(MELEE_TBC, agi=1.6, str=1.5, fap=1.0)),
+                      wtbc=w(MELEE_TBC, agi=1.6, str=1.5, fap=1.0),
+                      # Wrath: strength two attack power and more with talents, agility one and crit; the weapon's
+                      # damage only as feral attack power
+                      wwotlk=w(MELEE_WOTLK, str=2.4, agi=1.7, fap=1.0, haste=0.8, mhaste=0.8, exp=1.6)),
     "DRUID_BEAR": dict(cls="DRUID", name="Feral (bear)", role="Tank", weapons="2h", ranged="relic",
                        # bears can't parry or block, and Survival of the Fittest makes them uncrittable without
                        # defense; leather armor counts several times over in Dire Bear Form
                        w=dict(sta=1.0, agi=1.0, armor=0.08, dodge=0.8, **{"def": 0.3}, str=0.4, ap=0.2, fap=0.2,
                               hit=0.4, mhit=0.4, exp=0.4, crit=0.2, mcrit=0.2, haste=0.1, mhaste=0.1, arp=0.1),
                        wtbc=w(TANK_TBC, armor=0.15, agi=1.0, dodge=1.0, **{"def": 0.3}, parry=0, block=0, bv=0,
-                              str=0.4, ap=0.15, fap=0.15, crit=0.2, mcrit=0.2)),
+                              str=0.4, ap=0.15, fap=0.15, crit=0.2, mcrit=0.2),
+                       # Wrath: as The Burning Crusade's bear, hit and expertise a little more for threat
+                       wwotlk=w(TANK_WOTLK, armor=0.12, agi=1.0, dodge=1.0, **{"def": 0.3}, parry=0, block=0, bv=0,
+                                str=0.4, ap=0.2, fap=0.2, exp=0.6, crit=0.2, mcrit=0.2)),
     "DRUID_RESTO": dict(cls="DRUID", name="Restoration", role="Healer", weapons="caster", ranged="relic",
                         w=w(HEALER, spi=0.7, int=0.5),
-                        wtbc=w(HEALER_TBC, spi=0.7, int=0.5, mp5=1.0, haste=0.8, shaste=0.8, crit=0.3, scrit=0.3)),
+                        wtbc=w(HEALER_TBC, spi=0.7, int=0.5, mp5=1.0, haste=0.8, shaste=0.8, crit=0.3, scrit=0.3),
+                        # Wrath: haste first (Rejuvenation and Lifebloom ticks), spirit for mana, crit little
+                        wwotlk=w(HEALER_WOTLK, haste=1.0, shaste=1.0, spi=0.6, int=0.4, crit=0.3, scrit=0.3)),
 }
 
 # Talent tree (1, 2, 3) -> profile. Combat rogues use swords and maces; Assassination and Subtlety, daggers.

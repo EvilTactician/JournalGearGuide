@@ -1989,12 +1989,91 @@ end
 -----------------------------------------
 -- item tooltips everywhere: "On your gear list: Roll Need" on an item that's an upgrade for you, and on a
 -- token that becomes one. Worked out for your active talents (or the role you picked), and kept until your
--- gear, bags, level, talents or stage change.
+-- gear, bags, level, talents, professions or stage change.
 
 local tipView, tipDirty = nil, true
+-- A build takes long enough to feel, and most of what these events say changes nothing on the list (loot that
+-- isn't gear): so they only ask for a look, at the next question, at what the list was built from.
+local look = {}      -- bags, worn, skills, sides
+local tipState       -- the Journal's progression stage at the build
+local tipWait        -- something you wear the client didn't know yet, so its stats are missing: its link
+
+-- The bags count only for the gear the list knows (which of it you carry), not for what else is in them.
+local function bagsDiffer(view)
+	local now = {}
+	for bag = 0, 4 do
+		for i = 1, (GetContainerNumSlots(bag) or 0) do
+			local link = GetContainerItemLink(bag, i)
+			local id = link and tonumber(link:match("item:(%d+)"))
+			if id and not now[id] and G.Item(id) then
+				if not view.bags[id] then return true end
+				now[id] = true
+			end
+		end
+	end
+	for id in pairs(view.bags) do
+		if not now[id] and G.Item(id) then return true end
+	end
+	return false
+end
+-- By link: an enchant or a gem put in something you wear changes it too.
+local function wornDiffer(view)
+	for slot = 1, 18 do
+		local was = view.worn[slot]
+		if GetInventoryItemLink("player", slot) ~= (was and was.link or nil) then return true end
+	end
+	return false
+end
+-- Your professions, as far as the skill list shows them: the build opens its closed headers to read them, which
+-- sends the same event again, so a look mustn't (CHAT_MSG_SKILL covers a closed one).
+local professionByName = {}
+for id, name in pairs(G.PROFESSIONS) do professionByName[name] = id end
+local function skillsDiffer(view)
+	local seen, closed = {}, false
+	for i = 1, (GetNumSkillLines and GetNumSkillLines() or 0) do
+		local name, header, expanded, rank, _, modifier = GetSkillLineInfo(i)
+		if header then
+			closed = closed or not expanded
+		elseif professionByName[name] then
+			local id = professionByName[name]
+			if view.skills[id] ~= (rank or 0) + (modifier or 0) then return true end
+			seen[id] = true
+		end
+	end
+	if closed then return false end
+	for id in pairs(view.skills) do
+		if not seen[id] then return true end
+	end
+	return false
+end
+
+local function tipsStale(view)
+	if view.level ~= UnitLevel("player") or tipState ~= J.state then return true end
+	if tipWait and GetItemInfo(tipWait) then return true end
+	if look.worn then
+		if wornDiffer(view) then return true end
+		look.worn = nil
+	end
+	if look.bags then
+		if bagsDiffer(view) then return true end
+		look.bags = nil
+	end
+	if look.skills then
+		if skillsDiffer(view) then return true end
+		look.skills = nil
+	end
+	if look.sides then
+		if view.phase == 1 and G.ShattrathSide() ~= view.shattrath then return true end
+		look.sides = nil
+	end
+	return false
+end
 
 local function viewForTips()
-	if tipDirty or not tipView then
+	-- below the level gearing starts at, the list is a preview, which judges nothing: no build for that
+	local level = UnitLevel("player")
+	if level < G.READY[G.Phase(level)] then return nil end
+	if tipDirty or not tipView or tipsStale(tipView) then
 		local db = JournalGearGuideCharDB or {}
 		local choice = (db.choice == "other") and "active" or db.choice
 		if not G.learned then
@@ -2002,12 +2081,16 @@ local function viewForTips()
 			G.LearnInstances()
 		end
 		local _, class = UnitClass("player")
-		if class == "DEATHKNIGHT" or not G.HasList(class, UnitLevel("player")) then
+		if class == "DEATHKNIGHT" or not G.HasList(class, level) then
 			tipView = nil
 		else
 			tipView = G.Build(choice or "active", stage())
 		end
-		tipDirty = false
+		tipDirty, tipState, tipWait = false, J.state, nil
+		look.bags, look.worn, look.skills, look.sides = nil, nil, nil, nil
+		for _, w in pairs(tipView and tipView.worn or {}) do
+			if not w.quality then tipWait = w.link end
+		end
 	end
 	return tipView
 end
@@ -2054,11 +2137,25 @@ for _, tip in ipairs({ GameTooltip, ItemRefTooltip }) do
 end
 
 local tipEvents = CreateFrame("Frame")
-for _, e in ipairs({ "PLAYER_EQUIPMENT_CHANGED", "BAG_UPDATE", "PLAYER_LEVEL_UP", "ACTIVE_TALENT_GROUP_CHANGED",
-		"CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE", "QUEST_QUERY_COMPLETE", "PLAYER_ENTERING_WORLD" }) do
+for _, e in ipairs({ "PLAYER_EQUIPMENT_CHANGED", "PLAYER_LEVEL_UP", "ACTIVE_TALENT_GROUP_CHANGED",
+		"CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE", "QUEST_QUERY_COMPLETE", "PLAYER_ENTERING_WORLD",
+		"BAG_UPDATE", "UNIT_INVENTORY_CHANGED", "SKILL_LINES_CHANGED", "CHAT_MSG_SKILL", "UPDATE_FACTION" }) do
 	tipEvents:RegisterEvent(e)
 end
-tipEvents:SetScript("OnEvent", function () tipDirty = true end)
+local LOOKS = { BAG_UPDATE = "bags", UNIT_INVENTORY_CHANGED = "worn", SKILL_LINES_CHANGED = "skills", UPDATE_FACTION = "sides" }
+tipEvents:SetScript("OnEvent", function (self, event, arg)
+	if event == "UNIT_INVENTORY_CHANGED" and arg ~= "player" then return end
+	if LOOKS[event] then
+		look[LOOKS[event]] = true
+	elseif event == "CHAT_MSG_SKILL" then
+		-- (a weapon skill's too: only a profession's counts)
+		for name in pairs(professionByName) do
+			if arg and arg:find(name, 1, true) then tipDirty = true end
+		end
+	else
+		tipDirty = true
+	end
+end)
 J.On("READY", function () tipDirty = true end)
 G.MarkTipsDirty = function () tipDirty = true end
 
