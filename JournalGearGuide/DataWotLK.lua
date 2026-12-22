@@ -2734,15 +2734,16 @@ G.itemsWotLK = {
 	[45444] = { "Gloves of the Steady Hand", 10, 403, 239, 80, 4, 71, 0, 0, { agi = 79, ap = 106, armor = 846, crit = 55, hit = 50, int = 49, sta = 75 }, { { "D", 30603, 0.2, "XT-002 Deconstructor", 0, 1 } } },
 	[45445] = { "Breastplate of the Devoted", 5, 404, 239, 80, 4, 3, 0, 0, { armor = 2420, crit = 76, haste = 58, int = 92, sp = 131, sta = 111 }, { { "D", 30603, 0.2, "XT-002 Deconstructor", 0, 1 } } },
 	[45446] = { "Grasps of Reason", 9, 401, 239, 80, 4, 1503, 0, 0, { armor = 142, haste = 39, int = 52, sp = 75, spi = 48, sta = 63 }, { { "D", 30603, 0.2, "XT-002 Deconstructor", 0, 1 } } },
-	[45447] = { "Watchful Eye of Fate", 2, 400, 226, 80, 4, 1503, 0, 0, { haste = 40, int = 36, sp = 74, spi = 37, sta = 51 }, { { "D", 20603, 0.2, "Steelbreaker", 0, 0 } } },
-	[45448] = { "Perilous Bite", 13, 215, 232, 80, 4, 1501, 0, 0, { agi = 51, ap = 62, arp = 24, hit = 34, speed = 1.8, sta = 53, wdps = 178.9 }, { { "D", 20603, 0.2, "Steelbreaker", 0, 0 } } },
-	[45449] = { "The Masticator", 21, 213, 232, 80, 4, 1101, 0, 0, { agi = 42, ap = 80, crit = 30, hit = 34, speed = 2.7, sta = 45, wdps = 178.9 }, { { "D", 20603, 0.2, "Steelbreaker", 0, 0 } } },
+	[45447] = { "Watchful Eye of Fate", 2, 400, 226, 80, 4, 1503, 0, 0, { haste = 40, int = 36, sp = 74, spi = 37, sta = 51 }, { { "D", 20603, 0.167, "Steelbreaker", 0, 0 } } },
+	[45448] = { "Perilous Bite", 13, 215, 232, 80, 4, 1501, 0, 0, { agi = 51, ap = 62, arp = 24, hit = 34, speed = 1.8, sta = 53, wdps = 178.9 }, { { "D", 20603, 0.167, "Steelbreaker", 0, 0 } } },
+	[45449] = { "The Masticator", 21, 213, 232, 80, 4, 1101, 0, 0, { agi = 42, ap = 80, crit = 30, hit = 34, speed = 2.7, sta = 45, wdps = 178.9 }, { { "D", 20603, 0.167, "Steelbreaker", 0, 0 } } },
 	[45450] = { "Northern Barrier", 14, 406, 226, 80, 4, 67, 0, 0, { armor = 7890, bv = 221, def = 63, exp = 28, hit = 28, sta = 94, str = 42 }, { { "C", 30603, 0.2, "Cache of Winter", 0, 0 } } },
 	[45451] = { "Frozen Loop", 11, 400, 226, 80, 4, 1503, 0, 0, { haste = 36, hit = 46, int = 46, sp = 74, sta = 49 }, { { "C", 30603, 0.2, "Cache of Winter", 0, 0 } } },
 	[45452] = { "Frostplate Greaves", 7, 404, 226, 80, 4, 3, 0, 0, { armor = 2054, crit = 75, int = 81, mp5 = 34, sp = 124, sta = 99 }, { { "C", 30603, 0.2, "Cache of Winter", 0, 0 } } },
 	[45453] = { "Winter's Icy Embrace", 5, 402, 226, 80, 4, 1103, 0, 0, { agi = 97, ap = 136, armor = 591, arp = 81, exp = 57, sta = 66 }, { { "C", 30603, 0.2, "Cache of Winter", 0, 0 } } },
 	[45454] = { "Frost-bound Chain Bracers", 9, 403, 226, 80, 4, 71, 0, 0, { agi = 46, ap = 126, armor = 575, crit = 36, hit = 33, int = 33, sta = 49 }, { { "C", 20603, 0.167, "Cache of Winter", 0, 0 }, { "C", 30603, 0.2, "Cache of Winter", 0, 0 } } },
-	[45456] = { "Loop of the Agile", 11, 400, 226, 80, 4, 1503, 0, 0, { agi = 63, ap = 76, crit = 45, haste = 32, sta = 52 }, { { "D", 20603, 0.2, "Steelbreaker", 0, 0 } } },
+	[45455] = { "Belt of the Crystal Tree", 6, 402, 226, 80, 4, 1103, 0, 0, { armor = 333, haste = 40, int = 47, sp = 98, spi = 51, sta = 90 }, { { "D", 20603, 0.167, "Steelbreaker", 0, 0 } } },
+	[45456] = { "Loop of the Agile", 11, 400, 226, 80, 4, 1503, 0, 0, { agi = 63, ap = 76, crit = 45, haste = 32, sta = 52 }, { { "D", 20603, 0.167, "Steelbreaker", 0, 0 } } },
 	[45457] = { "Staff of Endless Winter", 17, 210, 239, 80, 4, 1493, 0, 0, { crit = 104, int = 128, sp = 587, speed = 2.1, spi = 84, sta = 111, wdps = 165.2 }, { { "C", 30603, 0.167, "Rare Cache of Winter", 0, 1 } } },
 	[45458] = { "Stormedge", 17, 201, 219, 80, 4, 71, 0, 0, { arp = 74, hit = 96, speed = 3.5, sta = 125, str = 106, wdps = 212.3 }, { { "C", 20603, 0.167, "Cache of Winter", 0, 0 } } },
 	[45459] = { "Frigid Strength of Hodir", 2, 400, 239, 80, 4, 1503, 0, 0, { arp = 48, hit = 40, sta = 81, str = 74 }, { { "C", 30603, 0.167, "Rare Cache of Winter", 0, 1 } } },
@@ -7000,6 +7001,7 @@ for k, v in pairs({
 	[45449] = { 8, bonus = 2877 },
 	[45452] = { 8, bonus = 3752 },
 	[45453] = { 4, 8, bonus = 3764 },
+	[45455] = { 4, bonus = 3267 },
 	[45456] = { 8, bonus = 2936 },
 	[45457] = { 8, 8, bonus = 3753 },
 	[45459] = { 8, bonus = 2927 },
@@ -11043,6 +11045,7 @@ G.curatedWotLK = {
 		{ 40561 }, -- Leash of Heedless Magic
 		{ 40341 }, -- Shackled Cinch
 		{ 45616 }, -- Star-beaded Clutch
+		{ 45455 }, -- Belt of the Crystal Tree
 		{ 45556 }, -- Belt of Arctic Life
 		{ 45558 }, -- Cord of the White Dawn
 		{ 45557 }, -- Sash of Ancient Power

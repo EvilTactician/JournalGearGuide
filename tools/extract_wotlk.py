@@ -182,8 +182,9 @@ def group_loot(table):
 
 
 # Loot the realm's database has and this copy of the core's doesn't: Cowl of Icy Breaths in Hodir's 10-player chest
-# (Cache of Winter's reference 34367, with Stormedge and the rest)
-REALM_LOOT = {"reference_loot_template": [(34367, 45464, 1, "Cowl of Icy Breaths")]}
+# (Cache of Winter's reference 34367, with Stormedge and the rest); Belt of the Crystal Tree on 10-player Steelbreaker
+REALM_LOOT = {"reference_loot_template": [(34367, 45464, 1, "Cowl of Icy Breaths")],
+              "creature_loot_template": [(32867, 45455, 1, "Belt of the Crystal Tree")]}
 for _t, _rows in REALM_LOOT.items():
     _have = {(r["Entry"], r["Item"]) for r in R(_t)}
     for _e, _i, _g, _c in _rows:
