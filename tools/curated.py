@@ -523,6 +523,12 @@ GLYPHS = {
                   "Glyph of Corruption", "Glyph of Shadow Bolt"],
         "minor": WARLOCK_MINOR,
     },
+    # Wrath's Demonology (its own list from level 71)
+    "WARLOCK_DEMO": {
+        "major": ["Glyph of Life Tap", "Glyph of Quick Decay", ("Glyph of Felguard", "Summon Felguard"),
+                  ("Glyph of Metamorphosis", "Metamorphosis"), "Glyph of Corruption", "Glyph of Shadow Bolt"],
+        "minor": WARLOCK_MINOR,
+    },
     "WARLOCK_FIRE": {
         # the last two are for before Northrend's glyphs (Inscription past 300), while you cast Shadow Bolt
         "major": [("Glyph of Conflagrate", "Conflagrate"), "Glyph of Incinerate", "Glyph of Life Tap",

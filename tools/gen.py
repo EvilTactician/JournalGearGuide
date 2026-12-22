@@ -814,13 +814,13 @@ P.append("G.byTree = {")
 for c, lst in BY_TREE.items():
     P.append("\t%s = { %s }," % (c, ", ".join(lstr(x) for x in lst)))
 P.append("}")
-P.append("-- A phase's own (Wrath's Discipline): G.Trees picks them.")
+P.append("-- A phase's own (Wrath's Discipline and Demonology): G.Trees picks them.")
 P.append("G.byTreePhase = {")
 for ph, by in sorted(BY_TREE_PHASE.items()):
     P.append("\t[%d] = { %s }," % (ph, ", ".join("%s = { %s }" % (c, ", ".join(lstr(x) for x in lst)) for c, lst in sorted(by.items()))))
 P.append("}")
-if not TBC:
-    open(os.path.join(HERE, "..", "JournalGearGuide", "Profiles.lua"), "w").write("\n".join(P) + "\n")
+# (every phase's weights, so by every run: a new Wrath list with its weights left behind reads The Burning Crusade's)
+open(os.path.join(HERE, "..", "JournalGearGuide", "Profiles.lua"), "w").write("\n".join(P) + "\n")
 
 # ---------------------------------------------------------------- Curated.lua
 C = []

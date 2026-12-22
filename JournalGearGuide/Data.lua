@@ -4,7 +4,8 @@
 --
 --   instances[key] = { name, raid, players, stage (progression stage that opens it), level, map }
 --   items[id] = { name, inventory type, class*100+subclass, item level, required level, quality,
---                 classes (bit mask of classes that can use it), races (bit mask, 0 = all), unique,
+--                 classes (bit mask of classes that can use it), races (bit mask, 0 = all), unique (1,
+--                 or a limit category plus one: one of them worn),
 --                 stats = { ... }, sources = { ... } }
 --   a source:  { "D", instance, chance (all its bosses together), "who" }   a drop
 --              { "C", instance, chance, "chest" }                         a chest

@@ -926,6 +926,22 @@ G.glyphs = {
 			{ 43393, 58107, 150, 0, 30, "", "Glyph of Enslave Demon" },
 		},
 	},
+	WARLOCK_DEMO = {
+		major = {
+			{ 45785, 63320, 425, 13, 15, "", "Glyph of Life Tap" },
+			{ 50077, 70947, 375, 8, 15, "", "Glyph of Quick Decay" },
+			{ 42459, 56246, 385, 13, 50, "Summon Felguard", "Glyph of Felguard" },
+			{ 45780, 63303, 425, 13, 60, "Metamorphosis", "Glyph of Metamorphosis" },
+			{ 42455, 56218, 85, 0, 15, "", "Glyph of Corruption" },
+			{ 42467, 56240, 165, 0, 15, "", "Glyph of Shadow Bolt" },
+		},
+		minor = {
+			{ 43390, 58070, 75, 0, 15, "", "Glyph of Drain Soul" },
+			{ 43394, 58094, 385, 13, 68, "", "Glyph of Souls" },
+			{ 43389, 58079, 100, 0, 15, "", "Glyph of Unending Breath" },
+			{ 43393, 58107, 150, 0, 30, "", "Glyph of Enslave Demon" },
+		},
+	},
 	WARLOCK_FIRE = {
 		major = {
 			{ 42454, 56235, 385, 13, 40, "Conflagrate", "Glyph of Conflagrate" },

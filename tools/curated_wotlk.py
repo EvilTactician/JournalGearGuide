@@ -1,6 +1,7 @@
 """Hand-picked Wrath of the Lich King lists, by spec profile, in curated.py's formats: best-in-slot items and key
 upgrades, consumables, gems, notes. A class shows its Wrath list once it has one here (gen.py wotlk writes
 G.wotlkReady)."""
+import re
 from curated import Cheaper, Feast, consumable_options  # noqa: F401 (shared formats)
 
 # Rogue: Warcraft Tavern's Wrath sets for Combat and Assassination, from the first dungeons (fresh 80) through
@@ -1620,58 +1621,218 @@ HUNTER_SV_FLOORS_WOTLK = {
 
 
 
+
+# Warlocks: the mages' pool, less their sets, and what Warcraft Tavern's Affliction, Demonology and Destruction
+# pages add for every phase from fresh 80 to the Ruby Sanctum.
+WARLOCK_COMMON_WOTLK = [e for e in MAGE_COMMON_WOTLK if not re.search(
+    r"Frostfire|Kirin Tor (Hood|Should|Tunic|Gaunt|Legg)|Khadgar|Sunstrider|Bloodmage|Netherwind", e)] + [
+    # head
+    "Heroes' Plagueheart Circlet", "Valorous Plagueheart Circlet", "Valorous Deathbringer Hood",
+    "Conqueror's Deathbringer Hood", "Gul'dan's Hood of Triumph", "Kel'Thuzad's Hood of Triumph",
+    "Gul'dan's Hood of Conquest", "Kel'Thuzad's Hood of Conquest", "Dark Coven Hood", "Sanctified Dark Coven Hood",
+    "Nemesis Skullcap", "Nemesis Skullcover", "Cowl of Dark Whispers", "Cowl of Vanity", "Cowl of the Absolute",
+    "Hood of Fiery Aftermath", "Hood of Smoldering Aftermath", "Hood of Clouded Sight", "Helm of Clouded Sight",
+    "Forgotten Shadow Hood",
+    "Hat of Wintry Doom",
+    # neck
+    "Necklace of Taldaram", "Emeline's Locket", "Necromancer's Amulet",
+    "Cosmic Lights", "Evoker's Charm", "Heartbreak Charm", "Charm of Meticulous Timing",
+    # shoulders
+    "Heroes' Plagueheart Shoulderpads", "Valorous Plagueheart Shoulderpads", "Valorous Deathbringer Shoulderpads",
+    "Conqueror's Deathbringer Shoulderpads", "Gul'dan's Shoulderpads of Triumph",
+    "Kel'Thuzad's Shoulderpads of Triumph", "Gul'dan's Shoulderpads of Conquest",
+    "Kel'Thuzad's Shoulderpads of Conquest", "Dark Coven Shoulderpads", "Sanctified Dark Coven Shoulderpads",
+    "Mantle of the Locusts", "Mantle of the Corrupted", "Mantle of Wavering Calm", "Iceshear Mantle",
+    "Mantle of the Intrepid Explorer", "Mantle of Electrical Charges",
+    "Silken Amice of the Ymirjar", "Mantle of the Tribunal",
+    # back
+    "Cape of Seething Steam", "Reanimator's Cloak", "Ancient Dragon Spirit Cape",
+    "Subterranean Waterfall Shroud", "Shroud of Moorabi", "Cape of the Unworthy Wizard", "Shroud of Luminosity",
+    "Shroud of Alteration", "Kurisu's Indecision", "Sunglimmer Drape", "Shawl of Haunted Memories",
+    "Maiden's Adoration", "Maiden's Favor",
+    # chest
+    "Heroes' Plagueheart Robe", "Valorous Plagueheart Robe", "Valorous Deathbringer Robe",
+    "Conqueror's Deathbringer Robe", "Gul'dan's Robe of Triumph", "Kel'Thuzad's Robe of Triumph",
+    "Gul'dan's Robe of Conquest", "Kel'Thuzad's Robe of Conquest", "Dark Coven Robe", "Sanctified Dark Coven Robe",
+    "Robes of Mutation", "Heigan's Putrid Vestments", "Gown of Blaumeux", "Royal Moonshroud Robe",
+    # wrists
+    "Ancestral Sinew Wristguards", "Verdisa's Cuffs of Dreaming", "Bands of Impurity",
+    "Wraps of the Astral Traveler", "Preceptor's Bindings", "Cuffs of the Shadow Ascendant", "Punctilious Bindings",
+    "Shackles of the Odalisque", "Grips of Chaos", "Royal Moonshroud Bracers", "Bracers of Dark Blessings",
+    "Bracers of Eternal Dreaming",
+    # hands
+    "Heroes' Plagueheart Gloves", "Valorous Plagueheart Gloves", "Valorous Deathbringer Gloves",
+    "Conqueror's Deathbringer Gloves", "Gul'dan's Gloves of Triumph", "Kel'Thuzad's Gloves of Triumph",
+    "Gul'dan's Gloves of Conquest", "Kel'Thuzad's Gloves of Conquest", "Dark Coven Gloves",
+    "Sanctified Dark Coven Gloves", "Handwraps of Plentiful Recovery", "Touch of the Occult",
+    # waist
+    "Agonal Sash", "Belt of False Dignity", "Flowing Sash of Order", "Embrace of the Leviathan",
+    "Belt of the Darkspeaker", "Sash of Potent Incantations", "Belt of the Eternal", "Cinch of the Undying",
+    # legs
+    "Heroes' Plagueheart Leggings", "Valorous Plagueheart Leggings", "Valorous Deathbringer Leggings",
+    "Conqueror's Deathbringer Leggings", "Gul'dan's Leggings of Triumph", "Kel'Thuzad's Leggings of Triumph",
+    "Gul'dan's Leggings of Conquest", "Kel'Thuzad's Leggings of Conquest", "Dark Coven Leggings",
+    "Sanctified Dark Coven Leggings", "Distorted Limbs", "Legwraps of the Master Conjurer", "Overload Legwraps",
+    # feet
+    "Boots of Forlorn Wishes", "Boots of Persuasion", "Slippers of the Holy Light", "Boots of Impetuous Ideals",
+    "Boots of the Servant", "Xintor's Expeditionary Boots", "Sandals of Consecration",
+    # rings
+    "Signet of the Malevolent", "Ring of Holy Cleansing", "Inscribed Signet of the Kirin Tor",
+    "Etched Signet of the Kirin Tor", "Loop of the Kirin Tor", "Signet of Hopeful Light", "Ring of Northern Tears",
+    "Spectral Seal of the Prophet", "Bat-Wool Signet", "Fire Orchid Signet", "Frozen Loop",
+    "Glowing Ring of Reclamation", "Ring of the Darkmender", "Circle of the Darkmender", "Ring of the Vacant Eye",
+    "Starshine Circle",
+    # trinkets
+    "Solace of the Fallen", "Solace of the Defeated", "Nevermelting Ice Crystal",
+    # weapons
+    "Damnation", "Spire of Sunset", "Runescribed Blade", "Life and Death", "Faces of Doom", "Charmed Cierge",
+    "The Lifebinder", "Rapture", "Intensity", "Staff of Restraint", "Midnight Sun", "Haunting Call",
+    # off-hands
+    "Accursed Spine", "Telestra's Journal", "Antediluvian Cornerstone Grimoire",
+    # wands
+    "Wand of Blinding Light", "Rod of the Fallen Monarch", "Wand of Ahn'kahet", "Scepter of Creation",
+    "Plague Igniter", "Fading Glow", "Soulsplinter",
+]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# The guide's picks for each warlock spec, by stage, against the values the harness gives their rivals at level 80
+# (each side's name of a Trial of the Crusader piece alike): Naxxramas's, Ulduar's, the Trial's Tier 9 and the
+# rest, Icecrown's Tier 10 and the Ruby Sanctum's. Trinkets with a proc carry what it adds.
+WARLOCK_SHADOW_FLOORS_WOTLK = {
+    "Aethas' Intensity": 275, "Armbands of the Ashen Saint": 215, "Ashen Band of Endless Destruction": 310,
+    "Band of Deplorable Violence": 215, "Belt of the Tenebrous Mist": 300, "Bindings of the Ashen Saint": 215,
+    "Blood Queen's Crimson Choker": 290, "Boots of the Mourning Widow": 320, "Bracers of Fiery Night": 260,
+    "Chalice of Benedictus": 220, "Charred Twilight Scale": 242, "Cloak of Burning Dusk": 260,
+    "Conductive Seal": 240, "Cord of the Tenebrous Mist": 300, "Corpse-Impaling Spike": 150,
+    "Crushing Coldwraith Belt": 330, "Cry of the Val'kyr": 210, "Dislodged Foreign Object": 224, "Dying Curse": 152,
+    "Embrace of the Spider": 140, "Flare of the Heavens": 218, "Frostbinder's Shredded Cape": 255,
+    "Grasps of Reason": 190, "Gul'dan's Hood of Triumph": 355, "Gul'dan's Leggings of Triumph": 410,
+    "Gul'dan's Shoulderpads of Triumph": 270, "Illustration of the Dragon Soul": 156, "Jaina's Radiance": 275,
+    "Kel'Thuzad's Hood of Triumph": 355, "Kel'Thuzad's Leggings of Triumph": 410,
+    "Kel'Thuzad's Shoulderpads of Triumph": 270, "Lightbane Focus": 220, "Lurid Manifestation": 215,
+    "Muradin's Spyglass": 195, "Nebula Band": 200, "Nemesis Skullcap": 335, "Pharos Gloves": 295,
+    "Phylactery of the Nameless Lich": 228, "Plague Scientist's Boots": 325, "Ring of Rapid Ascent": 275,
+    "Rod of Imprisoned Souls": 120, "Sanctified Dark Coven Gloves": 385, "Sanctified Dark Coven Robe": 480,
+    "Sanctified Dark Coven Shoulderpads": 385, "Sandals of the Mourning Widow": 320, "Scale of Fates": 210,
+    "Scepter of Imprisoned Souls": 120, "Shadow Silk Spindle": 250, "Starwatcher's Binding": 260,
+    "Sunglimmer Cloak": 210, "Valorous Plagueheart Robe": 305, "Valorous Plagueheart Shoulderpads": 230,
+    "Wail of the Val'kyr": 210,
+}
+WARLOCK_DEMO_FLOORS_WOTLK = {
+    "Aethas' Intensity": 275, "Amice of Inconceivable Horror": 240, "Armbands of the Ashen Saint": 225,
+    "Ashen Band of Endless Destruction": 305, "Band of Deplorable Violence": 220, "Belt of the Tenebrous Mist": 305,
+    "Bindings of the Ashen Saint": 225, "Blood Queen's Crimson Choker": 290, "Boots of the Mourning Widow": 320,
+    "Bracers of Fiery Night": 275, "Chalice of Benedictus": 230, "Charred Twilight Scale": 242,
+    "Cloak of Burning Dusk": 265, "Conductive Seal": 250, "Cord of the Tenebrous Mist": 305,
+    "Cry of the Val'kyr": 205, "Dislodged Foreign Object": 224, "Dying Curse": 152, "Embrace of the Spider": 140,
+    "Flare of the Heavens": 218, "Grasps of Reason": 190, "Greatcloak of the Turned Champion": 255,
+    "Gul'dan's Hood of Triumph": 360, "Gul'dan's Leggings of Triumph": 430, "Gul'dan's Shoulderpads of Triumph": 285,
+    "Illustration of the Dragon Soul": 156, "Jaina's Radiance": 275, "Kel'Thuzad's Hood of Triumph": 360,
+    "Kel'Thuzad's Leggings of Triumph": 430, "Kel'Thuzad's Shoulderpads of Triumph": 285, "Lightbane Focus": 230,
+    "Lingering Illness": 345, "Living Flame": 178, "Lurid Manifestation": 220, "Memory of Malygos": 275,
+    "Muradin's Spyglass": 195, "Nebula Band": 200, "Nemesis Skullcap": 335, "Nightmare Ender": 145,
+    "Pharos Gloves": 295, "Phylactery of the Nameless Lich": 228, "Plague Scientist's Boots": 330,
+    "Reign of the Dead": 185, "Reign of the Unliving": 185, "Sanctified Dark Coven Gloves": 380,
+    "Sanctified Dark Coven Leggings": 520, "Sanctified Dark Coven Shoulderpads": 380,
+    "Sandals of the Mourning Widow": 320, "Sanguine Silk Robes": 500, "Scale of Fates": 185,
+    "Starwatcher's Binding": 260, "Sundial of Eternal Dusk": 260, "Sunglimmer Cloak": 220,
+    "Valorous Plagueheart Robe": 315, "Valorous Plagueheart Shoulderpads": 230, "Wail of the Val'kyr": 205,
+}
+WARLOCK_FIRE_FLOORS_WOTLK = {
+    "Aethas' Intensity": 270, "Amice of Inconceivable Horror": 240, "Ashen Band of Endless Destruction": 305,
+    "Band of Deplorable Violence": 220, "Blood Queen's Crimson Choker": 285, "Boots of Fiery Resolution": 245,
+    "Boots of the Mourning Widow": 315, "Bracers of Fiery Night": 275, "Charred Twilight Scale": 242,
+    "Cloak of Burning Dusk": 260, "Conductive Seal": 250, "Corpse-Impaling Spike": 145,
+    "Crushing Coldwraith Belt": 345, "Cry of the Val'kyr": 205, "Dislodged Foreign Object": 224, "Dying Curse": 152,
+    "Embrace of the Spider": 140, "Flare of the Heavens": 210, "Frostbinder's Shredded Cape": 250,
+    "Grasps of Reason": 190, "Gul'dan's Hood of Triumph": 355, "Gul'dan's Robe of Triumph": 425,
+    "Gul'dan's Shoulderpads of Triumph": 280, "Illustration of the Dragon Soul": 182, "Jaina's Radiance": 270,
+    "Kel'Thuzad's Hood of Triumph": 355, "Kel'Thuzad's Robe of Triumph": 425,
+    "Kel'Thuzad's Shoulderpads of Triumph": 280, "Leggings of the Soothing Touch": 425, "Lurid Manifestation": 220,
+    "Muradin's Spyglass": 195, "Nemesis Skullcap": 330, "Pants of the Soothing Touch": 425, "Pharos Gloves": 290,
+    "Phylactery of the Nameless Lich": 228, "Plague Scientist's Boots": 330, "Reign of the Dead": 192,
+    "Reign of the Unliving": 192, "Ring of Rapid Ascent": 270, "Sanctified Dark Coven Gloves": 375,
+    "Sanctified Dark Coven Robe": 500, "Sanctified Dark Coven Shoulderpads": 375,
+    "Sandals of the Mourning Widow": 315, "Scale of Fates": 180, "Shadow Silk Spindle": 260,
+    "Starwatcher's Binding": 255, "Sunglimmer Cloak": 215, "Valorous Plagueheart Robe": 315,
+    "Valorous Plagueheart Shoulderpads": 230, "Wail of the Val'kyr": 205,
+}
+
+
+
+
+
+
+
 # The guide's picks for each druid spec, by stage, against the values the harness gives their rivals at level 80
 # (each side's name of a Trial of the Crusader piece alike): Naxxramas's, Ulduar's, the Trial's Tier 9 and the
 # rest, Icecrown's Tier 10 and the Ruby Sanctum's. Trinkets with a proc carry what it adds.
 DRUID_BALANCE_FLOORS_WOTLK = {
-    "Ashen Band of Endless Destruction": 305, "Bindings of the Autumn Willow": 225,
-    "Boots of the Mourning Widow": 310, "Bracers of Eternal Dreaming": 270, "Bracers of Fiery Night": 280,
-    "Bracers of the Autumn Willow": 225, "Charred Twilight Scale": 215, "Conductive Seal": 190,
-    "Conqueror's Nightsong Cover": 380, "Conqueror's Nightsong Mantle": 230, "Conqueror's Nightsong Trousers": 385,
-    "Cry of the Val'kyr": 205, "Dislodged Foreign Object": 205, "Flare of the Heavens": 170,
-    "Malfurion's Gloves of Triumph": 260, "Malfurion's Mantle of Triumph": 240, "Muradin's Spyglass": 195,
-    "Nebula Band": 190, "Pendant of the Shallow Grave": 225, "Pharos Gloves": 285,
-    "Phylactery of the Nameless Lich": 200, "Ring of Rapid Ascent": 270, "Runetotem's Gloves of Triumph": 260,
-    "Runetotem's Mantle of Triumph": 240, "Sanctified Lasherweave Gloves": 375,
-    "Sanctified Lasherweave Trousers": 505, "Sandals of the Mourning Widow": 310, "Saviana's Tribute": 270,
-    "Scale of Fates": 160, "Starwatcher's Binding": 255, "Sundial of Eternal Dusk": 255,
-    "Valorous Dreamwalker Cover": 365, "Valorous Dreamwalker Mantle": 225, "Wail of the Val'kyr": 205,
+    "Aethas' Intensity": 285, "Ashen Band of Endless Destruction": 335, "Bindings of the Autumn Willow": 230,
+    "Boots of the Mourning Widow": 330, "Bracers of Eternal Dreaming": 275, "Bracers of Fiery Night": 285,
+    "Bracers of the Autumn Willow": 230, "Charred Twilight Scale": 242, "Conductive Seal": 195,
+    "Conqueror's Nightsong Cover": 395, "Conqueror's Nightsong Mantle": 240, "Conqueror's Nightsong Trousers": 395,
+    "Cry of the Val'kyr": 215, "Dislodged Foreign Object": 224, "Dying Curse": 152, "Flare of the Heavens": 218,
+    "Frostbinder's Shredded Cape": 255, "Illustration of the Dragon Soul": 156, "Jaina's Radiance": 285,
+    "Malfurion's Gloves of Triumph": 275, "Malfurion's Mantle of Triumph": 240,
+    "Malfurion's Vestments of Triumph": 380, "Muradin's Spyglass": 195, "Nebula Band": 195,
+    "Pendant of the Shallow Grave": 235, "Pharos Gloves": 305, "Phylactery of the Nameless Lich": 228,
+    "Plague Scientist's Boots": 345, "Reign of the Dead": 180, "Reign of the Unliving": 180,
+    "Ring of Rapid Ascent": 285, "Runetotem's Gloves of Triumph": 275, "Runetotem's Mantle of Triumph": 240,
+    "Runetotem's Vestments of Triumph": 380, "Sanctified Lasherweave Gloves": 395,
+    "Sanctified Lasherweave Mantle": 340, "Sanctified Lasherweave Trousers": 535,
+    "Sandals of the Mourning Widow": 330, "Saviana's Tribute": 285, "Scale of Fates": 210,
+    "Starwatcher's Binding": 270, "Sundial of Eternal Dusk": 265, "Valorous Dreamwalker Cover": 380,
+    "Vestments of the Blind Denizen": 320, "Wail of the Val'kyr": 215,
 }
 DRUID_CAT_FLOORS_WOTLK = {
-    44253: 170, "Archon Glaive": 3480, "Ashen Band of Endless Vengeance": 515, "Astrylian's Sutured Cinch": 550,
-    "Brann's Signet Ring": 310, "Conqueror's Nightsong Headguard": 700, "Conqueror's Nightsong Shoulderpads": 490,
-    "Deathbringer's Will": 300, "Drape of the Faceless General": 360, "Dreambinder": 3370,
-    "Fluxing Energy Coils": 370, "Frostbitten Fur Boots": 540, "Hellion Glaive": 3480, "Icewalker Treads": 475,
-    "Legguards of Cunning Deception": 580, "Malfurion's Raiments of Triumph": 670,
-    "Malfurion's Shoulderpads of Triumph": 455, "Mirror of Truth": 165, "Mjolnir Runestone": 250,
-    "Runetotem's Raiments of Triumph": 670, "Runetotem's Shoulderpads of Triumph": 455,
-    "Sanctified Lasherweave Handgrips": 525, "Sanctified Lasherweave Headguard": 790,
-    "Sanctified Lasherweave Legguards": 815, "Sanctified Lasherweave Raiment": 855,
-    "Sanctified Lasherweave Shoulderpads": 595, "Sharpened Twilight Scale": 330, "Sindragosa's Cruel Claw": 425,
-    "Sylvanas' Cunning": 420, "Toskk's Maximized Wristguards": 470, "Treads of the Icewalker": 475,
-    "Valorous Dreamwalker Headguard": 675, "Valorous Dreamwalker Shoulderpads": 360, "Vereesa's Dexterity": 420,
-    "Whispering Fanged Skull": 295,
+    44253: 170, "Ashen Band of Endless Vengeance": 535, "Band of Callous Aggression": 385,
+    "Brann's Signet Ring": 375, "Charge of the Demon Lord": 355, "Charge of the Eredar": 355,
+    "Conqueror's Nightsong Headguard": 780, "Conqueror's Nightsong Shoulderpads": 540, "Deathbringer's Will": 300,
+    "Drape of the Faceless General": 370, "Dreambinder": 3380, "Embrace of the Gladiator": 620,
+    "Fluxing Energy Coils": 355, "Gloves of the Endless Dark": 475, "Malfurion's Headguard of Triumph": 710,
+    "Malfurion's Raiments of Triumph": 695, "Malfurion's Shoulderpads of Triumph": 495, "Mirror of Truth": 165,
+    "Mjolnir Runestone": 250, "Pendulum of Infinity": 370, "Ring of Callous Aggression": 385,
+    "Runetotem's Headguard of Triumph": 710, "Runetotem's Raiments of Triumph": 695,
+    "Runetotem's Shoulderpads of Triumph": 495, "Sanctified Lasherweave Handgrips": 600,
+    "Sanctified Lasherweave Headguard": 860, "Sanctified Lasherweave Legguards": 900,
+    "Sanctified Lasherweave Raiment": 955, "Shadowvault Slayer's Cloak": 475, "Sharpened Twilight Scale": 330,
+    "Valorous Dreamwalker Headguard": 755, "Valorous Dreamwalker Shoulderpads": 390, "Whispering Fanged Skull": 295,
 }
 DRUID_BEAR_FLOORS_WOTLK = {
-    "Ashen Band of Endless Courage": 400, "Bloodfall": 1035, "Conqueror's Nightsong Raiments": 455,
-    "Conqueror's Nightsong Shoulderpads": 375, "Malfurion's Raiments of Triumph": 475,
-    "Malfurion's Shoulderpads of Triumph": 345, "Mimiron's Flight Goggles": 410,
-    "Runetotem's Raiments of Triumph": 475, "Runetotem's Shoulderpads of Triumph": 345,
-    "Sanctified Lasherweave Headguard": 510, "Sanctified Lasherweave Legguards": 575,
-    "Sanctified Lasherweave Raiment": 620, "Sanctified Lasherweave Shoulderpads": 410, "Titanskin Cloak": 235,
-    "Valorous Dreamwalker Headguard": 395, "Valorous Dreamwalker Shoulderpads": 325,
+    "Ashen Band of Endless Courage": 380, "Bloodfall": 1230, "Conqueror's Nightsong Raiments": 440,
+    "Conqueror's Nightsong Shoulderpads": 380, "Malfurion's Raiments of Triumph": 465,
+    "Malfurion's Shoulderpads of Triumph": 345, "Mimiron's Flight Goggles": 420,
+    "Runetotem's Raiments of Triumph": 465, "Runetotem's Shoulderpads of Triumph": 345,
+    "Sanctified Lasherweave Headguard": 515, "Sanctified Lasherweave Legguards": 580,
+    "Sanctified Lasherweave Raiment": 630, "Sanctified Lasherweave Shoulderpads": 400, "Titanskin Cloak": 225,
+    "Valorous Dreamwalker Headguard": 405, "Valorous Dreamwalker Shoulderpads": 320,
 }
 DRUID_RESTO_FLOORS_WOTLK = {
-    "Ashen Band of Endless Wisdom": 290, "Bracers of Eternal Dreaming": 225, "Conqueror's Nightsong Headpiece": 340,
-    "Conqueror's Nightsong Spaulders": 255, "Malfurion's Handguards of Triumph": 260,
-    "Malfurion's Headpiece of Triumph": 315, "Malfurion's Vestments of Triumph": 380, "Memory of Malygos": 260,
-    "Runetotem's Handguards of Triumph": 260, "Runetotem's Headpiece of Triumph": 315,
-    "Runetotem's Vestments of Triumph": 380, "Sanctified Lasherweave Gauntlets": 335,
-    "Sanctified Lasherweave Legplates": 455, "Sanctified Lasherweave Pauldrons": 340, "Sif's Remembrance": 130,
-    "Trauma": 1190, "Valorous Dreamwalker Headpiece": 330, "Valorous Dreamwalker Spaulders": 210,
+    "Ashen Band of Endless Wisdom": 275, "Bracers of Eternal Dreaming": 210, "Conqueror's Nightsong Headpiece": 345,
+    "Conqueror's Nightsong Spaulders": 260, "Malfurion's Handguards of Triumph": 270,
+    "Malfurion's Headpiece of Triumph": 310, "Malfurion's Vestments of Triumph": 380,
+    "Runetotem's Handguards of Triumph": 270, "Runetotem's Headpiece of Triumph": 310,
+    "Runetotem's Vestments of Triumph": 380, "Sanctified Lasherweave Gauntlets": 340,
+    "Sanctified Lasherweave Helmet": 365, "Sanctified Lasherweave Legplates": 450,
+    "Sanctified Lasherweave Pauldrons": 335, "Show of Faith": 156, "Sif's Remembrance": 152, "Spark of Life": 118,
+    "Trauma": 1195, "Valorous Dreamwalker Headpiece": 335, "Valorous Dreamwalker Spaulders": 205,
 }
 
 CURATED = {
+    "WARLOCK_SHADOW": _floors(WARLOCK_COMMON_WOTLK, WARLOCK_SHADOW_FLOORS_WOTLK), "WARLOCK_DEMO": _floors(WARLOCK_COMMON_WOTLK, WARLOCK_DEMO_FLOORS_WOTLK), "WARLOCK_FIRE": _floors(WARLOCK_COMMON_WOTLK, WARLOCK_FIRE_FLOORS_WOTLK),
     "DRUID_BALANCE": _floors(DRUID_BALANCE_WOTLK, DRUID_BALANCE_FLOORS_WOTLK), "DRUID_CAT": _floors(DRUID_CAT_WOTLK, DRUID_CAT_FLOORS_WOTLK), "DRUID_BEAR": _floors(DRUID_BEAR_WOTLK, DRUID_BEAR_FLOORS_WOTLK),
     "DRUID_RESTO": _floors(DRUID_RESTO_WOTLK, DRUID_RESTO_FLOORS_WOTLK),
     "HUNTER_BM": _floors(HUNTER_COMMON_WOTLK, HUNTER_BM_FLOORS_WOTLK),
@@ -1751,7 +1912,15 @@ _DRUID_GEMS = {
     "DRUID_RESTO": dict(_PRIEST_GEMS, blue=[Cheaper("Nightmare Tear", "Enchanted Tear")],
                         meta=["Revitalizing Skyflare Diamond"]),
 }
+# Warlocks, Warcraft Tavern's: a mage's, with haste (Reckless) in yellow for Affliction and Demonology, crit (Potent)
+# for Destruction
+_WARLOCK_GEMS = {
+    "WARLOCK_SHADOW": dict(_MAGE_GEMS, yellow=[Cheaper("Reckless Ametrine", "Reckless Monarch Topaz")]),
+    "WARLOCK_DEMO": dict(_MAGE_GEMS, yellow=[Cheaper("Reckless Ametrine", "Reckless Monarch Topaz")]),
+    "WARLOCK_FIRE": _MAGE_GEMS,
+}
 GEMS = {
+    **_WARLOCK_GEMS,
     **_PALADIN_GEMS,
     **_DRUID_GEMS,
     "HUNTER_BM": dict(_HUNTER_GEMS, red=["Bright Dragon's Eye", Cheaper("Bright Cardinal Ruby", "Bright Scarlet Ruby")],
@@ -1782,6 +1951,7 @@ _FEAST = ("Fish Feast", "Spell power, for your whole group: any cook makes it.")
 # does healing too in Wrath, so Brilliant Wizard Oil is every mage's and priest's best (36 spell power, 14 crit
 # rating), Superior Wizard Oil (42 spell power) before it's open
 _OIL = [("Brilliant Wizard Oil", "Put it on your weapon."), ("Superior Wizard Oil", "Put it on your weapon.")]
+from curated_tbc import _BLACK_BOOK  # noqa: E402
 # a healer's Dark Rune, as in The Burning Crusade: mana for some health, on a cooldown of its own
 _RUNE = ("Dark Rune", "Drops in Scholomance (its necromancers and dark summoners). Costs some health.")
 # Mages, Warcraft Tavern's: the flask (or the two elixirs), Fish Feast (Firecracker Salmon alone), Potion of Wild
@@ -1858,7 +2028,24 @@ _DRUID_CONSUMABLES = {
     "DRUID_RESTO": _PRIEST_FLASK + [_OIL, Cheaper(_FEAST, ("Imperial Manta Steak", "Haste, when you eat alone.")),
                                     "Runic Mana Potion", _RUNE],
 }
+# Warlocks: a caster's flask (or the two elixirs), Fish Feast (Firecracker Salmon alone), Potion of Wild Magic before
+# the pull and Potion of Speed in the fight; and, as in The Burning Crusade, your own stone in place of the oil
+# (Affliction and Demonology the Spellstone: haste and damage over time; Destruction the Firestone: crit and direct
+# damage), a mana potion and The Black Book for the demon
+def _warlock(stone, spell):
+    return _PRIEST_FLASK + [(stone, "Make it with %s and put it on your weapon." % spell),
+                            Cheaper(_FEAST, ("Firecracker Salmon", "Spell power, when you eat alone.")),
+                            ("Potion of Wild Magic", "Drink it just before the pull."),
+                            ("Potion of Speed", "Your one potion in the fight."), "Runic Mana Potion", _BLACK_BOOK]
+
+
+_WARLOCK_CONSUMABLES = {
+    "WARLOCK_SHADOW": _warlock("Grand Spellstone", "Create Spellstone"),
+    "WARLOCK_DEMO": _warlock("Grand Spellstone", "Create Spellstone"),
+    "WARLOCK_FIRE": _warlock("Grand Firestone", "Create Firestone"),
+}
 CONSUMABLES = {
+    **_WARLOCK_CONSUMABLES,
     **_PALADIN_CONSUMABLES,
     **_DRUID_CONSUMABLES,
     "HUNTER_BM": _hunter("Mega Mammoth Meal"),
@@ -1932,6 +2119,11 @@ ENCHANT_PROCS["Swordguard Embroidery"]["DRUID_CAT"] = 105
 ENCHANT_PROCS["Hyperspeed Accelerators"].update(DRUID_BALANCE=58, DRUID_RESTO=51, DRUID_CAT=92)
 ENCHANT_PROCS["Berserking"]["DRUID_CAT"] = 120
 ENCHANT_PROCS["Mongoose"].update(DRUID_CAT=95, DRUID_BEAR=50)
+# Warlocks: Black Magic, as a mage's by what haste is worth to the spec; a tailor's and an engineer's
+ENCHANT_PROCS["Black Magic"].update(WARLOCK_SHADOW=165, WARLOCK_DEMO=150, WARLOCK_FIRE=150)
+for _w in ("WARLOCK_SHADOW", "WARLOCK_DEMO", "WARLOCK_FIRE"):
+    ENCHANT_PROCS["Lightweave Embroidery"][_w] = 68
+ENCHANT_PROCS["Hyperspeed Accelerators"].update(WARLOCK_SHADOW=64, WARLOCK_DEMO=60, WARLOCK_FIRE=58)
 # Bosses a script brings in that simply turn up as the encounter goes (no note needed): the Trials' bosses, Halls
 # of Reflection's, Onyxia, Yogg-Saron, Sindragosa, Tyrannus and the Violet Hold's Cyanigosa
 EVENT_BOSSES = {

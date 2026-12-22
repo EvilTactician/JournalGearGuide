@@ -98,24 +98,34 @@ G.profiles = {
 		weights = { crit = 0.7, dmg = 1, frost = 1, haste = 0.6, hit = 1.2, int = 0.3, scrit = 0.7, shaste = 0.6, shit = 1.2, sp = 1, spen = 0.1, spi = 0.2, sta = 0.1 },
 		weightsTBC = { crit = 0.6, dmg = 1, frost = 1, haste = 0.8, hit = 1.3, int = 0.3, mp5 = 0.2, scrit = 0.6, shaste = 0.8, shit = 1.3, sp = 1, spen = 0.1, spi = 0.1, sta = 0.1 },
 		weightsWotLK = { crit = 0.75, dmg = 1, frost = 1, haste = 0.75, hit = 1.6, int = 0.2, scrit = 0.75, shaste = 0.75, shit = 1.6, sp = 1, spen = 0.05, spi = 0.2, sta = 0.05 } },
-	WARLOCK_SHADOW = { class = "WARLOCK", name = "Affliction & Demonology", role = "Spell damage", weapons = "caster", ranged = "wand",
+	WARLOCK_SHADOW = { class = "WARLOCK", name = "Affliction & Demonology", role = "Spell damage", weapons = "caster", ranged = "wand", wotlk = { name = "Affliction" },
 		weights = { crit = 0.4, dmg = 1, haste = 0.6, hit = 1.2, int = 0.3, scrit = 0.4, shadow = 1, shaste = 0.6, shit = 1.2, sp = 1, spen = 0.1, spi = 0.1, sta = 0.3 },
-		weightsTBC = { crit = 0.5, dmg = 1, haste = 0.8, hit = 1.3, int = 0.3, mp5 = 0.2, scrit = 0.5, shadow = 1, shaste = 0.8, shit = 1.3, sp = 1, spen = 0.1, spi = 0.2, sta = 0.2 } },
+		weightsTBC = { crit = 0.5, dmg = 1, haste = 0.8, hit = 1.3, int = 0.3, mp5 = 0.2, scrit = 0.5, shadow = 1, shaste = 0.8, shit = 1.3, sp = 1, spen = 0.1, spi = 0.2, sta = 0.2 },
+		weightsWotLK = { crit = 0.6, dmg = 1, haste = 0.95, hit = 1.6, int = 0.2, scrit = 0.6, shadow = 1, shaste = 0.95, shit = 1.6, sp = 1, spen = 0.05, spi = 0.5, sta = 0.05 } },
+	WARLOCK_DEMO = { class = "WARLOCK", name = "Demonology", role = "Spell damage", weapons = "caster", ranged = "wand", phase = 2,
+		weights = { crit = 0.4, dmg = 1, haste = 0.6, hit = 1.2, int = 0.3, scrit = 0.4, shadow = 1, shaste = 0.6, shit = 1.2, sp = 1, spen = 0.1, spi = 0.1, sta = 0.3 },
+		weightsTBC = { crit = 0.5, dmg = 1, haste = 0.8, hit = 1.3, int = 0.3, mp5 = 0.2, scrit = 0.5, shadow = 1, shaste = 0.8, shit = 1.3, sp = 1, spen = 0.1, spi = 0.2, sta = 0.2 },
+		weightsWotLK = { crit = 0.75, dmg = 1, haste = 0.88, hit = 1.6, int = 0.25, scrit = 0.75, shadow = 1, shaste = 0.88, shit = 1.6, sp = 1, spen = 0.05, spi = 0.5, sta = 0.05 } },
 	WARLOCK_FIRE = { class = "WARLOCK", name = "Destruction", role = "Spell damage", weapons = "caster", ranged = "wand",
 		weights = { crit = 0.8, dmg = 1, fire = 1, haste = 0.6, hit = 1.2, int = 0.3, scrit = 0.8, shaste = 0.6, shit = 1.2, sp = 1, spen = 0.1, spi = 0.1, sta = 0.2 },
-		weightsTBC = { crit = 0.8, dmg = 1, fire = 1, haste = 0.8, hit = 1.3, int = 0.3, mp5 = 0.2, scrit = 0.8, shaste = 0.8, shit = 1.3, sp = 1, spen = 0.1, spi = 0.2, sta = 0.15 } },
+		weightsTBC = { crit = 0.8, dmg = 1, fire = 1, haste = 0.8, hit = 1.3, int = 0.3, mp5 = 0.2, scrit = 0.8, shaste = 0.8, shit = 1.3, sp = 1, spen = 0.1, spi = 0.2, sta = 0.15 },
+		weightsWotLK = { crit = 0.8, dmg = 1, fire = 1, haste = 0.85, hit = 1.6, int = 0.2, scrit = 0.8, shaste = 0.85, shit = 1.6, sp = 1, spen = 0.05, spi = 0.45, sta = 0.05 } },
 	DRUID_BALANCE = { class = "DRUID", name = "Balance", role = "Spell damage", weapons = "caster", ranged = "relic",
 		weights = { arcane = 0.6, crit = 0.6, dmg = 1, haste = 0.6, hit = 1.2, int = 0.4, mp5 = 0.4, nature = 0.6, scrit = 0.6, shaste = 0.6, shit = 1.2, sp = 1, spen = 0.1, spi = 0.1, sta = 0.1 },
-		weightsTBC = { arcane = 1, crit = 0.7, dmg = 1, haste = 0.8, hit = 1.3, int = 0.4, mp5 = 0.3, nature = 1, scrit = 0.7, shaste = 0.8, shit = 1.3, sp = 1, spen = 0.1, spi = 0.25, sta = 0.1 } },
+		weightsTBC = { arcane = 1, crit = 0.7, dmg = 1, haste = 0.8, hit = 1.3, int = 0.4, mp5 = 0.3, nature = 1, scrit = 0.7, shaste = 0.8, shit = 1.3, sp = 1, spen = 0.1, spi = 0.25, sta = 0.1 },
+		weightsWotLK = { arcane = 1, crit = 0.75, dmg = 1, haste = 1, hit = 1.6, int = 0.3, nature = 1, scrit = 0.75, shaste = 1, shit = 1.6, sp = 1, spen = 0.05, spi = 0.3, sta = 0.05 } },
 	DRUID_CAT = { class = "DRUID", name = "Feral (cat)", role = "Melee damage", weapons = "2h", ranged = "relic",
 		weights = { agi = 1.6, ap = 1, arp = 0.3, crit = 1.3, exp = 1, fap = 1, haste = 0.8, hit = 1.6, mcrit = 1.3, mhaste = 0.8, mhit = 1.6, sta = 0.1, str = 2, wskill = 0.5 },
-		weightsTBC = { agi = 1.6, ap = 1, arp = 0.25, crit = 1.1, exp = 1.5, fap = 1, haste = 1.3, hit = 1.4, mcrit = 1.1, mhaste = 1.3, mhit = 1.4, sta = 0.1, str = 1.5 } },
+		weightsTBC = { agi = 1.6, ap = 1, arp = 0.25, crit = 1.1, exp = 1.5, fap = 1, haste = 1.3, hit = 1.4, mcrit = 1.1, mhaste = 1.3, mhit = 1.4, sta = 0.1, str = 1.5 },
+		weightsWotLK = { agi = 1.7, ap = 1, arp = 1.3, crit = 1.15, exp = 1.6, fap = 1, haste = 0.8, hit = 1.9, mcrit = 1.15, mhaste = 0.8, mhit = 1.9, sta = 0.1, str = 2.4 } },
 	DRUID_BEAR = { class = "DRUID", name = "Feral (bear)", role = "Tank", weapons = "2h", ranged = "relic",
 		weights = { agi = 1, ap = 0.2, armor = 0.08, arp = 0.1, crit = 0.2, def = 0.3, dodge = 0.8, exp = 0.4, fap = 0.2, haste = 0.1, hit = 0.4, mcrit = 0.2, mhaste = 0.1, mhit = 0.4, sta = 1, str = 0.4 },
-		weightsTBC = { agi = 1, ap = 0.15, armor = 0.15, block = 0, bv = 0, crit = 0.2, def = 0.3, dodge = 1, exp = 0.5, fap = 0.15, hit = 0.4, mcrit = 0.2, mhit = 0.4, parry = 0, sta = 1, str = 0.4 } },
+		weightsTBC = { agi = 1, ap = 0.15, armor = 0.15, block = 0, bv = 0, crit = 0.2, def = 0.3, dodge = 1, exp = 0.5, fap = 0.15, hit = 0.4, mcrit = 0.2, mhit = 0.4, parry = 0, sta = 1, str = 0.4 },
+		weightsWotLK = { agi = 1, ap = 0.2, armor = 0.12, block = 0, bv = 0, crit = 0.2, def = 0.3, dodge = 1, exp = 0.6, fap = 0.2, hit = 0.5, mcrit = 0.2, mhit = 0.5, parry = 0, sta = 1, str = 0.4 } },
 	DRUID_RESTO = { class = "DRUID", name = "Restoration", role = "Healer", weapons = "caster", ranged = "relic",
 		weights = { crit = 0.4, haste = 0.4, heal = 1, int = 0.5, mp5 = 1.5, scrit = 0.4, shaste = 0.4, sp = 1, spi = 0.7, sta = 0.05 },
-		weightsTBC = { crit = 0.3, haste = 0.8, heal = 1, int = 0.5, mp5 = 1, scrit = 0.3, shaste = 0.8, sp = 1, spi = 0.7, sta = 0.05 } },
+		weightsTBC = { crit = 0.3, haste = 0.8, heal = 1, int = 0.5, mp5 = 1, scrit = 0.3, shaste = 0.8, sp = 1, spi = 0.7, sta = 0.05 },
+		weightsWotLK = { crit = 0.3, haste = 1, heal = 1, int = 0.4, mp5 = 0.5, scrit = 0.3, shaste = 1, sp = 1, spi = 0.6, sta = 0.05 } },
 }
 
 -- The profile for each talent tree (1, 2, 3), by class.
@@ -130,7 +140,7 @@ G.byTree = {
 	WARLOCK = { "WARLOCK_SHADOW", "WARLOCK_SHADOW", "WARLOCK_FIRE" },
 	DRUID = { "DRUID_BALANCE", "DRUID_CAT", "DRUID_RESTO" },
 }
--- A phase's own (Wrath's Discipline): G.Trees picks them.
+-- A phase's own (Wrath's Discipline and Demonology): G.Trees picks them.
 G.byTreePhase = {
-	[2] = { PRIEST = { "PRIEST_DISC", "PRIEST_HEAL", "PRIEST_SHADOW" } },
+	[2] = { PRIEST = { "PRIEST_DISC", "PRIEST_HEAL", "PRIEST_SHADOW" }, WARLOCK = { "WARLOCK_SHADOW", "WARLOCK_DEMO", "WARLOCK_FIRE" } },
 }
