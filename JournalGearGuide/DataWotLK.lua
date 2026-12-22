@@ -93,6 +93,7 @@ G.instances[50649] = { name = "Trial of the Crusader (25 Heroic)", raid = true, 
 G.instances[50724] = { name = "The Ruby Sanctum (25 Heroic)", raid = true, players = 25, stage = 17, level = 80, map = 724, size = 25, heroic = true, xp = 2 }
 
 G.itemsWotLK = {
+	[33508] = { "Idol of Budding Life", 28, 408, 128, 70, 4, 1024, 0, 1, {  }, { { "V", "G'eras", 0, 0, 0, 13, 0, 0, { { 29434, 20 } } } } },
 	[35570] = { "Keleseth's Blade of Evocation", 21, 215, 155, 70, 3, 1501, 0, 0, { int = 24, sp = 233, speed = 1.8, spi = 31, wdps = 60.8 }, { { "D", 574, 0.333, "Prince Keleseth", 0, 0 } } },
 	[35571] = { "Dragon Stabler's Gauntlets", 10, 403, 155, 70, 3, 71, 0, 0, { agi = 32, ap = 64, armor = 613, int = 32, sta = 48 }, { { "D", 574, 0.333, "Prince Keleseth", 0, 0 } } },
 	[35572] = { "Reinforced Velvet Helm", 1, 401, 155, 70, 3, 1503, 0, 0, { armor = 191, int = 49, sp = 51, spi = 43, sta = 48 }, { { "D", 574, 0.333, "Prince Keleseth", 0, 0 } } },
@@ -253,6 +254,10 @@ G.itemsWotLK = {
 	[36999] = { "Boots of the Terrestrial Guardian", 8, 403, 187, 78, 3, 71, 0, 0, { agi = 45, ap = 92, armor = 805, crit = 23, int = 24, sta = 34 }, { { "D", 602, 0.149, "Titanium Siegebreaker, Titanium Thunderer, Storming Vortex and others", 0, 0 } } },
 	[37000] = { "Storming Vortex Bracers", 9, 402, 187, 78, 3, 1103, 0, 0, { armor = 230, crit = 38, int = 27, sp = 46, sta = 33 }, { { "D", 602, 0.149, "Titanium Siegebreaker, Titanium Thunderer, Storming Vortex and others", 0, 0 } } },
 	[37033] = { "Manual of the Tides", 23, 400, 138, 0, 2, 1503, 0, 0, { crit = 26, hit = 27 }, { { "Q", 11968, "The Tides Turn", 0, 13, 0, 71, 68, { 11949, "Not Without a Fight!", 1, 0, 4 }, { 11949, "Not Without a Fight!", 1, 0, 4 }, 0 } } },
+	[37037] = { "Ritualistic Athame", 13, 215, 187, 78, 3, 1501, 0, 0, { agi = 29, ap = 58, haste = 30, speed = 1.4, wdps = 120 }, { { "D", 575, 0.25, "Svala Sorrowgrave", 0, 0 } } },
+	[37038] = { "Brazier Igniter", 26, 219, 187, 78, 3, 400, 0, 0, { int = 17, sp = 26, speed = 1.8, spi = 21, sta = 15, wdps = 220.6 }, { { "D", 575, 0.25, "Svala Sorrowgrave", 0, 0 } } },
+	[37040] = { "Svala's Bloodied Shackles", 9, 404, 187, 78, 3, 3, 0, 0, { armor = 916, def = 27, dodge = 24, sta = 58, str = 38 }, { { "D", 575, 0.25, "Svala Sorrowgrave", 0, 0 } } },
+	[37043] = { "Tear-Linked Gauntlets", 10, 403, 187, 78, 3, 71, 0, 0, { agi = 51, ap = 102, armor = 732, hit = 26, int = 28, sta = 39 }, { { "D", 575, 0.25, "Svala Sorrowgrave", 0, 0 } } },
 	[37048] = { "Shroud of Resurrection", 16, 401, 187, 78, 3, 1503, 0, 0, { armor = 140, int = 29, mp5 = 19, sp = 44, sta = 28 }, { { "D", 575, 0.25, "Gortok Palehoof", 0, 0 } } },
 	[37050] = { "Trophy Gatherer", 15, 202, 187, 78, 3, 13, 0, 0, { arp = 22, crit = 21, speed = 3, sta = 31, wdps = 108.3 }, { { "D", 575, 0.25, "Gortok Palehoof", 0, 0 } } },
 	[37051] = { "Seal of Valgarde", 23, 400, 187, 78, 3, 1503, 0, 0, { haste = 38, int = 35, sp = 44, sta = 16 }, { { "D", 575, 0.25, "Gortok Palehoof", 0, 0 } } },
@@ -374,6 +379,10 @@ G.itemsWotLK = {
 	[37364] = { "Frostbridge Orb", 23, 400, 200, 80, 3, 1503, 0, 0, { int = 33, mp5 = 21, sp = 50, sta = 31 }, { { "D", 10578, 0.049, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 } } },
 	[37365] = { "Bands of the Sky Ring", 9, 403, 200, 80, 3, 71, 0, 0, { armor = 530, crit = 42, int = 29, sp = 51, sta = 42 }, { { "D", 10578, 0.049, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 } } },
 	[37366] = { "Drake-Champion's Bracers", 9, 402, 200, 80, 3, 1103, 0, 0, { agi = 43, ap = 86, armor = 239, hit = 29, sta = 42 }, { { "D", 10578, 0.049, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 } } },
+	[37367] = { "Echoing Stompers", 8, 404, 200, 80, 3, 3, 0, 0, { agi = 38, armor = 1489, haste = 56, sta = 57, str = 60 }, { { "D", 10575, 0.25, "Svala Sorrowgrave", 0, 0 } } },
+	[37368] = { "Silent Spectator Shoulderpads", 3, 402, 200, 80, 3, 1103, 0, 0, { armor = 409, int = 39, sp = 59, spi = 58, sta = 40 }, { { "D", 10575, 0.25, "Svala Sorrowgrave", 0, 0 } } },
+	[37369] = { "Sorrowgrave's Breeches", 7, 401, 200, 80, 3, 1503, 0, 0, { armor = 254, crit = 59, int = 71, sp = 82, sta = 66 }, { { "D", 10575, 0.25, "Svala Sorrowgrave", 0, 0 } } },
+	[37370] = { "Cuffs of the Trussed Hall", 9, 401, 200, 80, 3, 1503, 0, 0, { armor = 127, int = 31, sp = 50, spi = 43, sta = 37 }, { { "D", 10575, 0.25, "Svala Sorrowgrave", 0, 0 } } },
 	[37371] = { "Ring of the Frenzied Wolvar", 11, 400, 200, 80, 3, 1503, 0, 0, { haste = 43, int = 28, sp = 51, sta = 42 }, { { "D", 10575, 0.25, "Gortok Palehoof", 0, 0 } } },
 	[37373] = { "Massive Spaulders of the Jormungar", 3, 403, 200, 80, 3, 71, 0, 0, { agi = 41, ap = 116, armor = 909, hit = 33, int = 39, sta = 57 }, { { "D", 10575, 0.25, "Gortok Palehoof", 0, 0 } } },
 	[37374] = { "Ravenous Leggings of the Furbolg", 7, 402, 200, 80, 3, 1103, 0, 0, { agi = 62, ap = 124, armor = 477, crit = 52, sta = 78 }, { { "D", 10575, 0.25, "Gortok Palehoof", 0, 0 } } },
@@ -557,6 +566,15 @@ G.itemsWotLK = {
 	[38251] = { "Ring of Indignant Rage", 11, 400, 138, 0, 3, 1503, 0, 0, { ap = 45, crit = 20, hit = 20, sta = 27 }, { { "Q", 11892, "The Assassination of Harold Lane", 0, 13, 0, 72, 70, { 11864, "A Mission Statement", 1, 0, 3 }, { 11864, "A Mission Statement", 1, 0, 3 }, 0 } } },
 	[38259] = { "First Mate's Pocketwatch", 12, 400, 138, 0, 3, 1503, 0, 0, { ap = 88 }, { { "Q", 11471, "The Jig is Up", 0, 13, 0, 71, 69, { 11573, "Orfus of Kamagua", 1, 0, 13 }, { 11504, "The Dead Rise!", 1, 0, 12 }, 0 } } },
 	[38322] = { "Iron-bound Tome", 23, 400, 200, 77, 4, 1503, 0, 0, { armor = 495, crit = 33, sp = 74, sta = 49 }, { { "X", "Crafted: Inscription", 773, 400, 13, "from a trainer", 0 } } },
+	[38353] = { "Venture Bay Buccaneer's Cape", 16, 401, 150, 74, 3, 1503, 0, 0, { ap = 64, armor = 113, crit = 28, sta = 30 }, { { "V", "Purkom <Venture Coin Vendor>", 0, 0, 0, 13, 0, 2, { { 37836, 50 } } }, { "V", "\"Grizzly\" D. Adams <Venture Coin Vendor>", 0, 0, 0, 13, 0, 1, { { 37836, 50 } } } } },
+	[38354] = { "Oil-Stained Tarp", 16, 401, 150, 74, 3, 1503, 0, 0, { armor = 113, crit = 30, int = 23, sp = 32 }, { { "V", "Purkom <Venture Coin Vendor>", 0, 0, 0, 13, 0, 2, { { 37836, 50 } } }, { "V", "\"Grizzly\" D. Adams <Venture Coin Vendor>", 0, 0, 0, 13, 0, 1, { { 37836, 50 } } } } },
+	[38355] = { "Thick Goblin Back Protector ", 16, 401, 150, 74, 3, 1503, 0, 0, { armor = 113, dodge = 23, sta = 45, str = 27 }, { { "V", "Purkom <Venture Coin Vendor>", 0, 0, 0, 13, 0, 2, { { 37836, 50 } } }, { "V", "\"Grizzly\" D. Adams <Venture Coin Vendor>", 0, 0, 0, 13, 0, 1, { { 37836, 50 } } } } },
+	[38356] = { "Venture Battle Wand", 26, 219, 150, 74, 3, 400, 0, 0, { crit = 24, sp = 18, speed = 2.1, sta = 6, wdps = 178.3 }, { { "V", "Purkom <Venture Coin Vendor>", 0, 0, 0, 13, 0, 2, { { 37836, 30 } } }, { "V", "\"Grizzly\" D. Adams <Venture Coin Vendor>", 0, 0, 0, 13, 0, 1, { { 37836, 30 } } } } },
+	[38357] = { "Sharpened Throwing Gizmo", 25, 216, 150, 74, 3, 13, 0, 0, { ap = 30, crit = 23, speed = 1.6, wdps = 126.2 }, { { "V", "Purkom <Venture Coin Vendor>", 0, 0, 0, 13, 0, 2, { { 37836, 30 } } }, { "V", "\"Grizzly\" D. Adams <Venture Coin Vendor>", 0, 0, 0, 13, 0, 1, { { 37836, 30 } } } } },
+	[38358] = { "Arcane Revitalizer", 12, 400, 150, 74, 3, 1503, 0, 0, { sp = 57 }, { { "V", "Purkom <Venture Coin Vendor>", 0, 0, 0, 13, 0, 2, { { 37836, 70 } } }, { "V", "\"Grizzly\" D. Adams <Venture Coin Vendor>", 0, 0, 0, 13, 0, 1, { { 37836, 70 } } } } },
+	[38359] = { "Goblin Repetition Reducer", 12, 400, 150, 74, 3, 1503, 0, 0, { ap = 98 }, { { "V", "Purkom <Venture Coin Vendor>", 0, 0, 0, 13, 0, 2, { { 37836, 70 } } }, { "V", "\"Grizzly\" D. Adams <Venture Coin Vendor>", 0, 0, 0, 13, 0, 1, { { 37836, 70 } } } } },
+	[38365] = { "Idol of Perspicacious Attacks", 28, 408, 150, 74, 3, 1024, 0, 1, {  }, { { "V", "Purkom <Venture Coin Vendor>", 0, 0, 0, 13, 0, 2, { { 37836, 30 } } }, { "V", "\"Grizzly\" D. Adams <Venture Coin Vendor>", 0, 0, 0, 13, 0, 1, { { 37836, 30 } } } } },
+	[38366] = { "Idol of Pure Thoughts", 28, 408, 150, 74, 3, 1024, 0, 1, {  }, { { "V", "Purkom <Venture Coin Vendor>", 0, 0, 0, 13, 0, 2, { { 37836, 30 } } }, { "V", "\"Grizzly\" D. Adams <Venture Coin Vendor>", 0, 0, 0, 13, 0, 1, { { 37836, 30 } } } } },
 	[38452] = { "Bulwark of the Warchief", 14, 406, 166, 78, 3, 67, 690, 0, { armor = 6337, bv = 174, def = 32, exp = 31, sta = 45 }, { { "V", "Gara Skullcrush <Horde Expedition Quartermaster>", 390472, 1052, 6, 13, 0, 2 }, { "V", "Sebastian Crane <Horde Expedition Quartermaster>", 390472, 1052, 6, 13, 0, 2 } } },
 	[38453] = { "Shield of the Lion-hearted", 14, 406, 166, 78, 3, 67, 1101, 0, { armor = 6337, bv = 174, def = 32, exp = 31, sta = 45 }, { { "V", "Logistics Officer Silverstone <Alliance Vanguard Quartermaster>", 391933, 1037, 6, 13, 0, 1 }, { "V", "Logistics Officer Brighton <Alliance Vanguard Quartermaster>", 391933, 1037, 6, 13, 0, 1 } } },
 	[38457] = { "Sawed-off Hand Cannon", 26, 203, 166, 78, 3, 13, 1101, 0, { agi = 17, hit = 18, speed = 3.1, sta = 27, wdps = 95.8 }, { { "V", "Logistics Officer Silverstone <Alliance Vanguard Quartermaster>", 466101, 1037, 6, 13, 0, 1 }, { "V", "Logistics Officer Brighton <Alliance Vanguard Quartermaster>", 466101, 1037, 6, 13, 0, 1 } } },
@@ -2132,6 +2150,10 @@ G.itemsWotLK = {
 	[43305] = { "Shroud of Akali", 16, 401, 179, 76, 3, 1503, 0, 0, { armor = 137, hit = 24, int = 35, sp = 42, sta = 36 }, { { "D", 604, 0.667, "Gal'darah", 0, 0 } } },
 	[43306] = { "Gal'darah's Signet", 11, 400, 179, 76, 3, 1503, 0, 0, { def = 36, exp = 20, sta = 54, str = 26 }, { { "D", 604, 0.667, "Gal'darah", 0, 0 } } },
 	[43309] = { "Amulet of the Stampede", 2, 400, 179, 76, 3, 1503, 0, 0, { ap = 50, exp = 21, haste = 56 }, { { "D", 604, 0.667, "Gal'darah", 0, 0 } } },
+	[43310] = { "Engraved Chestplate of Eck", 5, 404, 200, 80, 3, 3, 0, 0, { armor = 2166, hit = 61, sta = 117, str = 62 }, { { "D", 10604, 0.25, "Eck the Ferocious", 0, 0 } } },
+	[43311] = { "Helmet of the Shrine", 1, 403, 200, 80, 3, 71, 0, 0, { agi = 62, ap = 80, armor = 985, exp = 35, int = 45, sta = 76 }, { { "D", 10604, 0.25, "Eck the Ferocious", 0, 0 } } },
+	[43312] = { "Gorloc Muddy Footwraps", 8, 402, 200, 80, 3, 1103, 0, 0, { agi = 33, ap = 100, armor = 375, haste = 50, sta = 61 }, { { "D", 10604, 0.25, "Eck the Ferocious", 0, 0 } } },
+	[43313] = { "Leggings of the Ruins Dweller", 7, 401, 200, 80, 3, 1503, 0, 0, { armor = 254, int = 45, mp5 = 31, sp = 73, sta = 55 }, { { "D", 10604, 0.25, "Eck the Ferocious", 0, 0 } } },
 	[43353] = { "Void Sentry Legplates", 7, 404, 175, 75, 3, 3, 0, 0, { armor = 1746, def = 56, sta = 78, str = 60 }, { { "D", 608, 0.5, "Zuramat the Obliterator", 0, 0 } } },
 	[43358] = { "Pendant of Shadow Beams", 2, 400, 175, 75, 3, 1503, 0, 0, { haste = 35, int = 22, sp = 40, sta = 33 }, { { "D", 608, 0.5, "Zuramat the Obliterator", 0, 0 } } },
 	[43363] = { "Screeching Cape", 16, 401, 175, 75, 3, 1503, 0, 0, { armor = 134, def = 34, exp = 19, sta = 51, str = 25 }, { { "D", 608, 0.5, "Erekem", 0, 0 } } },
@@ -5899,6 +5921,8 @@ for k, v in pairs({
 	[37293] = { 1, 8, bonus = 3313 },
 	[37294] = { 1, 4, bonus = 3314 },
 	[37362] = { 2, 4, bonus = 3307 },
+	[37368] = { 8, bonus = 3308 },
+	[37369] = { 2, bonus = 3263 },
 	[37374] = { 2, 2, bonus = 3307 },
 	[37376] = { 4, bonus = 2868 },
 	[37379] = { 2, bonus = 2888 },
@@ -6734,6 +6758,10 @@ for k, v in pairs({
 	[43253] = { 8, bonus = 2873 },
 	[43286] = { 8, bonus = 2936 },
 	[43287] = { 4, bonus = 2869 },
+	[43310] = { 8, 4, bonus = 3357 },
+	[43311] = { 1, 4, bonus = 3778 },
+	[43312] = { 2, bonus = 2868 },
+	[43313] = { 8, 8, bonus = 3602 },
 	[43353] = { 4, bonus = 2868 },
 	[43375] = { 8, bonus = 3752 },
 	[43387] = { 2, bonus = 2868 },
@@ -9439,7 +9467,9 @@ for k, v in pairs({
 }) do if G.sockets[k] == nil then G.sockets[k] = v end end
 
 G.currencies = {
+	[29434] = "Badge of Justice",
 	[34597] = "Winterfin Clam",
+	[37836] = "Venture Coin",
 	[40585] = "Signet of the Kirin Tor",
 	[40586] = "Band of the Kirin Tor",
 	[40752] = "Emblem of Heroism",
@@ -9463,11 +9493,13 @@ G.currencies = {
 
 -- A boss to know about: sourceNotes[name] = { short tag for the source line, a sentence for the tooltip }.
 for k, v in pairs({
+	["Eck the Ferocious"] = { "Heroic extra boss", "Only in Heroic Gundrak, and optional: past Moorabi, he comes out once the Ruins Dwellers in the water are dead." },
 }) do if G.sourceNotes[k] == nil then G.sourceNotes[k] = v end end
 
 -- Gear with only so many uses: charges[id] = uses.
 -- npcs[name] = { creature, zone, x, y }: vendors and world bosses, flagged on the zone's world map when clicked
 for k, v in pairs({
+	["\"Grizzly\" D. Adams"] = { 27760, "Grizzly Hills", 0.139, 0.864 },
 	["Afha"] = { 27022, "Wintergrasp", 0.919, 0.957 },
 	["Ahlurglgr"] = { 25206, "Borean Tundra", 0.43, 0.138 },
 	["Aidan Steeleye"] = { 28800, "Zul'Drak", 0.411, 0.652 },
@@ -9531,6 +9563,7 @@ for k, v in pairs({
 	["Finlay Fletcher"] = { 23862, "Howling Fjord", 0.307, 0.418 },
 	["Freka Bloodaxe"] = { 33553, "Hrothgar's Landing", 0.584, 0.968 },
 	["Fylla Ingadottir"] = { 30010, "Zul'Drak", 0.224, 0.234 },
+	["G'eras"] = { 18525, "Shattrath City", 0.508, 0.423 },
 	["Gara Skullcrush"] = { 32565, "Borean Tundra", 0.414, 0.537 },
 	["Geen"] = { 31910, "Sholazar Basin", 0.546, 0.561 },
 	["George Goodman"] = { 31022, "The Culling of Stratholme", 0, 0 },
@@ -9587,6 +9620,7 @@ for k, v in pairs({
 	["Paldesse"] = { 28995, "Crystalsong Forest", 0.277, 0.389 },
 	["Peon Gakra"] = { 29944, "Icecrown", 0.995, 0.377 },
 	["Plip Fatpurse"] = { 29908, "Crystalsong Forest", 0.918, 0.194 },
+	["Purkom"] = { 27730, "Grizzly Hills", 0.139, 0.864 },
 	["Quartermaster Vaskess"] = { 31115, "Crystalsong Forest", 0.364, 0.064 },
 	["Ra'wiri"] = { 28830, "Zul'Drak", 0.599, 0.566 },
 	["Rafael Langrom"] = { 35497, "Crystalsong Forest", 0.301, 0.457 },
@@ -10318,6 +10352,8 @@ G.curatedWotLK = {
 		{ 48200 }, -- Runetotem's Legguards of Triumph
 		{ 46974 }, -- Leggings of the Broken Beast
 		{ 46975 }, -- Leggings of the Broken Beast
+		{ 47259 }, -- Legwraps of the Broken Beast
+		{ 47420 }, -- Legwraps of the Broken Beast
 		{ 49899 }, -- Bladeborn Leggings
 		{ 50269 }, -- Fleshwerk Leggings
 		{ 50825 }, -- Lasherweave Legguards
@@ -10759,6 +10795,7 @@ G.curatedWotLK = {
 		{ 50735 }, -- Oathbinder, Charge of the Ranger-General
 		{ 50178, 1035 }, -- Bloodfall
 		{ 50727, 1167 }, -- Bloodfall
+		{ 38365, 50 }, -- Idol of Perspicacious Attacks
 		{ 45509, 90 }, -- Idol of the Corruptor
 		{ 47668, 110 }, -- Idol of Mutilation
 		{ 50456, 160 }, -- Idol of the Crying Moon
@@ -10827,6 +10864,7 @@ G.curatedWotLK = {
 		{ 50609 }, -- Bone Sentinel's Amulet
 		{ 51008 }, -- Choker of Filthy Diamonds
 		{ 51871 }, -- Choker of Filthy Diamonds
+		{ 37368 }, -- Silent Spectator Shoulderpads
 		{ 39542 }, -- Heroes' Dreamwalker Spaulders
 		{ 39310 }, -- Mantle of the Extensive Mind
 		{ 37673 }, -- Dark Runic Mantle
@@ -11230,6 +11268,8 @@ G.curatedWotLK = {
 		{ 50635 }, -- Sundial of Eternal Dusk
 		{ 50173 }, -- Shadow Silk Spindle
 		{ 50719 }, -- Shadow Silk Spindle
+		{ 38366, 30 }, -- Idol of Pure Thoughts
+		{ 33508, 40 }, -- Idol of Budding Life
 		{ 46138, 50 }, -- Idol of the Flourishing Life
 		{ 40711, 60 }, -- Idol of Lush Moss
 		{ 40342, 70 }, -- Idol of Awakening

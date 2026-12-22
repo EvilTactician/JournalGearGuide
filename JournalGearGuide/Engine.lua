@@ -1820,7 +1820,7 @@ function G.Build(choice, stage)
 		bisGems = bisGems, bisMet = bisMet, wornGems = wornGems, wornMet = wornMet, hitScale = P.hitScale,
 		rows = rows, dungeons = dungeons, raids = raids, class = class, adviceNote = adviceNote,
 		preview = P.preview, readyLevel = G.READY[phase], cap = G.CAP[phase], phase = phase,
-		worn = P.worn, bags = P.bags, level = P.realLevel,
+		worn = P.worn, bags = P.bags, skills = P.skills, level = P.realLevel,
 	}
 end
 

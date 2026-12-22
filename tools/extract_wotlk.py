@@ -74,7 +74,9 @@ def modes_of(m):
 
 
 # Creatures that only spawn during a world event: their loot isn't there to get the rest of the time.
-event_guids = {r["guid"] for r in R("game_event_creature") if (r.get("eventEntry") or 0) > 0}
+# (Not Venture Bay's, 65 and 66: they say which side holds it, so one side's Venture Coin vendor always stands there.)
+event_guids = {r["guid"] for r in R("game_event_creature") if (r.get("eventEntry") or 0) > 0
+               and r["eventEntry"] not in (65, 66)}
 _spawns = collections.defaultdict(list)
 for r in R("creature"):
     _spawns[r["id1"]].append(r["guid"] in event_guids)
@@ -96,7 +98,11 @@ SUMMONED = {
     10184: 249, 33288: 603, 36853: 631,
     # Scourgelord Tyrannus (Pit of Saron: he lands for the last fight)
     36658: 658,
+    # Svala Sorrowgrave (Utgarde Pinnacle: what Svala turns into)
+    26668: 575,
 }
+# ... and those only on Heroic: Gundrak's Eck the Ferocious
+SUMMONED_HEROIC = {29932: 604}
 # Chests a script spawns when an encounter ends: entry -> (instance key, a hard mode's or big ask's), from the
 # core's instance scripts (in Ulduar's, "HERO" is the 25-player chest). Freya's chests with one or two Elders still
 # standing count as her normal loot; all three is her hard mode. Algalon and the Tribute Chests (Trial of the Grand
@@ -149,6 +155,8 @@ for r in R("creature"):
         add_creature(r["id1"], m, r.get("wmask") or 15)
 for e, m in SUMMONED.items():
     add_creature(e, m, 15)
+for e, m in SUMMONED_HEROIC.items():
+    cmaps[e][HEROIC + m] = 0  # (one creature for every mode, so its own loot)
 gmaps = collections.defaultdict(set)
 for r in R("gameobject"):
     m = SHIP_MAPS.get(r["map"], r["map"])
@@ -275,7 +283,7 @@ consumable_names = {o[0] for lst in list(CONSUMABLES.values()) + list(PROFESSION
 curated_names = {e if isinstance(e, (str, int)) else e[0] for lst in CURATED.values() for e in lst}
 gem_names = {o[0] for g in GEMS.values() for lst in g.values() for e in lst for o in consumable_options(e)}
 curated_ids = {i for i, it in items.items() if (it["name"] in curated_names or i in curated_names)
-               and it["InventoryType"] in EQUIP and wotlk_gear(i)}
+               and it["InventoryType"] in EQUIP and (wotlk_gear(i) or i in curated_names)}
 EXTRA = {i for i, it in items.items() if not it["name"].startswith(("Monster", "Test", "Deprecated"))
          and ((i >= WRATH_GEMS and (enchant_item(it) or gem(it)))
               or it["name"] in consumable_names or it["name"] in gem_names)} | curated_ids
@@ -314,7 +322,7 @@ for e, keys in cmaps.items():
             if ch < 0.004 or not wanted(it):
                 continue
             src = {"k": "D", "i": ik, "n": name, "c": round(max(normal, ch), 4), "rank": c["rank"],
-                   "sum": e in SUMMONED}
+                   "sum": e in SUMMONED or e in SUMMONED_HEROIC}
             if normal < 0.004:
                 src["hard"] = True   # a hard mode's only (Ulduar)
             if e in BOSS_STAGE:
@@ -639,7 +647,9 @@ _best = {}
 for r in R("npc_vendor"):
     it, e, xc = r["item"], r["entry"], r.get("ExtendedCost") or 0
     x = items.get(it)
-    if not x or not wanted(it) or e in EVENT_ONLY or not (vendor_maps.get(e, set()) & WRATH_MAPS):
+    # (an item hand-picked by its id may come from Outland too: G'eras's, for Badges of Justice)
+    maps = WRATH_MAPS | {530} if it in curated_names else WRATH_MAPS
+    if not x or not wanted(it) or e in EVENT_ONLY or not (vendor_maps.get(e, set()) & maps):
         continue
     c = ctpl.get(e, {})
     era = vendor_era.get(e, (13, 255))

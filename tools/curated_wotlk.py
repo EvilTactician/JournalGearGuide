@@ -1312,7 +1312,7 @@ DRUID_CAT_WOTLK = [
     "Valorous Dreamwalker Legguards", "Legguards of Cunning Deception", "Conqueror's Nightsong Legguards",
     "Leggings of Wavering Shadow", "Valorous Nightsong Legguards", "Leggings of Swift Reflexes",
     "Leggings of Brazen Trespass", "Malfurion's Legguards of Triumph", "Runetotem's Legguards of Triumph",
-    "Leggings of the Broken Beast", "Leggings of the Immortal Beast", "Bladeborn Leggings", "Fleshwerk Leggings",
+    "Leggings of the Broken Beast", "Legwraps of the Broken Beast", "Bladeborn Leggings", "Fleshwerk Leggings",
     "Lasherweave Legguards", "Sanctified Lasherweave Legguards", "Ivory-Inlaid Leggings", "Gangrenous Leggings",
     # feet
     "Boots of the Worshiper", "Boots of the Neverending Path", "Boots of the Whirling Mist",
@@ -1552,7 +1552,7 @@ DRUID_RESTO_WOTLK = [
     "Ironmender", "Cosmos", "Chalice of Benedictus", "Lightbane Focus", "Chalice of Searing Light",
     "Mystifying Charm", "Shriveled Heart", "Sundial of Eternal Dusk", "Shadow Silk Spindle",
     # idols
-    ("Idol of Pure Thoughts", 30), ("Idol of Budding Life", 40), ("Idol of the Flourishing Life", 50),
+    ("Idol of Pure Thoughts", 30), (33508, 40), ("Idol of the Flourishing Life", 50),
     ("Idol of Lush Moss", 60), ("Idol of Awakening", 70), ("Idol of Flaring Growth", 90),
     ("Idol of the Black Willow", 120),
 ]
@@ -1894,7 +1894,10 @@ PROFESSION_CONSUMABLES = {
 }
 CRAFTED = {}
 CURATED_NOTES = {}
-BOSS_NOTES = {}
+BOSS_NOTES = {
+    "Eck the Ferocious": ("Heroic extra boss", "Only in Heroic Gundrak, and optional: past Moorabi, he comes out once the "
+                                               "Ruins Dwellers in the water are dead."),
+}
 # Procs and uses the stats can't see, valued in each list's units (spell power, attack power) by how much of a
 # fight they're up: Black Magic (250 haste for 10 seconds on a spell hit, up most of a fight: Warcraft Tavern's
 # pick for Shadow); a tailor's Lightweave Embroidery (295 spell power for 15 seconds, about a quarter of a fight)
@@ -1934,4 +1937,5 @@ ENCHANT_PROCS["Mongoose"].update(DRUID_CAT=95, DRUID_BEAR=50)
 EVENT_BOSSES = {
     "Icehowl", "Lord Jaraxxus", "Eydis Darkbane", "Fjola Lightbane", "Anub'arak", "The Black Knight",
     "Falric", "Marwyn", "Onyxia", "Yogg-Saron", "Sindragosa", "Scourgelord Tyrannus", "Cyanigosa",
+    "Chrono-Lord Epoch", "Drakkari Elemental", "Meathook", "Salramm the Fleshcrafter", "Svala Sorrowgrave",
 }
