@@ -2035,15 +2035,18 @@ _DRUID_CONSUMABLES = {
     "DRUID_RESTO": _PRIEST_FLASK + [_OIL, Cheaper(_FEAST, ("Imperial Manta Steak", "Haste, when you eat alone.")),
                                     "Runic Mana Potion", _RUNE],
 }
+_FLAME_CAP = ("Flame Cap", "More fire damage for a minute, every 3 minutes. Its cooldown is its own: use it as well as your "
+              "potion. Herbalists pick it in Zangarmarsh.")
 # Warlocks: a caster's flask (or the two elixirs), Fish Feast (Firecracker Salmon alone), Potion of Wild Magic before
 # the pull and Potion of Speed in the fight; and, as in The Burning Crusade, your own stone in place of the oil
 # (Affliction and Demonology the Spellstone: haste and damage over time; Destruction the Firestone: crit and direct
-# damage), a mana potion, and Spiced Mammoth Treats and The Black Book for the demon
-def _warlock(stone, spell):
+# damage), a mana potion, and Spiced Mammoth Treats and The Black Book for the demon;
+# Demonology's and Destruction's fire spells add Flame Cap
+def _warlock(stone, spell, *more):
     return _PRIEST_FLASK + [(stone, "Make it with %s and put it on your weapon." % spell),
                             Cheaper(_FEAST, ("Firecracker Salmon", "Spell power, when you eat alone.")),
                             ("Potion of Wild Magic", "Drink it just before the pull."),
-                            ("Potion of Speed", "Your one potion in the fight."), "Runic Mana Potion",
+                            ("Potion of Speed", "Your one potion in the fight."), "Runic Mana Potion"] + list(more) + [
                             ("Spiced Mammoth Treats", "Feed it to your demon: 30 Strength and Stamina for an hour. Its recipe "
                                                       "costs Dalaran Cooking Awards, from the daily cooking quests in Dalaran."),
                             _BLACK_BOOK]
@@ -2051,8 +2054,8 @@ def _warlock(stone, spell):
 
 _WARLOCK_CONSUMABLES = {
     "WARLOCK_SHADOW": _warlock("Grand Spellstone", "Create Spellstone"),
-    "WARLOCK_DEMO": _warlock("Grand Spellstone", "Create Spellstone"),
-    "WARLOCK_FIRE": _warlock("Grand Firestone", "Create Firestone"),
+    "WARLOCK_DEMO": _warlock("Grand Spellstone", "Create Spellstone", _FLAME_CAP),
+    "WARLOCK_FIRE": _warlock("Grand Firestone", "Create Firestone", _FLAME_CAP),
 }
 CONSUMABLES = {
     **_WARLOCK_CONSUMABLES,
@@ -2087,6 +2090,8 @@ PROFESSION_CONSUMABLES = {
         ("Healing Injector Kit", "Opens into Runic Healing Injectors: health, as a Runic Healing Potion but more for an "
          "engineer (it shares the potion cooldown).", ("Melee damage", "Ranged damage", "Tank")),
         ("Global Thermal Sapper Charge", "A big burst of fire damage around you; it hurts you too.", _DPS),
+        ("Saronite Bomb", "A quick blast of fire damage between your attacks or spells. It shares its 1 minute cooldown "
+         "with the sapper charge. Craft a Box of Bombs (Engineering 410) and open it.", _DPS),
     ],
 }
 CRAFTED = {}

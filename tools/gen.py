@@ -1284,6 +1284,27 @@ for w in wolves(db):
     X.append("\t{ %s, %d, %d, %s, %s }," % (lstr(w[0]), w[1], w[2], lstr(w[3]), lstr(w[4])))
 X.append("}")
 
+# weapon skills (tools/weaponskills.py): who can learn which, and where
+from weaponskills import weapon_skills
+from profiles import WEAPON_SKILL as _WS
+_skills, _cities = weapon_skills()
+X.append("")
+X.append("-- weaponSkills[spell] = { name, weapon subclass, the skill window's name, cost (copper), level, classes (bit mask) }")
+X.append("G.weaponSkills = {")
+for sp, (name, sub, line, cost, level) in sorted(_skills.items(), key=lambda kv: kv[1][0]):
+    X.append("\t[%d] = { %s, %d, %s, %d, %d, %d }," % (sp, lstr(name), sub, lstr(line), cost, level,
+                                                    sum(CLASS_BIT[c] for c, subs in _WS.items() if sub in subs)))
+X.append("}")
+X.append("-- weaponMasters[side] = { { city, { spells taught there } } }")
+X.append("G.weaponMasters = {")
+for side in ("Alliance", "Horde"):
+    X.append("\t%s = {" % side)
+    for s_, city, spells in _cities:
+        if s_ == side:
+            X.append("\t\t{ %s, { %s } }," % (lstr(city), ", ".join(str(x) for x in spells)))
+    X.append("\t},")
+X.append("}")
+
 # talents that add spell hit, for the hit cap (tools/talentbuilds.py talent_hit)
 from talentbuilds import talent_hit
 X.append("")

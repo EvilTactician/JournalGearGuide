@@ -21327,6 +21327,7 @@ G.consumablesWotLK = {
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
 		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
 		{ 33448, "One potion per fight. For mana intensive fights only." }, -- Runic Mana Potion
+		{ 22788, "More fire damage for a minute, every 3 minutes. Its cooldown is its own: use it as well as your potion. Herbalists pick it in Zangarmarsh." }, -- Flame Cap
 		{ 43005, "Feed it to your demon: 30 Strength and Stamina for an hour. Its recipe costs Dalaran Cooking Awards, from the daily cooking quests in Dalaran." }, -- Spiced Mammoth Treats
 		{ 19337, "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, then put your usual trinkets back on." }, -- The Black Book
 	},
@@ -21340,6 +21341,7 @@ G.consumablesWotLK = {
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
 		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
 		{ 33448, "One potion per fight. For mana intensive fights only." }, -- Runic Mana Potion
+		{ 22788, "More fire damage for a minute, every 3 minutes. Its cooldown is its own: use it as well as your potion. Herbalists pick it in Zangarmarsh." }, -- Flame Cap
 		{ 43005, "Feed it to your demon: 30 Strength and Stamina for an hour. Its recipe costs Dalaran Cooking Awards, from the daily cooking quests in Dalaran." }, -- Spiced Mammoth Treats
 		{ 19337, "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, then put your usual trinkets back on." }, -- The Black Book
 	},
@@ -21589,6 +21591,7 @@ G.professionConsumablesWotLK = {
 		{ 42546, 0, "Opens into Runic Mana Injectors: mana, as a Runic Mana Potion but more for an engineer (it shares the potion cooldown).", { ["Healer"] = true, ["Spell damage"] = true } }, -- Mana Injector Kit
 		{ 37567, 0, "Opens into Runic Healing Injectors: health, as a Runic Healing Potion but more for an engineer (it shares the potion cooldown).", { ["Melee damage"] = true, ["Ranged damage"] = true, ["Tank"] = true } }, -- Healing Injector Kit
 		{ 42641, 400, "A big burst of fire damage around you; it hurts you too.", { ["Melee damage"] = true, ["Spell damage"] = true, ["Ranged damage"] = true } }, -- Global Thermal Sapper Charge
+		{ 41119, 350, "A quick blast of fire damage between your attacks or spells. It shares its 1 minute cooldown with the sapper charge. Craft a Box of Bombs (Engineering 410) and open it.", { ["Melee damage"] = true, ["Spell damage"] = true, ["Ranged damage"] = true } }, -- Saronite Bomb
 	},
 }
 
@@ -22025,6 +22028,7 @@ for k, v in pairs({
 	[20520] = { "Dark Rune", 2, 0, {  } },
 	[20749] = { "Brilliant Wizard Oil", 1, 45, { { "X", "Crafted: Enchanting", 333, 300, 13, "from a recipe", 0 } } },
 	[22522] = { "Superior Wizard Oil", 1, 58, { { "X", "Crafted: Enchanting", 333, 340, 13, "from a recipe", 0 } } },
+	[22788] = { "Flame Cap", 1, 55, {  } },
 	[23529] = { "Adamantite Sharpening Stone", 2, 60, { { "X", "Crafted: Blacksmithing", 164, 350, 13, "from a recipe", 0 } } },
 	[28421] = { "Adamantite Weightstone", 2, 60, { { "X", "Crafted: Blacksmithing", 164, 350, 13, "from a recipe", 0 } } },
 	[33447] = { "Runic Healing Potion", 1, 70, { { "D", 20249, 0.019, "Onyxian Warder", 0, 0 }, { "D", 30249, 0.019, "Onyxian Warder", 0, 0 }, { "D", 602, 0.216, "Titanium Siegebreaker, Titanium Thunderer, Hardened Steel Reaver and others", 0, 0 }, { "D", 10602, 0.216, "Titanium Siegebreaker, Titanium Thunderer, Hardened Steel Reaver and others", 0, 0 }, { "D", 20533, 0.77, "Sludge Belcher, Death Knight Captain, Death Knight and others", 0, 0 }, { "D", 30533, 0.77, "Sludge Belcher, Death Knight Captain, Death Knight and others", 0, 0 }, { "D", 578, 0.078, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 }, { "D", 10578, 0.078, "Azure Spellbinder, Azure Inquisitor, Ring-Lord Sorceress and others", 0, 0 }, { "D", 10576, 0.184, "Alliance Berserker, Alliance Ranger, Alliance Cleric and others", 0, 0 }, { "D", 10574, 0.216, "Frenzied Geist, Dragonflayer Bonecrusher, Dragonflayer Heartsplitter and others", 0, 0 }, { "D", 575, 0.167, "Ymirjar Savage, Ymirjar Flesh Hunter, Ymirjar Dusk Shaman and others", 0, 0 }, { "D", 10575, 0.167, "Ymirjar Savage, Ymirjar Flesh Hunter, Ymirjar Dusk Shaman and others", 0, 0 }, { "D", 599, 0.15, "Dark Rune Warrior, Dark Rune Worker, Dark Rune Elementalist and others", 0, 0 }, { "D", 10599, 0.15, "Dark Rune Warrior, Dark Rune Worker, Dark Rune Elementalist and others", 0, 0 }, { "D", 604, 0.167, "Drakkari Lancer, Drakkari God Hunter, Drakkari Fire Weaver and others", 0, 0 }, { "D", 10604, 0.167, "Drakkari Lancer, Drakkari God Hunter, Drakkari Fire Weaver and others", 0, 0 }, { "D", 10600, 0.232, "Wretched Belcher, Scourge Reanimator, Risen Drakkari Warrior and others", 0, 0 }, { "D", 600, 0.078, "Drakkari Guardian, Scourge Brute, Drakkari Shaman and others", 0, 0 }, { "D", 10619, 0.216, "Ahn'kahar Web Winder, Ahn'kahar Slasher, Ahn'kahar Spell Flinger and others", 0, 0 }, { "D", 20631, 0.855, "Frostwarden Handler, Ancient Skeletal Soldier, Servant of the Throne and others", 0, 0 }, { "D", 30631, 0.845, "Frostwarden Handler, Ancient Skeletal Soldier, Servant of the Throne and others", 0, 0 }, { "D", 632, 0.383, "Soulguard Reaper, Soulguard Watchman, Soulguard Bonecaster and others", 0, 0 }, { "D", 10632, 0.383, "Soulguard Reaper, Soulguard Watchman, Soulguard Bonecaster and others", 0, 0 }, { "D", 658, 0.383, "Wrathbone Laborer, Stonespine Gargoyle, Plagueborn Horror and others", 0, 0 }, { "D", 10658, 0.424, "Wrathbone Laborer, Geist Ambusher, Stonespine Gargoyle and others", 0, 0 }, { "D", 20624, 0.02, "Archavon Warder", 0, 0 }, { "D", 595, 0.115, "Crypt Fiend, Devouring Ghoul, Enraging Ghoul and others", 0, 0 }, { "D", 10595, 0.115, "Crypt Fiend, Devouring Ghoul, Enraging Ghoul and others", 0, 0 }, { "D", 668, 0.339, "Shadowy Mercenary, Spectral Footman, Tortured Rifleman and others", 0, 0 }, { "D", 10668, 0.339, "Shadowy Mercenary, Spectral Footman, Tortured Rifleman and others", 0, 0 }, { "Q", 12476, "The Return of the Crusade?", 0, 13, 1101, 73, 71, { 12157, "The Lost Courier", 1, 0, 13 }, { 12476, "The Return of the Crusade?", 1, 0, 1 }, 0 }, { "Q", 12935, "The Amphitheater of Anguish: Tuskarrmageddon!", 0, 13, 0, 77, 75, { 12933, "The Amphitheater of Anguish: Magnataur!", 1, 0, 3 }, { 12933, "The Amphitheater of Anguish: Magnataur!", 1, 0, 3 }, 0 }, { "Q", 13040, "Curing The Incurable", 0, 13, 0, 78, 77, { 13036, "Honor Above All Else", 1, 0, 2 }, { 13036, "Honor Above All Else", 1, 0, 2 }, 0 }, { "Q", 13216, "Battle at Valhalas: The Return of Sigrid Iceborn", 0, 13, 0, 80, 77, { 13043, "The Sum is Greater than the Parts", 0, 0, 10 }, { 13043, "The Sum is Greater than the Parts", 0, 0, 10 }, 0 }, { "V", "Angelique Butler <First Aid Supplies>", 24000, 0, 0, 13 }, { "X", "Crafted: Alchemy", 171, 405, 13, "from a trainer", 0 } } },
@@ -22084,6 +22088,7 @@ for k, v in pairs({
 	[40162] = { "Accurate Ametrine", 4, 0, { { "X", "Crafted: Jewelcrafting", 755, 450, 15, "recipe sold by Timothy Jones", 0 } } },
 	[40211] = { "Potion of Speed", 1, 70, { { "X", "Crafted: Alchemy", 171, 400, 13, "discovered while crafting", 0 } } },
 	[40212] = { "Potion of Wild Magic", 1, 70, { { "X", "Crafted: Alchemy", 171, 400, 13, "discovered while crafting", 0 } } },
+	[41119] = { "Saronite Bomb", 1, 0, {  } },
 	[41146] = { "Sun Scope", 3, 70, { { "X", "Crafted: Engineering", 202, 425, 13, "from a trainer", 0 } } },
 	[41164] = { "Mammoth Cutters", 3, 72, { { "X", "Crafted: Engineering", 202, 410, 13, "from a trainer", 0 } } },
 	[41165] = { "Saronite Razorheads", 3, 72, { { "X", "Crafted: Engineering", 202, 415, 13, "from a trainer", 0 } } },

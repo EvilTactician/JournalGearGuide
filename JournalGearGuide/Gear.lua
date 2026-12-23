@@ -1017,6 +1017,51 @@ local function build(panel)
 		return b
 	end
 
+	-- weapon skills you haven't learned: an icon with how many, left of the consumables; gone once you know them all
+	local weaponButton = CreateFrame("Button", nil, body)
+	weaponButton:SetSize(20, 20)
+	weaponButton.icon = weaponButton:CreateTexture(nil, "ARTWORK")
+	weaponButton.icon:SetAllPoints(weaponButton)
+	weaponButton.icon:SetTexture("Interface\\Icons\\INV_Sword_04")
+	weaponButton.count = weaponButton:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
+	weaponButton.count:SetPoint("BOTTOMRIGHT", weaponButton, "BOTTOMRIGHT", 1, 0)
+	local function weaponTooltip(self)
+		local missing = weaponButton.missing
+		if not missing then return end
+		GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
+		GameTooltip:AddLine("Weapon skills to learn")
+		local lead
+		for _, e in ipairs(missing) do
+			local want = e.used and "Used by this list" or "Others you can learn"
+			if want ~= lead then
+				lead = want
+				GameTooltip:AddLine(" ")
+				GameTooltip:AddLine(want, 1, 0.82, 0)
+			end
+			GameTooltip:AddDoubleLine(e.name .. (e.soon and ("  |cffff6060Level " .. e.level .. "|r") or ""),
+				table.concat(e.cities, ", "), 1, 1, 1, 0.5, 0.85, 1)
+		end
+		GameTooltip:AddLine(" ")
+		GameTooltip:AddLine("A city's weapon master teaches them:", 0.8, 0.8, 0.8)
+		-- by price, cheapest first (Polearms cost more)
+		local prices, seen = {}, {}
+		for _, e in ipairs(missing) do
+			if not seen[e.cost] then
+				seen[e.cost] = {}
+				table.insert(prices, e.cost)
+			end
+			table.insert(seen[e.cost], e.name)
+		end
+		table.sort(prices)
+		for i, p in ipairs(prices) do
+			local who = (#seen[p] == 1) and seen[p][1] or (i == 1 and "Each" or table.concat(seen[p], ", "))
+			GameTooltip:AddDoubleLine(who, GetCoinTextureString(p), 0.8, 0.8, 0.8, 1, 1, 1)
+		end
+		GameTooltip:Show()
+	end
+	weaponButton:SetScript("OnEnter", weaponTooltip)
+	weaponButton:SetScript("OnLeave", function () GameTooltip:Hide() end)
+
 	-- where to go next
 
 	local advice = J.CreateInset(body)
@@ -1080,6 +1125,17 @@ local function build(panel)
 		line[2]:SetPoint("LEFT", line[1], "RIGHT", 0, 0)
 		adviceLines[i] = line
 	end
+
+	-- before there's any advice, under its note: the weapon skills to learn meanwhile, by city
+	local weaponLine = CreateFrame("Button", nil, advice)
+	weaponLine:SetPoint("TOPLEFT", adviceNote, "BOTTOMLEFT", 0, -6)
+	weaponLine:SetPoint("RIGHT", advice, "RIGHT", -10, 0)
+	weaponLine.text = weaponLine:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	weaponLine.text:SetPoint("TOPLEFT", weaponLine, "TOPLEFT", 0, 0)
+	weaponLine.text:SetPoint("RIGHT", weaponLine, "RIGHT", 0, 0)
+	weaponLine.text:SetJustifyH("LEFT")
+	weaponLine:SetScript("OnEnter", weaponTooltip)
+	weaponLine:SetScript("OnLeave", function () GameTooltip:Hide() end)
 
 	-- the slots
 
@@ -1618,6 +1674,17 @@ local function build(panel)
 		for i = #list + 1, #consumableIcons do consumableIcons[i]:Hide() end
 		setShown(consumables, #list > 0)
 
+		local missing, route = G.MissingWeaponSkills(prof)
+		weaponButton.missing = missing
+		setShown(weaponButton, missing ~= nil)
+		if missing then
+			weaponButton.count:SetText(#missing)
+			weaponButton:ClearAllPoints()
+			-- clear of the consumables' title, which is wider than a few icons
+			local over = (#list > 0) and math.max(consumables:GetWidth(), consumables.label:GetStringWidth()) + 12 or 0
+			weaponButton:SetPoint("TOPRIGHT", body, "TOPRIGHT", -10 - over, -19)
+		end
+
 		-- where to go next: two dungeons a line, then the raids
 		local groups = {}
 		local function group(lead, a, b)
@@ -1651,6 +1718,19 @@ local function build(panel)
 		end
 		adviceNote:SetText(#groups == 0 and ("|cff9d9d9d" .. (v.adviceNote or "") .. "|r") or "")
 		setShown(adviceNote, #groups == 0)
+		-- (this render's own frames: advice is G.Advice's answer here)
+		local box, meanwhile = weaponLine:GetParent(), v.preview and route and #route > 0
+		setShown(weaponLine, meanwhile and true or false)
+		if meanwhile then
+			local t = {}
+			for _, r in ipairs(route) do table.insert(t, "|cffffd200" .. r[1] .. ":|r " .. table.concat(r[2], ", ")) end
+			weaponLine.text:SetText("|cff40ff40Meanwhile, learn your missing weapon skills:|r\n" .. table.concat(t, "\n"))
+			local tall = math.ceil(weaponLine.text:GetStringHeight())
+			weaponLine:SetHeight(tall)
+			box:SetHeight(math.max(88, 31 + math.ceil(adviceNote:GetStringHeight()) + 6 + tall + 10))
+		else
+			box:SetHeight(88)
+		end
 
 		-- the slots
 		headers:Reset()
@@ -1967,8 +2047,21 @@ local function build(panel)
 			"GLYPH_ADDED", "GLYPH_REMOVED", "GLYPH_UPDATED", "UNIT_PET", "PET_TALENT_UPDATE", "UNIT_HAPPINESS" }) do
 		events:RegisterEvent(e)
 	end
+	events:RegisterEvent("SKILL_LINES_CHANGED")
+	-- a weapon skill you were missing, now in the skill list (every skill-up sends the event, and so does a build)
+	local function learnedWeapon()
+		for _, e in ipairs(weaponButton.missing or {}) do
+			if IsSpellKnown and IsSpellKnown(e.spell) then return true end
+			for i = 1, (GetNumSkillLines() or 0) do
+				local name, header = GetSkillLineInfo(i)
+				if not header and name == G.weaponSkills[e.spell][3] then return true end
+			end
+		end
+		return false
+	end
 	events:SetScript("OnEvent", function (self, event, unit)
 		if event == "UNIT_INVENTORY_CHANGED" and unit ~= "player" then return end
+		if event == "SKILL_LINES_CHANGED" and not (weaponButton.missing and shown() and learnedWeapon()) then return end
 		if event == "QUEST_QUERY_COMPLETE" then
 			local done = {}
 			if GetQuestsCompleted then GetQuestsCompleted(done) end

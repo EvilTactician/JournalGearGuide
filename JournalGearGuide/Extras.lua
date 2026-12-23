@@ -1656,6 +1656,39 @@ G.petWolves = {
 	{ "Skoll", 80, 80, "The Storm Peaks", "spirit" },
 }
 
+-- weaponSkills[spell] = { name, weapon subclass, the skill window's name, cost (copper), level, classes (bit mask) }
+G.weaponSkills = {
+	[264] = { "Bows", 2, "Bows", 1000, 0, 13 },
+	[5011] = { "Crossbows", 18, "Crossbows", 1000, 0, 13 },
+	[1180] = { "Daggers", 15, "Daggers", 1000, 0, 1501 },
+	[15590] = { "Fist Weapons", 13, "Fist Weapons", 1000, 0, 1101 },
+	[266] = { "Guns", 3, "Guns", 1000, 0, 13 },
+	[196] = { "One-Handed Axes", 0, "Axes", 1000, 0, 79 },
+	[198] = { "One-Handed Maces", 4, "Maces", 1000, 0, 1115 },
+	[201] = { "One-Handed Swords", 7, "Swords", 1000, 0, 399 },
+	[200] = { "Polearms", 6, "Polearms", 10000, 20, 1031 },
+	[227] = { "Staves", 10, "Staves", 1000, 0, 1493 },
+	[2567] = { "Thrown", 16, "Thrown", 1000, 0, 13 },
+	[197] = { "Two-Handed Axes", 1, "Two-Handed Axes", 1000, 0, 71 },
+	[199] = { "Two-Handed Maces", 5, "Two-Handed Maces", 1000, 0, 1091 },
+	[202] = { "Two-Handed Swords", 8, "Two-Handed Swords", 1000, 0, 7 },
+}
+-- weaponMasters[side] = { { city, { spells taught there } } }
+G.weaponMasters = {
+	Alliance = {
+		{ "Stormwind", { 5011, 1180, 201, 200, 227, 202 } },
+		{ "Ironforge", { 5011, 1180, 15590, 266, 196, 198, 2567, 197, 199 } },
+		{ "Darnassus", { 264, 1180, 15590, 227, 2567 } },
+		{ "The Exodar", { 5011, 1180, 198, 201, 199, 202 } },
+	},
+	Horde = {
+		{ "Orgrimmar", { 264, 1180, 15590, 196, 227, 2567, 197 } },
+		{ "Undercity", { 5011, 1180, 201, 200, 202 } },
+		{ "Thunder Bluff", { 266, 198, 227, 199 } },
+		{ "Silvermoon City", { 264, 1180, 201, 200, 2567, 202 } },
+	},
+}
+
 -- talentHit[class] = { { tree, tier, column, % per rank, school mask, kind } }
 G.talentHit = {
 	DEATHKNIGHT = { { 3, 1, 2, 1, 126, "all" } },
