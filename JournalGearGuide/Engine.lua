@@ -380,6 +380,105 @@ local function usable(t)
 	return true
 end
 
+-----------------------------------------
+-- weapon skills you haven't learned
+
+-- How many your class can learn: the count is kept with your character once you know them all, and nothing looks
+-- again (a skill learned stays learned).
+local function learnable()
+	local bit, n = G.CLASS_BIT[select(2, UnitClass("player"))] or 0, 0
+	for _, s in pairs(G.weaponSkills or {}) do
+		if band(s[6], bit) ~= 0 then n = n + 1 end
+	end
+	return n
+end
+function G.WeaponSkillsDone()
+	local db = JournalGearGuideCharDB
+	return db and db.weaponSkillsKnown ~= nil and db.weaponSkillsKnown == learnable()
+end
+
+-- Fist Weapons never shows in the skill window, known or not (nor does IsSpellKnown say): a fist weapon's tooltip
+-- does, its type in red until you've learned it. true, false, or nil while the client hasn't the item yet.
+local FIST_WEAPONS, ROCKFIST = 15590, 11743
+local fistKnown
+local function knowsFist()
+	if fistKnown then return true end
+	if not GetItemInfo(ROCKFIST) then
+		if Journal.QueryItem then Journal.QueryItem(ROCKFIST) end
+		return nil
+	end
+	scan:SetOwner(WorldFrame, "ANCHOR_NONE")
+	scan:ClearLines()
+	scan:SetHyperlink("item:" .. ROCKFIST)
+	for i = 2, (scan:NumLines() or 0) do
+		local fs = _G["JournalGearGuideScanTipTextRight" .. i]
+		if fs and fs:IsShown() and (fs:GetText() or ""):find("^Fist Weapon") then
+			local _, green = fs:GetTextColor()
+			fistKnown = green > 0.5
+			return fistKnown
+		end
+	end
+	return nil
+end
+
+-- true, false, or nil when there's no telling yet
+function G.KnowsWeaponSkill(spell)
+	if P.skillNames and P.skillNames[G.weaponSkills[spell][3]] then return true end
+	if spell == FIST_WEAPONS then return knowsFist() end
+	return (IsSpellKnown and IsSpellKnown(spell)) and true or false
+end
+
+-- The ones you're missing, those the profile's list uses first: { { spell, name, cost, level, soon (not the level
+-- yet), used, cities } }, and the fewest cities that teach the ones you can learn now: { { city, { names } } }.
+-- Goes by the last build's look at your skills; nil when there's nothing to say.
+local INV_OF = { [1] = 17, [5] = 17, [6] = 17, [8] = 17, [10] = 17, [2] = 15, [3] = 26, [18] = 26, [16] = 25 }
+function G.MissingWeaponSkills(prof)
+	if not P.skillNames or not next(P.skillNames) then return nil end
+	local bit, masters = G.CLASS_BIT[P.class] or 0, G.weaponMasters[P.faction] or {}
+	local out, todo, unsure = {}, {}, false
+	for spell, s in pairs(G.weaponSkills) do
+		local known = band(s[6], bit) == 0 or G.KnowsWeaponSkill(spell)
+		if known == nil then
+			unsure = true
+		elseif not known then
+			local e = { spell = spell, name = s[1], cost = s[4], level = s[5], soon = s[5] > P.realLevel, cities = {} }
+			local t = { class = 2, subclass = s[2], inv = INV_OF[s[2]] or 13 }
+			e.used = G.Fits(prof, t, "MH") or G.Fits(prof, t, "OH") or G.Fits(prof, t, "RANGED")
+			for _, m in ipairs(masters) do
+				for _, id in ipairs(m[2]) do
+					if id == spell then table.insert(e.cities, m[1]) end
+				end
+			end
+			table.insert(out, e)
+			if not e.soon then todo[spell] = e.name end
+		end
+	end
+	if #out == 0 then
+		if JournalGearGuideCharDB and not unsure then JournalGearGuideCharDB.weaponSkillsKnown = learnable() end
+		return nil
+	end
+	table.sort(out, function (a, b)
+		if (a.used and true or false) ~= (b.used and true or false) then return a.used and true or false end
+		return a.name < b.name
+	end)
+	-- the city that teaches most of them, then the one that teaches most of the rest
+	local route = {}
+	while next(todo) do
+		local best, names
+		for _, m in ipairs(masters) do
+			local l = {}
+			for _, id in ipairs(m[2]) do
+				if todo[id] then table.insert(l, todo[id]) end
+			end
+			if #l > 0 and (not best or #l > #names) then best, names = m, l end
+		end
+		if not best then break end
+		table.insert(route, { best[1], names })
+		for _, id in ipairs(best[2]) do todo[id] = nil end
+	end
+	return out, route
+end
+
 -- What you wear and carry: { [slot] = { link, id, stats, item } } and the bags' items by inventory type.
 local function scanOwned()
 	local worn, bags = {}, {}
@@ -404,6 +503,8 @@ local function scanOwned()
 	local byName = {}
 	for id, name in pairs(G.PROFESSIONS) do byName[name] = id end
 	P.skills = {}
+	-- every skill's name, for the weapon skills you're missing: not once you have them all
+	P.skillNames = not G.WeaponSkillsDone() and {} or nil
 	-- a collapsed header hides its skills: open those while reading, then close them again
 	local opened = {}
 	local i = 1
@@ -416,6 +517,7 @@ local function scanOwned()
 			-- with bonuses from gear and enchants (Finkle's Skinner takes Skinning past 300)
 			P.skills[byName[name]] = (rank or 0) + (modifier or 0)
 		end
+		if not header and name and P.skillNames then P.skillNames[name] = true end
 		i = i + 1
 	end
 	if next(opened) then

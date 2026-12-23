@@ -190,11 +190,26 @@ PROFILES = {
     "WARLOCK_SHADOW": dict(cls="WARLOCK", name="Affliction & Demonology", role="Spell damage", weapons="caster",
                            ranged="wand", w=w(CASTER, int=0.3, sta=0.3, crit=0.4, scrit=0.4, spi=0.1, shadow=1.0),
                            wtbc=w(CASTER_TBC, int=0.3, sta=0.2, spi=0.2, mp5=0.2, crit=0.5, scrit=0.5, haste=0.8,
-                                  shaste=0.8, shadow=1.0)),
+                                  shaste=0.8, shadow=1.0),
+                           # Wrath's Affliction alone (Warcraft Tavern): hit to its cap, spell power, haste close
+                           # behind it (Corruption's ticks), crit, spirit (half of it spell power, through Fel
+                           # Armor and Life Tap's glyph)
+                           wwotlk=w(CASTER_WOTLK, haste=0.95, shaste=0.95, crit=0.6, scrit=0.6, spi=0.5, int=0.2,
+                                    shadow=1.0), wotlk=dict(name="Affliction")),
+    # Wrath's Demonology: haste and crit nearer each other; Shadow Bolt, and fire through Molten Core
+    "WARLOCK_DEMO": dict(cls="WARLOCK", name="Demonology", role="Spell damage", weapons="caster", ranged="wand",
+                         phase=2, w=w(CASTER, int=0.3, sta=0.3, crit=0.4, scrit=0.4, spi=0.1, shadow=1.0),
+                         wtbc=w(CASTER_TBC, int=0.3, sta=0.2, spi=0.2, mp5=0.2, crit=0.5, scrit=0.5, haste=0.8,
+                                shaste=0.8, shadow=1.0),
+                         wwotlk=w(CASTER_WOTLK, haste=0.88, shaste=0.88, crit=0.75, scrit=0.75, spi=0.5, int=0.25,
+                                  shadow=1.0)),
     "WARLOCK_FIRE": dict(cls="WARLOCK", name="Destruction", role="Spell damage", weapons="caster", ranged="wand",
                          w=w(CASTER, int=0.3, sta=0.2, crit=0.8, scrit=0.8, spi=0.1, fire=1.0),
                          wtbc=w(CASTER_TBC, int=0.3, sta=0.15, spi=0.2, mp5=0.2, crit=0.8, scrit=0.8, haste=0.8,
-                                shaste=0.8, fire=1.0)),
+                                shaste=0.8, fire=1.0),
+                         # Wrath: spell power, haste and crit about level, spirit
+                         wwotlk=w(CASTER_WOTLK, haste=0.85, shaste=0.85, crit=0.8, scrit=0.8, spi=0.45, int=0.2,
+                                  fire=1.0)),
     "DRUID_BALANCE": dict(cls="DRUID", name="Balance", role="Spell damage", weapons="caster", ranged="relic",
                           w=w(CASTER, int=0.4, spi=0.1, mp5=0.4, nature=0.6, arcane=0.6),
                           # Starfire (arcane) and Wrath (nature) both: each school in full
@@ -240,8 +255,9 @@ BY_TREE = {
     "DRUID": ["DRUID_BALANCE", "DRUID_CAT", "DRUID_RESTO"],
 }
 
-# Where a phase splits a tree's list off (Wrath's Discipline): that phase's trees, by class.
-BY_TREE_PHASE = {2: {"PRIEST": ["PRIEST_DISC", "PRIEST_HEAL", "PRIEST_SHADOW"]}}
+# Where a phase splits a tree's list off (Wrath's Discipline and Demonology): that phase's trees, by class.
+BY_TREE_PHASE = {2: {"PRIEST": ["PRIEST_DISC", "PRIEST_HEAL", "PRIEST_SHADOW"],
+                     "WARLOCK": ["WARLOCK_SHADOW", "WARLOCK_DEMO", "WARLOCK_FIRE"]}}
 
 CLASS_BIT = {"WARRIOR": 1, "PALADIN": 2, "HUNTER": 4, "ROGUE": 8, "PRIEST": 16, "DEATHKNIGHT": 32, "SHAMAN": 64,
              "MAGE": 128, "WARLOCK": 256, "DRUID": 1024}
