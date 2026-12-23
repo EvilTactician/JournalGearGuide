@@ -1110,7 +1110,7 @@ for prof, lst in CONSUMABLES.items():
         return i > 0 and items[i]["class"] == 0 and items[i]["subclass"] == 1
     _pots = [r for r in rows if _potion(r[2][0][0])]
     if len(_pots) >= 2:
-        _fight = sorted([r for r in _pots if r[2][0][1] != "Drink it just before the pull."], key=lambda r: r[1])
+        _fight = sorted([r for r in _pots if not r[2][0][1].startswith("Drink it just before the pull")], key=lambda r: r[1])
         for k, r in enumerate(_fight):
             note = ("The recommended one potion per fight." if k == 0 else
                     "One potion per fight. For mana intensive fights only." if "Mana" in r[2][0][2] else

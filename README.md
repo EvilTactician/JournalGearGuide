@@ -1,10 +1,10 @@
-# Journal: Gear Guide 2.7.0
+# Journal: Gear Guide 2.8.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-2.7.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-2.8.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -15,8 +15,8 @@ running [mod-individual-progression](https://github.com/Grimfeather/mod-individu
 > [!NOTE]
 > **Classic** (levels 1 to 60) and **The Burning Crusade** (61 to 70) are complete for every class, though
 > both may still change as the rest of the addon grows. **Wrath of the Lich King** (71 to 80) is in beta: Rogue,
-> Priest, Mage, Paladin, Hunter, Druid and Warlock have their lists, the other classes (and Death Knight) follow one by one, and until then a character
-> above level 70 sees a note that its lists come in a later version.
+> Priest, Mage, Paladin, Hunter, Druid, Warlock and Warrior have their lists, Shaman and Death Knight follow, and
+> until then a character of theirs above level 70 sees a note that its lists come in a later version.
 
 It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows the steps
 from what you're wearing to its best in slot:
@@ -215,7 +215,7 @@ Each list covers levelling through its expansion and that expansion's level cap.
 | --- | --- |
 | up to 60 | Classic |
 | 61 to 70 | The Burning Crusade |
-| 71 to 80 | Wrath of the Lich King (beta: Rogue, Priest, Mage, Paladin, Hunter, Druid and Warlock so far) |
+| 71 to 80 | Wrath of the Lich King (beta: Rogue, Priest, Mage, Paladin, Hunter, Druid, Warlock and Warrior so far) |
 
 Reaching 61 means you've moved on to Outland (mod-individual-progression keeps you at 60 until then), so
 Classic gear stops being the goal. Anyone still after Classic gear is at 60 and sees the Classic list.
@@ -279,7 +279,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **2.7.0** (now) | Warlock's Wrath lists for levels 71 to 80, checked against Warcraft Tavern: Affliction and Demonology each get their own (they share one in Classic and The Burning Crusade), and Destruction, with gems, enchants and consumables. Fixed: Druid's Wrath lists judged items by The Burning Crusade's stat values instead of Wrath's. The weapon skills your class can still learn: an icon by the consumables with where each is taught, and, while dungeon advice hasn't started, which cities to visit in Where to go next. Wrath's Engineering icon lists the Saronite Bomb. |
+| **2.8.0** (now) | Warrior's Wrath lists for levels 71 to 80 (Arms, Fury with and without Titan's Grip, and Protection), checked against Warcraft Tavern for every phase, with gems, enchants, ranged weapons and consumables. |
+| 2.7.0 | Warlock's Wrath lists for levels 71 to 80, checked against Warcraft Tavern: Affliction and Demonology each get their own (they share one in Classic and The Burning Crusade), and Destruction, with gems, enchants and consumables. Fixed: Druid's Wrath lists judged items by The Burning Crusade's stat values instead of Wrath's. The weapon skills your class can still learn: an icon by the consumables with where each is taught, and, while dungeon advice hasn't started, which cities to visit in Where to go next. Wrath's Engineering icon lists the Saronite Bomb. |
 | 2.6.0 | Druid's Wrath lists for levels 71 to 80 (Balance, Feral cat, Feral bear and Restoration), checked against Warcraft Tavern for every phase, with gems, enchants, idols and consumables. Idols count for what their effect adds. Fixed (every class in Wrath): the ring and trinket rows could suggest a normal and a heroic version of the same item as your two, which can't be worn together (Unidentifiable Organ, Deathbringer's Will, the Ashen Verdict's rings). Svala Sorrowgrave's loot (Utgarde Pinnacle), Eck the Ferocious's (Heroic Gundrak) and what the Venture Coin vendors sell now count as sources. Looting no longer rebuilds the whole list for the tooltips and arrows: only when gear it knows comes or goes, or what you wear, your level, talents, professions or stage change, and never below the level gearing starts at (55, 65 and 75). |
 | 2.5.0 | Hunter's Wrath lists for levels 71 to 80 (Beast Mastery, Marksmanship and Survival), checked against Warcraft Tavern for every phase, with gems, enchants, ammo and consumables. A Pet section for Hunters in every expansion: your pet's level, happiness and talents, which pet to have and where to tame one; in Wrath, the Ferocity talent build, saved to DragonUI where it keeps pet builds. Retribution's Darkmoon Card: Greatness is the strength one. Where a list has more than one potion, each in-fight potion's tooltip says you get one per fight, and which is the recommended one (in every expansion). |
 | 2.4.0 | Paladin's Wrath lists for levels 71 to 80 (Holy, Protection and Retribution), checked against Warcraft Tavern for every phase, with gems, enchants, librams and consumables. The Culling of Stratholme's wave bosses, Chrono-Lord Epoch and Gundrak's Drakkari Elemental now count as sources for every class. A sharpening stone or a weightstone is recommended for the weapon you have on (in every expansion). |
