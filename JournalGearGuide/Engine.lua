@@ -397,8 +397,35 @@ function G.WeaponSkillsDone()
 	return db and db.weaponSkillsKnown ~= nil and db.weaponSkillsKnown == learnable()
 end
 
+-- Fist Weapons never shows in the skill window, known or not (nor does IsSpellKnown say): a fist weapon's tooltip
+-- does, its type in red until you've learned it. true, false, or nil while the client hasn't the item yet.
+local FIST_WEAPONS, ROCKFIST = 15590, 11743
+local fistKnown
+local function knowsFist()
+	if fistKnown then return true end
+	if not GetItemInfo(ROCKFIST) then
+		if Journal.QueryItem then Journal.QueryItem(ROCKFIST) end
+		return nil
+	end
+	scan:SetOwner(WorldFrame, "ANCHOR_NONE")
+	scan:ClearLines()
+	scan:SetHyperlink("item:" .. ROCKFIST)
+	for i = 2, (scan:NumLines() or 0) do
+		local fs = _G["JournalGearGuideScanTipTextRight" .. i]
+		if fs and fs:IsShown() and (fs:GetText() or ""):find("^Fist Weapon") then
+			local _, green = fs:GetTextColor()
+			fistKnown = green > 0.5
+			return fistKnown
+		end
+	end
+	return nil
+end
+
+-- true, false, or nil when there's no telling yet
 function G.KnowsWeaponSkill(spell)
-	return (P.skillNames and P.skillNames[G.weaponSkills[spell][3]]) or (IsSpellKnown and IsSpellKnown(spell)) or false
+	if P.skillNames and P.skillNames[G.weaponSkills[spell][3]] then return true end
+	if spell == FIST_WEAPONS then return knowsFist() end
+	return (IsSpellKnown and IsSpellKnown(spell)) and true or false
 end
 
 -- The ones you're missing, those the profile's list uses first: { { spell, name, cost, level, soon (not the level
@@ -408,9 +435,12 @@ local INV_OF = { [1] = 17, [5] = 17, [6] = 17, [8] = 17, [10] = 17, [2] = 15, [3
 function G.MissingWeaponSkills(prof)
 	if not P.skillNames or not next(P.skillNames) then return nil end
 	local bit, masters = G.CLASS_BIT[P.class] or 0, G.weaponMasters[P.faction] or {}
-	local out, todo = {}, {}
+	local out, todo, unsure = {}, {}, false
 	for spell, s in pairs(G.weaponSkills) do
-		if band(s[6], bit) ~= 0 and not G.KnowsWeaponSkill(spell) then
+		local known = band(s[6], bit) == 0 or G.KnowsWeaponSkill(spell)
+		if known == nil then
+			unsure = true
+		elseif not known then
 			local e = { spell = spell, name = s[1], cost = s[4], level = s[5], soon = s[5] > P.realLevel, cities = {} }
 			local t = { class = 2, subclass = s[2], inv = INV_OF[s[2]] or 13 }
 			e.used = G.Fits(prof, t, "MH") or G.Fits(prof, t, "OH") or G.Fits(prof, t, "RANGED")
@@ -424,7 +454,7 @@ function G.MissingWeaponSkills(prof)
 		end
 	end
 	if #out == 0 then
-		if JournalGearGuideCharDB then JournalGearGuideCharDB.weaponSkillsKnown = learnable() end
+		if JournalGearGuideCharDB and not unsure then JournalGearGuideCharDB.weaponSkillsKnown = learnable() end
 		return nil
 	end
 	table.sort(out, function (a, b)

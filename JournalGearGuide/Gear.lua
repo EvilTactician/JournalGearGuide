@@ -1025,6 +1025,7 @@ local function build(panel)
 	weaponButton.icon:SetTexture("Interface\\Icons\\INV_Sword_04")
 	weaponButton.count = weaponButton:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
 	weaponButton.count:SetPoint("BOTTOMRIGHT", weaponButton, "BOTTOMRIGHT", 1, 0)
+	weaponButton.count:SetTextColor(1, 0.25, 0.25)
 	local function weaponTooltip(self)
 		local missing = weaponButton.missing
 		if not missing then return end
@@ -1680,9 +1681,11 @@ local function build(panel)
 		if missing then
 			weaponButton.count:SetText(#missing)
 			weaponButton:ClearAllPoints()
-			-- clear of the consumables' title, which is wider than a few icons
-			local over = (#list > 0) and math.max(consumables:GetWidth(), consumables.label:GetStringWidth()) + 12 or 0
-			weaponButton:SetPoint("TOPRIGHT", body, "TOPRIGHT", -10 - over, -19)
+			if #list > 0 then
+				weaponButton:SetPoint("RIGHT", consumables, "LEFT", -12, 0)
+			else
+				weaponButton:SetPoint("TOPRIGHT", body, "TOPRIGHT", -10, -19)
+			end
 		end
 
 		-- where to go next: two dungeons a line, then the raids
@@ -2051,7 +2054,7 @@ local function build(panel)
 	-- a weapon skill you were missing, now in the skill list (every skill-up sends the event, and so does a build)
 	local function learnedWeapon()
 		for _, e in ipairs(weaponButton.missing or {}) do
-			if IsSpellKnown and IsSpellKnown(e.spell) then return true end
+			if G.KnowsWeaponSkill(e.spell) then return true end
 			for i = 1, (GetNumSkillLines() or 0) do
 				local name, header = GetSkillLineInfo(i)
 				if not header and name == G.weaponSkills[e.spell][3] then return true end

@@ -22,6 +22,7 @@ local function widget()
 	function own:SetHeight(h) w.h = h end
 	function own:GetHeight() return w.h or 20 end
 	function own:GetWidth() return 700 end
+	function own:NumLines() return 2 end
 	function own:SetScript(n, fn) w.scripts[n] = fn end
 	function own:RegisterEvent(e) w.events[e] = true end
 	function own:GetParent() return w.parent end
@@ -71,7 +72,12 @@ function GetNumFactions() return 0 end
 for _, n in ipairs({ "GetNumTalents", "GetItemCount", "GetHitModifier", "GetSpellHitModifier", "GetExpertise", "GetArmorPenetration",
 	"GetCombatRating", "GetCombatRatingBonus", "GetPVPLifetimeStats" }) do _G[n] = function () return 0 end end
 for _, n in ipairs({ "GetActiveTalentGroup", "GetNumTalentGroups" }) do _G[n] = function () return 1 end end
-for _, n in ipairs({ "GetItemInfo", "GetItemIcon", "GetSpellInfo", "GetTalentInfo", "GetGlyphSocketInfo", "GetInventoryItemLink",
+-- Fist Weapons: only a fist weapon's tooltip tells (its type red until learned)
+function GetItemInfo(id) if id == 11743 and ME.cached then return "Rockfist" end end
+JournalGearGuideScanTipTextRight2 = widget()
+JournalGearGuideScanTipTextRight2.GetText = function () return "Fist Weapon" end
+JournalGearGuideScanTipTextRight2.GetTextColor = function () if ME.fist then return 1, 1, 1 end return 1, 0.13, 0.13 end
+for _, n in ipairs({ "GetItemIcon", "GetSpellInfo", "GetTalentInfo", "GetGlyphSocketInfo", "GetInventoryItemLink",
 	"GetContainerItemLink", "IsSpellKnown" }) do _G[n] = function () return nil end end
 
 local tab, ready = nil, {}
@@ -137,6 +143,10 @@ local function fire(e) for _, f in ipairs(frames) do if f.events[e] and f.script
 
 learn("Daggers", "Thrown", "Defense", "Unarmed")
 local icon, line = show()
+check("a fist weapon the client hasn't seen: no word on Fist Weapons", icon and icon.count:GetText() == "6"
+	and not hover(icon):find("Fist", 1, true), icon and icon.count:GetText())
+ME.cached = true
+icon, line = show()
 check("a level 8 human rogue: seven missing", icon and icon.count:GetText() == "7", icon and icon.count:GetText())
 local t = icon and hover(icon) or ""
 check("swords from Stormwind and the Exodar", t:find("One-Handed Swords = Stormwind, The Exodar", 1, true), t)
@@ -155,7 +165,8 @@ icon, line = show()
 check("level 56: the icon stays, the line goes", icon and not line)
 learn("Maces", "Axes", "Bows", "Guns", "Crossbows"); icon = show()
 check("one left", icon and icon.count:GetText() == "1", icon and icon.count:GetText())
-learn("Fist Weapons"); icon = show()
+ME.fist = true; fire("SKILL_LINES_CHANGED")
+icon = show()
 check("all known: gone, and remembered", not icon and JournalGearGuideCharDB.weaponSkillsKnown == 9, JournalGearGuideCharDB.weaponSkillsKnown)
 show()
 check("nothing collected any more", G.player.skillNames == nil)
