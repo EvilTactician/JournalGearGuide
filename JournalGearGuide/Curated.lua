@@ -1347,6 +1347,330 @@ G.curated = {
 		{ 22821 }, -- Doomfinger
 		{ 22630 }, -- Atiesh, Greatstaff of the Guardian
 	},
+	DEATHKNIGHT_BLOOD = {
+		{ 12640 }, -- Lionheart Helm
+		{ 13404 }, -- Mask of the Unforgiven
+		{ 15411 }, -- Mark of Fordring
+		{ 12927 }, -- Truestrike Shoulders
+		{ 13340 }, -- Cape of the Black Baron
+		{ 11726 }, -- Savage Gladiator Chain
+		{ 13400 }, -- Vambraces of the Sadist
+		{ 19146 }, -- Wristguards of Stability
+		{ 15063 }, -- Devilsaur Gauntlets
+		{ 13959 }, -- Omokk's Girth Restrainer
+		{ 13142 }, -- Brigam Girdle
+		{ 15062 }, -- Devilsaur Leggings
+		{ 12555 }, -- Battlechaser's Greaves
+		{ 17713 }, -- Blackstone Ring
+		{ 13098 }, -- Painweaver Band
+		{ 18500 }, -- Tarnished Elven Ring
+		{ 11815, 40 }, -- Hand of Justice
+		{ 13965 }, -- Blackhand's Breadth
+		{ 20130, 30 }, -- Diamond Flask
+		{ 12940 }, -- Dal'Rend's Sacred Charge
+		{ 12939 }, -- Dal'Rend's Tribal Guardian
+		{ 13286 }, -- Rivenspike
+		{ 18737 }, -- Bone Slicing Hatchet
+		{ 11684 }, -- Ironfoe
+		{ 12784 }, -- Arcanite Reaper
+		{ 19372 }, -- Helm of Endless Rage
+		{ 18404 }, -- Onyxia Tooth Pendant
+		{ 19377 }, -- Prestor's Talisman of Connivery
+		{ 21664 }, -- Barbed Choker
+		{ 19394 }, -- Drake Talon Pauldrons
+		{ 19436 }, -- Cloak of Draconic Might
+		{ 21710 }, -- Cloak of the Fallen God
+		{ 23045 }, -- Shroud of Dominion
+		{ 21814 }, -- Breastplate of Annihilation
+		{ 23226 }, -- Ghoul Skin Tunic
+		{ 21618 }, -- Hive Defiler Wristguards
+		{ 19143 }, -- Flameguard Gauntlets
+		{ 21581 }, -- Gauntlets of Annihilation
+		{ 19137 }, -- Onslaught Girdle
+		{ 23219 }, -- Girdle of the Mentor
+		{ 22385 }, -- Titanic Leggings
+		{ 19402 }, -- Legguards of the Fallen Crusader
+		{ 19387 }, -- Chromatic Boots
+		{ 21688 }, -- Boots of the Fallen Hero
+		{ 18821 }, -- Quick Strike Ring
+		{ 19384 }, -- Master Dragonslayer's Ring
+		{ 19432 }, -- Circle of Applied Force
+		{ 23038 }, -- Band of Unnatural Forces
+		{ 19406 }, -- Drake Fang Talisman
+		{ 21670, 45 }, -- Badge of the Swarmguard
+		{ 22954, 45 }, -- Kiss of the Spider
+		{ 23041, 40 }, -- Slayer's Crest
+		{ 21180, 40 }, -- Earthstrike
+		{ 23570, 40 }, -- Jom Gabbar
+		{ 23206 }, -- Mark of the Champion
+		{ 18832 }, -- Brutality Blade
+		{ 19351 }, -- Maladath, Runed Blade of the Black Flight
+		{ 19352 }, -- Chromatically Tempered Sword
+		{ 19363 }, -- Crul'shorukh, Edge of Chaos
+		{ 17068 }, -- Deathbringer
+		{ 19335 }, -- Spineshatter
+		{ 22816 }, -- Hatchet of Sundered Bone
+		{ 22806 }, -- Widow's Remorse
+		{ 23577 }, -- The Hungering Cold
+		{ 17076 }, -- Bonereaver's Edge
+		{ 18822 }, -- Obsidian Edged Blade
+		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
+		{ 19357 }, -- Herald of Woe
+		{ 21134 }, -- Dark Edge of Insanity
+		{ 22798 }, -- Might of Menethil
+		{ 22815 }, -- Severance
+		{ 19019, 640 }, -- Thunderfury, Blessed Blade of the Windseeker
+		{ 23000 }, -- Plated Abomination Ribcage
+		{ 22936 }, -- Wristguards of Vengeance
+		{ 17063 }, -- Band of Accuria
+		{ 22691 }, -- Corrupted Ashbringer
+	},
+	DEATHKNIGHT_FROST = {
+		{ 12640 }, -- Lionheart Helm
+		{ 13404 }, -- Mask of the Unforgiven
+		{ 15411 }, -- Mark of Fordring
+		{ 12927 }, -- Truestrike Shoulders
+		{ 13340 }, -- Cape of the Black Baron
+		{ 11726 }, -- Savage Gladiator Chain
+		{ 13400 }, -- Vambraces of the Sadist
+		{ 19146 }, -- Wristguards of Stability
+		{ 15063 }, -- Devilsaur Gauntlets
+		{ 13959 }, -- Omokk's Girth Restrainer
+		{ 13142 }, -- Brigam Girdle
+		{ 15062 }, -- Devilsaur Leggings
+		{ 12555 }, -- Battlechaser's Greaves
+		{ 17713 }, -- Blackstone Ring
+		{ 13098 }, -- Painweaver Band
+		{ 18500 }, -- Tarnished Elven Ring
+		{ 11815, 40 }, -- Hand of Justice
+		{ 13965 }, -- Blackhand's Breadth
+		{ 20130, 30 }, -- Diamond Flask
+		{ 12940 }, -- Dal'Rend's Sacred Charge
+		{ 12939 }, -- Dal'Rend's Tribal Guardian
+		{ 13286 }, -- Rivenspike
+		{ 18737 }, -- Bone Slicing Hatchet
+		{ 11684 }, -- Ironfoe
+		{ 12784 }, -- Arcanite Reaper
+		{ 19372 }, -- Helm of Endless Rage
+		{ 18404 }, -- Onyxia Tooth Pendant
+		{ 19377 }, -- Prestor's Talisman of Connivery
+		{ 21664 }, -- Barbed Choker
+		{ 19394 }, -- Drake Talon Pauldrons
+		{ 19436 }, -- Cloak of Draconic Might
+		{ 21710 }, -- Cloak of the Fallen God
+		{ 23045 }, -- Shroud of Dominion
+		{ 21814 }, -- Breastplate of Annihilation
+		{ 23226 }, -- Ghoul Skin Tunic
+		{ 21618 }, -- Hive Defiler Wristguards
+		{ 19143 }, -- Flameguard Gauntlets
+		{ 21581 }, -- Gauntlets of Annihilation
+		{ 19137 }, -- Onslaught Girdle
+		{ 23219 }, -- Girdle of the Mentor
+		{ 22385 }, -- Titanic Leggings
+		{ 19402 }, -- Legguards of the Fallen Crusader
+		{ 19387 }, -- Chromatic Boots
+		{ 21688 }, -- Boots of the Fallen Hero
+		{ 18821 }, -- Quick Strike Ring
+		{ 19384 }, -- Master Dragonslayer's Ring
+		{ 19432 }, -- Circle of Applied Force
+		{ 23038 }, -- Band of Unnatural Forces
+		{ 19406 }, -- Drake Fang Talisman
+		{ 21670, 45 }, -- Badge of the Swarmguard
+		{ 22954, 45 }, -- Kiss of the Spider
+		{ 23041, 40 }, -- Slayer's Crest
+		{ 21180, 40 }, -- Earthstrike
+		{ 23570, 40 }, -- Jom Gabbar
+		{ 23206 }, -- Mark of the Champion
+		{ 18832 }, -- Brutality Blade
+		{ 19351 }, -- Maladath, Runed Blade of the Black Flight
+		{ 19352 }, -- Chromatically Tempered Sword
+		{ 19363 }, -- Crul'shorukh, Edge of Chaos
+		{ 17068 }, -- Deathbringer
+		{ 19335 }, -- Spineshatter
+		{ 22816 }, -- Hatchet of Sundered Bone
+		{ 22806 }, -- Widow's Remorse
+		{ 23577 }, -- The Hungering Cold
+		{ 17076 }, -- Bonereaver's Edge
+		{ 18822 }, -- Obsidian Edged Blade
+		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
+		{ 19357 }, -- Herald of Woe
+		{ 21134 }, -- Dark Edge of Insanity
+		{ 22798 }, -- Might of Menethil
+		{ 22815 }, -- Severance
+		{ 19019, 640 }, -- Thunderfury, Blessed Blade of the Windseeker
+		{ 23000 }, -- Plated Abomination Ribcage
+		{ 22936 }, -- Wristguards of Vengeance
+		{ 17063 }, -- Band of Accuria
+		{ 22691 }, -- Corrupted Ashbringer
+	},
+	DEATHKNIGHT_UNHOLY = {
+		{ 12640 }, -- Lionheart Helm
+		{ 13404 }, -- Mask of the Unforgiven
+		{ 15411 }, -- Mark of Fordring
+		{ 12927 }, -- Truestrike Shoulders
+		{ 13340 }, -- Cape of the Black Baron
+		{ 11726 }, -- Savage Gladiator Chain
+		{ 13400 }, -- Vambraces of the Sadist
+		{ 19146 }, -- Wristguards of Stability
+		{ 15063 }, -- Devilsaur Gauntlets
+		{ 13959 }, -- Omokk's Girth Restrainer
+		{ 13142 }, -- Brigam Girdle
+		{ 15062 }, -- Devilsaur Leggings
+		{ 12555 }, -- Battlechaser's Greaves
+		{ 17713 }, -- Blackstone Ring
+		{ 13098 }, -- Painweaver Band
+		{ 18500 }, -- Tarnished Elven Ring
+		{ 11815, 40 }, -- Hand of Justice
+		{ 13965 }, -- Blackhand's Breadth
+		{ 20130, 30 }, -- Diamond Flask
+		{ 12940 }, -- Dal'Rend's Sacred Charge
+		{ 12939 }, -- Dal'Rend's Tribal Guardian
+		{ 13286 }, -- Rivenspike
+		{ 18737 }, -- Bone Slicing Hatchet
+		{ 11684 }, -- Ironfoe
+		{ 12784 }, -- Arcanite Reaper
+		{ 19372 }, -- Helm of Endless Rage
+		{ 18404 }, -- Onyxia Tooth Pendant
+		{ 19377 }, -- Prestor's Talisman of Connivery
+		{ 21664 }, -- Barbed Choker
+		{ 19394 }, -- Drake Talon Pauldrons
+		{ 19436 }, -- Cloak of Draconic Might
+		{ 21710 }, -- Cloak of the Fallen God
+		{ 23045 }, -- Shroud of Dominion
+		{ 21814 }, -- Breastplate of Annihilation
+		{ 23226 }, -- Ghoul Skin Tunic
+		{ 21618 }, -- Hive Defiler Wristguards
+		{ 19143 }, -- Flameguard Gauntlets
+		{ 21581 }, -- Gauntlets of Annihilation
+		{ 19137 }, -- Onslaught Girdle
+		{ 23219 }, -- Girdle of the Mentor
+		{ 22385 }, -- Titanic Leggings
+		{ 19402 }, -- Legguards of the Fallen Crusader
+		{ 19387 }, -- Chromatic Boots
+		{ 21688 }, -- Boots of the Fallen Hero
+		{ 18821 }, -- Quick Strike Ring
+		{ 19384 }, -- Master Dragonslayer's Ring
+		{ 19432 }, -- Circle of Applied Force
+		{ 23038 }, -- Band of Unnatural Forces
+		{ 19406 }, -- Drake Fang Talisman
+		{ 21670, 45 }, -- Badge of the Swarmguard
+		{ 22954, 45 }, -- Kiss of the Spider
+		{ 23041, 40 }, -- Slayer's Crest
+		{ 21180, 40 }, -- Earthstrike
+		{ 23570, 40 }, -- Jom Gabbar
+		{ 23206 }, -- Mark of the Champion
+		{ 18832 }, -- Brutality Blade
+		{ 19351 }, -- Maladath, Runed Blade of the Black Flight
+		{ 19352 }, -- Chromatically Tempered Sword
+		{ 19363 }, -- Crul'shorukh, Edge of Chaos
+		{ 17068 }, -- Deathbringer
+		{ 19335 }, -- Spineshatter
+		{ 22816 }, -- Hatchet of Sundered Bone
+		{ 22806 }, -- Widow's Remorse
+		{ 23577 }, -- The Hungering Cold
+		{ 17076 }, -- Bonereaver's Edge
+		{ 18822 }, -- Obsidian Edged Blade
+		{ 19364 }, -- Ashkandi, Greatsword of the Brotherhood
+		{ 19357 }, -- Herald of Woe
+		{ 21134 }, -- Dark Edge of Insanity
+		{ 22798 }, -- Might of Menethil
+		{ 22815 }, -- Severance
+		{ 19019, 640 }, -- Thunderfury, Blessed Blade of the Windseeker
+		{ 23000 }, -- Plated Abomination Ribcage
+		{ 22936 }, -- Wristguards of Vengeance
+		{ 17063 }, -- Band of Accuria
+		{ 22691 }, -- Corrupted Ashbringer
+	},
+	DEATHKNIGHT_TANK = {
+		{ 12640 }, -- Lionheart Helm
+		{ 16731 }, -- Helm of Valor
+		{ 22659 }, -- Medallion of the Dawn
+		{ 19159 }, -- Woven Ivy Necklace
+		{ 14552 }, -- Stockade Pauldrons
+		{ 12557 }, -- Ebonsteel Spaulders
+		{ 12895 }, -- Breastplate of the Chromatic Flight
+		{ 16730 }, -- Breastplate of Valor
+		{ 13951 }, -- Vigorsteel Vambraces
+		{ 16735 }, -- Bracers of Valor
+		{ 12639 }, -- Stronghold Gauntlets
+		{ 13162 }, -- Reiver Claws
+		{ 13142 }, -- Brigam Girdle
+		{ 14554 }, -- Cloudkeeper Legplates
+		{ 12935 }, -- Warmaster Legguards
+		{ 14549 }, -- Boots of Avoidance
+		{ 11787 }, -- Shalehusk Boots
+		{ 20130, 30 }, -- Diamond Flask
+		{ 833 }, -- Lifestone
+		{ 11815 }, -- Hand of Justice
+		{ 19120 }, -- Rune of the Guard Captain
+		{ 15806 }, -- Mirah's Song
+		{ 11684 }, -- Ironfoe
+		{ 22418 }, -- Dreadnaught Helmet
+		{ 22419 }, -- Dreadnaught Pauldrons
+		{ 22416 }, -- Dreadnaught Breastplate
+		{ 22423 }, -- Dreadnaught Bracers
+		{ 22421 }, -- Dreadnaught Gauntlets
+		{ 22422 }, -- Dreadnaught Waistguard
+		{ 22417 }, -- Dreadnaught Legplates
+		{ 22420 }, -- Dreadnaught Sabatons
+		{ 18404 }, -- Onyxia Tooth Pendant
+		{ 13397 }, -- Stoneskin Gargoyle Cape
+		{ 17063 }, -- Band of Accuria
+		{ 21601 }, -- Ring of Emperor Vek'lor
+		{ 17759 }, -- Mark of Resolution
+		{ 11810, 35 }, -- Force of Will
+		{ 19431, 30 }, -- Styleen's Impeding Scarab
+		{ 23040, 35 }, -- Glyph of Deflection
+		{ 13966, 30 }, -- Mark of Tyranny
+		{ 18832 }, -- Brutality Blade
+		{ 17068 }, -- Deathbringer
+		{ 19352 }, -- Chromatically Tempered Sword
+		{ 23577 }, -- The Hungering Cold
+		{ 19019, 180 }, -- Thunderfury, Blessed Blade of the Windseeker
+		{ 12952 }, -- Gyth's Skull
+		{ 13091 }, -- Medallion of Grand Marshal Morris
+		{ 18495 }, -- Redoubt Cloak
+		{ 14624 }, -- Deathbone Chestplate
+		{ 12550 }, -- Runed Golem Shackles
+		{ 18754 }, -- Fel Hardened Bracers
+		{ 14622 }, -- Deathbone Gauntlets
+		{ 14620 }, -- Deathbone Girdle
+		{ 14623 }, -- Deathbone Legguards
+		{ 14621 }, -- Deathbone Sabatons
+		{ 11669 }, -- Naglering
+		{ 10779 }, -- Demon's Blood
+		{ 11784 }, -- Arbiter's Blade
+		{ 18396 }, -- Mind Carver
+		{ 17065 }, -- Medallion of Steadfast Might
+		{ 19383 }, -- Master Dragonslayer's Medallion
+		{ 22732 }, -- Mark of C'Thun
+		{ 21639 }, -- Pauldrons of the Unrelenting
+		{ 22938 }, -- Cryptfiend Silk Cloak
+		{ 21674 }, -- Gauntlets of Steadfast Determination
+		{ 21598 }, -- Royal Qiraji Belt
+		{ 19855 }, -- Bloodsoaked Legplates
+		{ 21706 }, -- Boots of the Unwavering Will
+		{ 22722 }, -- Seal of the Gurubashi Berserker
+		{ 21196 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21197 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21198 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21199 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21200 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21201 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21202 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21203 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21204 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21205 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21206 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21207 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21208 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21209 }, -- Signet Ring of the Bronze Dragonflight
+		{ 21210 }, -- Signet Ring of the Bronze Dragonflight
+		{ 18406 }, -- Onyxia Blood Talisman
+		{ 17103 }, -- Azuresong Mageblade
+		{ 19360 }, -- Lok'amir il Romathis
+		{ 21622 }, -- Sharpened Silithid Femur
+	},
 	ROGUE_SWORDS = {
 		{ 13404 }, -- Mask of the Unforgiven
 		{ 12587 }, -- Eye of Rend

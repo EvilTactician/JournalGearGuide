@@ -136,8 +136,6 @@ def usable_mask(it):
     mask = 0
     allow = it["AllowableClass"]
     for cls, bit in CLASS_BIT.items():
-        if cls == "DEATHKNIGHT":
-            continue
         if allow not in (-1, 0) and not (allow & bit) and allow != 32767 and allow != 262143:
             continue
         if it["class"] == 2 and it["subclass"] not in WEAPON_SKILL[cls] | (WEAPON_SKILL_WOTLK.get(cls, set()) if WOTLK else set()):
@@ -860,13 +858,14 @@ print("done", file=sys.stderr)
 
 # ---------------------------------------------------------------- Extras.lua: enchants, glyphs, consumables
 from crafts import Crafts, CLASSIC_CAP
-from curated import GLYPHS, consumable_options, Cheaper, Feast
+from curated import GLYPHS, RUNES, RUNE_PROCS, consumable_options, Cheaper, Feast
 if WOTLK:
     from curated_wotlk import CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES, GEMS
 elif TBC:
     from curated_tbc import CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES, GEMS
 else:
     from curated import CONSUMABLES, ENCHANT_PROCS, PROFESSION_CONSUMABLES
+ENCHANT_PROCS = dict(ENCHANT_PROCS, **RUNE_PROCS)
 crafts = early_crafts
 ENCH, ench_str, _ = dbc_load(os.path.join(BUILD, "dbc", "SpellItemEnchantment.dbc"))
 GLYPH_PROPS = dbc_load(os.path.join(BUILD, "dbc", "GlyphProperties.dbc"))[0]
@@ -972,6 +971,15 @@ for e in sorted(crafts.enchants) if WOTLK else []:
         options[slot].append("{ e = %d, spell = %d, level = %d, sub = %d, self = true, ways = { %s } }" % (
             e, sid, ENCH[e][37], weapon_mask(sid), recipe_way(skill, rank, sid, recipe, bop=True)))
 
+# a death knight's runes: in place of a weapon enchant, free at a Runeforge (curated.RUNES: spell, level, what it does)
+for sid, (level, text) in sorted(RUNES.items()):
+    e = SPELLS[sid][110]
+    known.add(e)
+    options["WEAPON"].append("{ e = %d, spell = %d, level = %d, classes = %d, sub = %d, rune = %s, ways = { { \"X\", "
+                             "\"Runeforging\", 0, 0, 0, %s, 0 } } }" % (
+        e, sid, level, CLASS_BIT["DEATHKNIGHT"], weapon_mask(sid), lstr(text),
+        lstr("your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on")))
+
 # enchants that come as an item (arcanums, signets, armor kits, scopes)
 for i in sorted(EXTRA):
     it = items[i]
@@ -997,6 +1005,7 @@ XH.append("-- client's DBC files (tools/gen.py). Don't edit by hand: tools/curat
 XH.append("--")
 XH.append("--   enchants[slot] = { { e = enchant, spell = enchanting spell or item = the item that puts it on,")
 XH.append("--     sub = the weapon types it fits (subclass bits; 0 for any),")
+XH.append("--     rune = what a death knight's rune does (Runeforging),")
 XH.append("--                        level = level needed, classes = bit mask (0 = all), ways = { source, ... } } }")
 XH.append("--                    slots: armor slots, SHIELD, WEAPON (any weapon), TWOHAND (two-handers) and RANGED (bows, guns)")
 XH.append("--   enchantStats[enchant] = { stats } (wdmg = weapon damage), with proc = value by profile for procs")

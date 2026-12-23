@@ -623,6 +623,9 @@ WARRIOR_PROT_TBC = [e for e in PALADIN_PROT_TBC if not (isinstance(e, tuple) and
     "Gyro-Balanced Khorium Destroyer", "Serpentshrine Shuriken",
 ]
 
+_DEATHKNIGHT_RET_TBC = [e for e in PALADIN_RET_TBC if not _name(e).startswith("Libram")]
+_DEATHKNIGHT_2H_TBC = _merge(WARRIOR_ARMS_TBC, _DEATHKNIGHT_RET_TBC)
+
 CURATED = {
     "MAGE_ARCANE": MAGE_COMMON_TBC + MAGE_TIRISFAL_TBC,
     "MAGE_FIRE": MAGE_COMMON_TBC + MAGE_FIRE_TBC,
@@ -651,6 +654,11 @@ CURATED = {
     "WARRIOR_FURY_TG": WARRIOR_TG_TBC,
     "WARRIOR_ARMS": _scaled(WARRIOR_ARMS_TBC, 1.07),
     "WARRIOR_PROT": WARRIOR_PROT_TBC,
+    # Death knights: the plate damage lists' and the plate tanks' (another class's tier and shields fall away)
+    "DEATHKNIGHT_BLOOD": _DEATHKNIGHT_2H_TBC,
+    "DEATHKNIGHT_UNHOLY": _DEATHKNIGHT_2H_TBC,
+    "DEATHKNIGHT_FROST": _merge(WARRIOR_FURY_TBC, _DEATHKNIGHT_RET_TBC),
+    "DEATHKNIGHT_TANK": WARRIOR_PROT_TBC,
 }
 # Profession-only gear (Bind on Pickup: only for someone with the profession): Engineering's goggles and
 # Jewelcrafting's figurines, whose use effects the stats don't show (values, under each list's guide trinkets)
@@ -683,6 +691,8 @@ PROFESSION_TBC = {
                    ("Figurine - Shadowsong Panther", 105)],
     "HUNTER": ["Surestrike Goggles v2.0", "Surestrike Goggles v3.0", ("Figurine - Nightseye Panther", 72),
                ("Figurine - Shadowsong Panther", 105)],}
+PROFESSION_TBC["DEATHKNIGHT"] = PROFESSION_TBC["WARRIOR"]
+PROFESSION_TBC["DEATHKNIGHT_TANK"] = PROFESSION_TBC["WARRIOR_PROT"]
 PROFESSION_TBC["SHAMAN_ENH_DW"] = PROFESSION_TBC["SHAMAN_ENH"]
 for _k in CURATED:
     CURATED[_k] = CURATED[_k] + PROFESSION_TBC.get(_k, PROFESSION_TBC.get(_k.split("_")[0], []))
@@ -746,6 +756,10 @@ GEMS["SHAMAN_RESTO"] = GEMS["PALADIN_HOLY"]
 for _k in ("WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_FURY_TG"):
     GEMS[_k] = GEMS["PALADIN_RET"]
 GEMS["WARRIOR_PROT"] = GEMS["PALADIN_PROT"]
+# Death knights: a warrior's
+for _k in ("DEATHKNIGHT_BLOOD", "DEATHKNIGHT_FROST", "DEATHKNIGHT_UNHOLY"):
+    GEMS[_k] = GEMS["PALADIN_RET"]
+GEMS["DEATHKNIGHT_TANK"] = GEMS["PALADIN_PROT"]
 
 _BLACK_BOOK = ("The Black Book", "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, "
                "then put your usual trinkets back on.")
@@ -836,6 +850,10 @@ for _k in ("WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_FURY_TG"):
 CONSUMABLES["WARRIOR_PROT"] = [Cheaper("Flask of Fortification", "Elixir of Major Defense"),
                                [("Adamantite Sharpening Stone", "Put it on your weapon."), ("Adamantite Weightstone", "Put it on your weapon.")], "Fisherman's Feast",
                                "Ironshield Potion", "Super Healing Potion"]
+# Death knights: a warrior's
+for _k in ("DEATHKNIGHT_BLOOD", "DEATHKNIGHT_FROST", "DEATHKNIGHT_UNHOLY"):
+    CONSUMABLES[_k] = CONSUMABLES["PALADIN_RET"]
+CONSUMABLES["DEATHKNIGHT_TANK"] = CONSUMABLES["WARRIOR_PROT"]
 for _k in ("HUNTER_BM", "HUNTER_MM", "HUNTER_SV"):
     CONSUMABLES[_k] = CONSUMABLES["HUNTER"]
 del CONSUMABLES["HUNTER"]

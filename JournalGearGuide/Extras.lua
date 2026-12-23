@@ -3,6 +3,7 @@
 --
 --   enchants[slot] = { { e = enchant, spell = enchanting spell or item = the item that puts it on,
 --     sub = the weapon types it fits (subclass bits; 0 for any),
+--     rune = what a death knight's rune does (Runeforging),
 --                        level = level needed, classes = bit mask (0 = all), ways = { source, ... } } }
 --                    slots: armor slots, SHIELD, WEAPON (any weapon), TWOHAND (two-handers) and RANGED (bows, guns)
 --   enchantStats[enchant] = { stats } (wdmg = weapon damage), with proc = value by profile for procs
@@ -211,6 +212,16 @@ G.enchants = {
 		{ e = 2564, spell = 23800, level = 0, sub = 58867, ways = { { "X", "Enchanting", 333, 290, 0, "recipe sold by Meilosh (Honored)", 0 } } },
 		{ e = 2567, spell = 23803, level = 0, sub = 58867, ways = { { "X", "Enchanting", 333, 300, 0, "from a recipe", 0 } } },
 		{ e = 2568, spell = 23804, level = 0, sub = 58867, ways = { { "X", "Enchanting", 333, 300, 0, "from a recipe", 0 } } },
+		{ e = 3365, spell = 53323, level = 63, classes = 32, sub = 1378, rune = "for a two-hander: 4% parry and half as long disarmed", ways = { { "X", "Runeforging", 0, 0, 0, "your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on", 0 } } },
+		{ e = 3366, spell = 53331, level = 60, classes = 32, sub = 189939, rune = "2% extra weapon damage as fire, 4% against undead", ways = { { "X", "Runeforging", 0, 0, 0, "your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on", 0 } } },
+		{ e = 3369, spell = 53341, level = 55, classes = 32, sub = 189939, rune = "a chance of 20% more damage from your next 2 frost or shadow attacks", ways = { { "X", "Runeforging", 0, 0, 0, "your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on", 0 } } },
+		{ e = 3367, spell = 53342, level = 57, classes = 32, sub = 1378, rune = "for a two-hander: deflects 4% of all spell damage and halves silences", ways = { { "X", "Runeforging", 0, 0, 0, "your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on", 0 } } },
+		{ e = 3370, spell = 53343, level = 55, classes = 32, sub = 189939, rune = "2% extra weapon damage as frost, and your target takes more from your frost attacks", ways = { { "X", "Runeforging", 0, 0, 0, "your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on", 0 } } },
+		{ e = 3368, spell = 53344, level = 70, classes = 32, sub = 189939, rune = "a chance of 15% more strength for 15 seconds, and some healing", ways = { { "X", "Runeforging", 0, 0, 0, "your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on", 0 } } },
+		{ e = 3594, spell = 54446, level = 63, classes = 32, sub = 32913, rune = "for a one-hander: 2% parry and half as long disarmed", ways = { { "X", "Runeforging", 0, 0, 0, "your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on", 0 } } },
+		{ e = 3595, spell = 54447, level = 57, classes = 32, sub = 32913, rune = "for a one-hander: deflects 2% of all spell damage and halves silences", ways = { { "X", "Runeforging", 0, 0, 0, "your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on", 0 } } },
+		{ e = 3847, spell = 62158, level = 72, classes = 32, sub = 1378, rune = "for a two-hander: 25 defense and 2% stamina", ways = { { "X", "Runeforging", 0, 0, 0, "your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on", 0 } } },
+		{ e = 3883, spell = 70164, level = 72, classes = 32, sub = 32913, rune = "for a one-hander: 13 defense and 1% stamina", ways = { { "X", "Runeforging", 0, 0, 0, "your death knight trainer teaches it; any Runeforge in Acherus: The Ebon Hold puts it on", 0 } } },
 		{ e = 36, item = 5421, level = 0, classes = 0, sub = 189939 },
 		{ e = 37, item = 6041, level = 0, classes = 0, sub = 173555 },
 		{ e = 846, item = 19971, level = 0, classes = 0, sub = 1048576 },
@@ -396,8 +407,18 @@ G.enchantStats = {
 	[2716] = { armor = 100, sta = 16 }, -- +16 Stamina and +100 Armor
 	[2717] = { ap = 26, crit = 14 }, -- +26 Attack Power and +14 Critical Strike Rating
 	[2721] = { crit = 14, sp = 15 }, -- +15 Spell Power and +14 Critical Strike Rating
+	[3365] = { proc = 1 }, -- Rune of Swordshattering
+	[3366] = { proc = 1 }, -- Rune of Lichbane
+	[3367] = { proc = 1 }, -- Rune of Spellshattering
+	[3368] = { proc = 1 }, -- Rune of the Fallen Crusader
+	[3369] = { proc = 1 }, -- Rune of Cinderglacier
+	[3370] = { proc = 1 }, -- Rune of Razorice
+	[3594] = { proc = 1 }, -- Rune of Swordbreaking
+	[3595] = { proc = 1 }, -- Rune of Spellbreaking
 	[3754] = { ap = 24, hit = 10, sta = 10 }, -- +24 Attack Power +10 Stamina +10 Hit Rating
 	[3755] = { ap = 28, dodge = 12 }, -- +28 Attack Power +12 Dodge Rating
+	[3847] = { def = 37.5, proc = 1 }, -- Rune of the Stoneskin Gargoyle
+	[3883] = { def = 19.5, proc = 1 }, -- Rune of the Nerubian Carapace
 }
 
 G.enchantNames = {
@@ -555,16 +576,98 @@ G.enchantNames = {
 	[2716] = "+16 Stamina and +100 Armor",
 	[2717] = "+26 Attack Power and +14 Critical Strike Rating",
 	[2721] = "+15 Spell Power and +14 Critical Strike Rating",
+	[3365] = "Rune of Swordshattering",
+	[3366] = "Rune of Lichbane",
+	[3367] = "Rune of Spellshattering",
+	[3368] = "Rune of the Fallen Crusader",
+	[3369] = "Rune of Cinderglacier",
+	[3370] = "Rune of Razorice",
+	[3594] = "Rune of Swordbreaking",
+	[3595] = "Rune of Spellbreaking",
 	[3754] = "+24 Attack Power +10 Stamina +10 Hit Rating",
 	[3755] = "+28 Attack Power +12 Dodge Rating",
+	[3847] = "Rune of the Stoneskin Gargoyle",
+	[3883] = "Rune of the Nerubian Carapace",
 }
 
 G.enchantProcs = {
 	[803] = { ROGUE_DAGGERS = 12, ROGUE_SWORDS = 12 }, -- Fiery Weapon
 	[1900] = { DRUID_BEAR = 25, DRUID_CAT = 50, ROGUE_DAGGERS = 35, ROGUE_SWORDS = 35 }, -- Crusader
+	[3365] = { DEATHKNIGHT_TANK = 95 }, -- Rune of Swordshattering
+	[3366] = { DEATHKNIGHT_BLOOD = 110, DEATHKNIGHT_FROST = 100, DEATHKNIGHT_FROST_OH = 90, DEATHKNIGHT_TANK = 40, DEATHKNIGHT_UNHOLY = 100 }, -- Rune of Lichbane
+	[3367] = { DEATHKNIGHT_TANK = 75 }, -- Rune of Spellshattering
+	[3368] = { DEATHKNIGHT_BLOOD = 300, DEATHKNIGHT_FROST = 230, DEATHKNIGHT_FROST_OH = 230, DEATHKNIGHT_TANK = 40, DEATHKNIGHT_UNHOLY = 300 }, -- Rune of the Fallen Crusader
+	[3369] = { DEATHKNIGHT_BLOOD = 80, DEATHKNIGHT_FROST = 110, DEATHKNIGHT_FROST_OH = 130, DEATHKNIGHT_TANK = 20, DEATHKNIGHT_UNHOLY = 130 }, -- Rune of Cinderglacier
+	[3370] = { DEATHKNIGHT_BLOOD = 130, DEATHKNIGHT_FROST = 260, DEATHKNIGHT_FROST_OH = 110, DEATHKNIGHT_TANK = 60, DEATHKNIGHT_UNHOLY = 110 }, -- Rune of Razorice
+	[3594] = { DEATHKNIGHT_TANK = 70 }, -- Rune of Swordbreaking
+	[3595] = { DEATHKNIGHT_TANK = 62 }, -- Rune of Spellbreaking
+	[3847] = { DEATHKNIGHT_TANK = 160 }, -- Rune of the Stoneskin Gargoyle
+	[3883] = { DEATHKNIGHT_TANK = 100 }, -- Rune of the Nerubian Carapace
 }
 
 G.glyphs = {
+	DEATHKNIGHT_BLOOD = {
+		major = {
+			{ 43827, 59336, 340, 8, 55, "", "Glyph of Death Strike" },
+			{ 45804, 63333, 275, 0, 55, "", "Glyph of Dark Death" },
+			{ 45805, 63334, 280, 0, 55, "", "Glyph of Disease" },
+			{ 45799, 63330, 425, 13, 60, "Dancing Rune Weapon", "Glyph of Dancing Rune Weapon" },
+			{ 43534, 58616, 385, 13, 55, "Heart Strike", "Glyph of Heart Strike" },
+			{ 43546, 58631, 280, 0, 55, "", "Glyph of Icy Touch" },
+		},
+		minor = {
+			{ 43672, 59309, 300, 0, 55, "", "Glyph of Pestilence" },
+			{ 43535, 58640, 325, 8, 55, "", "Glyph of Blood Tap" },
+			{ 43673, 60200, 300, 0, 55, "", "Glyph of Raise Dead" },
+			{ 43544, 58680, 325, 8, 55, "", "Glyph of Horn of Winter" },
+		},
+	},
+	DEATHKNIGHT_TANK = {
+		major = {
+			{ 45805, 63334, 280, 0, 55, "", "Glyph of Disease" },
+			{ 43538, 58613, 385, 13, 55, "", "Glyph of Dark Command" },
+			{ 43554, 58676, 345, 8, 55, "Vampiric Blood", "Glyph of Vampiric Blood" },
+			{ 43825, 59327, 310, 8, 55, "Rune Tap", "Glyph of Rune Tap" },
+			{ 43542, 58629, 385, 13, 55, "", "Glyph of Death and Decay" },
+			{ 43533, 58623, 385, 13, 55, "", "Glyph of Anti-Magic Shell" },
+		},
+		minor = {
+			{ 43672, 59309, 300, 0, 55, "", "Glyph of Pestilence" },
+			{ 43535, 58640, 325, 8, 55, "", "Glyph of Blood Tap" },
+			{ 43673, 60200, 300, 0, 55, "", "Glyph of Raise Dead" },
+			{ 43544, 58680, 325, 8, 55, "", "Glyph of Horn of Winter" },
+		},
+	},
+	DEATHKNIGHT_FROST = {
+		major = {
+			{ 43547, 58671, 385, 13, 55, "", "Glyph of Obliterate" },
+			{ 45805, 63334, 280, 0, 55, "", "Glyph of Disease" },
+			{ 43543, 58647, 270, 0, 55, "Frost Strike", "Glyph of Frost Strike" },
+			{ 45806, 63335, 425, 13, 60, "Howling Blast", "Glyph of Howling Blast" },
+			{ 43546, 58631, 280, 0, 55, "", "Glyph of Icy Touch" },
+		},
+		minor = {
+			{ 43672, 59309, 300, 0, 55, "", "Glyph of Pestilence" },
+			{ 43535, 58640, 325, 8, 55, "", "Glyph of Blood Tap" },
+			{ 43673, 60200, 300, 0, 55, "", "Glyph of Raise Dead" },
+			{ 43544, 58680, 325, 8, 55, "", "Glyph of Horn of Winter" },
+		},
+	},
+	DEATHKNIGHT_UNHOLY = {
+		major = {
+			{ 45804, 63333, 275, 0, 55, "", "Glyph of Dark Death" },
+			{ 43546, 58631, 280, 0, 55, "", "Glyph of Icy Touch" },
+			{ 43549, 58686, 350, 8, 55, "Master of Ghouls", "Glyph of the Ghoul" },
+			{ 43551, 58642, 330, 8, 55, "Scourge Strike", "Glyph of Scourge Strike" },
+			{ 45805, 63334, 280, 0, 55, "", "Glyph of Disease" },
+		},
+		minor = {
+			{ 43672, 59309, 300, 0, 55, "", "Glyph of Pestilence" },
+			{ 43535, 58640, 325, 8, 55, "", "Glyph of Blood Tap" },
+			{ 43673, 60200, 300, 0, 55, "", "Glyph of Raise Dead" },
+			{ 43544, 58680, 325, 8, 55, "", "Glyph of Horn of Winter" },
+		},
+	},
 	WARRIOR_ARMS = {
 		major = {
 			{ 43423, 58385, 110, 0, 15, "", "Glyph of Rending" },
@@ -1168,6 +1271,44 @@ G.consumables = {
 		{ 13444, "" }, -- Major Mana Potion
 		{ 12662, "Costs some health." }, -- Demonic Rune
 	},
+	DEATHKNIGHT_BLOOD = {
+		{ 13452, "" }, -- Elixir of the Mongoose
+		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
+		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
+		{ 12404, "Put it on your weapon.", true }, -- Dense Sharpening Stone
+		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
+		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
+		{ 33004, "", true }, -- Clamlette Magnifique
+		{ 13446, "" }, -- Major Healing Potion
+	},
+	DEATHKNIGHT_FROST = {
+		{ 13452, "" }, -- Elixir of the Mongoose
+		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
+		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
+		{ 12404, "Put it on your weapon.", true }, -- Dense Sharpening Stone
+		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
+		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
+		{ 33004, "", true }, -- Clamlette Magnifique
+		{ 13446, "" }, -- Major Healing Potion
+	},
+	DEATHKNIGHT_UNHOLY = {
+		{ 13452, "" }, -- Elixir of the Mongoose
+		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
+		{ 18262, "Put it on your weapon." }, -- Elemental Sharpening Stone
+		{ 12404, "Put it on your weapon.", true }, -- Dense Sharpening Stone
+		{ 12643, "Put it on your weapon.", true }, -- Dense Weightstone
+		{ 20452, "Its recipe's quests in Silithus start at level 54: until then, Clamlette Magnifique (an hour of 24 attack power, from the quest Clamlette Surprise in Tanaris)." }, -- Smoked Desert Dumplings
+		{ 33004, "", true }, -- Clamlette Magnifique
+		{ 13446, "" }, -- Major Healing Potion
+	},
+	DEATHKNIGHT_TANK = {
+		{ 13510, "" }, -- Flask of the Titans
+		{ 13445, "" }, -- Elixir of Superior Defense
+		{ 21023, "" }, -- Dirge's Kickin' Chimaerok Chops
+		{ 12216, "", true }, -- Spiced Chili Crab
+		{ 13455, "The recommended one potion per fight." }, -- Greater Stoneshield Potion
+		{ 13446, "One potion per fight." }, -- Major Healing Potion
+	},
 	SHAMAN_ENH = {
 		{ 13452, "" }, -- Elixir of the Mongoose
 		{ 12820, "Drops from Winterfall furbolgs in Winterspring." }, -- Winterfall Firewater
@@ -1491,6 +1632,26 @@ G.talentBuilds = {
 		{ { 1, 1, 3 } },
 		{ { 1, 2, 5 }, { 1, 3, 3 }, { 2, 2, 3 }, { 2, 3, 5 }, { 3, 1, 1 }, { 3, 2, 2 }, { 3, 3, 2 }, { 3, 4, 5 }, { 5, 1, 2 }, { 5, 2, 1 }, { 5, 3, 2 }, { 6, 3, 5 }, { 7, 1, 2 }, { 7, 2, 1 }, { 8, 2, 3 }, { 9, 1, 1 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 3 }, { 10, 3, 2 }, { 11, 2, 1 } },
 	} },
+	["DEATHKNIGHT_BLOOD"] = { class = "DEATHKNIGHT", name = "Gear Guide: Blood (damage)", ranks = {
+		{ { 1, 1, 2 }, { 1, 2, 3 }, { 2, 1, 5 }, { 2, 2, 1 }, { 2, 3, 2 }, { 3, 1, 1 }, { 3, 2, 5 }, { 3, 3, 3 }, { 5, 1, 3 }, { 5, 3, 3 }, { 5, 4, 1 }, { 6, 2, 3 }, { 6, 3, 2 }, { 7, 2, 1 }, { 8, 1, 2 }, { 8, 2, 3 }, { 8, 3, 1 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 5 }, { 11, 2, 1 } },
+		{  },
+		{ { 1, 1, 2 }, { 1, 2, 3 }, { 2, 1, 2 }, { 2, 2, 3 }, { 2, 4, 3 }, { 3, 2, 5 }, { 4, 3, 2 } },
+	} },
+	["DEATHKNIGHT_TANK"] = { class = "DEATHKNIGHT", name = "Gear Guide: Blood (tank)", ranks = {
+		{ { 1, 3, 5 }, { 2, 1, 5 }, { 3, 1, 1 }, { 3, 2, 5 }, { 3, 3, 3 }, { 4, 1, 3 }, { 4, 3, 3 }, { 5, 1, 3 }, { 5, 3, 3 }, { 5, 4, 1 }, { 6, 3, 2 }, { 7, 1, 2 }, { 7, 2, 1 }, { 8, 1, 2 }, { 8, 3, 1 }, { 9, 1, 3 } },
+		{ { 1, 1, 3 }, { 1, 3, 5 }, { 2, 2, 2 }, { 3, 1, 5 }, { 4, 2, 1 }, { 4, 3, 2 }, { 4, 4, 2 }, { 5, 2, 3 }, { 5, 3, 2 }, { 6, 1, 1 } },
+		{ { 1, 3, 2 } },
+	} },
+	["DEATHKNIGHT_FROST"] = { class = "DEATHKNIGHT", name = "Gear Guide: Frost", ranks = {
+		{  },
+		{ { 1, 1, 3 }, { 1, 2, 2 }, { 2, 3, 5 }, { 2, 4, 3 }, { 3, 1, 5 }, { 3, 3, 3 }, { 4, 2, 4 }, { 4, 4, 2 }, { 5, 3, 3 }, { 6, 1, 1 }, { 6, 2, 2 }, { 6, 3, 3 }, { 8, 1, 3 }, { 8, 2, 3 }, { 8, 3, 1 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 5 }, { 11, 2, 1 } },
+		{ { 1, 1, 2 }, { 1, 2, 3 }, { 2, 1, 2 }, { 2, 4, 3 }, { 3, 2, 5 }, { 4, 3, 3 } },
+	} },
+	["DEATHKNIGHT_UNHOLY"] = { class = "DEATHKNIGHT", name = "Gear Guide: Unholy", ranks = {
+		{  },
+		{ { 1, 1, 3 }, { 1, 2, 2 }, { 2, 3, 5 }, { 3, 1, 5 }, { 4, 4, 2 } },
+		{ { 1, 1, 2 }, { 1, 2, 3 }, { 2, 1, 2 }, { 2, 2, 2 }, { 2, 4, 3 }, { 3, 1, 3 }, { 3, 2, 5 }, { 4, 3, 3 }, { 4, 4, 2 }, { 5, 1, 1 }, { 5, 2, 5 }, { 6, 4, 1 }, { 7, 1, 5 }, { 8, 2, 3 }, { 8, 3, 1 }, { 9, 1, 3 }, { 9, 2, 3 }, { 9, 3, 1 }, { 10, 2, 5 }, { 11, 2, 1 } },
+	} },
 	["SHAMAN:1"] = { class = "SHAMAN", name = "Gear Guide: Elemental", ranks = {
 		{ { 1, 2, 3 }, { 1, 3, 5 }, { 2, 1, 3 }, { 3, 2, 1 }, { 3, 3, 5 }, { 4, 1, 2 }, { 4, 4, 3 }, { 5, 1, 2 }, { 5, 2, 1 }, { 5, 4, 3 }, { 6, 1, 3 }, { 6, 3, 5 }, { 7, 2, 1 }, { 7, 3, 3 }, { 8, 1, 2 }, { 8, 2, 2 }, { 8, 3, 3 }, { 9, 2, 1 }, { 9, 3, 3 }, { 10, 2, 5 }, { 11, 2, 1 } },
 		{ { 1, 3, 5 }, { 2, 2, 5 }, { 3, 1, 3 }, { 3, 3, 1 } },
@@ -1663,15 +1824,15 @@ G.weaponSkills = {
 	[1180] = { "Daggers", 15, "Daggers", 1000, 0, 1501 },
 	[15590] = { "Fist Weapons", 13, "Fist Weapons", 1000, 0, 1101 },
 	[266] = { "Guns", 3, "Guns", 1000, 0, 13 },
-	[196] = { "One-Handed Axes", 0, "Axes", 1000, 0, 79 },
-	[198] = { "One-Handed Maces", 4, "Maces", 1000, 0, 1115 },
-	[201] = { "One-Handed Swords", 7, "Swords", 1000, 0, 399 },
-	[200] = { "Polearms", 6, "Polearms", 10000, 20, 1031 },
+	[196] = { "One-Handed Axes", 0, "Axes", 1000, 0, 111 },
+	[198] = { "One-Handed Maces", 4, "Maces", 1000, 0, 1147 },
+	[201] = { "One-Handed Swords", 7, "Swords", 1000, 0, 431 },
+	[200] = { "Polearms", 6, "Polearms", 10000, 20, 1063 },
 	[227] = { "Staves", 10, "Staves", 1000, 0, 1493 },
 	[2567] = { "Thrown", 16, "Thrown", 1000, 0, 13 },
-	[197] = { "Two-Handed Axes", 1, "Two-Handed Axes", 1000, 0, 71 },
-	[199] = { "Two-Handed Maces", 5, "Two-Handed Maces", 1000, 0, 1091 },
-	[202] = { "Two-Handed Swords", 8, "Two-Handed Swords", 1000, 0, 7 },
+	[197] = { "Two-Handed Axes", 1, "Two-Handed Axes", 1000, 0, 103 },
+	[199] = { "Two-Handed Maces", 5, "Two-Handed Maces", 1000, 0, 1123 },
+	[202] = { "Two-Handed Swords", 8, "Two-Handed Swords", 1000, 0, 39 },
 }
 -- weaponMasters[side] = { { city, { spells taught there } } }
 G.weaponMasters = {

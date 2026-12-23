@@ -2388,7 +2388,262 @@ SHAMAN_RESTO_FLOORS_WOTLK = {
     "Valorous Earthshatter Spaulders": 210, "Valorous Earthshatter Tunic": 270,
 }
 
+# Death knights, Warcraft Tavern's pages for every phase from fresh 80 to the Ruby Sanctum. Tier 9 comes as
+# Thassarian's (Alliance) and Koltira's (Horde).
+_DEATHKNIGHT_ARMOUR = [
+    "Heroes' Scourgeborne Helmet", "Valorous Scourgeborne Helmet", "Valorous Darkruned Helmet",
+    "Conqueror's Darkruned Helmet", "Thassarian's Helmet of Conquest", "Koltira's Helmet of Conquest",
+    "Thassarian's Helmet of Triumph", "Koltira's Helmet of Triumph", "Scourgelord Helmet",
+    "Sanctified Scourgelord Helmet", "Heroes' Scourgeborne Shoulderplates", "Valorous Scourgeborne Shoulderplates",
+    "Valorous Darkruned Shoulderplates", "Conqueror's Darkruned Shoulderplates",
+    "Thassarian's Shoulderplates of Conquest", "Koltira's Shoulderplates of Conquest",
+    "Thassarian's Shoulderplates of Triumph", "Koltira's Shoulderplates of Triumph", "Scourgelord Shoulderplates",
+    "Sanctified Scourgelord Shoulderplates", "Heroes' Scourgeborne Battleplate",
+    "Valorous Scourgeborne Battleplate", "Valorous Darkruned Battleplate", "Conqueror's Darkruned Battleplate",
+    "Thassarian's Battleplate of Conquest", "Koltira's Battleplate of Conquest",
+    "Thassarian's Battleplate of Triumph", "Koltira's Battleplate of Triumph", "Scourgelord Battleplate",
+    "Sanctified Scourgelord Battleplate", "Heroes' Scourgeborne Gauntlets", "Valorous Scourgeborne Gauntlets",
+    "Valorous Darkruned Gauntlets", "Conqueror's Darkruned Gauntlets", "Thassarian's Gauntlets of Conquest",
+    "Koltira's Gauntlets of Conquest", "Thassarian's Gauntlets of Triumph", "Koltira's Gauntlets of Triumph",
+    "Scourgelord Gauntlets", "Sanctified Scourgelord Gauntlets", "Heroes' Scourgeborne Legplates",
+    "Valorous Scourgeborne Legplates", "Valorous Darkruned Legplates", "Conqueror's Darkruned Legplates",
+    "Thassarian's Legplates of Conquest", "Koltira's Legplates of Conquest", "Thassarian's Legplates of Triumph",
+    "Koltira's Legplates of Triumph", "Scourgelord Legplates", "Sanctified Scourgelord Legplates",
+    "Spiked Titansteel Helm", "Charged Titanium Specs", "Chitin Shell Greathelm", "Obsidian Greathelm",
+    "Warhelm of the Champion", "Iron Riveted War Helm", "Mimiron's Flight Goggles", "Titan's Outlook",
+    "Planetary Helm", "Helm of the Unsubmissive", "Helm of the Vast Legions", "Fire-Scorched Greathelm",
+    "Frostforged Helm", "Landsoul's Horned Greathelm", "Titanium Impact Choker", "Gold Amulet of Kings",
+    "Pendant of Azure Dreams", "Favor of the Dragon Queen", "Strength of the Heavens", "Frigid Strength of Hodir",
+    "Pendulum of Infinity", "Spiked Battleguard Choker", "Pendant of a Thousand Maws", "Might of the Leviathan",
+    "Gem of Imprisoned Vassals", "Collar of Dissolution", "Pendant of the Outcast Hero",
+    "Pendant of the Dragonsworn", "Fool's Trial", "Icy Blast Amulet", "Seed of Budding Carnage",
+    "The Executioner's Vice", "The Executioner's Malice", "Ahn'kahar Onyx Neckguard", "Collar of Haughty Disdain",
+    "Penumbra Pendant", "Lana'thel's Chain of Flagellation", "Snake Den Spaulders", "Spaulders of the Giant Lords",
+    "Shoulderplates of the Celestial Watch", "Shoulderplates of the Eternal", "Shoulderpads of the Intruder",
+    "Shoulderplates of Bloodshed", "Spaulders of Egotism", "Trollwoven Spaulders",
+    "Pauldrons of the Lightning Revenant", "Shoulderguards of Opportunity", "Shoulderguards of the Undaunted",
+    "Raging Behemoth's Shoulderplates", "Scalpel-Sharpening Shoulderguards", "Ice Striker's Cloak",
+    "Cloak of the Gushing Wound", "Cloak of Bloodied Waters", "Aged Winter Cloak", "Drape of the Deadly Foe",
+    "Drape of the Faceless General", "Drape of the Skyborn", "Drape of the Drakerider", "Drape of the Skyherald",
+    "Drape of Fuming Anger", "Stylish Power Cape", "Cloak of Darkening", "Cloak of Mastery", "Drape of Icy Intent",
+    "Hammerhead Sharkskin Cloak", "Shawl of the Shattered Giant", "Tapestry of the Frozen Throne", "Garrosh's Rage",
+    "Varian's Furor", "Cloak of the Victorious Combatant", "Cloak of the Triumphant Combatant",
+    "Strength of the Nerub", "Might of the Nerub", "Sylvanas' Cunning", "Vereesa's Dexterity",
+    "Cloak of the Silver Covenant", "Cloak of Serrated Blades", "Cloak of the Untamed Predator",
+    "Drape of the Untamed Predator", "Winding Sheet", "Saronite Gargoyle Cloak", "Shadowvault Slayer's Cloak",
+    "Shawl of Nerubian Silk", "Bonegrinder Breastplate", "Breastplate of Undeath",
+    "Chestplate of the Risen Soldier", "Engraved Chestplate of Eck", "Wing Commander's Breastplate",
+    "Breastplate of Frozen Pain", "Chestguard of the Recluse", "Undiminished Battleplate",
+    "Embrace of the Gladiator", "Chestplate of Titanic Fury", "Chestplate of Vicious Potency",
+    "Steelbreaker's Embrace", "Winter's Icy Embrace", "Breastplate of the Imperial Joust",
+    "Chestplate of the Frostborn Hero", "Chestplate of the Frostwolf Hero", "Blade-Scored Carapace",
+    "Gendarme's Cuirass", "Bands of the Stoneforge", "Golden Limb Bands", "Bracers of Unrelenting Attack",
+    "Bracers of the Tyrant", "Armbands of Bedlam", "Bitter Cold Armguards", "Solar Bindings",
+    "Decimator's Armguards", "Titanium Spikeguards", "Wristbands of the Sentinel Huntress",
+    "Bracers of Lost Sentiments", "Wristwraps of the Cutthroat", "Cuffs of Dark Shadows", "Cast Iron Shackles",
+    "Boneshatter Armplates", "Boneshatter Vambraces", "Armguards of the Nether Lord",
+    "Armplates of the Nether Lord", "Polar Bear Claw Bracers", "Taiga Bindings", "Umbrage Armbands",
+    "Bracers of the Heir", "Gauntlets of Dragon Wrath", "Gauntlets of Capture", "Zeliek's Gauntlets",
+    "Gloves of Fast Reactions", "Crude Discolored Battlegrips", "Frosted Adroit Handguards",
+    "Gauntlets of Ruthless Reprisal", "Gloves of the Endless Dark", "Gauntlets of the Wretched",
+    "Gloves of the Stonereaper", "Gloves of Bitter Reprisal", "Gauntlets of Bitter Reprisal",
+    "Fleshrending Gauntlets", "Aldriana's Gloves of Secrecy", "Gatecrasher's Gauntlets", "Strategist's Belt",
+    "Sharp-Barbed Leather Belt", "Flame-Bathed Steel Girdle", "The General's Steel Girdle",
+    "Verdungo's Barbarian Cord", "Trollwoven Girdle", "Girdle of Razuvious", "Girdle of Chivalry",
+    "Girdle of the Ascended Phantom", "Belt of the Tortured", "Stalk-Skin Belt", "Belt of Colossal Rage",
+    "Starfall Girdle", "Belt of the Titans", "Girdle of Embers", "Belt of the Singing Blade",
+    "Soul-Devouring Cinch", "Bloodbath Girdle", "Bloodbath Belt", "Girdle of the Impaler", "Belt of the Impaler",
+    "Coldwraith Links", "Etched Dragonbone Girdle", "Flesh-Shaper's Gurney Strap", "Staggering Legplates",
+    "Belabored Legplates", "Legplates of the Oculus Guardian", "Legplates of Steel Implants", "Leggings of Discord",
+    "Legplates of Double Strikes", "Leggings of the Honored", "Plated Leggings of Ruination",
+    "Legplates of the Violet Champion", "Legguards of Cunning Deception", "Fused Alloy Legplates",
+    "Clockwork Legplates", "Legplates of Ascension", "Legguards of Ascension", "Scourge Reaver's Legplates",
+    "Battle-Maiden's Legguards", "Legplates of Aetheric Strife", "The Obliterator Greaves", "Rift Striders",
+    "Spiked Titansteel Treads", "Iron-Spring Jumpers", "Ravaging Sabatons", "Death-Inured Sabatons",
+    "Echoing Stompers", "Sabatons of Sudden Reprisal", "Melancholy Sabatons", "Bladed Steelboots",
+    "Sabatons of Lifeless Night", "Boots of the Underdweller", "Battlelord's Plate Boots",
+    "Greaves of Iron Intensity", "Footpads of Silence", "Runed Ironhide Boots", "Greaves of the Saronite Citadel",
+    "Greaves of the 7th Legion", "Blood-Soaked Saronite Stompers", "Apocalypse's Advance",
+    "Bone Drake's Enameled Boots", "Band of Frosted Thorns", "Mobius Band", "Hemorrhaging Circle",
+    "Titanium Impact Band", "Surge Needle Ring", "Circle of Death", "Sealing Ring of Grobbulus",
+    "Stained-Glass Shard Ring", "Ring of Scarlet Shadows", "Ring of Invincibility", "Strong-Handed Ring",
+    "Greatring of Collision", "Ruthlessness", "Inscribed Ring of the Kirin Tor", "Band of the Kirin Tor",
+    "Ring of the Kirin Tor", "Seal of the Betrayed King", "Sif's Promise", "Brann's Signet Ring",
+    "Bladebearer's Signet", "Brann's Sealing Ring", "Godbane Signet", "Crazed Construct Ring", "Darkstone Ring",
+    "Strength of the Automaton", "Band of Lights", "Power Enhancing Loop", "Gormok's Band", "Carnivorous Band",
+    "Ring of the Violent Temperament", "Band of the Violent Temperment", "Bloodshed Band", "Might of Blight",
+    "Ashen Band of Endless Might", "Ring of Rotting Sinew", "Zarithrian's Offering", "Thrice Fanged Signet",
+    "Skeleton Lord's Circle", "Signet of Twilight", "Band of the Bone Colossus", "Mirror of Truth",
+    "Meteorite Whetstone", "Incisor Fragment", "Sphere of Red Dragon's Blood",
+    "Loatheb's Shadow", "Grim Toll", "Mark of Norgannon", "Fury of the Five Flights", "Comet's Trail",
+    "Dark Matter", "Wrathstone", "Mjolnir Runestone", "Pyrite Infuser", "Blood of the Old God", "Death's Choice",
+    "Death's Verdict", "Deathbringer's Will", "Sharpened Twilight Scale", "Whispering Fanged Skull",
+    "Herkuml War Token",
+    42987,  # Darkmoon Card: Greatness, the strength one
+]
+_DEATHKNIGHT_TWOHAND = [
+    "Titansteel Destroyer", "Mojo Masked Crusher", "Edge of Oblivion", "Betrayer of Humanity", "Armageddon",
+    "The Jawbone", "Cryptfiend's Bite", "Death's Bite", "Inevitable Defeat", "Colossal Skull-Clad Cleaver",
+    "Demise", "Claymore of Ancient Power", "Runeblade of Demonstrable Power", "Black Ice", "Wraith Spear",
+    "Voldrethar, Dark Blade of Oblivion", "Aesir's Edge", "Hammer of Crushing Whispers", "Dark Edge of Depravity",
+    "Worldcarver", "Dual-blade Butcher", "Justicebringer", "Catastrophe", "Grievance", "Lothar's Edge",
+    "Mor'kosh, the Bloodreaver", "Decimation", "Fleshrender", "Shadowmourne",
+    "Glorenzelg, High-Blade of the Silver Hand", "Cryptmaker", "Oathbinder, Charge of the Ranger-General",
+    "Warmace of Menethil", "Tyrannical Beheader", "Stormedge", "Abaddon", "Hoperender",
+    "Sharpened Obsidian Edged Blade", "Keen Obsidian Edged Blade", "Ramaladni's Blade of Culling", "Oxheart",
+    "Bloodfall", "Shadow's Edge",
+]
+# sigils: worth their effect, in the guides' order (Frost keeps Sigil of Awareness to the end)
+_SIGILS = [("Sigil of the Frozen Conscience", 15), ("Sigil of the Wild Buck", 25), ("Sigil of Haunted Dreams", 60),
+           ("Sigil of Awareness", 70), ("Sigil of the Vengeful Heart", 85), ("Sigil of Virulence", 110),
+           ("Sigil of the Hanged Man", 130)]
+DEATHKNIGHT_WOTLK = _DEATHKNIGHT_ARMOUR + _DEATHKNIGHT_TWOHAND + _SIGILS
+DEATHKNIGHT_FROST_WOTLK = _DEATHKNIGHT_ARMOUR + [
+    "Titansteel Bonecrusher", "Avool's Sword of Jin", "Crypt Lord's Deft Blade", "Red Sword of Courage",
+    "Reaper of Dark Souls", "Torment of the Banished", "Hatestrike", "Maexxna's Femur", "Hailstorm", "Angry Dread",
+    "Silent Crusader", "Widow's Fury", "Split Greathammer", "Last Laugh", "Caress of Insanity", "Void Sabre",
+    "Serilas, Blood Blade of Invar One-Arm", "Sorthalis, Hammer of the Watchers", "Vulmir, the Northern Tempest",
+    "Malice", "Hellscream Slicer", "Stormpike Cleaver", "Cudgel of the Damned", "Remorseless", "Bloodvenom Blade",
+    "Gutbuster", "Scourgeborne Waraxe", "Havoc's Call, Blade of Lordaeron Kings", "Frost Giant's Cleaver",
+] + [(n, 140 if n == "Sigil of Awareness" else v) for n, v in _SIGILS]
+DEATHKNIGHT_TANK_WOTLK = _DEATHKNIGHT_TWOHAND + [
+    "Heroes' Scourgeborne Faceguard", "Valorous Scourgeborne Faceguard", "Valorous Darkruned Faceguard",
+    "Conqueror's Darkruned Faceguard", "Thassarian's Faceguard of Conquest", "Koltira's Faceguard of Conquest",
+    "Thassarian's Faceguard of Triumph", "Koltira's Faceguard of Triumph", "Scourgelord Faceguard",
+    "Sanctified Scourgelord Faceguard", "Heroes' Scourgeborne Pauldrons", "Valorous Scourgeborne Pauldrons",
+    "Valorous Darkruned Pauldrons", "Conqueror's Darkruned Pauldrons", "Thassarian's Pauldrons of Conquest",
+    "Koltira's Pauldrons of Conquest", "Thassarian's Pauldrons of Triumph", "Koltira's Pauldrons of Triumph",
+    "Scourgelord Pauldrons", "Sanctified Scourgelord Pauldrons", "Heroes' Scourgeborne Chestguard",
+    "Valorous Scourgeborne Chestguard", "Valorous Darkruned Chestguard", "Conqueror's Darkruned Chestguard",
+    "Thassarian's Chestguard of Conquest", "Koltira's Chestguard of Conquest", "Thassarian's Chestguard of Triumph",
+    "Koltira's Chestguard of Triumph", "Scourgelord Chestguard", "Sanctified Scourgelord Chestguard",
+    "Heroes' Scourgeborne Handguards", "Valorous Scourgeborne Handguards", "Valorous Darkruned Handguards",
+    "Conqueror's Darkruned Handguards", "Thassarian's Handguards of Conquest", "Koltira's Handguards of Conquest",
+    "Thassarian's Handguards of Triumph", "Koltira's Handguards of Triumph", "Scourgelord Handguards",
+    "Sanctified Scourgelord Handguards", "Heroes' Scourgeborne Legguards", "Valorous Scourgeborne Legguards",
+    "Valorous Darkruned Legguards", "Conqueror's Darkruned Legguards", "Thassarian's Legguards of Conquest",
+    "Koltira's Legguards of Conquest", "Thassarian's Legguards of Triumph", "Koltira's Legguards of Triumph",
+    "Scourgelord Legguards", "Sanctified Scourgelord Legguards", "Tempered Titansteel Helm", "Ground Tremor Helm",
+    "Helm of the Faceless", "Ironbark Faceguard", "Helm of the Crestfallen Challenger", "Thane's Tainted Greathelm",
+    "Armored Titanium Goggles", "Frostforged Greathelm", "Faceplate of the Honorbound",
+    "Headplate of the Honorbound", "Frostforged Ringhelm", "Second Helm of the Executioner",
+    "Broken Ram Skull Helm", "Titanium Earthguard Chain", "Pendant of the Nathrezim", "Boundless Ambition",
+    "Bronze Pendant of the Vanir", "Shard of the Crystal Forest", "Titanstone Pendant",
+    "Fervor of the Protectorate", "Mark of the Unyielding", "Chained Military Gorget", "Amulet of Autopsy",
+    "Endurance of the Infernal", "Fortitude of the Infernal", "Eskhandar's Links", "The Arbiter's Muse",
+    "Legionnaire's Gorget", "Bile-Encrusted Medallion", "Marrowgar's Scratching Choker", "Noose of Malachite",
+    "Iron Dwarf Smith Pauldrons", "Shoulderplates of the Deconstructor", "Regal Aurous Shoulderplates",
+    "Abomination Shoulderblades", "Shoulderplates of Enduring Order", "Shoulderguards of Enduring Order",
+    "Boneguard Commander's Pauldrons", "Spaulders of the Blood Princes", "Durable Nerubhide Cape",
+    "Cloak of the Enemy", "Cloak of the Shadowed Sun", "Titanskin Cloak", "Cloak of the Makers",
+    "Saronite Animus Cloak", "Gale-Proof Cloak", "Cloak of Armed Strife", "Magni's Resolution",
+    "Cairne's Endurance", "Cloak of the Unmoving Guardian", "Cloak of the Unflinching Guardian",
+    "Pride of the Eredar", "Pride of the Demon Lord", "Royal Crimson Cloak", "Sentinel's Winter Cloak",
+    "Ziggurat Imprinted Chestguard", "Breastplate of the Timeless", "Massive Skeletal Ribcage",
+    "Breastplate of the Solemn Council", "Chestplate of the Towering Monstrosity",
+    "Hauberk of the Towering Monstrosity", "Breastplate of the White Knight", "Chestguard of the Warden",
+    "Stoneskin Chestplate", "Cataclysmic Chestguard", "Ghoul Commander's Cuirass", "Bracers of the Herald",
+    "Bindings of Dark Will", "Bracers of the Unholy Knight", "Mimiron's Inferno Couplings", "Flamewatch Armguards",
+    "Bracers of the Shieldmaiden", "Armguards of the Shieldmaiden", "Dreadscale Armguards", "Dreadscale Bracers",
+    "Saronite Swordbreakers", "Gargoyle Spit Bracers", "Bracers of Dark Reckoning", "Horn-Tipped Gauntlets",
+    "Handguards of Revitalization", "Gauntlets of the Royal Watch", "Mercy's Hold", "Gauntlets of the Master",
+    "Taldaram's Plated Fists", "Gauntlets of the Kraken", "Veincrusher Gauntlets", "Ancient Aligned Girdle",
+    "The General's Steel Girdle", "Ablative Chitin Girdle", "Shieldwarder Girdle", "Indestructible Plate Girdle",
+    "Stormtempered Girdle", "Girdle of the Pallid Knight", "Girdle of Bloodied Scars", "Belt of Bloodied Scars",
+    "Girdle of the Nether Champion", "Belt of the Nether Champion", "Belt of Broken Bones", "Verdigris Chain Belt",
+    "Ironrope Belt of Ymirjar", "Staggering Legplates", "Legplates of Sovereignty", "Legplates of the Endless Void",
+    "Gilded Steel Legplates", "Saronite Plated Legguards", "Archaedas' Lost Legplates",
+    "Legplates of Frozen Granite", "Legguards of Abandoned Fealty", "Legguards of Feverish Dedication",
+    "Legplates of Feverish Dedication", "Deathforged Legplates", "Legguards of Lost Hope", "Pillars of Might",
+    "Tempered Titansteel Treads", "Greaves of Ancient Evil", "Sabatons of Endurance", "Kyzoc's Ground Stompers",
+    "Greaves of the Iron Army", "Spiked Deathdealers", "Charred Saronite Greaves", "Plague-Impervious Boots",
+    "Sabatons of Draconic Vigor", "Black Spire Sabatons", "Boots of Heartfelt Repentance", "Dawnbreaker Greaves",
+    "Dawnbreaker Sabatons", "Sabatons of the Lingering Vortex", "Greaves of the Lingering Vortex",
+    "Treads of Impending Resurrection", "Scion's Treads", "Grinning Skull Greatboots", "Boots of Kingly Upheaval",
+    "Scourge Fanged Stompers", "Titanium Earthguard Ring", "Keystone Great-Ring", "Band of Torture",
+    "Nerubian Shield Ring", "Sand-Worn Band", "Signet of the Impregnable Fortress", "Deflection Band",
+    "Signet of the Accord", "Woeful Band", "Gatekeeper", "Fate's Clutch", "Seal of Ulduar",
+    "Platinum Band of the Aesir", "The Leviathan's Coil", "Signet of Winter", "Harbinger's Bone Band",
+    "Mark of the Relentless", "Signet of the Traitor King", "Band of the Traitor King", "Loop of the Twin Val'kyr",
+    "Band of the Twin Val'kyr", "Clutch of Fortification", "Signified Ring of Binding", "Runed Ring of Binding",
+    "Devium's Eternally Cold Ring", "Juggernaut Band", "Ashen Band of Endless Courage", "Abomination's Bloody Ring",
+    "Essence of Gossamer", "Valor Medal of the First War", "Offering of Sacrifice", "Figurine - Monarch Crab",
+    "Defender's Code", "Repelling Charge", "Rune of Repulsion", "Seal of the Pantheon", "Heart of Iron",
+    "Royal Seal of King Llane", "The General's Heart", "Furnace Stone", "Ick's Rotting Thumb", "The Black Heart",
+    "Satrina's Impeding Scarab", "Juggernaut's Vitality", "Fervor of the Frostborn", "Eitrigg's Oath",
+    "Sindragosa's Flawless Fang", "Petrified Twilight Scale", "Unidentifiable Organ", "Corroded Skeleton Key",
+    "Corpse Tongue Coin", "Slayer of the Lifeless",
+    ("Sigil of the Frozen Conscience", 15), ("Sigil of the Wild Buck", 25), ("Sigil of Awareness", 50),
+    ("Sigil of the Unfaltering Knight", 70), ("Sigil of Virulence", 80), ("Sigil of Deflection", 90),
+    ("Sigil of the Bone Gryphon", 115), ("Sigil of Insolence", 130),
+]
+
+
+
+
+
+
+
+
+
+
+# The guide's picks for each death knight spec, by stage, against the values the harness gives their rivals at level 80
+# (each side's name of a Trial of the Crusader piece alike).
+DEATHKNIGHT_BLOOD_FLOORS_WOTLK = {
+    42987: 250, "Aldriana's Gloves of Secrecy": 670, "Ashen Band of Endless Might": 520,
+    "Band of the Bone Colossus": 460, "Brann's Signet Ring": 360, "Conqueror's Darkruned Battleplate": 655,
+    "Conqueror's Darkruned Shoulderplates": 530, "Deathbringer's Will": 265, "Drape of the Faceless General": 360,
+    "Dual-blade Butcher": 3245, "Favor of the Dragon Queen": 315, "Grim Toll": 175, "Justicebringer": 3245,
+    "Legplates of Double Strikes": 600, "Mjolnir Runestone": 260, "Ruthlessness": 270,
+    "Sabatons of Lifeless Night": 655, "Sanctified Scourgelord Battleplate": 945,
+    "Sanctified Scourgelord Helmet": 870, "Sanctified Scourgelord Shoulderplates": 695,
+    "Sharpened Twilight Scale": 265, "Sylvanas' Cunning": 525, "Titanium Spikeguards": 475,
+    "Valorous Scourgeborne Battleplate": 635, "Valorous Scourgeborne Gauntlets": 455, "Vereesa's Dexterity": 525,
+    "Winding Sheet": 480,
+}
+DEATHKNIGHT_TANK_FLOORS_WOTLK = {
+    "Decimation": 1000, "Defender's Code": 170, "Devium's Eternally Cold Ring": 435,
+    "Endurance of the Infernal": 295, "Essence of Gossamer": 170, "Fate's Clutch": 310, "Fleshrender": 1000,
+    "Fortitude of the Infernal": 295, "Gargoyle Spit Bracers": 420, "Heart of Iron": 175, "Juggernaut Band": 435,
+    "Juggernaut's Vitality": 210, "Koltira's Legguards of Triumph": 660, "Petrified Twilight Scale": 220,
+    "Royal Seal of King Llane": 175, "Sanctified Scourgelord Handguards": 570,
+    "Sanctified Scourgelord Pauldrons": 585, "Sand-Worn Band": 235, "Satrina's Impeding Scarab": 210,
+    "Seal of Ulduar": 260, "Shieldwarder Girdle": 405, "Signet of the Impregnable Fortress": 235,
+    "Thassarian's Legguards of Triumph": 660, "The Black Heart": 185,
+}
+DEATHKNIGHT_FROST_FLOORS_WOTLK = {
+    42987: 250, "Angry Dread": (1565, 955), "Armbands of Bedlam": 450, "Ashen Band of Endless Might": 545,
+    "Belt of Colossal Rage": 610, "Bladebearer's Signet": 355, "Blood-Soaked Saronite Stompers": 740,
+    "Conqueror's Darkruned Battleplate": 630, "Conqueror's Darkruned Gauntlets": 465,
+    "Conqueror's Darkruned Shoulderplates": 515, "Deathbringer's Will": 265, "Drape of the Faceless General": 360,
+    "Gauntlets of Bitter Reprisal": 530, "Girdle of Razuvious": 395, "Gloves of Bitter Reprisal": 530,
+    "Grim Toll": 175, "Koltira's Battleplate of Triumph": 760, "Lana'thel's Chain of Flagellation": 480,
+    "Legplates of Aetheric Strife": 840, "Might of Blight": 485, "Mjolnir Runestone": 260, "Penumbra Pendant": 500,
+    "Sabatons of Lifeless Night": 610, "Sanctified Scourgelord Battleplate": 885,
+    "Sanctified Scourgelord Helmet": 820, "Sanctified Scourgelord Shoulderplates": 650,
+    "Seal of the Betrayed King": 400, "Sharpened Twilight Scale": 265, "Thassarian's Battleplate of Triumph": 760,
+    "Valorous Scourgeborne Battleplate": 610, "Valorous Scourgeborne Gauntlets": 440,
+    "Valorous Scourgeborne Legplates": 595,
+}
+DEATHKNIGHT_UNHOLY_FLOORS_WOTLK = {
+    "Aged Winter Cloak": 290, "Armbands of Bedlam": 465, "Ashen Band of Endless Might": 545,
+    "Conqueror's Darkruned Battleplate": 615, "Conqueror's Darkruned Gauntlets": 465,
+    "Conqueror's Darkruned Legplates": 660, "Conqueror's Darkruned Shoulderplates": 510, "Deathbringer's Will": 265,
+    "Drape of the Faceless General": 365, "Favor of the Dragon Queen": 300, "Girdle of Razuvious": 415,
+    "Greatring of Collision": 285, "Iron-Spring Jumpers": 400, "Koltira's Battleplate of Triumph": 800,
+    "Might of Blight": 485, "Mirror of Truth": 175, "Penumbra Pendant": 495, "Sabatons of Lifeless Night": 630,
+    "Sanctified Scourgelord Battleplate": 915, "Sanctified Scourgelord Helmet": 845,
+    "Sanctified Scourgelord Shoulderplates": 670, "Scourge Reaver's Legplates": 875, "Shadowmourne": 4280,
+    "Sharpened Twilight Scale": 265, "Sif's Promise": 355, "Strength of the Heavens": 380, "Strong-Handed Ring": 285,
+    "Thassarian's Battleplate of Triumph": 800, "Valorous Scourgeborne Battleplate": 580,
+    "Valorous Scourgeborne Gauntlets": 440, "Valorous Scourgeborne Legplates": 605, "Winding Sheet": 485,
+}
+
 CURATED = {
+    "DEATHKNIGHT_BLOOD": _floors(DEATHKNIGHT_WOTLK, DEATHKNIGHT_BLOOD_FLOORS_WOTLK),
+    "DEATHKNIGHT_TANK": _floors(DEATHKNIGHT_TANK_WOTLK, DEATHKNIGHT_TANK_FLOORS_WOTLK),
+    "DEATHKNIGHT_FROST": _floors(DEATHKNIGHT_FROST_WOTLK, DEATHKNIGHT_FROST_FLOORS_WOTLK),
+    "DEATHKNIGHT_UNHOLY": _floors(DEATHKNIGHT_WOTLK, DEATHKNIGHT_UNHOLY_FLOORS_WOTLK),
     "SHAMAN_ELE": _floors(SHAMAN_ELE_WOTLK, SHAMAN_ELE_FLOORS_WOTLK),
     "SHAMAN_ENH": _floors(SHAMAN_ENH_WOTLK, {k: v for k, v in SHAMAN_ENH_DW_FLOORS_WOTLK.items()
                                               if k not in _SHAMAN_ONEHAND}),
@@ -2510,7 +2765,11 @@ _SHAMAN_GEMS = {
                      "meta": ["Insightful Earthsiege Diamond"]},
 }
 _SHAMAN_GEMS["SHAMAN_ENH_DW"] = _SHAMAN_GEMS["SHAMAN_ENH"]
+# Death knights: strength (Bold) and a Tear for damage; a tank's stamina, Austere Earthsiege Diamond
+_DEATHKNIGHT_GEMS = {k: _PALADIN_GEMS["PALADIN_RET"] for k in ("DEATHKNIGHT_BLOOD", "DEATHKNIGHT_FROST", "DEATHKNIGHT_UNHOLY")}
+_DEATHKNIGHT_GEMS["DEATHKNIGHT_TANK"] = _PALADIN_GEMS["PALADIN_PROT"]
 GEMS = {
+    **_DEATHKNIGHT_GEMS,
     **_SHAMAN_GEMS,
     **_WARRIOR_GEMS,
     **_WARLOCK_GEMS,
@@ -2680,7 +2939,18 @@ _SHAMAN_CONSUMABLES = {
                                      Cheaper(_FEAST, ("Imperial Manta Steak", "Haste, when you eat alone.")),
                                      "Runic Mana Potion", _RUNE],
 }
+# Death knights: a warrior's. Blood's Indestructible Potion before the pull is for Bladed Armor; Frost and Unholy
+# don't take it.
+_DEATHKNIGHT_CONSUMABLES = {
+    "DEATHKNIGHT_BLOOD": [(e[0], e[1].replace("Armored to the Teeth", "Bladed Armor")) if e[0] == "Indestructible Potion" else e
+                          for e in _WARRIOR_DPS],
+    "DEATHKNIGHT_TANK": _WARRIOR_CONSUMABLES["WARRIOR_PROT"],
+}
+for _k in ("DEATHKNIGHT_FROST", "DEATHKNIGHT_UNHOLY"):
+    _DEATHKNIGHT_CONSUMABLES[_k] = ["Potion of Speed" if e[0] == "Potion of Speed" else e for e in _WARRIOR_DPS
+                                    if e[0] != "Indestructible Potion"]
 CONSUMABLES = {
+    **_DEATHKNIGHT_CONSUMABLES,
     **_SHAMAN_CONSUMABLES,
     **_WARRIOR_CONSUMABLES,
     **_WARLOCK_CONSUMABLES,
@@ -2781,6 +3051,10 @@ for _s in ("SHAMAN_ENH", "SHAMAN_ENH_DW"):
     ENCHANT_PROCS["Berserking"][_s] = 120
     ENCHANT_PROCS["Swordguard Embroidery"][_s] = 105
     ENCHANT_PROCS["Hyperspeed Accelerators"][_s] = 92
+# Death knights: a tailor's and an engineer's (a weapon takes a rune: curated.RUNE_PROCS)
+for _d in ("DEATHKNIGHT_BLOOD", "DEATHKNIGHT_FROST", "DEATHKNIGHT_UNHOLY"):
+    ENCHANT_PROCS["Swordguard Embroidery"][_d] = 105
+    ENCHANT_PROCS["Hyperspeed Accelerators"][_d] = 92
 # Bosses a script brings in that simply turn up as the encounter goes (no note needed): the Trials' bosses, Halls
 # of Reflection's, Onyxia, Yogg-Saron, Sindragosa, Tyrannus and the Violet Hold's Cyanigosa
 EVENT_BOSSES = {

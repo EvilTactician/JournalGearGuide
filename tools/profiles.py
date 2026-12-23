@@ -119,6 +119,34 @@ PROFILES = {
                          wtbc=w(TANK_TBC, str=0.5, agi=0.5, ap=0.15, bv=0.5, exp=0.7, dps=2, rdps=0.1),
                          # Wrath: stamina first, block value and rating (Shield Slam, Shield Block), expertise
                          wwotlk=w(TANK_WOTLK, str=0.6, block=0.6, bv=0.6, exp=0.8, dps=2, rdps=0.1)),
+    # Death knights (from level 55): Bladed Armor (Blood) turns armor into attack power, strength is worth more with
+    # their talents (Ravenous Dead, Endless Winter, Veteran of the Third War), and a slow weapon hits harder. A tank
+    # wields a two-hander and can't block: strength gives parry (Forceful Deflection).
+    "DEATHKNIGHT_BLOOD": dict(cls="DEATHKNIGHT", name="Blood (damage)", role="Melee damage", weapons="2h", ranged="relic",
+                              w=w(MELEE, str=2.0, agi=1.0, armor=0.02, dps=12),
+                              wtbc=w(MELEE_TBC, str=2.2, agi=1.0, armor=0.02, dps=10),
+                              # Wrath: strength, armor penetration (Heart Strike, Death Strike), crit, expertise and hit
+                              # to their caps
+                              wwotlk=w(MELEE_WOTLK, str=2.4, agi=1.2, crit=1.2, mcrit=1.2, arp=1.5, haste=1.0,
+                                       mhaste=1.0, armor=0.03, dps=10)),
+    # Blood with its tanking talents (Engine's ROLE_TALENT: Spell Deflection)
+    "DEATHKNIGHT_TANK": dict(cls="DEATHKNIGHT", name="Blood (tank)", role="Tank", weapons="2h", ranged="relic",
+                             w=w(TANK, str=0.6, agi=0.6, ap=0.1, block=0, bv=0, dps=2),
+                             wtbc=w(TANK_TBC, str=0.6, agi=0.6, ap=0.15, block=0, bv=0, exp=0.7, dps=2),
+                             wwotlk=w(TANK_WOTLK, str=0.6, agi=0.6, block=0, bv=0, exp=0.8, dps=2)),
+    "DEATHKNIGHT_FROST": dict(cls="DEATHKNIGHT", name="Frost (dual wield)", role="Melee damage", weapons="dw", ranged="relic",
+                              speed={"mh": (2.6, 0.05, "slow"), "oh": (2.6, 0.05, "slow")},
+                              w=w(MELEE, str=2.0, agi=1.0, dps=10, odps=5),
+                              wtbc=w(MELEE_TBC, str=2.2, agi=1.0, dps=9, odps=5),
+                              # Wrath: strength, armor penetration (Obliterate), hit past its cap for the off hand
+                              wwotlk=w(MELEE_WOTLK, str=2.5, agi=1.2, arp=1.35, haste=1.1, mhaste=1.1, dps=8, odps=4.5)),
+    "DEATHKNIGHT_UNHOLY": dict(cls="DEATHKNIGHT", name="Unholy", role="Melee damage", weapons="2h", ranged="relic",
+                               w=w(MELEE, str=2.1, agi=0.9, dps=11),
+                               wtbc=w(MELEE_TBC, str=2.3, agi=0.9, arp=0.2, dps=9),
+                               # Wrath: strength above all (the ghoul and the gargoyle share it), haste, crit; armor
+                               # penetration less: much of its damage is shadow
+                               wwotlk=w(MELEE_WOTLK, str=2.6, agi=1.1, arp=1.0, haste=1.3, mhaste=1.3, crit=1.2, mcrit=1.2,
+                                        dps=9)),
     "PALADIN_HOLY": dict(cls="PALADIN", name="Holy", role="Healer", weapons="caster", onehand=True, ranged="relic",
                          w=w(HEALER, int=0.9, spi=0.15),
                          # Holy Guidance turns intellect into spell power; Illumination refunds mana on crits
@@ -276,6 +304,7 @@ BY_TREE = {
     "MAGE": ["MAGE_ARCANE", "MAGE_FIRE", "MAGE_FROST"],
     "WARLOCK": ["WARLOCK_SHADOW", "WARLOCK_SHADOW", "WARLOCK_FIRE"],
     "DRUID": ["DRUID_BALANCE", "DRUID_CAT", "DRUID_RESTO"],
+    "DEATHKNIGHT": ["DEATHKNIGHT_BLOOD", "DEATHKNIGHT_FROST", "DEATHKNIGHT_UNHOLY"],
 }
 
 # Where a phase splits a tree's list off (Wrath's Discipline and Demonology): that phase's trees, by class.
@@ -289,9 +318,11 @@ WEAPON_SKILL = {
     "HUNTER": {0, 1, 2, 3, 6, 7, 8, 10, 13, 15, 16, 18}, "ROGUE": {0, 2, 3, 4, 7, 13, 15, 16, 18},
     "PRIEST": {4, 10, 15, 19}, "SHAMAN": {0, 1, 4, 5, 10, 13, 15}, "MAGE": {7, 10, 15, 19},
     "WARLOCK": {7, 10, 15, 19}, "DRUID": {4, 5, 6, 10, 13, 15},
+    "DEATHKNIGHT": {0, 1, 4, 5, 6, 7, 8},
 }
 ARMOR_SKILL = {
     "WARRIOR": {0, 1, 2, 3, 4, 6}, "PALADIN": {0, 1, 2, 3, 4, 6, 7}, "HUNTER": {0, 1, 2, 3},
     "ROGUE": {0, 1, 2}, "PRIEST": {0, 1}, "SHAMAN": {0, 1, 2, 3, 6, 9}, "MAGE": {0, 1},
     "WARLOCK": {0, 1}, "DRUID": {0, 1, 2, 8},
+    "DEATHKNIGHT": {0, 1, 2, 3, 4, 10},
 }
