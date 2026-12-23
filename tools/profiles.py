@@ -41,6 +41,9 @@ HEALER_WOTLK = dict(sp=1.0, heal=1.0, crit=0.5, scrit=0.5, haste=0.7, shaste=0.7
 # stamina, then avoidance, block value, expertise and hit for threat
 TANK_WOTLK = dict(sta=1.0, armor=0.05, **{"def": 1.3}, dodge=1.0, parry=0.9, block=0.5, bv=0.5, hit=0.5, mhit=0.5,
                   exp=0.7, agi=0.5, str=0.5)
+# Wrath's Fury, with one-handers or Titan's Grip
+WARRIOR_FURY_WOTLK = dict(MELEE_WOTLK, str=2.4, agi=1.4, crit=1.35, mcrit=1.35, arp=1.5, haste=1.0, mhaste=1.0, armor=0.03,
+                          dps=8, odps=4.5, rdps=0.3)
 # Wrath hunters: ranged attack power is the yardstick. Hit counts up to its cap, armor penetration grows with gear
 # (most for Marksmanship), the ranged weapon's damage counts most; the melee weapon only carries stats.
 HUNTER_WOTLK = dict(agi=1.4, ap=1.0, rap=1.0, hit=1.9, mhit=1.9, crit=0.95, mcrit=0.95, haste=0.8, mhaste=0.8, arp=1.0,
@@ -86,22 +89,32 @@ PROFILES = {
     "WARRIOR_ARMS": dict(cls="WARRIOR", name="Arms", role="Melee damage", weapons="2h", ranged="ranged",
                          w=w(MELEE, str=2.0, agi=1.0, dps=12, rdps=0.3),
                          # Armored to the Teeth (3.3.5): armor gives attack power
-                         wtbc=w(MELEE_TBC, str=2.2, agi=1.0, armor=0.02, dps=10, rdps=0.3)),
+                         wtbc=w(MELEE_TBC, str=2.2, agi=1.0, armor=0.02, dps=10, rdps=0.3),
+                         # Wrath: strength, armor penetration, crit (Deep Wounds), haste next to nothing; hit and
+                         # expertise to their caps
+                         wwotlk=w(MELEE_WOTLK, str=2.4, agi=1.3, crit=1.3, mcrit=1.3, arp=1.5, haste=0.9, mhaste=0.9,
+                                  armor=0.03, dps=10, rdps=0.3)),
     # Whirlwind strikes with both hands and a slow weapon hits harder (a dagger's attack power counts as 1.7
     # speed), so slow weapons in both hands, slightly
     "WARRIOR_FURY": dict(cls="WARRIOR", name="Fury", role="Melee damage", weapons="dw", ranged="ranged",
                          speed={"mh": (2.6, 0.05, "slow"), "oh": (2.6, 0.05, "slow")},
                          w=w(MELEE, str=2.0, agi=1.0, dps=10, odps=5, rdps=0.3),
                          # Improved Berserker Stance (3.3.5): more strength; Precision's hit comes off the cap
-                         wtbc=w(MELEE_TBC, str=2.4, agi=1.0, dps=9, odps=5, rdps=0.3)),
+                         wtbc=w(MELEE_TBC, str=2.4, agi=1.0, dps=9, odps=5, rdps=0.3),
+                         # Wrath: armor penetration, crit (Flurry, Deep Wounds, Bloodsurge), expertise and hit to
+                         # their caps, some haste
+                         wwotlk=WARRIOR_FURY_WOTLK),
     # Fury with Titan's Grip (its 51st point): a two-hander or a one-hander in each hand (Engine's ROLE_TALENT)
     "WARRIOR_FURY_TG": dict(cls="WARRIOR", name="Fury (Titan's Grip)", role="Melee damage", weapons="tg",
                             ranged="ranged", w=w(MELEE, str=2.0, agi=1.0, dps=10, odps=5, rdps=0.3),
-                            wtbc=w(MELEE_TBC, str=2.4, agi=1.0, dps=9, odps=5, rdps=0.3)),
+                            wtbc=w(MELEE_TBC, str=2.4, agi=1.0, dps=9, odps=5, rdps=0.3),
+                            wwotlk=WARRIOR_FURY_WOTLK),
     "WARRIOR_PROT": dict(cls="WARRIOR", name="Protection", role="Tank", weapons="tank", ranged="ranged",
                          w=w(TANK, str=0.4, agi=0.6, ap=0.1, dps=2, rdps=0.1),
                          # Shield Block leans on block value; Vitality (3.3.5): strength, stamina and expertise
-                         wtbc=w(TANK_TBC, str=0.5, agi=0.5, ap=0.15, bv=0.5, exp=0.7, dps=2, rdps=0.1)),
+                         wtbc=w(TANK_TBC, str=0.5, agi=0.5, ap=0.15, bv=0.5, exp=0.7, dps=2, rdps=0.1),
+                         # Wrath: stamina first, block value and rating (Shield Slam, Shield Block), expertise
+                         wwotlk=w(TANK_WOTLK, str=0.6, block=0.6, bv=0.6, exp=0.8, dps=2, rdps=0.1)),
     "PALADIN_HOLY": dict(cls="PALADIN", name="Holy", role="Healer", weapons="caster", onehand=True, ranged="relic",
                          w=w(HEALER, int=0.9, spi=0.15),
                          # Holy Guidance turns intellect into spell power; Illumination refunds mana on crits

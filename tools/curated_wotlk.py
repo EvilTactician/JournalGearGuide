@@ -1838,7 +1838,195 @@ WARLOCK_FIRE_FLOORS_WOTLK = {
     "Wail of the Val'kyr": 205,
 }
 
+# Warriors: the retribution paladin's pool less the paladins' own, and what Warcraft Tavern's Arms and Fury pages add
+# for every phase from fresh 80 to the Ruby Sanctum. Tier 9 comes as Wrynn's (Alliance) and Hellscream's (Horde).
+_PALADINS_OWN = re.compile(r"Redemption|Aegis (Helm|Should|Battle|Gaunt|Legpl|Faceg|Breast|Handg|Legg)|Turalyon|Liadrin|Lightsworn|Libram|Judgement")
+_WARRIOR_TWOHAND = [
+    "Abaddon", "Aesir's Edge", "Armageddon", "Betrayer of Humanity", "Black Ice", "Bloodfall", "Catastrophe",
+    "Citadel Enforcer's Claymore", "Colossal Skull-Clad Cleaver", "Dark Edge of Depravity", "Death's Bite",
+    "Decimation", "Demise", "Dual-blade Butcher", "Edge of Ruin", "Fleshrender", "Garfrost's Two-Ton Hammer",
+    "Glorenzelg, High-Blade of the Silver Hand", "Grievance", "Hammer of Crushing Whispers", "Inevitable Defeat",
+    "Ironsoul", "Justicebringer", "Lothar's Edge", "Marrowstrike", "Mojo Masked Crusher",
+    "Mor'kosh, the Bloodreaver", "Mourning Malice", "Oathbinder, Charge of the Ranger-General",
+    "Orca-Hunter's Harpoon", "Oxheart", "Quel'Delar, Might of the Faithful", "Relentless Edge", "Shadow's Edge",
+    "Shadowmourne", "Sharpened Obsidian Edged Blade", "Stormedge", "The Jawbone", "Titansteel Destroyer",
+    "Tyrannical Beheader", "Voldrethar, Dark Blade of Oblivion", "Warmace of Menethil", "Sword of Justice",
+    "Edge of Oblivion", "Claymore of Ancient Power", "Runeblade of Demonstrable Power", "Stormrune Edge",
+    "Worldcarver", "Archon Glaive", "Hellion Glaive", "Ramaladni's Blade of Culling", "Cryptmaker",
+]
+_WARRIOR_ARMOUR_WOTLK = [e for e in PALADIN_RET_WOTLK if not _PALADINS_OWN.search(str(e)) and e not in _WARRIOR_TWOHAND] + [
+    # tier
+    "Heroes' Dreadnaught Helmet", "Valorous Dreadnaught Helmet", "Valorous Siegebreaker Helmet",
+    "Conqueror's Siegebreaker Helmet", "Wrynn's Helmet of Conquest", "Hellscream's Helmet of Conquest",
+    "Wrynn's Helmet of Triumph", "Hellscream's Helmet of Triumph", "Ymirjar Lord's Helmet",
+    "Sanctified Ymirjar Lord's Helmet", "Heroes' Dreadnaught Shoulderplates", "Valorous Dreadnaught Shoulderplates",
+    "Valorous Siegebreaker Shoulderplates", "Conqueror's Siegebreaker Shoulderplates",
+    "Wrynn's Shoulderplates of Conquest", "Hellscream's Shoulderplates of Conquest",
+    "Wrynn's Shoulderplates of Triumph", "Hellscream's Shoulderplates of Triumph", "Ymirjar Lord's Shoulderplates",
+    "Sanctified Ymirjar Lord's Shoulderplates", "Heroes' Dreadnaught Battleplate",
+    "Valorous Dreadnaught Battleplate", "Valorous Siegebreaker Battleplate", "Conqueror's Siegebreaker Battleplate",
+    "Wrynn's Battleplate of Conquest", "Hellscream's Battleplate of Conquest", "Wrynn's Battleplate of Triumph",
+    "Hellscream's Battleplate of Triumph", "Ymirjar Lord's Battleplate", "Sanctified Ymirjar Lord's Battleplate",
+    "Heroes' Dreadnaught Gauntlets", "Valorous Dreadnaught Gauntlets", "Valorous Siegebreaker Gauntlets",
+    "Conqueror's Siegebreaker Gauntlets", "Wrynn's Gauntlets of Conquest", "Hellscream's Gauntlets of Conquest",
+    "Wrynn's Gauntlets of Triumph", "Hellscream's Gauntlets of Triumph", "Ymirjar Lord's Gauntlets",
+    "Sanctified Ymirjar Lord's Gauntlets", "Heroes' Dreadnaught Legplates", "Valorous Dreadnaught Legplates",
+    "Valorous Siegebreaker Legplates", "Conqueror's Siegebreaker Legplates", "Wrynn's Legplates of Conquest",
+    "Hellscream's Legplates of Conquest", "Wrynn's Legplates of Triumph", "Hellscream's Legplates of Triumph",
+    "Ymirjar Lord's Legplates", "Sanctified Ymirjar Lord's Legplates",
+    # head
+    "Fire-Scorched Greathelm", "Guise of the Midgard Serpent", "Helmet of Wrath", "Helm of Thunderous Rampage",
+    "Faceplate of Thunderous Rampage", "Discarded Bag of Entrails", "Taldron's Short-Sighted Helm",
+    # neck
+    "Necklace of Arcane Spheres", "Broach of the Wailing Night", "Rimetooth Pendant",
+    # shoulders
+    "Spaulders of the Giant Lords", "Trollwoven Spaulders", "Shoulderpads of the Monolith",
+    "Duskstalker Shoulderpads", "Duskstalker Pauldrons", "Skinned Whelp Shoulders", "Twilight Scale Shoulders",
+    # back
+    "Shroud of Reverberation", "Drape of the Drakerider", "Cloak of the Silver Covenant",
+    "Cloak of Serrated Blades", "Cloak of the Untamed Predator", "Drape of the Untamed Predator",
+    "Might of the Ocean Serpent", "Recovered Scarlet Onslaught Cape",
+    # chest
+    "Chestplate of the Risen Soldier", "Breastplate of Frozen Pain", "Winter's Icy Embrace", "Titanium Razorplate",
+    "Armor of Shifting Shadows", "Vest of Shifting Shadows", "Ikfirus's Sack of Wonder",
+    "Castle Breaker's Battleplate", "Chestguard of the Frigid Noose",
+    # wrists
+    "Cast Iron Shackles", "Cuffs of Dark Shadows", "Bracers of Lost Sentiments", "Sinner's Bindings",
+    "Decimator's Armguards", "Bracers of the Silent Massacre", "Bracers of the Untold Massacre",
+    # hands
+    "Gauntlets of Combined Strength", "Bladebreaker Gauntlets", "Gauntlets of Ruthless Reprisal",
+    "Cat Burglar's Grips", "Gloves of the Dark Exile", "Throatrender Handguards",
+    # waist
+    "The General's Steel Girdle", "Flame-Bathed Steel Girdle", "Blistered Belt of Decay", "Strategist's Belt",
+    "Belt of the Titans", "Girdle of Embers", "Belt of Deathly Dominion", "Waistguard of Deathly Dominion",
+    "Girdle of the Impaler", "Belt of the Impaler", "Blood-Drinker's Girdle", "Vengeful Noose",
+    # legs
+    "Leggings of Discord", "Leggings of Innumerable Barbs", "Legplates of Bloody Reprisal",
+    "Legplates of Steel Implants", "Legplates of Double Strikes", "Infectious Skitterer Leggings",
+    "Legguards of the Lurking Threat", "Leggings of the Lurking Threat", "Leggings of Northern Lights",
+    "Ivory-Inlaid Leggings", "Legplates of Aetheric Strife",
+    # feet
+    "Spiked Titansteel Treads", "Rift Striders", "Death-Inured Sabatons", "Sabatons of Ruthless Judgment",
+    "Greaves of Ruthless Judgment", "Bone Drake's Enameled Boots", "Taldaram's Soft Slippers",
+    # rings
+    "Band of Frosted Thorns", "Hemorrhaging Circle", "Titanium Impact Band", "Sealing Ring of Grobbulus",
+    "Stained-Glass Shard Ring", "Metallic Loop of the Sufferer", "Strength of the Automaton", "Carnivorous Band",
+    "Gormok's Band", "Planestalker Band", "Planestalker Signet", "Saurfang's Cold-Forged Band",
+    # trinkets
+    "Incisor Fragment", "Deathbringer's Will", "Unidentifiable Organ", "Ick's Rotting Thumb",
+    # ranged
+    "Amanitar Skullbow", "Nesingwary 4000", "Pierce's Pistol", "Titanium Compound Bow", "Nerubian Conquerer",
+    "Drake-Mounted Crossbow", "Arrowsong", "Envoy of Mortality", "Final Voyage", "Twirling Blades", "Giant's Bane",
+    "Siren's Cry", "Skyforge Crossbow", "Death's Head Crossbow", "Talonstrike", "BRK-1000", "Fezzik's Autocannon",
+    "Shrapnel Star", "Njorndar Bone Bow", "Fal'inrush, Defender of Quel'thalas", "Windrunner's Heartseeker",
+    "Stakethrower",
+]
+WARRIOR_ARMS_WOTLK = _WARRIOR_ARMOUR_WOTLK + _WARRIOR_TWOHAND
+# Fury: a two-hander in each hand with Titan's Grip, Combat's one-handers until then
+WARRIOR_FURY_WOTLK = _WARRIOR_ARMOUR_WOTLK + ROGUE_COMBAT_WEAPONS_WOTLK
+WARRIOR_TG_WOTLK = WARRIOR_ARMS_WOTLK + ROGUE_COMBAT_WEAPONS_WOTLK
+# Protection: the paladin tank's, less its own, and Warcraft Tavern's Protection page
+WARRIOR_PROT_WOTLK = [e for e in PALADIN_PROT_WOTLK if not _PALADINS_OWN.search(str(e))] + [
+    # tier
+    "Heroes' Dreadnaught Greathelm", "Valorous Dreadnaught Greathelm", "Valorous Siegebreaker Greathelm",
+    "Conqueror's Siegebreaker Greathelm", "Wrynn's Greathelm of Conquest", "Hellscream's Greathelm of Conquest",
+    "Wrynn's Greathelm of Triumph", "Hellscream's Greathelm of Triumph", "Ymirjar Lord's Greathelm",
+    "Sanctified Ymirjar Lord's Greathelm", "Heroes' Dreadnaught Pauldrons", "Valorous Dreadnaught Pauldrons",
+    "Valorous Siegebreaker Pauldrons", "Conqueror's Siegebreaker Pauldrons", "Wrynn's Pauldrons of Conquest",
+    "Hellscream's Pauldrons of Conquest", "Wrynn's Pauldrons of Triumph", "Hellscream's Pauldrons of Triumph",
+    "Ymirjar Lord's Pauldrons", "Sanctified Ymirjar Lord's Pauldrons", "Heroes' Dreadnaught Breastplate",
+    "Valorous Dreadnaught Breastplate", "Valorous Siegebreaker Breastplate", "Conqueror's Siegebreaker Breastplate",
+    "Wrynn's Breastplate of Conquest", "Hellscream's Breastplate of Conquest", "Wrynn's Breastplate of Triumph",
+    "Hellscream's Breastplate of Triumph", "Ymirjar Lord's Breastplate", "Sanctified Ymirjar Lord's Breastplate",
+    "Heroes' Dreadnaught Handguards", "Valorous Dreadnaught Handguards", "Valorous Siegebreaker Handguards",
+    "Conqueror's Siegebreaker Handguards", "Wrynn's Handguards of Conquest", "Hellscream's Handguards of Conquest",
+    "Wrynn's Handguards of Triumph", "Hellscream's Handguards of Triumph", "Ymirjar Lord's Handguards",
+    "Sanctified Ymirjar Lord's Handguards", "Heroes' Dreadnaught Legguards", "Valorous Dreadnaught Legguards",
+    "Valorous Siegebreaker Legguards", "Conqueror's Siegebreaker Legguards", "Wrynn's Legguards of Conquest",
+    "Hellscream's Legguards of Conquest", "Wrynn's Legguards of Triumph", "Hellscream's Legguards of Triumph",
+    "Ymirjar Lord's Legguards", "Sanctified Ymirjar Lord's Legguards",
+    # armor
+    "Helm of the Ley-Guardian", "Helm of Wrath", "Faceguard of Wrath", "Betrayer's Choker",
+    "Shoulderguards of the Solemn Watch", "Cloak of Peaceful Resolutions",
+    "Gauntlets of the Royal Watch", "Gauntlets of the Iron Furnace", "Black Spire Sabatons",
+    "Undiminished Battleplate",
+    # rings and trinkets
+    "The General's Heart", "Mjolnir Runestone", "Grim Toll", "Unidentifiable Organ",
+    # weapons
+    "Split Greathammer", "Caress of Insanity", "Vulmir, the Northern Tempest", "Crygil's Discarded Plate Panel",
+    # ranged
+    "Armor Plated Combat Shotgun", "Accursed Bow of the Elite", "Nerubian Conquerer", "Titanium Compound Bow",
+    "Spinning Fate", "Envoy of Mortality", "Veranus' Bane", "Magnetized Projectile Emitter", "Twirling Blades",
+    "Avalanche", "Rifle of the Platinum Guard", "Blades of the Sable Cross", "Frenzystrike Longbow",
+    "Dreamhunter's Carbine", "Rowan's Rifle of Silver Bullets",
+]
+
+
+
+
+
+
+
+
+
+
+
+# The guide's picks for each warrior spec, by stage, against the values the harness gives their rivals at level 80
+# (each side's name of a Trial of the Crusader piece alike): Naxxramas's, Ulduar's, the Trial's Tier 9 and the
+# rest, Icecrown's Tier 10 and the Ruby Sanctum's. Fury's serve it with and without Titan's Grip.
+WARRIOR_ARMS_FLOORS_WOTLK = {
+    "Ashen Band of Endless Vengeance": 570, "Astrylian's Sutured Cinch": 665, "Belt of Deathly Dominion": 575,
+    "Bracers of the Silent Massacre": 425, "Bracers of the Untold Massacre": 425, "Brann's Sealing Ring": 375,
+    "Brann's Signet Ring": 405, "Collar of Ceaseless Torment": 395, "Collar of Unending Torment": 395,
+    "Conqueror's Siegebreaker Battleplate": 660, "Conqueror's Siegebreaker Gauntlets": 500,
+    "Conqueror's Siegebreaker Shoulderplates": 540, "Dark Matter": 260, "Deathbringer's Will": 275,
+    "Drape of the Faceless General": 360, "Dual-blade Butcher": 3270, "Favor of the Dragon Queen": 325,
+    "Frostbrood Sapphire Ring": 505, "Gauntlets of Bitter Reprisal": 575, "Girdle of Razuvious": 415,
+    "Gloves of Bitter Reprisal": 575, "Greatring of Collision": 295, "Grim Toll": 175,
+    "Hellscream's Battleplate of Triumph": 795, "Icewalker Treads": 580, "Iron-Spring Jumpers": 480,
+    "Justicebringer": 3270, "Lana'thel's Chain of Flagellation": 480, "Leggings of Northern Lights": 910,
+    "Legguards of Cunning Deception": 685, "Legplates of Double Strikes": 605, "Mjolnir Runestone": 250,
+    "Penumbra Pendant": 500, "Ruthlessness": 295, "Sanctified Ymirjar Lord's Battleplate": 955,
+    "Sanctified Ymirjar Lord's Helmet": 885, "Sanctified Ymirjar Lord's Shoulderplates": 705,
+    "Sharpened Twilight Scale": 280, "Sylvanas' Cunning": 530, "Toskk's Maximized Wristguards": 510,
+    "Treads of the Icewalker": 580, "Valorous Dreadnaught Battleplate": 640, "Valorous Dreadnaught Gauntlets": 470,
+    "Vereesa's Dexterity": 530, "Waistguard of Deathly Dominion": 575, "Whispering Fanged Skull": 265,
+    "Wristbands of the Sentinel Huntress": 345, "Wrynn's Battleplate of Triumph": 795,
+}
+WARRIOR_FURY_TG_FLOORS_WOTLK = {
+    "Aldriana's Gloves of Secrecy": 680, "Ashen Band of Endless Vengeance": 580, "Astrylian's Sutured Cinch": 650,
+    "Band of Callous Aggression": 375, "Band of the Violent Temperment": 375, "Bracers of the Silent Massacre": 425,
+    "Bracers of the Untold Massacre": 425, "Brann's Signet Ring": 360, "Catastrophe": (0, 1690),
+    "Charge of the Demon Lord": 400, "Charge of the Eredar": 400, "Conqueror's Siegebreaker Battleplate": 635,
+    "Dark Matter": 250, "Deathbringer's Will": 275, "Drape of the Faceless General": 370, "Dual-blade Butcher": 2485,
+    "Envoy of Mortality": 220, "Favor of the Dragon Queen": 335, "Frostbrood Sapphire Ring": 510,
+    "Gauntlets of Bitter Reprisal": 575, "Gloves of Bitter Reprisal": 575, "Greatring of Collision": 305,
+    "Grievance": (0, 1690), "Grim Toll": 175, "Hellscream's Battleplate of Triumph": 785, "Justicebringer": 2485,
+    "Legguards of Cunning Deception": 670, "Mjolnir Runestone": 260, "Pendulum of Infinity": 380,
+    "Penumbra Pendant": 500, "Ring of Callous Aggression": 375, "Ring of Invincibility": 305,
+    "Ring of the Violent Temperament": 375, "Sanctified Ymirjar Lord's Battleplate": 940,
+    "Sanctified Ymirjar Lord's Helmet": 890, "Sanctified Ymirjar Lord's Shoulderplates": 690,
+    "Shadowvault Slayer's Cloak": 460, "Sharpened Twilight Scale": 280, "Shoulderplates of the Celestial Watch": 530,
+    "Sindragosa's Cruel Claw": 480, "Sinner's Bindings": 345, "Stalk-Skin Belt": 415, "Starfall Girdle": 535,
+    "Sylvanas' Cunning": 515, "Toskk's Maximized Wristguards": 515, "Umbrage Armbands": 535,
+    "Valorous Dreadnaught Legplates": 615, "Vereesa's Dexterity": 515, "Whispering Fanged Skull": 265,
+    "Wrynn's Battleplate of Triumph": 785,
+}
+WARRIOR_PROT_FLOORS_WOTLK = {
+    "Bile-Encrusted Medallion": 360, "Conqueror's Siegebreaker Legguards": 620, "Dreadscale Armguards": 355,
+    "Dreadscale Bracers": 355, "Fate's Clutch": 310, "Gatekeeper": 235, "Hellscream Slicer": 630,
+    "Petrified Twilight Scale": 210, "Platinum Mesh Cloak": 235, "Sanctified Ymirjar Lord's Breastplate": 795,
+    "Sanctified Ymirjar Lord's Handguards": 570, "Sanctified Ymirjar Lord's Pauldrons": 585,
+    "Signet of the Impregnable Fortress": 235, "Stormpike Cleaver": 630, "Valorous Dreadnaught Breastplate": 515,
+    "Valorous Dreadnaught Handguards": 380, "Valorous Dreadnaught Pauldrons": 385,
+}
+
 CURATED = {
+    "WARRIOR_ARMS": _floors(WARRIOR_ARMS_WOTLK, WARRIOR_ARMS_FLOORS_WOTLK),
+    "WARRIOR_FURY": _floors(WARRIOR_FURY_WOTLK, {k: v for k, v in WARRIOR_FURY_TG_FLOORS_WOTLK.items()
+                                                  if k not in _WARRIOR_TWOHAND}),
+    "WARRIOR_FURY_TG": _floors(WARRIOR_TG_WOTLK, WARRIOR_FURY_TG_FLOORS_WOTLK),
+    "WARRIOR_PROT": _floors(WARRIOR_PROT_WOTLK, WARRIOR_PROT_FLOORS_WOTLK),
     "WARLOCK_SHADOW": _floors(WARLOCK_COMMON_WOTLK, WARLOCK_SHADOW_FLOORS_WOTLK), "WARLOCK_DEMO": _floors(WARLOCK_COMMON_WOTLK, WARLOCK_DEMO_FLOORS_WOTLK), "WARLOCK_FIRE": _floors(WARLOCK_COMMON_WOTLK, WARLOCK_FIRE_FLOORS_WOTLK),
     "DRUID_BALANCE": _floors(DRUID_BALANCE_WOTLK, DRUID_BALANCE_FLOORS_WOTLK), "DRUID_CAT": _floors(DRUID_CAT_WOTLK, DRUID_CAT_FLOORS_WOTLK), "DRUID_BEAR": _floors(DRUID_BEAR_WOTLK, DRUID_BEAR_FLOORS_WOTLK),
     "DRUID_RESTO": _floors(DRUID_RESTO_WOTLK, DRUID_RESTO_FLOORS_WOTLK),
@@ -1926,7 +2114,18 @@ _WARLOCK_GEMS = {
     "WARLOCK_DEMO": dict(_MAGE_GEMS, yellow=[Cheaper("Reckless Ametrine", "Reckless Monarch Topaz")]),
     "WARLOCK_FIRE": _MAGE_GEMS,
 }
+# Warriors, Warcraft Tavern's. Arms: strength (Bold) in red, strength and crit (Inscribed) in yellow; Fury: armor
+# penetration (Fractured) in red, the same yellow; a Tear for the meta gem's blue; Relentless Earthsiege Diamond.
+# Protection: the paladin tank's
+_WARRIOR_GEMS = {
+    "WARRIOR_ARMS": _PALADIN_GEMS["PALADIN_RET"],
+    "WARRIOR_FURY": dict(_PALADIN_GEMS["PALADIN_RET"],
+                         red=["Fractured Dragon's Eye", Cheaper("Fractured Cardinal Ruby", "Fractured Scarlet Ruby")]),
+    "WARRIOR_PROT": _PALADIN_GEMS["PALADIN_PROT"],
+}
+_WARRIOR_GEMS["WARRIOR_FURY_TG"] = _WARRIOR_GEMS["WARRIOR_FURY"]
 GEMS = {
+    **_WARRIOR_GEMS,
     **_WARLOCK_GEMS,
     **_PALADIN_GEMS,
     **_DRUID_GEMS,
@@ -2057,7 +2256,23 @@ _WARLOCK_CONSUMABLES = {
     "WARLOCK_DEMO": _warlock("Grand Spellstone", "Create Spellstone", _FLAME_CAP),
     "WARLOCK_FIRE": _warlock("Grand Firestone", "Create Firestone", _FLAME_CAP),
 }
+# Warriors, Warcraft Tavern's, keeping what The Burning Crusade's lists carry. Arms and Fury: Flask of Endless Rage
+# (Elixir of Mighty Strength the cheaper choice), a stone for the weapon, Hearty Rhino until the armor penetration
+# cap (Dragonfin Filet's strength after, Fish Feast for a group), Indestructible Potion before the pull (Armored to
+# the Teeth turns its armor into attack power), Potion of Speed in the fight, a healing potion. Protection: the
+# paladin tank's with a stone in place of the wizard oil
+_STONES = [("Adamantite Sharpening Stone", "Put it on your weapon."), ("Adamantite Weightstone", "Put it on your weapon.")]
+_WARRIOR_DPS = [Cheaper("Flask of Endless Rage", "Elixir of Mighty Strength"), _STONES,
+                Feast(("Hearty Rhino", "Armor penetration: until you reach its cap, then Dragonfin Filet (strength)."),
+                      ("Fish Feast", "Attack power, for your whole group: any cook makes it.")),
+                ("Indestructible Potion", "Drink it just before the pull: its armor gives you attack power (Armored to the Teeth)."),
+                ("Potion of Speed", "Your one potion in the fight."), "Runic Healing Potion"]
+_WARRIOR_CONSUMABLES = {
+    "WARRIOR_ARMS": _WARRIOR_DPS, "WARRIOR_FURY": _WARRIOR_DPS, "WARRIOR_FURY_TG": _WARRIOR_DPS,
+    "WARRIOR_PROT": [_STONES if e[0] == "Superior Wizard Oil" else e for e in _PALADIN_CONSUMABLES["PALADIN_PROT"]],
+}
 CONSUMABLES = {
+    **_WARRIOR_CONSUMABLES,
     **_WARLOCK_CONSUMABLES,
     **_PALADIN_CONSUMABLES,
     **_DRUID_CONSUMABLES,
@@ -2139,6 +2354,12 @@ ENCHANT_PROCS["Black Magic"].update(WARLOCK_SHADOW=165, WARLOCK_DEMO=150, WARLOC
 for _w in ("WARLOCK_SHADOW", "WARLOCK_DEMO", "WARLOCK_FIRE"):
     ENCHANT_PROCS["Lightweave Embroidery"][_w] = 68
 ENCHANT_PROCS["Hyperspeed Accelerators"].update(WARLOCK_SHADOW=64, WARLOCK_DEMO=60, WARLOCK_FIRE=58)
+# Warriors: as Retribution's and the paladin tank's
+for _w in ("WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_FURY_TG"):
+    ENCHANT_PROCS["Berserking"][_w] = 120
+    ENCHANT_PROCS["Swordguard Embroidery"][_w] = 105
+    ENCHANT_PROCS["Hyperspeed Accelerators"][_w] = 92
+ENCHANT_PROCS["Mongoose"]["WARRIOR_PROT"] = 50
 # Bosses a script brings in that simply turn up as the encounter goes (no note needed): the Trials' bosses, Halls
 # of Reflection's, Onyxia, Yogg-Saron, Sindragosa, Tyrannus and the Violet Hold's Cyanigosa
 EVENT_BOSSES = {
