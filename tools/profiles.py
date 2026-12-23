@@ -41,6 +41,10 @@ HEALER_WOTLK = dict(sp=1.0, heal=1.0, crit=0.5, scrit=0.5, haste=0.7, shaste=0.7
 # stamina, then avoidance, block value, expertise and hit for threat
 TANK_WOTLK = dict(sta=1.0, armor=0.05, **{"def": 1.3}, dodge=1.0, parry=0.9, block=0.5, bv=0.5, hit=0.5, mhit=0.5,
                   exp=0.7, agi=0.5, str=0.5)
+# Wrath's Enhancement (Warcraft Tavern's Standard build): agility and intellect both give attack power (Mental
+# Dexterity), haste, hit to the spells' cap, expertise; spell power little next to its Spellhance build
+SHAMAN_ENH_WOTLK = dict(MELEE_WOTLK, agi=1.6, str=1.1, int=1.1, haste=1.5, mhaste=1.5, crit=0.9, mcrit=0.9, arp=0.6, exp=1.6,
+                        sp=0.4)
 # Wrath's Fury, with one-handers or Titan's Grip
 WARRIOR_FURY_WOTLK = dict(MELEE_WOTLK, str=2.4, agi=1.4, crit=1.35, mcrit=1.35, arp=1.5, haste=1.0, mhaste=1.0, armor=0.03,
                           dps=8, odps=4.5, rdps=0.3)
@@ -167,20 +171,26 @@ PROFILES = {
                        w=w(CASTER, int=0.4, mp5=0.6, crit=0.8, scrit=0.8, nature=1.0, fire=0.3, frost=0.3),
                        # 3.3.5's Elemental: Lightning Bolt (nature), Lava Burst and Flame Shock (fire)
                        wtbc=w(CASTER_TBC, int=0.35, mp5=0.6, crit=0.8, scrit=0.8, haste=0.8, shaste=0.8, nature=1.0,
-                              fire=0.5, frost=0.3)),
+                              fire=0.5, frost=0.3),
+                       # Wrath: hit to its cap, then haste, spell power, crit (Lava Burst always crits with Flame Shock up)
+                       wwotlk=w(CASTER_WOTLK, haste=1.0, shaste=1.0, crit=0.6, scrit=0.6, int=0.25, mp5=0.3)),
     "SHAMAN_ENH": dict(cls="SHAMAN", name="Enhancement", role="Melee damage", weapons="2h", ranged="relic",
                        w=w(MELEE, str=2.0, agi=1.3, int=0.2, dps=12),
                        # 3.3.5: part of your attack power becomes spell power (Mental Quickness) for shocks and bolts
-                       wtbc=w(MELEE_TBC, agi=1.3, str=1.1, int=0.3, sp=0.3, dps=12)),
+                       wtbc=w(MELEE_TBC, agi=1.3, str=1.1, int=0.3, sp=0.3, dps=12),
+                       wwotlk=w(SHAMAN_ENH_WOTLK, dps=12)),
     # with the Dual Wield talent: a one-hander in each hand, and slow ones: Stormstrike counts a dagger's attack
     # power at 1.7 speed, Windfury and Lava Lash hit for a whole swing, so a quick weapon loses up to a fifth
     "SHAMAN_ENH_DW": dict(cls="SHAMAN", name="Enhancement (Dual Wield)", role="Melee damage", weapons="dw",
                           ranged="relic", speed={"mh": (2.6, 0.2, "slow", 0.2), "oh": (2.6, 0.2, "slow", 0.2)},
                           w=w(MELEE, str=2.0, agi=1.3, int=0.2, dps=10, odps=5),
-                          wtbc=w(MELEE_TBC, agi=1.3, str=1.1, int=0.3, sp=0.3, dps=9, odps=7)),
+                          wtbc=w(MELEE_TBC, agi=1.3, str=1.1, int=0.3, sp=0.3, dps=9, odps=7),
+                          wwotlk=w(SHAMAN_ENH_WOTLK, dps=9, odps=7)),
     "SHAMAN_RESTO": dict(cls="SHAMAN", name="Restoration", role="Healer", weapons="caster", ranged="relic",
                          w=w(HEALER, int=0.7, spi=0.2, mp5=1.6),
-                         wtbc=w(HEALER_TBC, int=0.7, spi=0.2, mp5=1.2, haste=0.7, shaste=0.7, crit=0.5, scrit=0.5)),
+                         wtbc=w(HEALER_TBC, int=0.7, spi=0.2, mp5=1.2, haste=0.7, shaste=0.7, crit=0.5, scrit=0.5),
+                         # Wrath: haste first (Chain Heal), then spell power, mana per 5 seconds, crit; spirit does nothing
+                         wwotlk=w(HEALER_WOTLK, haste=1.1, shaste=1.1, mp5=0.9, crit=0.5, scrit=0.5, int=0.4, spi=0.0)),
     # Arcane casts arcane (Arcane Blast, Arcane Missiles); Arcane Mind and Mind Mastery make intellect worth more,
     # and Molten Armor's glyph turns spirit into crit. Fire (Fireball or Frostfire Bolt, Living Bomb, Pyroblast)
     # leans on crit through Ignite and Hot Streak; Frost (Frostbolt) on crit through Shatter. Wrath's (Warcraft

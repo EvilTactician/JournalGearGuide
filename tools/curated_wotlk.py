@@ -2021,7 +2021,379 @@ WARRIOR_PROT_FLOORS_WOTLK = {
     "Valorous Dreadnaught Handguards": 380, "Valorous Dreadnaught Pauldrons": 385,
 }
 
+# Shamans, Warcraft Tavern's pages for every phase from fresh 80 to the Ruby Sanctum.
+# Tier 9 comes as Nobundo's (Alliance) and Thrall's (Horde).
+# Enhancement: Warcraft Tavern's Standard build (attack power; its Spellhance picks are a caster's)
+_SHAMAN_ENH_ARMOUR = [
+    "Heroes' Earthshatter Faceguard", "Valorous Earthshatter Faceguard", "Valorous Worldbreaker Faceguard",
+    "Conqueror's Worldbreaker Faceguard", "Nobundo's Faceguard of Conquest", "Thrall's Faceguard of Conquest",
+    "Nobundo's Faceguard of Triumph", "Thrall's Faceguard of Triumph", "Frost Witch's Faceguard",
+    "Sanctified Frost Witch's Faceguard", "Heroes' Earthshatter Shoulderguards",
+    "Valorous Earthshatter Shoulderguards", "Valorous Worldbreaker Shoulderguards",
+    "Conqueror's Worldbreaker Shoulderguards", "Nobundo's Shoulderguards of Conquest",
+    "Thrall's Shoulderguards of Conquest", "Nobundo's Shoulderguards of Triumph",
+    "Thrall's Shoulderguards of Triumph", "Frost Witch's Shoulderguards", "Sanctified Frost Witch's Shoulderguards",
+    "Heroes' Earthshatter Chestguard", "Valorous Earthshatter Chestguard", "Valorous Worldbreaker Chestguard",
+    "Conqueror's Worldbreaker Chestguard", "Nobundo's Chestguard of Conquest", "Thrall's Chestguard of Conquest",
+    "Nobundo's Chestguard of Triumph", "Thrall's Chestguard of Triumph", "Frost Witch's Chestguard",
+    "Sanctified Frost Witch's Chestguard", "Heroes' Earthshatter Grips", "Valorous Earthshatter Grips",
+    "Valorous Worldbreaker Grips", "Conqueror's Worldbreaker Grips", "Nobundo's Grips of Conquest",
+    "Thrall's Grips of Conquest", "Nobundo's Grips of Triumph", "Thrall's Grips of Triumph", "Frost Witch's Grips",
+    "Sanctified Frost Witch's Grips", "Heroes' Earthshatter War-Kilt", "Valorous Earthshatter War-Kilt",
+    "Valorous Worldbreaker War-Kilt", "Conqueror's Worldbreaker War-Kilt", "Nobundo's War-Kilt of Conquest",
+    "Thrall's War-Kilt of Conquest", "Nobundo's War-Kilt of Triumph", "Thrall's War-Kilt of Triumph",
+    "Frost Witch's War-Kilt", "Sanctified Frost Witch's War-Kilt", "Collar of Dissolution",
+    "Hammerhead Sharkskin Cloak", "Slime Stream Bands", "Torn Web Wrapping", "Pack-Ice Striders",
+    "Inscribed Band of the Kirin Tor", "Surge Needle Ring", "Meteorite Whetstone", "Mirror of Truth",
+    "Titansteel Spellblade", "Pride", "Blue Aspect Helm", "Wyrmrest Necklace of Power", "Drape of the Deadly Foe",
+    "Boots of the Great Construct", "Strong-Handed Ring", "Wraith Strike", "The Stray", "Boundless Gaze",
+    "Pendulum of Infinity", "Nymph Heart Charm", "Shoulderpads of the Intruder", "Drape of Icy Intent",
+    "Drape of the Lithe", "Solar Bindings", "Frost-bound Chain Bracers", "Bindings of Winter Gale",
+    "Gloves of the Steady Hand", "Belt of Dragons", "Belt of the Ardent Marksman", "Greaves of Swift Vengeance",
+    "Tempered Mercury Greaves", "Metallic Loop of the Sufferer", "Loop of the Agile", "Comet's Trail",
+    "Dark Matter", "Golden Saronite Dragon", "Caress of Insanity", "Mimiron's Flight Goggles",
+    "Circlet of True Sight", "Arc-Scorched Helmet", "Choker of the Abyss", "Ancient Pendant of Arathor",
+    "Brilliant Hailstone Amulet", "Mantle of Fiery Vengeance", "Ironaya's Discarded Mantle",
+    "Pauldrons of Concealed Loathing", "Helm of the Furnace Master", "Crown of Ten Storms", "Charge of the Eredar",
+    "Charge of the Demon Lord", "Collar of Ceaseless Torment", "Collar of Unending Torment",
+    "Sparkling Onyxia Tooth Pendant", "Snowserpent Mail Helm", "Precious's Putrid Collar", "Wodin's Lucky Necklace",
+    "Dual-Bladed Pauldrons", "Shadowvault Slayer's Cloak", "Drape of the Untamed Predator",
+    "Cloak of the Untamed Predator", "Carapace of Forgotten Kings", "Hauberk of a Thousand Cuts",
+    "Umbrage Armbands", "Scourge Hunter's Vambraces", "Icecrown Rampart Bracers", "Anub'ar Stalker's Gloves",
+    "Nerub'ar Stalker's Cord", "Blood-Drinker's Girdle", "Astrylian's Sutured Cinch", "Gangrenous Leggings",
+    "Treads of the Wasteland", "Wyrmwing Treads", "Signet of Twilight", "Ashen Band of Endless Vengeance",
+    "Band of the Bone Colossus", "Frostbrood Sapphire Ring", "Sharpened Twilight Scale", "Deathbringer's Will",
+    "Havoc's Call, Blade of Lordaeron Kings", "Keleseth's Seducer", "Treacherous Shoulderpads",
+    "Shoulderpads of the Infamous Knave", "Shoulders of Misfortune", "Shoulderpads of the Monolith",
+    "Pauldrons of the Timeless Hunter", "Pauldrons of the Shadow Hunter", "Drape of the Faceless General",
+    "Winter's Frigid Embrace", "Shawl of the Shattered Giant", "Cloak of Mastery", "Vereesa's Dexterity",
+    "Sylvanas' Cunning", "Cloak of the Silver Covenant", "Cloak of Serrated Blades", "Chestguard of the Lasher",
+    "Tunic of the Limber Stalker", "Chestguard of the Ravenous Fiend", "Chestguard of Flagrant Prowess",
+    "Embrace of the Gladiator", "Chestguard of Insidious Intent", "Breastplate of Cruel Intent",
+    "Cuirass of Cruel Intent", "Cuirass of Calamitous Fate", "Fluxing Energy Coils",
+    "Bracers of the Smothering Inferno", "Armbands of the Wary Lookout", "Wristguards of Ceaseless Regret",
+    "Armbands of the Northern Stalker", "Bracers of the Northern Stalker", "Crusader's Dragonscale Bracers",
+    "Bracers of Dark Determination", "Armbands of Dark Determination", "Bracers of the Untold Massacre",
+    "Bracers of the Silent Massacre", "Gloves of Taut Grip", "Gloves of the Dark Exile",
+    "Rusted-Link Spiked Gauntlets", "Soul-Devouring Cinch", "Belt of the Blood Pit", "Nimble Climber's Belt",
+    "Belt of Merciless Cruelty", "Belt of Fierce Competition", "Waistguard of the Creator",
+    "Belt of the Merciless Killer", "Belt of the Pitiless Killer", "Belt of Deathly Dominion",
+    "Waistguard of Deathly Dominion", "Leggings of the Insatiable", "Leggings of Swift Reflexes",
+    "Leggings of Brazen Trespass", "Darkcore Leggings", "Leggings of the Tireless Sentry",
+    "Leggings of the Broken Beast", "Legwraps of the Broken Beast", "Legguards of the Lurking Threat",
+    "Leggings of the Lurking Threat", "Boots of Living Scale", "Boots of Unsettled Prey", "Treads of the Invader",
+    "Scale Boots of the Outlander", "Treads of Dismal Fortune", "Sentinel Scouting Greaves",
+    "Warsong Poacher's Greaves", "Sabatons of Ruthless Judgment", "Greaves of Ruthless Judgment", "Acidmaw Boots",
+    "Acidmaw Treads", "Etched Band of the Kirin Tor", "Band of Draconic Guile", "Sinner's Confession",
+    "Uruka's Band of Zeal", "Brann's Signet Ring", "Brann's Sealing Ring", "Ring of Callous Aggression",
+    "Band of Callous Aggression", "Planestalker Signet", "Planestalker Band", "Band of Lights", "Mjolnir Runestone",
+    "Pyrite Infuser", "Banner of Victory", "Blood of the Old God", "Death's Verdict", "Death's Choice",
+    "The Masticator", "Stormtip", "Bloodcrush Cudgel", "Spectral Kris", "Aledar's Battlestar",
+    "Vulmir, the Northern Tempest", "Remorseless", "Cudgel of the Damned", "Stormpike Cleaver", "Hellscream Slicer",
+    "The Lion's Maw", "Frostblade Hatchet", "The Grinder", "Blackhorn Bludgeon", "Eyes of Bewilderment",
+    "Frayed Scoundrel's Cap", "Horns of the Spurned Val'kyr", "Geistlord's Punishment Sack",
+    "Taldron's Short-Sighted Helm", "Arcane Loops of Anger", "Barbed Ymirheim Choker", "Coil of Missing Gems",
+    "Sindragosa's Cruel Claw", "Rimetooth Pendant", "Spurned Val'kyr Shoulderguards",
+    "Shoulderpads of the Morbid Ritual", "Cultist's Bloodsoaked Spaulders", "Accursed Crawling Cape",
+    "Recovered Scarlet Onslaught Cape", "Frostsworn Bone Chestpiece", "Choking Hauberk", "Blackened Geist Ribs",
+    "Ikfirus's Sack of Wonder", "Longstrider's Vest", "Essence of Suffering", "Chewed Leather Wristguards",
+    "Gondria's Spectral Bracer", "Gloves of the Endless Dark", "Hoarfrost Gauntlets", "Carpal Tunnelers",
+    "Handgrips of Frost and Sleet", "Belt of Rotted Fingernails", "Scabrous Zombie Leather Belt",
+    "Band of the Night Raven", "Linked Scourge Vertebrae", "Fleshwerk Leggings", "Frostsworn Bone Leggings",
+    "Legguards of the Twisted Dream", "Leggings of Northern Lights", "Draconic Bonesplinter Legguards",
+    "Rock-Steady Treads", "Footpads of Impending Death", "Spiked Toestompers", "Muddied Boots of Brill",
+    "Frostbitten Fur Boots", "Runed Band of the Kirin Tor", "Seal of the Twilight Queen",
+    "Saurfang's Cold-Forged Band", "Seal of Many Mouths", "Needle-Encrusted Scorpion", "Whispering Fanged Skull",
+    "Herkuml War Token", "Nighttime", "Black Icicle", "Seven-Fingered Claws", "Blood Weeper",
+    "Frost Giant's Cleaver", "Heaven's Fall, Kryss of a Thousand Lies", "Rib Spreader", "Bloodsipper",
+    # totems, in the guide's order: what they do isn't a stat
+    ("Totem of Splintering", 50), ("Totem of Dueling", 60), ("Furious Gladiator's Totem of Indomitability", 70),
+    ("Totem of Quaking Earth", 90), ("Totem of Electrifying Wind", 95), ("Totem of the Avalanche", 110),
+    ("Bizuri's Totem of Shattered Ice", 120),
+]
+# (two-handers until Dual Wield is learned: the one-handers' own values are for a pair)
+_SHAMAN_ONEHAND = {"Wraith Strike", "The Stray", "Golden Saronite Dragon", "Caress of Insanity", "Remorseless",
+                   "Cudgel of the Damned", "Stormpike Cleaver", "Hellscream Slicer",
+                   "Havoc's Call, Blade of Lordaeron Kings", "Keleseth's Seducer"}
+SHAMAN_ENH_WOTLK = _SHAMAN_ENH_ARMOUR + [
+    "Betrayer of Humanity", "Catastrophe", "Colossal Skull-Clad Cleaver", "Death's Bite", "Demise",
+    "Dual-blade Butcher", "Edge of Ruin", "Garfrost's Two-Ton Hammer", "Grievance", "Hammer of Crushing Whispers",
+    "Inevitable Defeat", "Ironsoul", "Justicebringer", "Lothar's Edge", "Mojo Masked Crusher",
+    "Mor'kosh, the Bloodreaver", "Oxheart", "Stormedge", "The Jawbone", "Titansteel Destroyer",
+    "Tyrannical Beheader", "Warmace of Menethil", "Edge of Oblivion", "Worldcarver", "Ramaladni's Blade of Culling",
+    "Cryptmaker",
+]
+SHAMAN_ENH_DW_WOTLK = _SHAMAN_ENH_ARMOUR
+SHAMAN_ELE_WOTLK = [
+    "Heroes' Earthshatter Helm", "Valorous Earthshatter Helm", "Valorous Worldbreaker Helm",
+    "Conqueror's Worldbreaker Helm", "Nobundo's Helm of Conquest", "Thrall's Helm of Conquest",
+    "Nobundo's Helm of Triumph", "Thrall's Helm of Triumph", "Frost Witch's Helm", "Sanctified Frost Witch's Helm",
+    "Heroes' Earthshatter Shoulderpads", "Valorous Earthshatter Shoulderpads", "Valorous Worldbreaker Shoulderpads",
+    "Conqueror's Worldbreaker Shoulderpads", "Nobundo's Shoulderpads of Conquest",
+    "Thrall's Shoulderpads of Conquest", "Nobundo's Shoulderpads of Triumph", "Thrall's Shoulderpads of Triumph",
+    "Frost Witch's Shoulderpads", "Sanctified Frost Witch's Shoulderpads", "Heroes' Earthshatter Hauberk",
+    "Valorous Earthshatter Hauberk", "Valorous Worldbreaker Hauberk", "Conqueror's Worldbreaker Hauberk",
+    "Nobundo's Hauberk of Conquest", "Thrall's Hauberk of Conquest", "Nobundo's Hauberk of Triumph",
+    "Thrall's Hauberk of Triumph", "Frost Witch's Hauberk", "Sanctified Frost Witch's Hauberk",
+    "Heroes' Earthshatter Gloves", "Valorous Earthshatter Gloves", "Valorous Worldbreaker Gloves",
+    "Conqueror's Worldbreaker Gloves", "Nobundo's Gloves of Conquest", "Thrall's Gloves of Conquest",
+    "Nobundo's Gloves of Triumph", "Thrall's Gloves of Triumph", "Frost Witch's Gloves",
+    "Sanctified Frost Witch's Gloves", "Heroes' Earthshatter Kilt", "Valorous Earthshatter Kilt",
+    "Valorous Worldbreaker Kilt", "Conqueror's Worldbreaker Kilt", "Nobundo's Kilt of Conquest",
+    "Thrall's Kilt of Conquest", "Nobundo's Kilt of Triumph", "Thrall's Kilt of Triumph", "Frost Witch's Kilt",
+    "Sanctified Frost Witch's Kilt", "Electroflux Sight Enhancers", "Brood Plague Helmet", "Necklace of Taldaram",
+    "Titanium Spellshock Necklace", "Mantle of Discarded Ways", "Deathchill Cloak", "Ancient Dragon Spirit Cape",
+    "Ebonweave Robe", "Limb Regeneration Bracers", "Bands of Channeled Energy", "Fiery Obelisk Handguards",
+    "Mail Girdle of the Audient Earth", "Slad'ran's Coiled Cord", "Legguards of Nature's Power",
+    "Revenant's Treads", "Sabatons of the Ages", "Annhylde's Ring", "The Prospector's Prize", "Band of Guile",
+    "Sundial of the Exiled", "Darkmoon Card: Greatness", "Forge Ember", "Mark of the War Prisoner",
+    "Titansteel Guardian", "War Mace of Unrequited Love", "Gavel of the Fleshcrafter", "Zom's Crackling Bulwark",
+    "Facade Shield of Glyphs", "Wyrmrest Necklace of Power", "Pennant Cloak", "Fallout Impervious Tunic",
+    "Bands of Mutual Respect", "Benefactor's Gauntlets", "Girdle of Recuperation", "Cincture of Polarity",
+    "Leggings of the Wanton Spellcaster", "Eruption-Scarred Boots", "Signet of Manifested Pain",
+    "Signet of the Malevolent", "Ring of the Fated", "Dying Curse", "Torch of Holy Fire", "Voice of Reason",
+    "Collar of the Wyrmhunter", "Helm of Veiled Energies", "Pendant of the Shallow Grave", "Pendant of Fiery Havoc",
+    "Sapphire Amulet of Renewal", "Observer's Mantle", "Drape of Mortal Downfall", "Sunglimmer Cloak",
+    "Breastplate of the Stoneshaper", "Bindings of Winter Gale", "Grasps of Reason", "Bracers of Unleashed Magic",
+    "Pharos Gloves", "Gloves of Whispering Winds", "Runeshaper's Gloves", "Star-beaded Clutch",
+    "Belt of the Fallen Wyrm", "Starwatcher's Binding", "Leggings of the Enslaved Idol",
+    "Treads of the False Oracle", "Boots of Fiery Resolution", "Spellslinger's Slippers", "Conductive Seal",
+    "Nebula Band", "Starshine Circle", "Pyrelight Circle", "Inscribed Signet of the Kirin Tor",
+    "Fire Orchid Signet", "Flare of the Heavens", "Living Flame", "Pandora's Plea", "Constellus", "Wisdom's Hold",
+    "Aesuga, Hand of the Ardent Champion", "Soulscribe", "Pulsing Spellshield", "Cosmos",
+    "Amulet of the Silent Eulogy", "Blood Queen's Crimson Choker", "Horrific Flesh Epaulets",
+    "Frostbinder's Shredded Cape", "Bloodsunder's Bracers", "Crushing Coldwraith Belt", "Plague Scientist's Boots",
+    "Earthsoul Boots", "Ring of Rapid Ascent", "Ashen Band of Endless Destruction", "Dislodged Foreign Object",
+    "Phylactery of the Nameless Lich", "Royal Scepter of Terenas II", "Bulwark of Smouldering Steel",
+    "Cowl of Malefic Repose", "Cloak of Burning Dusk", "Jaina's Radiance", "Aethas' Intensity",
+    "Robes of Azure Downfall", "Bracers of Fiery Night", "Phaseshifter's Bracers", "Gunship Captain's Mittens",
+    "Split Shape Belt", "Plaguebringer's Stained Pants", "Boots of Divided Being", "Valanar's Other Signet Ring",
+    "Cerise Coiled Ring", "Charred Twilight Scale", "Frozen Bonespike", "Tel'thas, Dagger of the Blood King",
+    "Bastion of Purity", "Bastion of Resolve", "Lost Pavise of the Blue Flight", "Helm of the Spirit Shock",
+    "Fallen Sentry's Hood", "Sightless Crown of Ulmaas", "Gaze of the Unknown", "Polished Mirror Helm",
+    "Tattered Glacial-Woven Hood", "Arcane Loops of Anger", "Love's Prisoner", "Coil of Missing Gems",
+    "Symbol of Redemption", "Chain of Latent Energies", "Wail of the Val'kyr", "Cry of the Val'kyr",
+    "Soulcleave Pendant", "Stiffened Corpse Shoulderpads", "Frayed Abomination Stitching Shoulders",
+    "Very Fashionable Shoulders", "Mantle of Inconsolable Fear", "Mantle of Tattered Feathers",
+    "Mantle of the Extensive Mind", "Mantle of Gnarled Overgrowth", "Dark Runic Mantle",
+    "Shoulderpads of the Glacial Wilds", "Cloak of the Fallen Cardinal", "Kurisu's Indecision",
+    "Cloak of Kea Feathers", "Drape of Surgery", "Drape of Bitter Incantation", "Drape of the Sunreavers",
+    "Drape of the Messenger", "Merlin's Robe", "Palebone Robes", "Ancient Polar Bear Hide",
+    "Ensorcelled Nerubian Breastplate", "Revenant's Breastplate", "The Lady's Brittle Bracers",
+    "Bejeweled Wizard's Bracers", "Black Chitin Bracers", "Bracer of Worn Molars", "Ghostly Wristwraps",
+    "Cuffs of the Shadow Ascendant", "Wristguards of Subterranean Moss", "Seven Stormy Mornings",
+    "Bracers of Cloudy Omen", "Wristwraps of Cloudy Omen", "Bindings of Dark Essence", "Dark Essence Bindings",
+    "Bracers of Eternal Dreaming", "Ether-Soaked Bracers", "Suspiciously Soft Gloves", "Essence of Desire",
+    "Cold Sweat Grips", "Mitts of Burning Hail", "Spellweave Gloves", "Gloves of the Lifeless Touch",
+    "Handwraps of the Lifeless Touch", "Blizzard Keeper's Mitts", "Stormbringer Gloves", "Belt of the Blood Nova",
+    "Sash of Ancient Power", "Strip of Remorse", "Blue Belt of Chaos", "Braid of Salt and Fire", "Essence of Anger",
+    "Cord of Biting Cold", "Belt of Biting Cold", "Icehowl Binding", "Icehowl Cinch", "Waistband of Despair",
+    "Cauterized Cord", "Leggings of Woven Death", "Lightning-Infused Leggings", "Rimewoven Silks",
+    "Legguards of Untimely Demise", "Black Dragonskin Breeches", "Legwraps of the Awakening",
+    "Leggings of the Awakening", "Legguards of Concealed Hatred", "Leggings of Concealed Hatred", "Mudslide Boots",
+    "Lightning Grounded Boots", "Barkhide Treads", "Boots of the Crackling Flame", "Boots of Tremoring Earth",
+    "Sabatons of Tremoring Earth", "Footpads of the Icy Floe", "Boots of the Icy Floe", "Boots of the Frozen Seed",
+    "Ring of the Darkmender", "Circle of the Darkmender", "Oath of Empress Zoe", "Spiteful Signet",
+    "Sinner's Confession", "Band of Channeled Magic", "Titanium Spellshock Ring", "Nevermelting Ice Crystal",
+    "Abyssal Rune", "Embrace of the Spider", "Figurine - Twilight Serpent", "Reign of the Unliving",
+    "Reign of the Dead", "Muradin's Spyglass", "Hammer of Purified Flame", "Surgeon's Needle", "Spectral Kris",
+    "Bone Golem Scapula", "Mariel's Sorrow", "Misery's End", "Suffering's End", "Blade of Tarasque",
+    "Barb of Tarasque", "Ice Layered Barrier", "Shriveled Heart", "Protector of Frigid Souls",
+    "Protective Barricade of the Light", "Changeling Gloves", "Kilt of Untreated Wounds", "Helm of Ten Storms",
+    # totems, in the guide's order: what they do isn't a stat
+    ("Venture Co. Lightning Rod", 40), ("Totem of the Elemental Plane", 60), ("Thunderfall Totem", 68),
+    ("Furious Gladiator's Totem of Survival", 72), ("Totem of Hex", 80), ("Totem of Electrifying Wind", 100),
+    ("Bizuri's Totem of Shattered Ice", 120),
+]
+SHAMAN_RESTO_WOTLK = [
+    "Heroes' Earthshatter Headpiece", "Valorous Earthshatter Headpiece", "Valorous Worldbreaker Headpiece",
+    "Conqueror's Worldbreaker Headpiece", "Nobundo's Headpiece of Conquest", "Thrall's Headpiece of Conquest",
+    "Nobundo's Headpiece of Triumph", "Thrall's Headpiece of Triumph", "Frost Witch's Headpiece",
+    "Sanctified Frost Witch's Headpiece", "Heroes' Earthshatter Spaulders", "Valorous Earthshatter Spaulders",
+    "Valorous Worldbreaker Spaulders", "Conqueror's Worldbreaker Spaulders", "Nobundo's Spaulders of Conquest",
+    "Thrall's Spaulders of Conquest", "Nobundo's Spaulders of Triumph", "Thrall's Spaulders of Triumph",
+    "Frost Witch's Spaulders", "Sanctified Frost Witch's Spaulders", "Heroes' Earthshatter Tunic",
+    "Valorous Earthshatter Tunic", "Valorous Worldbreaker Tunic", "Conqueror's Worldbreaker Tunic",
+    "Nobundo's Tunic of Conquest", "Thrall's Tunic of Conquest", "Nobundo's Tunic of Triumph",
+    "Thrall's Tunic of Triumph", "Frost Witch's Tunic", "Sanctified Frost Witch's Tunic",
+    "Heroes' Earthshatter Handguards", "Valorous Earthshatter Handguards", "Valorous Worldbreaker Handguards",
+    "Conqueror's Worldbreaker Handguards", "Nobundo's Handguards of Conquest", "Thrall's Handguards of Conquest",
+    "Nobundo's Handguards of Triumph", "Thrall's Handguards of Triumph", "Frost Witch's Handguards",
+    "Sanctified Frost Witch's Handguards", "Heroes' Earthshatter Legguards", "Valorous Earthshatter Legguards",
+    "Valorous Worldbreaker Legguards", "Conqueror's Worldbreaker Legguards", "Nobundo's Legguards of Conquest",
+    "Thrall's Legguards of Conquest", "Nobundo's Legguards of Triumph", "Thrall's Legguards of Triumph",
+    "Frost Witch's Legguards", "Sanctified Frost Witch's Legguards", "Spaulders of the Violet Hold", "Wispcloak",
+    "Grips of Fierce Pronouncements", "Kilt of Dark Mercy", "Frozen Forest Kilt", "The Egg of Mortal Essence",
+    "Spark of Life", "Gavel of the Brewing Storm", "Life-Binder's Locket", "Amulet of Dazzling Light",
+    "Bindings of the Decrepit", "Winter Spectacle Gloves", "Girdle of the Gambit", "Footsteps of Malygos",
+    "Ring of Decaying Beauty", "Forethought Talisman", "Soul of the Dead", "Charm of Meticulous Timing",
+    "Freya's Choker of Warding", "Pauldrons of the Combatant", "Drape of the Sullen Goddess",
+    "Shroud of Alteration", "Robes of the Umbral Brute", "Chestguard of the Fallen God", "Windchill Binding",
+    "Leggings of the Weary Mystic", "Planewalker Treads", "Boots of the Forgotten Depths",
+    "Illustration of the Dragon Soul", "Show of Faith", "Scale of Fates", "Meteorite Crystal", "Soul Preserver",
+    "Val'anyr, Hammer of Ancient Kings", "Maiden's Favor", "Maiden's Adoration", "Belt of the Ice Burrower",
+    "Binding of the Ice Burrower", "Cord of Pale Thorns", "Belt of Pale Thorns", "Solace of the Defeated",
+    "Solace of the Fallen", "Holiday's Grace", "Unclean Surgical Gloves", "Ashen Band of Endless Wisdom",
+    "Althor's Abacus", "Trauma", "Ring of Phased Regeneration", "Glowing Twilight Scale", "Cowl of Sheet Lightning",
+    "Helmet of the Inner Sanctum", "Pendant of the Somber Witness", "Watchful Eye of Fate", "Frozen Tear of Elune",
+    "Pendant of Endless Despair", "Torque of the Red Dragonflight", "Chains of Adoration", "Retcher's Shoulderpads",
+    "Shawl of the Caretaker", "Drape of the Spellweaver", "Cloak of the Dying", "Shroud of the Citadel",
+    "Flowing Sapphiron Drape", "Firestrider Chestguard", "Robes of Crackling Flame", "Heinous Mail Chestguard",
+    "Robes of Hoarse Breaths", "Quartz-studded Harness", "Wristguards of the Firetender", "Pigmented Clan Bindings",
+    "Iron Rings of Endurance", "Azure Cloth Bindings", "Armbraces of the Vibrant Flame", "Gloves of Augury",
+    "Gloves of Dismal Fortune", "Handgrips of Turmoil", "Handgrips of the Foredoomed", "Handguards of Potent Cures",
+    "Belt of the Crystal Tree", "Belt of the Iron Servant", "Beadwork Belt of Shamanic Vision",
+    "Belt of Dark Mending", "Ghostflicker Waistband", "Necrogenic Belt", "Girdle of the Dauntless Conqueror",
+    "Sash of the Parlor", "Girdle of the Farseer", "Darkspear Ritual Binding", "Ironscale Leggings",
+    "Leggings of the Snowy Bramble", "Zodiac Leggings", "Leggings of Profound Darkness",
+    "Legwraps of the Master Conjurer", "Wildstrider Legguards", "Leggings of the Tortured Earth",
+    "Leggings of the Lifetender", "Leggings of Lost Love", "Leggings of the Soothing Touch",
+    "Pants of the Soothing Touch", "Greaves of the Earthbinder", "Starlight Treads",
+    "Boots of the Petrified Forest", "Treads of the Dragon Council", "Sabatons of Firmament",
+    "Slippers of the Holy Light", "Rainey's Chewed Boots", "Boots of the Servant", "Boots of Wintry Endurance",
+    "Savior's Slippers", "Sandals of the Ancient Keeper", "Boots of the Mourning Widow",
+    "Sandals of the Mourning Widow", "Etched Signet of the Kirin Tor", "Lady Maye's Sapphire Ring",
+    "Signet of Soft Lament", "Glowing Ring of Reclamation", "Eye of the Broodmother", "Figurine - Sapphire Owl",
+    "Sif's Remembrance", "Tears of the Vanquished", "Pulse Baton", "Stormtip", "Hammer of the Astral Plane",
+    "Infection Repulser", "Ice Spire Scepter", "The Impossible Dream", "Clemency", "Sufferance",
+    "Honed Fang of the Mystics", "Aegis of Damnation", "Shield of Assimilation", "Battlemap Hide Helm",
+    "Gaze of the Somber Keeper", "Snowstorm Helm", "Heartsick Mender's Cape", "Chestguard of Broken Branches",
+    "Shroud of Rime", "Mail of Crimson Coins", "Marwyn's Macabre Fingertips", "Coldwraith Bracers",
+    "Deathspeaker Disciple's Belt", "Legwraps of Unleashed Nature", "Lightweave Leggings",
+    "Blackened Ghoul Skin Leggings", "Soul Screaming Boots", "Marrowgar's Frigid Eye",
+    "Incarnadine Band of Mending", "Purified Lunar Dust", "Sliver of Pure Ice", "Electroflux Sight Enhancers",
+    "Brood Plague Helmet", "Necklace of Taldaram", "Titanium Spellshock Necklace", "Mantle of Discarded Ways",
+    "Deathchill Cloak", "Ancient Dragon Spirit Cape", "Ebonweave Robe", "Limb Regeneration Bracers",
+    "Bands of Channeled Energy", "Fiery Obelisk Handguards", "Mail Girdle of the Audient Earth",
+    "Slad'ran's Coiled Cord", "Legguards of Nature's Power", "Revenant's Treads", "Sabatons of the Ages",
+    "Annhylde's Ring", "The Prospector's Prize", "Band of Guile", "Sundial of the Exiled",
+    "Darkmoon Card: Greatness", "Forge Ember", "Mark of the War Prisoner", "Titansteel Guardian",
+    "War Mace of Unrequited Love", "Gavel of the Fleshcrafter", "Zom's Crackling Bulwark",
+    "Facade Shield of Glyphs", "Wyrmrest Necklace of Power", "Pennant Cloak", "Fallout Impervious Tunic",
+    "Bands of Mutual Respect", "Benefactor's Gauntlets", "Girdle of Recuperation", "Cincture of Polarity",
+    "Leggings of the Wanton Spellcaster", "Eruption-Scarred Boots", "Signet of Manifested Pain",
+    "Signet of the Malevolent", "Ring of the Fated", "Dying Curse", "Torch of Holy Fire", "Voice of Reason",
+    "Collar of the Wyrmhunter", "Helm of Veiled Energies", "Pendant of the Shallow Grave", "Pendant of Fiery Havoc",
+    "Sapphire Amulet of Renewal", "Observer's Mantle", "Drape of Mortal Downfall", "Sunglimmer Cloak",
+    "Breastplate of the Stoneshaper", "Bindings of Winter Gale", "Grasps of Reason", "Bracers of Unleashed Magic",
+    "Pharos Gloves", "Gloves of Whispering Winds", "Runeshaper's Gloves", "Star-beaded Clutch",
+    "Belt of the Fallen Wyrm", "Starwatcher's Binding", "Leggings of the Enslaved Idol",
+    "Treads of the False Oracle", "Boots of Fiery Resolution", "Spellslinger's Slippers", "Conductive Seal",
+    "Nebula Band", "Starshine Circle", "Pyrelight Circle", "Inscribed Signet of the Kirin Tor",
+    "Fire Orchid Signet", "Flare of the Heavens", "Living Flame", "Pandora's Plea", "Constellus", "Wisdom's Hold",
+    "Aesuga, Hand of the Ardent Champion", "Soulscribe", "Pulsing Spellshield", "Cosmos",
+    "Amulet of the Silent Eulogy", "Blood Queen's Crimson Choker", "Horrific Flesh Epaulets",
+    "Frostbinder's Shredded Cape", "Bloodsunder's Bracers", "Crushing Coldwraith Belt", "Plague Scientist's Boots",
+    "Earthsoul Boots", "Ring of Rapid Ascent", "Ashen Band of Endless Destruction", "Dislodged Foreign Object",
+    "Phylactery of the Nameless Lich", "Royal Scepter of Terenas II", "Bulwark of Smouldering Steel",
+    "Cowl of Malefic Repose", "Cloak of Burning Dusk", "Jaina's Radiance", "Aethas' Intensity",
+    "Robes of Azure Downfall", "Bracers of Fiery Night", "Phaseshifter's Bracers", "Gunship Captain's Mittens",
+    "Split Shape Belt", "Plaguebringer's Stained Pants", "Boots of Divided Being", "Valanar's Other Signet Ring",
+    "Cerise Coiled Ring", "Charred Twilight Scale", "Frozen Bonespike", "Tel'thas, Dagger of the Blood King",
+    "Bastion of Purity", "Bastion of Resolve", "Lost Pavise of the Blue Flight", "Helm of the Spirit Shock",
+    "Fallen Sentry's Hood", "Sightless Crown of Ulmaas", "Gaze of the Unknown", "Polished Mirror Helm",
+    "Tattered Glacial-Woven Hood", "Arcane Loops of Anger", "Love's Prisoner", "Coil of Missing Gems",
+    "Symbol of Redemption", "Chain of Latent Energies", "Wail of the Val'kyr", "Cry of the Val'kyr",
+    "Soulcleave Pendant", "Stiffened Corpse Shoulderpads", "Frayed Abomination Stitching Shoulders",
+    "Very Fashionable Shoulders", "Mantle of Inconsolable Fear", "Mantle of Tattered Feathers",
+    "Mantle of the Extensive Mind", "Mantle of Gnarled Overgrowth", "Dark Runic Mantle",
+    "Shoulderpads of the Glacial Wilds", "Cloak of the Fallen Cardinal", "Kurisu's Indecision",
+    "Cloak of Kea Feathers", "Drape of Surgery", "Drape of Bitter Incantation", "Drape of the Sunreavers",
+    "Drape of the Messenger", "Merlin's Robe", "Palebone Robes", "Ancient Polar Bear Hide",
+    "Ensorcelled Nerubian Breastplate", "Revenant's Breastplate", "The Lady's Brittle Bracers",
+    "Bejeweled Wizard's Bracers", "Black Chitin Bracers", "Bracer of Worn Molars", "Ghostly Wristwraps",
+    "Cuffs of the Shadow Ascendant", "Wristguards of Subterranean Moss", "Seven Stormy Mornings",
+    "Bracers of Cloudy Omen", "Wristwraps of Cloudy Omen", "Bindings of Dark Essence", "Dark Essence Bindings",
+    "Bracers of Eternal Dreaming", "Ether-Soaked Bracers", "Suspiciously Soft Gloves", "Essence of Desire",
+    "Cold Sweat Grips", "Mitts of Burning Hail", "Spellweave Gloves", "Gloves of the Lifeless Touch",
+    "Handwraps of the Lifeless Touch", "Blizzard Keeper's Mitts", "Stormbringer Gloves", "Belt of the Blood Nova",
+    "Sash of Ancient Power", "Strip of Remorse", "Blue Belt of Chaos", "Braid of Salt and Fire", "Essence of Anger",
+    "Cord of Biting Cold", "Belt of Biting Cold", "Icehowl Binding", "Icehowl Cinch", "Waistband of Despair",
+    "Cauterized Cord", "Leggings of Woven Death", "Lightning-Infused Leggings", "Rimewoven Silks",
+    "Legguards of Untimely Demise", "Black Dragonskin Breeches", "Legwraps of the Awakening",
+    "Leggings of the Awakening", "Legguards of Concealed Hatred", "Leggings of Concealed Hatred", "Mudslide Boots",
+    "Lightning Grounded Boots", "Barkhide Treads", "Boots of the Crackling Flame", "Boots of Tremoring Earth",
+    "Sabatons of Tremoring Earth", "Footpads of the Icy Floe", "Boots of the Icy Floe", "Boots of the Frozen Seed",
+    "Ring of the Darkmender", "Circle of the Darkmender", "Oath of Empress Zoe", "Spiteful Signet",
+    "Sinner's Confession", "Band of Channeled Magic", "Titanium Spellshock Ring", "Nevermelting Ice Crystal",
+    "Abyssal Rune", "Embrace of the Spider", "Figurine - Twilight Serpent", "Reign of the Unliving",
+    "Reign of the Dead", "Muradin's Spyglass", "Hammer of Purified Flame", "Surgeon's Needle", "Spectral Kris",
+    "Bone Golem Scapula", "Mariel's Sorrow", "Misery's End", "Suffering's End", "Blade of Tarasque",
+    "Barb of Tarasque", "Ice Layered Barrier", "Shriveled Heart", "Protector of Frigid Souls",
+    "Protective Barricade of the Light", "Changeling Gloves", "Kilt of Untreated Wounds", "Coif of Ten Storms",
+    # totems, in the guide's order: what they do isn't a stat
+    ("Totem of the Bay", 40), ("Totem of Misery", 60), ("Totem of Forest Growth", 65),
+    ("Furious Gladiator's Totem of the Third Wind", 70), ("Steamcaller's Totem", 80),
+    ("Totem of Calming Tides", 100), ("Totem of the Surging Sea", 120),
+]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# The guide's picks for each shaman spec, by stage, against the values the harness gives their rivals at level 80
+# (each side's name of a Trial of the Crusader piece alike): Naxxramas's, Ulduar's, the Trial's Tier 9 and the
+# rest, Icecrown's Tier 10 and the Ruby Sanctum's. Enhancement's serve it with and without Dual Wield.
+SHAMAN_ENH_DW_FLOORS_WOTLK = {
+    "Armbands of the Northern Stalker": 405, "Ashen Band of Endless Vengeance": 570, "Belt of Dragons": 485,
+    "Boots of the Great Construct": 390, "Bracers of the Northern Stalker": 405, "Carapace of Forgotten Kings": 935,
+    "Cloak of the Untamed Predator": 385, "Conqueror's Worldbreaker Grips": 520,
+    "Conqueror's Worldbreaker Shoulderguards": 535, "Cudgel of the Damned": 2380, "Deathbringer's Will": 275,
+    "Drape of the Untamed Predator": 385, "Greaves of Swift Vengeance": 490,
+    "Havoc's Call, Blade of Lordaeron Kings": 2560, "Keleseth's Seducer": (0, 2100), "Loop of the Agile": 400,
+    "Metallic Loop of the Sufferer": 350, "Meteorite Whetstone": 175, "Mirror of Truth": 175,
+    "Nerub'ar Stalker's Cord": 605, "Pendulum of Infinity": 375, "Remorseless": 2380,
+    "Sanctified Frost Witch's Faceguard": 865, "Sanctified Frost Witch's Shoulderguards": 645,
+    "Sentinel Scouting Greaves": 545, "Sharpened Twilight Scale": 280, "Signet of Twilight": 505,
+    "Warsong Poacher's Greaves": 545, "Whispering Fanged Skull": 265, "Wraith Strike": 1590,
+}
+SHAMAN_ELE_FLOORS_WOTLK = {
+    "Ashen Band of Endless Destruction": 315, "Bands of Mutual Respect": 140, "Belt of Biting Cold": 300,
+    "Benefactor's Gauntlets": 200, "Bindings of Winter Gale": 245, "Bloodsunder's Bracers": 260,
+    "Boots of Tremoring Earth": 325, "Bracers of Fiery Night": 270, "Charred Twilight Scale": 205,
+    "Circle of the Darkmender": 185, "Conductive Seal": 175, "Conqueror's Worldbreaker Kilt": 380,
+    "Conqueror's Worldbreaker Shoulderpads": 245, "Cord of Biting Cold": 300, "Cry of the Val'kyr": 210,
+    "Dislodged Foreign Object": 195, "Dying Curse": 180, "Eruption-Scarred Boots": 200,
+    "Fallout Impervious Tunic": 265, "Flare of the Heavens": 190, "Girdle of Recuperation": 235,
+    "Horrific Flesh Epaulets": 340, "Leggings of the Awakening": 415, "Legwraps of the Awakening": 415,
+    "Misery's End": 1005, "Nebula Band": 215, "Nobundo's Helm of Triumph": 360, "Pendant of the Shallow Grave": 235,
+    "Phylactery of the Nameless Lich": 205, "Plague Scientist's Boots": 330, "Reign of the Dead": 160,
+    "Reign of the Unliving": 160, "Ring of Rapid Ascent": 280, "Ring of the Darkmender": 185,
+    "Royal Scepter of Terenas II": 1285, "Sabatons of Tremoring Earth": 325, "Sanctified Frost Witch's Gloves": 390,
+    "Sanctified Frost Witch's Hauberk": 445, "Sanctified Frost Witch's Kilt": 530, "Star-beaded Clutch": 265,
+    "Suffering's End": 1005, "Sundial of the Exiled": 140, "Thrall's Helm of Triumph": 360,
+    "Valorous Earthshatter Shoulderpads": 230, "Voice of Reason": 155, "Wail of the Val'kyr": 210,
+    "Wisdom's Hold": 215,
+}
+SHAMAN_RESTO_FLOORS_WOTLK = {
+    "Ashen Band of Endless Wisdom": 300, "Bands of Mutual Respect": 150, "Belt of the Fallen Wyrm": 240,
+    "Bindings of Winter Gale": 215, "Conqueror's Worldbreaker Handguards": 325,
+    "Conqueror's Worldbreaker Headpiece": 355, "Conqueror's Worldbreaker Legguards": 300,
+    "Conqueror's Worldbreaker Spaulders": 305, "Conqueror's Worldbreaker Tunic": 425,
+    "Illustration of the Dragon Soul": 135, "Life-Binder's Locket": 155, "Nebula Band": 185, "Pennant Cloak": 185,
+    "Ring of Phased Regeneration": 265, "Ring of Rapid Ascent": 255, "Sanctified Frost Witch's Legguards": 410,
+    "Sanctified Frost Witch's Spaulders": 330, "Show of Faith": 175, "Solace of the Defeated": 185,
+    "Solace of the Fallen": 185, "Torch of Holy Fire": 875, "Val'anyr, Hammer of Ancient Kings": 1375,
+    "Valorous Earthshatter Spaulders": 210, "Valorous Earthshatter Tunic": 270,
+}
+
 CURATED = {
+    "SHAMAN_ELE": _floors(SHAMAN_ELE_WOTLK, SHAMAN_ELE_FLOORS_WOTLK),
+    "SHAMAN_ENH": _floors(SHAMAN_ENH_WOTLK, {k: v for k, v in SHAMAN_ENH_DW_FLOORS_WOTLK.items()
+                                              if k not in _SHAMAN_ONEHAND}),
+    "SHAMAN_ENH_DW": _floors(SHAMAN_ENH_DW_WOTLK, SHAMAN_ENH_DW_FLOORS_WOTLK),
+    "SHAMAN_RESTO": _floors(SHAMAN_RESTO_WOTLK, SHAMAN_RESTO_FLOORS_WOTLK),
     "WARRIOR_ARMS": _floors(WARRIOR_ARMS_WOTLK, WARRIOR_ARMS_FLOORS_WOTLK),
     "WARRIOR_FURY": _floors(WARRIOR_FURY_WOTLK, {k: v for k, v in WARRIOR_FURY_TG_FLOORS_WOTLK.items()
                                                   if k not in _WARRIOR_TWOHAND}),
@@ -2124,7 +2496,22 @@ _WARRIOR_GEMS = {
     "WARRIOR_PROT": _PALADIN_GEMS["PALADIN_PROT"],
 }
 _WARRIOR_GEMS["WARRIOR_FURY_TG"] = _WARRIOR_GEMS["WARRIOR_FURY"]
+# Shamans, Warcraft Tavern's. Elemental: a mage's (Runed red, Potent yellow, Chaotic Skyflare Diamond), a Tear for the
+# meta gem's blue. Enhancement: attack power (Bright) in red, haste (Quick) in yellow, a Tear; Relentless Earthsiege
+# Diamond. Restoration: haste and spell power (Reckless) in red, haste (Quick) in yellow, a Tear; Insightful
+# Earthsiege Diamond
+_TEAR = [Cheaper("Nightmare Tear", "Enchanted Tear")]
+_QUICK = ["Quick Dragon's Eye", Cheaper("Quick King's Amber", "Quick Autumn's Glow")]
+_SHAMAN_GEMS = {
+    "SHAMAN_ELE": dict(_MAGE_GEMS, blue=_TEAR),
+    "SHAMAN_ENH": {"red": ["Bright Dragon's Eye", Cheaper("Bright Cardinal Ruby", "Bright Scarlet Ruby")],
+                   "yellow": _QUICK, "blue": _TEAR, "meta": ["Relentless Earthsiege Diamond"]},
+    "SHAMAN_RESTO": {"red": [Cheaper("Reckless Ametrine", "Reckless Monarch Topaz")], "yellow": _QUICK, "blue": _TEAR,
+                     "meta": ["Insightful Earthsiege Diamond"]},
+}
+_SHAMAN_GEMS["SHAMAN_ENH_DW"] = _SHAMAN_GEMS["SHAMAN_ENH"]
 GEMS = {
+    **_SHAMAN_GEMS,
     **_WARRIOR_GEMS,
     **_WARLOCK_GEMS,
     **_PALADIN_GEMS,
@@ -2271,7 +2658,30 @@ _WARRIOR_CONSUMABLES = {
     "WARRIOR_ARMS": _WARRIOR_DPS, "WARRIOR_FURY": _WARRIOR_DPS, "WARRIOR_FURY_TG": _WARRIOR_DPS,
     "WARRIOR_PROT": [_STONES if e[0] == "Superior Wizard Oil" else e for e in _PALADIN_CONSUMABLES["PALADIN_PROT"]],
 }
+# Shamans, Warcraft Tavern's, keeping what The Burning Crusade's lists carry (a shaman's own weapon imbues in place of
+# an oil or a stone, a mana potion, Enhancement's healing potion, Restoration's Dark Rune). Elemental: a mage's.
+# Enhancement: Flask of Endless Rage (Elixir of Mighty Agility the cheaper choice), Mega Mammoth Meal (Fish Feast for a
+# group), Potion of Speed. Restoration: Flask of the Frost Wyrm (or the two elixirs), Fish Feast (Imperial Manta Steak
+# alone)
+def _enhancement(*imbues):
+    return [Cheaper("Flask of Endless Rage", "Elixir of Mighty Agility")] + list(imbues) + [
+        Feast("Mega Mammoth Meal", ("Fish Feast", "Attack power, for your whole group: any cook makes it.")),
+        "Potion of Speed", "Runic Mana Potion", "Runic Healing Potion"]
+
+
+_SHAMAN_CONSUMABLES = {
+    "SHAMAN_ELE": _PRIEST_FLASK + [("spell:58790", "Put it on your weapon."),
+                                   Cheaper(_FEAST, ("Firecracker Salmon", "Spell power, when you eat alone.")),
+                                   ("Potion of Wild Magic", "Drink it just before the pull."),
+                                   ("Potion of Speed", "Your one potion in the fight."), "Runic Mana Potion", _FLAME_CAP],
+    "SHAMAN_ENH": _enhancement(("spell:58804", "Put it on your weapon.")),
+    "SHAMAN_ENH_DW": _enhancement(("spell:58804", "Put it on your main hand."), ("spell:58790", "Put it on your off hand.")),
+    "SHAMAN_RESTO": _PRIEST_FLASK + [("spell:51994", "Put it on your weapon."),
+                                     Cheaper(_FEAST, ("Imperial Manta Steak", "Haste, when you eat alone.")),
+                                     "Runic Mana Potion", _RUNE],
+}
 CONSUMABLES = {
+    **_SHAMAN_CONSUMABLES,
     **_WARRIOR_CONSUMABLES,
     **_WARLOCK_CONSUMABLES,
     **_PALADIN_CONSUMABLES,
@@ -2363,6 +2773,14 @@ for _w in ("WARRIOR_ARMS", "WARRIOR_FURY", "WARRIOR_FURY_TG"):
     ENCHANT_PROCS["Swordguard Embroidery"][_w] = 105
     ENCHANT_PROCS["Hyperspeed Accelerators"][_w] = 92
 ENCHANT_PROCS["Mongoose"]["WARRIOR_PROT"] = 50
+# Shamans: Elemental's Black Magic and Enhancement's Berserking; a tailor's embroideries and an engineer's gloves
+ENCHANT_PROCS["Black Magic"]["SHAMAN_ELE"] = 160
+ENCHANT_PROCS["Lightweave Embroidery"].update(SHAMAN_ELE=68, SHAMAN_RESTO=68)
+ENCHANT_PROCS["Hyperspeed Accelerators"].update(SHAMAN_ELE=64, SHAMAN_RESTO=64)
+for _s in ("SHAMAN_ENH", "SHAMAN_ENH_DW"):
+    ENCHANT_PROCS["Berserking"][_s] = 120
+    ENCHANT_PROCS["Swordguard Embroidery"][_s] = 105
+    ENCHANT_PROCS["Hyperspeed Accelerators"][_s] = 92
 # Bosses a script brings in that simply turn up as the encounter goes (no note needed): the Trials' bosses, Halls
 # of Reflection's, Onyxia, Yogg-Saron, Sindragosa, Tyrannus and the Violet Hold's Cyanigosa
 EVENT_BOSSES = {
