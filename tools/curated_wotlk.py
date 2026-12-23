@@ -2310,7 +2310,10 @@ PROFESSION_CONSUMABLES = {
     ],
 }
 CRAFTED = {}
-CURATED_NOTES = {}
+CURATED_NOTES = {
+    "Cast Iron Shackles": "The portal guardians in Heroic Violet Hold drop it. It's also in the Rusted Prisoner's Footlocker, "
+                          "underwater by the Violet Hold in Dalaran: its Rusty Prison Key is a rare catch when you fish there.",
+}
 BOSS_NOTES = {
     "Eck the Ferocious": ("Heroic extra boss", "Only in Heroic Gundrak, and optional: past Moorabi, he comes out once the "
                                                "Ruins Dwellers in the water are dead."),

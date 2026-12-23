@@ -672,11 +672,12 @@ local function readSource(s)
 		src.who, src.zone, src.chance, src.stage = s[2], s[3], s[4], s[5]
 		src.raid, src.tier = true, tierAfterRaids(9)
 	elseif kind == "T" then
-		-- raid trash: { "T", instance, best chance per kill, 1 when it binds on equip }
+		-- raid trash (Wrath's: a heroic dungeon's too): { "T", instance, best chance per kill, 1 when it binds on equip }
 		src.inst, src.chance, src.boe = s[2], s[3], s[4] == 1
 		local g = G.instances[src.inst]
 		src.stage = G.InstanceStage(src.inst)
 		src.raid = g and G.IsRaid(g)
+		src.heroic = g and g.heroic
 		src.tier = src.raid and (TIER_RAID + (G.RAID_ORDER[src.inst] or 0)) or TIER_DUNGEON
 	elseif kind == "P" then
 		-- a PvP vendor: { "P", who, honor, PvP rank needed (5-18, 0 none), reputation's faction, its standing,
@@ -760,6 +761,8 @@ function G.Difficulty(src)
 	local c = src.chance or 0
 	-- a world drop: by how long it takes, at about two kills a minute (half an hour or less is easy)
 	-- raid trash: many runs' worth of trash for one drop; a world boss: days between kills
+	-- (Wrath's heroic dungeons stay Medium, as their bosses do)
+	if src.kind == "T" and P.phase == 2 and src.heroic then return 2 end
 	if src.kind == "T" or src.kind == "B" then return 3 end
 	if src.kind == "W" then
 		if c >= 1 / 60 then return 1 end

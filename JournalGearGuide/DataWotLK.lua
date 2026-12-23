@@ -551,6 +551,7 @@ G.itemsWotLK = {
 	[37883] = { "Staff of Trickery", 17, 210, 200, 80, 4, 1493, 0, 0, { agi = 89, ap = 180, speed = 2.4, sta = 133, wdps = 186.5 }, { { "D", 10608, 0.25, "Cyanigosa", 0, 0 } } },
 	[37884] = { "Azure Cloth Bindings", 9, 401, 200, 80, 4, 1503, 0, 0, { armor = 131, crit = 50, int = 38, sp = 59, sta = 36 }, { { "D", 10608, 0.25, "Cyanigosa", 0, 0 } } },
 	[37886] = { "Handgrips of the Savage Emissary", 10, 403, 200, 80, 4, 71, 0, 0, { agi = 65, ap = 132, armor = 784, crit = 36, int = 34, sta = 52 }, { { "D", 10608, 0.25, "Cyanigosa", 0, 0 } } },
+	[37891] = { "Cast Iron Shackles", 9, 404, 200, 80, 3, 3, 0, 0, { agi = 28, armor = 948, hit = 29, sta = 64, str = 43 }, { { "T", 10608, 0.005, 1 } } },
 	[38073] = { "Will of the Red Dragonflight", 12, 400, 146, 0, 2, 1503, 0, 0, { sp = 55 }, { { "Q", 12498, "On Ruby Wings", 0, 13, 0, 74, 71, { 12157, "The Lost Courier", 1, 0, 22 }, { 12224, "The Kor'kron Vanguard!", 1, 0, 4 }, 0 } } },
 	[38081] = { "Scarab of Isanoth", 12, 400, 146, 0, 2, 1503, 0, 0, { ap = 82 }, { { "Q", 11980, "Pride of the Horde", 0, 13, 690, 72, 71, { 11980, "Pride of the Horde", 1, 0, 1 }, { 11980, "Pride of the Horde", 1, 0, 1 }, 0 } } },
 	[38126] = { "Frostbite Warstaff", 17, 210, 146, 0, 2, 1493, 0, 0, { crit = 60, hit = 39, sp = 187, speed = 3, wdps = 77.3 }, { { "Q", 12032, "Conversing With the Depths", 0, 13, 0, 72, 71, { 11958, "Let Nothing Go To Waste", 1, 0, 6 }, { 11958, "Let Nothing Go To Waste", 1, 0, 6 }, 0 } } },
@@ -10350,6 +10351,7 @@ G.curatedWotLK = {
 		{ 50965 }, -- Castle Breaker's Battleplate
 		{ 50780 }, -- Chestguard of the Frigid Noose
 		{ 51923 }, -- Chestguard of the Frigid Noose
+		{ 37891 }, -- Cast Iron Shackles
 		{ 39247 }, -- Cuffs of Dark Shadows
 		{ 39195 }, -- Bracers of Lost Sentiments
 		{ 39765 }, -- Sinner's Bindings
@@ -11100,6 +11102,7 @@ G.curatedWotLK = {
 		{ 50965 }, -- Castle Breaker's Battleplate
 		{ 50780 }, -- Chestguard of the Frigid Noose
 		{ 51923 }, -- Chestguard of the Frigid Noose
+		{ 37891 }, -- Cast Iron Shackles
 		{ 39247 }, -- Cuffs of Dark Shadows
 		{ 39195 }, -- Bracers of Lost Sentiments
 		{ 39765, 345 }, -- Sinner's Bindings
@@ -11860,6 +11863,7 @@ G.curatedWotLK = {
 		{ 50965 }, -- Castle Breaker's Battleplate
 		{ 50780 }, -- Chestguard of the Frigid Noose
 		{ 51923 }, -- Chestguard of the Frigid Noose
+		{ 37891 }, -- Cast Iron Shackles
 		{ 39247 }, -- Cuffs of Dark Shadows
 		{ 39195 }, -- Bracers of Lost Sentiments
 		{ 39765, 345 }, -- Sinner's Bindings
@@ -22988,6 +22992,7 @@ G.curatedWotLK = {
 
 -- A line for a hand-picked item's tooltip: optional extras and odd ways to get them.
 for k, v in pairs({
+	[37891] = "The portal guardians in Heroic Violet Hold drop it. It's also in the Rusted Prisoner's Footlocker, underwater by the Violet Hold in Dalaran: its Rusty Prison Key is a rare catch when you fish there.", -- Cast Iron Shackles
 }) do if G.curatedNotes[k] == nil then G.curatedNotes[k] = v end end
 
 G.wotlkReady = { DRUID = true, HUNTER = true, MAGE = true, PALADIN = true, PRIEST = true, ROGUE = true, WARLOCK = true, WARRIOR = true }

@@ -103,6 +103,8 @@ SUMMONED = {
 }
 # ... and those only on Heroic: Gundrak's Eck the Ferocious
 SUMMONED_HEROIC = {29932: 604}
+# The Violet Hold's portal guardians, which its script brings in: Heroic trash, for the hand-picked items below
+PORTAL_GUARDIANS = {e: 608 for e in (30660, 30666, 30667, 30668, 30695, 30892, 30893, 32191)}
 # Chests a script spawns when an encounter ends: entry -> (instance key, a hard mode's or big ask's), from the
 # core's instance scripts (in Ulduar's, "HERO" is the 25-player chest). Freya's chests with one or two Elders still
 # standing count as her normal loot; all three is her hard mode. Algalon and the Tribute Chests (Trial of the Grand
@@ -755,6 +757,11 @@ for i in sorted(curated_ids | {r for r in EXTRA if items[r]["class"] == 9}):
             ch = _fullloot[lid].get(i, 0)
             if ch > best.get(ik, 0):
                 best[ik] = ch
+    if not best:
+        for e, m in PORTAL_GUARDIANS.items():
+            ch = resolve(CLT.get(loot_of(e, 1), [])).get(i, 0)
+            if ch > best.get(HEROIC + m, 0):
+                best[HEROIC + m] = ch
     if best:
         m = max(best, key=lambda k: (best[k], -k))
         sources[i].append({"k": "T", "i": m, "c": round(best[m], 5), "st": INSTANCES[m][3],
