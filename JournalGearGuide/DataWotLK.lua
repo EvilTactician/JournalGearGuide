@@ -10637,7 +10637,7 @@ G.curatedWotLK = {
 		{ 45976 }, -- Static Charge Handwraps
 		{ 47230 }, -- Handwraps of Surrendered Hope
 		{ 45665, 295 }, -- Pharos Gloves
-		{ 45520 }, -- Handwraps of the Vigilant
+		{ 45520, 305 }, -- Handwraps of the Vigilant
 		{ 47235 }, -- Gloves of the Lifeless Touch
 		{ 47236 }, -- Gloves of the Lifeless Touch
 		{ 47326 }, -- Handwraps of the Lifeless Touch
@@ -10660,7 +10660,7 @@ G.curatedWotLK = {
 		{ 51921 }, -- Sister's Handshrouds
 		{ 40696 }, -- Plush Sash of Guzbah
 		{ 37408 }, -- Girdle of Bane
-		{ 40561 }, -- Leash of Heedless Magic
+		{ 40561, 230 }, -- Leash of Heedless Magic
 		{ 40301 }, -- Cincture of Polarity
 		{ 45557 }, -- Sash of Ancient Power
 		{ 45558 }, -- Cord of the White Dawn
@@ -10727,7 +10727,7 @@ G.curatedWotLK = {
 		{ 50990 }, -- Kilt of Untreated Wounds
 		{ 51882 }, -- Kilt of Untreated Wounds
 		{ 44202 }, -- Sandals of Crimson Fury
-		{ 40558 }, -- Arcanic Tramplers
+		{ 40558, 220 }, -- Arcanic Tramplers
 		{ 49890 }, -- Deathfrost Boots
 		{ 46050 }, -- Starlight Treads
 		{ 50286 }, -- Prelate's Snowshoes
@@ -10765,7 +10765,7 @@ G.curatedWotLK = {
 		{ 42644 }, -- Titanium Spellshock Ring
 		{ 37694 }, -- Band of Guile
 		{ 37192 }, -- Annhylde's Ring
-		{ 40399 }, -- Signet of Manifested Pain
+		{ 40399, 170 }, -- Signet of Manifested Pain
 		{ 40719 }, -- Band of Channeled Magic
 		{ 46046, 200 }, -- Nebula Band
 		{ 45297 }, -- Shimmering Seal
@@ -10933,7 +10933,7 @@ G.curatedWotLK = {
 		{ 50635, 293 }, -- Sundial of Eternal Dusk
 		{ 50781 }, -- Scourgelord's Baton
 		{ 51922 }, -- Scourgelord's Baton
-		{ 39426 }, -- Wand of the Archlich
+		{ 39426, 95 }, -- Wand of the Archlich
 		{ 39712 }, -- Gemmed Wand of the Nerubians
 		{ 37177 }, -- Wand of the San'layn
 		{ 45294 }, -- Petrified Ivy Sprig
@@ -11078,7 +11078,7 @@ G.curatedWotLK = {
 		{ 39498 }, -- Heroes' Plagueheart Leggings
 		{ 40422 }, -- Valorous Plagueheart Leggings
 		{ 45420 }, -- Valorous Deathbringer Leggings
-		{ 46139 }, -- Conqueror's Deathbringer Leggings
+		{ 46139, 390 }, -- Conqueror's Deathbringer Leggings
 		{ 47795, 489 }, -- Gul'dan's Leggings of Triumph
 		{ 47805, 430 }, -- Gul'dan's Leggings of Triumph
 		{ 47780, 430 }, -- Kel'Thuzad's Leggings of Triumph
@@ -11350,7 +11350,7 @@ G.curatedWotLK = {
 		{ 51921 }, -- Sister's Handshrouds
 		{ 40696 }, -- Plush Sash of Guzbah
 		{ 37408 }, -- Girdle of Bane
-		{ 40561 }, -- Leash of Heedless Magic
+		{ 40561, 225 }, -- Leash of Heedless Magic
 		{ 40301 }, -- Cincture of Polarity
 		{ 45557 }, -- Sash of Ancient Power
 		{ 45558 }, -- Cord of the White Dawn
@@ -11417,7 +11417,7 @@ G.curatedWotLK = {
 		{ 50990 }, -- Kilt of Untreated Wounds
 		{ 51882 }, -- Kilt of Untreated Wounds
 		{ 44202 }, -- Sandals of Crimson Fury
-		{ 40558 }, -- Arcanic Tramplers
+		{ 40558, 215 }, -- Arcanic Tramplers
 		{ 49890 }, -- Deathfrost Boots
 		{ 46050 }, -- Starlight Treads
 		{ 50286 }, -- Prelate's Snowshoes
@@ -11455,9 +11455,9 @@ G.curatedWotLK = {
 		{ 42644 }, -- Titanium Spellshock Ring
 		{ 37694 }, -- Band of Guile
 		{ 37192 }, -- Annhylde's Ring
-		{ 40399 }, -- Signet of Manifested Pain
+		{ 40399, 170 }, -- Signet of Manifested Pain
 		{ 40719 }, -- Band of Channeled Magic
-		{ 46046 }, -- Nebula Band
+		{ 46046, 200 }, -- Nebula Band
 		{ 45297 }, -- Shimmering Seal
 		{ 46096 }, -- Signet of Soft Lament
 		{ 45702 }, -- Emerald Signet Ring
@@ -11831,7 +11831,7 @@ G.curatedWotLK = {
 		{ 37238 }, -- Rod of the Fallen Monarch
 		{ 37619 }, -- Wand of Ahn'kahet
 		{ 45170 }, -- Scepter of Creation
-		{ 40284 }, -- Plague Igniter
+		{ 40284, 95 }, -- Plague Igniter
 		{ 40245 }, -- Fading Glow
 		{ 50291 }, -- Soulsplinter
 	},
@@ -21314,6 +21314,7 @@ G.consumablesWotLK = {
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
 		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
 		{ 33448, "One potion per fight. For mana intensive fights only." }, -- Runic Mana Potion
+		{ 43005, "Feed it to your demon: 30 Strength and Stamina for an hour. Its recipe costs Dalaran Cooking Awards, from the daily cooking quests in Dalaran." }, -- Spiced Mammoth Treats
 		{ 19337, "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, then put your usual trinkets back on." }, -- The Black Book
 	},
 	WARLOCK_DEMO = {
@@ -21326,6 +21327,7 @@ G.consumablesWotLK = {
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
 		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
 		{ 33448, "One potion per fight. For mana intensive fights only." }, -- Runic Mana Potion
+		{ 43005, "Feed it to your demon: 30 Strength and Stamina for an hour. Its recipe costs Dalaran Cooking Awards, from the daily cooking quests in Dalaran." }, -- Spiced Mammoth Treats
 		{ 19337, "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, then put your usual trinkets back on." }, -- The Black Book
 	},
 	WARLOCK_FIRE = {
@@ -21338,6 +21340,7 @@ G.consumablesWotLK = {
 		{ 40212, "Drink it just before the pull." }, -- Potion of Wild Magic
 		{ 40211, "The recommended one potion per fight." }, -- Potion of Speed
 		{ 33448, "One potion per fight. For mana intensive fights only." }, -- Runic Mana Potion
+		{ 43005, "Feed it to your demon: 30 Strength and Stamina for an hour. Its recipe costs Dalaran Cooking Awards, from the daily cooking quests in Dalaran." }, -- Spiced Mammoth Treats
 		{ 19337, "Razorgore the Untamed in Blackwing Lair. Wear it before the pull and use it on your demon, then put your usual trinkets back on." }, -- The Black Book
 	},
 	PALADIN_HOLY = {
