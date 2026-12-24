@@ -1,10 +1,10 @@
-# Journal: Gear Guide 3.0.0
+# Journal: Gear Guide 3.1.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-3.0.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-3.1.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -269,6 +269,12 @@ different stage for a raid on your realm, the tab uses the realm's.
   like Finkle's Skinner), and, for hand-picked items
   with no other way to get them, random world drops (Idol of the Moon), marked Easy, Medium or Hard by how
   many kills they take (rare spawns with better odds, like Skarr the Unbreakable, named apart), or raid trash drops (Nightslayer Bracelets in Molten Core), always Hard.
+- **Yearly events** with gear at level 80 (Apothecary Hummel in Love is in the Air, Ahune at Midsummer, Coren
+  Direbrew at Brewfest, the Headless Horseman at Hallow's End) count only while they're on. In the 14 days before, an
+  item that beats the easy ones you can get now shows with the day its event starts. While one is on with an upgrade
+  for you, it's the first line of Where to go next. The dates are the realm's, from the in-game Calendar. One you
+  already have counts all year. Game masters can see the list as on another day with `/gear test 10/02/2027`
+  (day/month/year), until `/gear test off` or a reload.
 - **Things to know** before you go are on the source line and in the tooltip: bosses you have to summon
   (Lord Valthalak's Brazier of Beckoning, say), ones that take turns (the Ring of Law, Zul'Gurub's Edge of
   Madness), gear whose use effect only works so many times, and the odd item that needs explaining
@@ -288,7 +294,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **3.0.0** (now) | Wrath of the Lich King complete: every class has its lists for levels 71 to 80, with Death Knight's lists for levels 55 to 80 (Blood damage, Blood tank, Frost with a weapon in each hand, and Unholy): Classic, The Burning Crusade and Wrath, which is checked against Warcraft Tavern, with gems, enchants, sigils, glyphs, consumables and talent builds. The best rune for each weapon, in place of an enchant. Fixed (every class): the Ashen Verdict's strength ring (Ashen Band of Endless Might) now counts as obtainable. |
+| **3.1.0** (now) | Gear from the yearly events' bosses at level 80 (Love is in the Air, Midsummer, Brewfest and Hallow's End), only while the event is on or starts within 14 days, with its dates from the in-game Calendar. While it's on with an upgrade for you, it comes first in Where to go next. |
+| 3.0.0 | Wrath of the Lich King complete: every class has its lists for levels 71 to 80, with Death Knight's lists for levels 55 to 80 (Blood damage, Blood tank, Frost with a weapon in each hand, and Unholy): Classic, The Burning Crusade and Wrath, which is checked against Warcraft Tavern, with gems, enchants, sigils, glyphs, consumables and talent builds. The best rune for each weapon, in place of an enchant. Fixed (every class): the Ashen Verdict's strength ring (Ashen Band of Endless Might) now counts as obtainable. |
 | 2.9.0 | Shaman's Wrath lists for levels 71 to 80 (Elemental, Enhancement with and without Dual Wield, and Restoration), checked against Warcraft Tavern for every phase, with gems, enchants, totems, weapon imbues and consumables. |
 | 2.8.0 | Warrior's Wrath lists for levels 71 to 80 (Arms, Fury with and without Titan's Grip, and Protection), checked against Warcraft Tavern for every phase, with gems, enchants, ranged weapons and consumables. |
 | 2.7.0 | Warlock's Wrath lists for levels 71 to 80, checked against Warcraft Tavern: Affliction and Demonology each get their own (they share one in Classic and The Burning Crusade), and Destruction, with gems, enchants and consumables. Fixed: Druid's Wrath lists judged items by The Burning Crusade's stat values instead of Wrath's. The weapon skills your class can still learn: an icon by the consumables with where each is taught, and, while dungeon advice hasn't started, which cities to visit in Where to go next. Wrath's Engineering icon lists the Saronite Bomb. |

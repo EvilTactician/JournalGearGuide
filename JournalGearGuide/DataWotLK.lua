@@ -5,6 +5,7 @@
 --   items and sources as in DataTBC.lua, plus:
 --     D/C ..., stage the boss opens at (0: the instance's), 1 for a hard mode or big ask[, { { emblem, count } }
 --       a token's item costs too ]
+--     E, event, boss, chance[, the reward bag it comes in]: a yearly event's, shown while it's on or near
 --     V ..., 0, vendor's side, { { currency, count } } (emblems, Champion's Seals, ...)
 --     P ..., arena points, personal rating, arena season (0: honor gear)[, { { currency, count } } ]
 --   instances: dungeons by map (heroic: 10000 + map, heroic = true); raids by size and mode: 20000 + map (10),
@@ -4612,6 +4613,7 @@ G.itemsWotLK = {
 	[48659] = { "Liadrin's Faceguard of Triumph", 1, 404, 245, 80, 4, 2, 690, 0, { armor = 2009, bv = 210, def = 63, dodge = 55, sta = 168, str = 136 }, { { "D", 30649, 1, "Icehowl (Trophy of the Crusade)", 0, 0, { { 47241, 75 } } }, { "D", 50649, 1, "Icehowl (Trophy of the Crusade)", 0, 0, { { 47241, 75 } } }, { "D", 40649, 1, "Argent Crusade Tribute Chest (Trophy of the Crusade)", 0, 0, { { 47241, 75 } } } } },
 	[48660] = { "Liadrin's Legguards of Triumph", 7, 404, 245, 80, 4, 2, 690, 0, { armor = 2164, bv = 270, def = 90, hit = 53, sta = 180, str = 103 }, { { "D", 30624, 0.053, "Koralon the Flame Watcher", 15, 0 }, { "D", 30649, 1, "Icehowl (Trophy of the Crusade)", 0, 0, { { 47241, 75 } } }, { "D", 50649, 1, "Icehowl (Trophy of the Crusade)", 0, 0, { { 47241, 75 } } }, { "D", 40649, 1, "Argent Crusade Tribute Chest (Trophy of the Crusade)", 0, 0, { { 47241, 75 } } } } },
 	[48661] = { "Liadrin's Shoulderguards of Triumph", 3, 404, 245, 80, 4, 2, 690, 0, { armor = 1854, def = 67, dodge = 67, exp = 43, sta = 139, str = 77 }, { { "D", 30649, 1, "Icehowl (Trophy of the Crusade)", 0, 0, { { 47241, 45 } } }, { "D", 50649, 1, "Icehowl (Trophy of the Crusade)", 0, 0, { { 47241, 45 } } }, { "D", 40649, 1, "Argent Crusade Tribute Chest (Trophy of the Crusade)", 0, 0, { { 47241, 45 } } } } },
+	[48663] = { "Tankard O' Terror", 13, 204, 226, 80, 4, 1147, 0, 0, { agi = 47, ap = 66, crit = 29, haste = 27, speed = 2.6, sta = 37, wdps = 171.5 }, { { "E", "BREWFEST", "Coren Direbrew", 0.08, "Keg-Shaped Treasure Chest" } } },
 	[48666] = { "Drape of the Sunreavers", 16, 401, 258, 80, 4, 1535, 690, 0, { armor = 173, crit = 57, haste = 49, int = 65, sp = 91, sta = 65 }, { { "C", 40649, 0.2, "Argent Crusade Tribute Chest", 0, 1 } } },
 	[48667] = { "Shawl of the Devout Crusader", 16, 401, 258, 80, 4, 1535, 690, 0, { armor = 173, haste = 49, int = 65, sp = 91, spi = 57, sta = 65 }, { { "C", 40649, 0.2, "Argent Crusade Tribute Chest", 0, 1 } } },
 	[48668] = { "Cloak of Serrated Blades", 16, 401, 258, 80, 4, 1535, 690, 0, { agi = 85, ap = 98, armor = 173, arp = 49, crit = 57, sta = 85 }, { { "C", 40649, 0.2, "Argent Crusade Tribute Chest", 0, 1 } } },
@@ -4663,6 +4665,18 @@ G.itemsWotLK = {
 	[48998] = { "Titan-Forged Leather Legguards of Dominance", 7, 402, 232, 80, 4, 1024, 0, 0, { armor = 522, hit = 64, int = 61, sp = 122, sta = 137 }, { { "V", "Knight Dameron <Wintergrasp Quartermaster>", 0, 0, 0, 13, 0, 1, { { 43589, 40 } } }, { "V", "Stone Guard Mukar <Wintergrasp Quartermaster>", 0, 0, 0, 13, 0, 2, { { 43589, 40 } } } } },
 	[48999] = { "Titan-Forged Band of Ascendancy", 11, 400, 226, 80, 4, 1535, 0, 1, { haste = 42, int = 32, sp = 74, sta = 72 }, { { "V", "Knight Dameron <Wintergrasp Quartermaster>", 0, 0, 0, 13, 0, 1, { { 43589, 15 } } }, { "V", "Stone Guard Mukar <Wintergrasp Quartermaster>", 0, 0, 0, 13, 0, 2, { { 43589, 15 } } } } },
 	[49000] = { "Titan-Forged Band of Victory", 11, 400, 226, 80, 4, 1535, 0, 1, { ap = 126, arp = 42, sta = 95 }, { { "V", "Knight Dameron <Wintergrasp Quartermaster>", 0, 0, 0, 13, 0, 1, { { 43589, 15 } } }, { "V", "Stone Guard Mukar <Wintergrasp Quartermaster>", 0, 0, 0, 13, 0, 2, { { 43589, 15 } } } } },
+	[49074] = { "Coren's Chromium Coaster", 12, 400, 200, 80, 4, 1535, 0, 1, { crit = 84 }, { { "E", "BREWFEST", "Coren Direbrew", 0.167 } } },
+	[49076] = { "Mithril Pocketwatch", 12, 400, 200, 80, 4, 1535, 0, 1, { crit = 84 }, { { "E", "BREWFEST", "Coren Direbrew", 0.167 } } },
+	[49078] = { "Ancient Pickled Egg", 12, 400, 200, 80, 4, 1535, 0, 1, { sp = 98 }, { { "E", "BREWFEST", "Coren Direbrew", 0.167 } } },
+	[49080] = { "Brawler's Souvenir", 12, 400, 200, 80, 4, 1535, 0, 1, { dodge = 84 }, { { "E", "BREWFEST", "Coren Direbrew", 0.167 } } },
+	[49116] = { "Bitter Balebrew Charm", 12, 400, 200, 80, 4, 1535, 0, 1, { sta = 170 }, { { "E", "BREWFEST", "Coren Direbrew", 0.167 } } },
+	[49118] = { "Bubbling Brightbrew Charm", 12, 400, 200, 80, 4, 1535, 0, 1, { sta = 170 }, { { "E", "BREWFEST", "Coren Direbrew", 0.167 } } },
+	[49120] = { "Direbrew's Bloody Shanker", 13, 215, 200, 80, 4, 1501, 0, 0, { agi = 38, ap = 51, crit = 27, hit = 22, speed = 2, sta = 38, wdps = 143.2 }, { { "E", "BREWFEST", "Coren Direbrew", 0.08, "Keg-Shaped Treasure Chest" } } },
+	[49121] = { "Ring of Ghoulish Glee", 11, 400, 200, 80, 4, 1535, 0, 1, { agi = 33, ap = 100, crit = 36, hit = 29, sta = 50 }, { { "E", "HALLOWS", "the Headless Horseman", 0.333 } } },
+	[49123] = { "The Horseman's Seal", 11, 400, 200, 80, 4, 1535, 0, 1, { haste = 36, hit = 29, int = 38, sp = 58, sta = 38 }, { { "E", "HALLOWS", "the Headless Horseman", 0.333 } } },
+	[49124] = { "Wicked Witch's Band", 11, 400, 200, 80, 4, 1535, 0, 1, { crit = 33, int = 38, mp5 = 17, sp = 58, sta = 38 }, { { "E", "HALLOWS", "the Headless Horseman", 0.333 } } },
+	[49126] = { "The Horseman's Horrific Helm", 1, 404, 200, 80, 4, 35, 0, 0, { armor = 1821, crit = 48, hit = 36, sta = 102, str = 86 }, { { "E", "HALLOWS", "the Headless Horseman", 0.02, "Loot-Filled Pumpkin" } } },
+	[49128] = { "The Horseman's Baleful Blade", 21, 207, 200, 80, 4, 431, 0, 1, { agi = 26, ap = 77, exp = 26, hit = 26, speed = 2.7, sta = 38, wdps = 143.5 }, { { "E", "HALLOWS", "the Headless Horseman", 0.02, "Loot-Filled Pumpkin" } } },
 	[49179] = { "Relentless Gladiator's Cord of Alacrity", 6, 401, 245, 80, 4, 400, 0, 0, { armor = 186, haste = 59, int = 51, sp = 109, sta = 115 }, { { "P", "Lieutenant Tristia <Veteran Armor Quartermaster>", 62000, 0, 0, 5, 13, 0, 1, 0, 1250, 7 }, { "P", "Captain Dirgehammer <Apprentice Armor Quartermaster>", 34100, 0, 0, 5, 13, 0, 1, 0, 0, 8 }, { "P", "Doris Volanthius <Veteran Armor Quartermaster>", 62000, 0, 0, 5, 13, 0, 2, 0, 1250, 7 }, { "P", "Sergeant Thunderhorn <Apprentice Armor Quartermaster>", 34100, 0, 0, 5, 13, 0, 2, 0, 0, 8 } } },
 	[49181] = { "Relentless Gladiator's Cuffs of Alacrity", 9, 401, 245, 80, 4, 400, 0, 0, { armor = 145, haste = 50, int = 38, sp = 89, sta = 86 }, { { "P", "Lieutenant Tristia <Veteran Armor Quartermaster>", 39400, 0, 0, 0, 13, 0, 1, 0, 1200, 7 }, { "P", "Captain Dirgehammer <Apprentice Armor Quartermaster>", 21700, 0, 0, 0, 13, 0, 1, 0, 0, 8 }, { "P", "Doris Volanthius <Veteran Armor Quartermaster>", 39400, 0, 0, 0, 13, 0, 2, 0, 1200, 7 }, { "P", "Sergeant Thunderhorn <Apprentice Armor Quartermaster>", 21700, 0, 0, 0, 13, 0, 2, 0, 0, 8 } } },
 	[49183] = { "Relentless Gladiator's Treads of Alacrity", 8, 401, 245, 80, 4, 400, 0, 0, { armor = 228, haste = 59, int = 51, sp = 109, sta = 115 }, { { "P", "Lieutenant Tristia <Veteran Armor Quartermaster>", 62000, 0, 0, 0, 13, 0, 1, 0, 1300, 7 }, { "P", "Captain Dirgehammer <Apprentice Armor Quartermaster>", 34100, 0, 0, 0, 13, 0, 1, 0, 0, 8 }, { "P", "Doris Volanthius <Veteran Armor Quartermaster>", 62000, 0, 0, 0, 13, 0, 2, 0, 1300, 7 }, { "P", "Sergeant Thunderhorn <Apprentice Armor Quartermaster>", 34100, 0, 0, 0, 13, 0, 2, 0, 0, 8 } } },
@@ -5897,6 +5911,11 @@ G.itemsWotLK = {
 	[51801] = { "Pugius, Fist of Defiance", 21, 213, 258, 80, 4, 1101, 0, 0, { agi = 66, ap = 100, crit = 45, haste = 42, speed = 2.6, sta = 50, wdps = 216.5 }, { { "D", 20631, 0.222, "The Lich King", 0, 0 } } },
 	[51802] = { "Windrunner's Heartseeker", 26, 218, 258, 80, 4, 13, 0, 0, { agi = 48, ap = 69, arp = 32, crit = 32, speed = 3, sta = 42, wdps = 240.7 }, { { "D", 20631, 0.222, "The Lich King", 0, 0 } } },
 	[51803] = { "Tel'thas, Dagger of the Blood King", 21, 215, 258, 80, 4, 1501, 0, 1, { crit = 51, haste = 65, int = 65, sp = 701, speed = 1.8, sta = 47, wdps = 125 }, { { "D", 20631, 0.222, "The Lich King", 0, 0 } } },
+	[51804] = { "Winking Eye of Love", 2, 400, 226, 80, 4, 1535, 0, 0, { crit = 41, int = 43, mp5 = 21, sp = 74, sta = 63 }, { { "E", "LOVE", "Apothecary Hummel", 0.2 } } },
+	[51805] = { "Heartbreak Charm", 2, 400, 226, 80, 4, 1535, 0, 0, { haste = 42, int = 43, sp = 74, spi = 41, sta = 63 }, { { "E", "LOVE", "Apothecary Hummel", 0.2 } } },
+	[51806] = { "Shard of Pirouetting Happiness", 2, 400, 226, 80, 4, 1535, 0, 0, { def = 41, dodge = 43, hit = 42, sta = 94, str = 42 }, { { "E", "LOVE", "Apothecary Hummel", 0.2 } } },
+	[51807] = { "Sweet Perfume Broach", 2, 400, 226, 80, 4, 1535, 0, 0, { agi = 63, ap = 84, arp = 46, crit = 36, sta = 69 }, { { "E", "LOVE", "Apothecary Hummel", 0.2 } } },
+	[51808] = { "Choker of the Pure Heart", 2, 400, 226, 80, 4, 1535, 0, 0, { crit = 36, hit = 45, sta = 93, str = 65 }, { { "E", "LOVE", "Apothecary Hummel", 0.2 } } },
 	[51811] = { "Shoulderguards of Crystalline Bone", 3, 403, 264, 80, 4, 103, 0, 0, { armor = 1108, crit = 80, haste = 64, int = 92, sp = 122, sta = 92 }, { { "D", 40631, 0.167, "Sindragosa", 0, 0 } } },
 	[51812] = { "Lost Pavise of the Blue Flight", 14, 406, 264, 80, 4, 67, 0, 0, { armor = 8873, bv = 248, haste = 52, int = 69, mp5 = 30, sp = 97, sta = 69 }, { { "D", 40631, 0.167, "Sindragosa", 0, 0 } } },
 	[51813] = { "Robes of Azure Downfall", 20, 401, 264, 80, 4, 1535, 0, 0, { armor = 354, crit = 87, haste = 108, int = 115, sp = 162, sta = 123 }, { { "D", 40631, 0.167, "Sindragosa", 0, 0 } } },
@@ -6094,6 +6113,12 @@ G.itemsWotLK = {
 	[54589] = { "Glowing Twilight Scale", 12, 400, 284, 80, 4, 1535, 0, 85, { sp = 215 }, { { "D", 50724, 0.25, "Halion", 0, 0 } } },
 	[54590] = { "Sharpened Twilight Scale", 12, 400, 284, 80, 4, 1535, 0, 83, { arp = 184 }, { { "D", 50724, 0.25, "Halion", 0, 0 } } },
 	[54591] = { "Petrified Twilight Scale", 12, 400, 284, 80, 4, 1535, 0, 84, { armor = 2576 }, { { "D", 50724, 0.25, "Halion", 0, 0 } } },
+	[54801] = { "Icebound Cloak", 16, 401, 232, 80, 4, 1535, 0, 0, { armor = 649, def = 35, dodge = 35, sta = 100, str = 67 }, { { "E", "MIDSUMMER", "Ahune", 0.2 } } },
+	[54802] = { "The Frost Lord's War Cloak", 16, 401, 232, 80, 4, 1535, 0, 0, { agi = 67, ap = 89, armor = 159, crit = 51, haste = 34, sta = 67 }, { { "E", "MIDSUMMER", "Ahune", 0.2 } } },
+	[54803] = { "The Frost Lord's Battle Shroud", 16, 401, 232, 80, 4, 1535, 0, 0, { armor = 159, crit = 45, exp = 45, sta = 76, str = 76 }, { { "E", "MIDSUMMER", "Ahune", 0.2 } } },
+	[54804] = { "Shroud of Winter's Chill", 16, 401, 232, 80, 4, 1535, 0, 0, { armor = 159, crit = 45, haste = 45, int = 51, sp = 78, sta = 51 }, { { "E", "MIDSUMMER", "Ahune", 0.2 } } },
+	[54805] = { "Cloak of the Frigid Winds", 16, 401, 232, 80, 4, 1535, 0, 0, { armor = 159, haste = 45, int = 51, sp = 78, spi = 45, sta = 51 }, { { "E", "MIDSUMMER", "Ahune", 0.2 } } },
+	[54806] = { "Frostscythe of Lord Ahune", 17, 210, 232, 80, 4, 1493, 0, 1, { crit = 80, haste = 80, int = 92, sp = 550, speed = 3.2, sta = 92, wdps = 153.9 }, { { "E", "MIDSUMMER", "Ahune", 0.014, "Satchel of Chilled Goods" } } },
 }
 
 for k, v in pairs({
@@ -8755,6 +8780,7 @@ for k, v in pairs({
 	[48994] = { 2, 8, bonus = 3602 },
 	[48997] = { 2, 8, bonus = 2770 },
 	[48998] = { 2, 8, bonus = 3602 },
+	[49126] = { 1, 4, bonus = 3312 },
 	[49179] = { 8, bonus = 2872 },
 	[49183] = { 4, bonus = 2878 },
 	[49189] = { 8, bonus = 3752 },
@@ -10615,6 +10641,7 @@ G.curatedWotLK = {
 		{ 45254, 85 }, -- Sigil of the Vengeful Heart
 		{ 47673, 110 }, -- Sigil of Virulence
 		{ 50459, 130 }, -- Sigil of the Hanged Man
+		{ 49074, 175 }, -- Coren's Chromium Coaster
 	},
 	DEATHKNIGHT_TANK = {
 		{ 41257 }, -- Titansteel Destroyer
@@ -10988,6 +11015,7 @@ G.curatedWotLK = {
 		{ 45144, 90 }, -- Sigil of Deflection
 		{ 50462, 115 }, -- Sigil of the Bone Gryphon
 		{ 47672, 130 }, -- Sigil of Insolence
+		{ 49080 }, -- Brawler's Souvenir
 	},
 	DEATHKNIGHT_FROST = {
 		{ 39619 }, -- Heroes' Scourgeborne Helmet
@@ -11425,6 +11453,7 @@ G.curatedWotLK = {
 		{ 45254, 85 }, -- Sigil of the Vengeful Heart
 		{ 47673, 110 }, -- Sigil of Virulence
 		{ 50459, 130 }, -- Sigil of the Hanged Man
+		{ 49074, 175 }, -- Coren's Chromium Coaster
 	},
 	DEATHKNIGHT_UNHOLY = {
 		{ 39619 }, -- Heroes' Scourgeborne Helmet
@@ -11878,6 +11907,7 @@ G.curatedWotLK = {
 		{ 45254, 85 }, -- Sigil of the Vengeful Heart
 		{ 47673, 110 }, -- Sigil of Virulence
 		{ 50459, 130 }, -- Sigil of the Hanged Man
+		{ 49074, 175 }, -- Coren's Chromium Coaster
 	},
 	SHAMAN_ELE = {
 		{ 39594 }, -- Heroes' Earthshatter Helm
@@ -12259,6 +12289,7 @@ G.curatedWotLK = {
 		{ 40267, 80 }, -- Totem of Hex
 		{ 47666, 100 }, -- Totem of Electrifying Wind
 		{ 50458, 120 }, -- Bizuri's Totem of Shattered Ice
+		{ 49076, 140 }, -- Mithril Pocketwatch
 	},
 	SHAMAN_ENH = {
 		{ 39602 }, -- Heroes' Earthshatter Faceguard
@@ -12687,6 +12718,7 @@ G.curatedWotLK = {
 		{ 51905 }, -- Ramaladni's Blade of Culling
 		{ 49919 }, -- Cryptmaker
 		{ 50603 }, -- Cryptmaker
+		{ 49074, 175 }, -- Coren's Chromium Coaster
 	},
 	SHAMAN_ENH_DW = {
 		{ 39602 }, -- Heroes' Earthshatter Faceguard
@@ -13083,6 +13115,7 @@ G.curatedWotLK = {
 		{ 47666, 95 }, -- Totem of Electrifying Wind
 		{ 50463, 110 }, -- Totem of the Avalanche
 		{ 50458, 120 }, -- Bizuri's Totem of Shattered Ice
+		{ 49074, 175 }, -- Coren's Chromium Coaster
 	},
 	SHAMAN_RESTO = {
 		{ 39583 }, -- Heroes' Earthshatter Headpiece
@@ -13641,6 +13674,8 @@ G.curatedWotLK = {
 		{ 45114, 80 }, -- Steamcaller's Totem
 		{ 47665, 100 }, -- Totem of Calming Tides
 		{ 50464, 120 }, -- Totem of the Surging Sea
+		{ 49076 }, -- Mithril Pocketwatch
+		{ 49078 }, -- Ancient Pickled Egg
 	},
 	WARRIOR_ARMS = {
 		{ 41386 }, -- Spiked Titansteel Helm
@@ -14392,6 +14427,7 @@ G.curatedWotLK = {
 		{ 51905 }, -- Ramaladni's Blade of Culling
 		{ 49919 }, -- Cryptmaker
 		{ 50603 }, -- Cryptmaker
+		{ 49074, 175 }, -- Coren's Chromium Coaster
 	},
 	WARRIOR_FURY = {
 		{ 41386 }, -- Spiked Titansteel Helm
@@ -15153,6 +15189,7 @@ G.curatedWotLK = {
 		{ 51868 }, -- Flesh-Carving Scalpel
 		{ 51784 }, -- Splintershard
 		{ 51819 }, -- Splintershard
+		{ 49074, 175 }, -- Coren's Chromium Coaster
 	},
 	WARRIOR_FURY_TG = {
 		{ 41386 }, -- Spiked Titansteel Helm
@@ -15978,6 +16015,7 @@ G.curatedWotLK = {
 		{ 51868 }, -- Flesh-Carving Scalpel
 		{ 51784 }, -- Splintershard
 		{ 51819 }, -- Splintershard
+		{ 49074, 175 }, -- Coren's Chromium Coaster
 	},
 	WARRIOR_PROT = {
 		{ 41387 }, -- Tempered Titansteel Helm
@@ -16261,6 +16299,7 @@ G.curatedWotLK = {
 		{ 36993 }, -- Seal of the Pantheon
 		{ 44063 }, -- Figurine - Monarch Crab
 		{ 40683 }, -- Valor Medal of the First War
+		{ 49118 }, -- Bubbling Brightbrew Charm
 		{ 37638 }, -- Offering of Sacrifice
 		{ 40372 }, -- Rune of Repulsion
 		{ 40257 }, -- Defender's Code
@@ -16455,6 +16494,7 @@ G.curatedWotLK = {
 		{ 51561 }, -- Dreamhunter's Carbine
 		{ 51834 }, -- Dreamhunter's Carbine
 		{ 50444 }, -- Rowan's Rifle of Silver Bullets
+		{ 49080 }, -- Brawler's Souvenir
 	},
 	WARLOCK_SHADOW = {
 		{ 37294 }, -- Crown of Unbridled Magic
@@ -16983,6 +17023,7 @@ G.curatedWotLK = {
 		{ 37683 }, -- Necromancer's Amulet
 		{ 40374 }, -- Cosmic Lights
 		{ 45822 }, -- Evoker's Charm
+		{ 51805 }, -- Heartbreak Charm
 		{ 45443 }, -- Charm of Meticulous Timing
 		{ 39499 }, -- Heroes' Plagueheart Shoulderpads
 		{ 40424, 230 }, -- Valorous Plagueheart Shoulderpads
@@ -17145,6 +17186,7 @@ G.curatedWotLK = {
 		{ 40284 }, -- Plague Igniter
 		{ 40245 }, -- Fading Glow
 		{ 50291 }, -- Soulsplinter
+		{ 49076, 140 }, -- Mithril Pocketwatch
 	},
 	WARLOCK_DEMO = {
 		{ 37294 }, -- Crown of Unbridled Magic
@@ -17673,6 +17715,7 @@ G.curatedWotLK = {
 		{ 37683 }, -- Necromancer's Amulet
 		{ 40374 }, -- Cosmic Lights
 		{ 45822 }, -- Evoker's Charm
+		{ 51805 }, -- Heartbreak Charm
 		{ 45443 }, -- Charm of Meticulous Timing
 		{ 39499 }, -- Heroes' Plagueheart Shoulderpads
 		{ 40424, 230 }, -- Valorous Plagueheart Shoulderpads
@@ -17835,6 +17878,7 @@ G.curatedWotLK = {
 		{ 40284 }, -- Plague Igniter
 		{ 40245 }, -- Fading Glow
 		{ 50291 }, -- Soulsplinter
+		{ 49076, 140 }, -- Mithril Pocketwatch
 	},
 	WARLOCK_FIRE = {
 		{ 37294 }, -- Crown of Unbridled Magic
@@ -18363,6 +18407,7 @@ G.curatedWotLK = {
 		{ 37683 }, -- Necromancer's Amulet
 		{ 40374 }, -- Cosmic Lights
 		{ 45822 }, -- Evoker's Charm
+		{ 51805 }, -- Heartbreak Charm
 		{ 45443 }, -- Charm of Meticulous Timing
 		{ 39499 }, -- Heroes' Plagueheart Shoulderpads
 		{ 40424, 230 }, -- Valorous Plagueheart Shoulderpads
@@ -18525,6 +18570,7 @@ G.curatedWotLK = {
 		{ 40284, 95 }, -- Plague Igniter
 		{ 40245 }, -- Fading Glow
 		{ 50291 }, -- Soulsplinter
+		{ 49076, 140 }, -- Mithril Pocketwatch
 	},
 	DRUID_BALANCE = {
 		{ 39545 }, -- Heroes' Dreamwalker Cover
@@ -18878,6 +18924,7 @@ G.curatedWotLK = {
 		{ 40321, 80 }, -- Idol of the Shooting Star
 		{ 45270, 70 }, -- Idol of the Crying Wind
 		{ 50457, 110 }, -- Idol of the Lunar Eclipse
+		{ 49076, 140 }, -- Mithril Pocketwatch
 	},
 	DRUID_CAT = {
 		{ 39553 }, -- Heroes' Dreamwalker Headguard
@@ -19236,6 +19283,7 @@ G.curatedWotLK = {
 		{ 40713, 60 }, -- Idol of the Ravenous Beast
 		{ 47668, 130 }, -- Idol of Mutilation
 		{ 50456, 190 }, -- Idol of the Crying Moon
+		{ 49074, 165 }, -- Coren's Chromium Coaster
 	},
 	DRUID_BEAR = {
 		{ 42550 }, -- Weakness Spectralizers
@@ -20037,6 +20085,7 @@ G.curatedWotLK = {
 		{ 40342, 70 }, -- Idol of Awakening
 		{ 47671, 90 }, -- Idol of Flaring Growth
 		{ 50454, 120 }, -- Idol of the Black Willow
+		{ 49078 }, -- Ancient Pickled Egg
 	},
 	HUNTER_BM = {
 		{ 39578 }, -- Heroes' Cryptstalker Headpiece
@@ -20495,6 +20544,7 @@ G.curatedWotLK = {
 		{ 51940 }, -- Windrunner's Heartseeker
 		{ 50776 }, -- Njorndar Bone Bow
 		{ 51927 }, -- Njorndar Bone Bow
+		{ 49074, 200 }, -- Coren's Chromium Coaster
 	},
 	HUNTER_MM = {
 		{ 39578 }, -- Heroes' Cryptstalker Headpiece
@@ -20953,6 +21003,7 @@ G.curatedWotLK = {
 		{ 51940 }, -- Windrunner's Heartseeker
 		{ 50776 }, -- Njorndar Bone Bow
 		{ 51927 }, -- Njorndar Bone Bow
+		{ 49074, 200 }, -- Coren's Chromium Coaster
 	},
 	HUNTER_SV = {
 		{ 39578 }, -- Heroes' Cryptstalker Headpiece
@@ -21411,6 +21462,7 @@ G.curatedWotLK = {
 		{ 51940 }, -- Windrunner's Heartseeker
 		{ 50776 }, -- Njorndar Bone Bow
 		{ 51927 }, -- Njorndar Bone Bow
+		{ 49074, 200 }, -- Coren's Chromium Coaster
 	},
 	PALADIN_HOLY = {
 		{ 44949 }, -- Unbreakable Healing Amplifiers
@@ -22129,6 +22181,7 @@ G.curatedWotLK = {
 		{ 36993 }, -- Seal of the Pantheon
 		{ 44063 }, -- Figurine - Monarch Crab
 		{ 40683 }, -- Valor Medal of the First War
+		{ 49118 }, -- Bubbling Brightbrew Charm
 		{ 37638 }, -- Offering of Sacrifice
 		{ 40372 }, -- Rune of Repulsion
 		{ 40257 }, -- Defender's Code
@@ -22229,6 +22282,7 @@ G.curatedWotLK = {
 		{ 45145, 70 }, -- Libram of the Sacred Shield
 		{ 40707, 45 }, -- Libram of Obstruction
 		{ 40337, 40 }, -- Libram of Resurgence
+		{ 49080 }, -- Brawler's Souvenir
 	},
 	PALADIN_RET = {
 		{ 41386 }, -- Spiked Titansteel Helm
@@ -22817,6 +22871,7 @@ G.curatedWotLK = {
 		{ 45510, 60 }, -- Libram of Discord
 		{ 42852, 50 }, -- Deadly Gladiator's Libram of Fortitude
 		{ 40191, 45 }, -- Libram of Radiance
+		{ 49074, 175 }, -- Coren's Chromium Coaster
 	},
 	MAGE_ARCANE = {
 		{ 37294 }, -- Crown of Unbridled Magic
@@ -23382,6 +23437,7 @@ G.curatedWotLK = {
 		{ 51838 }, -- Lana'thel's Bloody Nail
 		{ 51326 }, -- Wand of Ruby Claret
 		{ 51852 }, -- Wand of Ruby Claret
+		{ 49076, 140 }, -- Mithril Pocketwatch
 	},
 	MAGE_FIRE = {
 		{ 37294 }, -- Crown of Unbridled Magic
@@ -23947,6 +24003,7 @@ G.curatedWotLK = {
 		{ 51838 }, -- Lana'thel's Bloody Nail
 		{ 51326 }, -- Wand of Ruby Claret
 		{ 51852 }, -- Wand of Ruby Claret
+		{ 49076, 140 }, -- Mithril Pocketwatch
 	},
 	MAGE_FROST = {
 		{ 37294 }, -- Crown of Unbridled Magic
@@ -24512,6 +24569,7 @@ G.curatedWotLK = {
 		{ 51838 }, -- Lana'thel's Bloody Nail
 		{ 51326 }, -- Wand of Ruby Claret
 		{ 51852 }, -- Wand of Ruby Claret
+		{ 49076, 140 }, -- Mithril Pocketwatch
 	},
 	PRIEST_DISC = {
 		{ 37294 }, -- Crown of Unbridled Magic
@@ -25897,6 +25955,7 @@ G.curatedWotLK = {
 		{ 50631 }, -- Nightmare Ender
 		{ 51326 }, -- Wand of Ruby Claret
 		{ 51852 }, -- Wand of Ruby Claret
+		{ 49076, 140 }, -- Mithril Pocketwatch
 	},
 	ROGUE_SWORDS = {
 		{ 42550 }, -- Weakness Spectralizers
@@ -26391,6 +26450,7 @@ G.curatedWotLK = {
 		{ 51868 }, -- Flesh-Carving Scalpel
 		{ 51784 }, -- Splintershard
 		{ 51819 }, -- Splintershard
+		{ 49074, 270 }, -- Coren's Chromium Coaster
 	},
 	ROGUE_DAGGERS = {
 		{ 42550 }, -- Weakness Spectralizers
@@ -26853,6 +26913,7 @@ G.curatedWotLK = {
 		{ 51846 }, -- Bloodsipper
 		{ 50426, 0, 745 }, -- Heaven's Fall, Kryss of a Thousand Lies
 		{ 50736, 0, 838 }, -- Heaven's Fall, Kryss of a Thousand Lies
+		{ 49074, 270 }, -- Coren's Chromium Coaster
 	},
 }
 

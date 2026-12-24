@@ -767,6 +767,23 @@ for i in sorted(curated_ids | {r for r in EXTRA if items[r]["class"] == 9}):
         sources[i].append({"k": "T", "i": m, "c": round(best[m], 5), "st": INSTANCES[m][3],
                            "boe": items[i]["bonding"] == 2})
 
+# The yearly events' bosses: { "k": "E", "h": the event (Engine's HOLIDAYS), "n": boss, "c": chance[, "bag": the
+# reward bag it comes in: for the day's first win through the Dungeon Finder] }. All of it is level 80 gear.
+ILT = group_loot("item_loot_template")
+HOLIDAY_LOOT = [
+    ("LOVE", "Apothecary Hummel", CLT, 36296, None), ("LOVE", "Apothecary Hummel", ILT, 54537, "Heart-Shaped Box"),
+    ("MIDSUMMER", "Ahune", GLT, 28682, None), ("MIDSUMMER", "Ahune", ILT, 54536, "Satchel of Chilled Goods"),
+    ("BREWFEST", "Coren Direbrew", CLT, 23872, None), ("BREWFEST", "Coren Direbrew", ILT, 54535, "Keg-Shaped Treasure Chest"),
+    ("HALLOWS", "the Headless Horseman", CLT, 23682, None), ("HALLOWS", "the Headless Horseman", ILT, 54516, "Loot-Filled Pumpkin"),
+]
+for h, boss, table, entry, bag in HOLIDAY_LOOT:
+    found = {i: c for i, c in resolve(table.get(entry, [])).items() if wotlk_gear(i) and items[i]["Quality"] >= 4}
+    assert found, "no loot for %s (%s)" % (boss, bag)
+    for i, c in sorted(found.items()):
+        # (the boss's own drop is the better way)
+        if not any(s["k"] == "E" for s in sources.get(i, [])):
+            sources[i].append({"k": "E", "h": h, "n": boss, "c": round(c, 4), "bag": bag})
+
 instances = {k: v for k, v in INSTANCES.items()}
 pickle.dump({"sources": dict(sources), "instances": instances, "extra": sorted(EXTRA),
              "tokens": {k: sorted(v) for k, v in tokens.items()}},
