@@ -1,10 +1,10 @@
-# Journal: Gear Guide 2.10.1-alpha
+# Journal: Gear Guide 2.10.2-alpha
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-2.10.1--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-2.10.2--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -283,7 +283,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| 2.10.1-alpha (in development) | Death Knight's lists for levels 55 to 80 (Blood damage, Blood tank, Frost with a weapon in each hand, and Unholy): Classic, The Burning Crusade and Wrath, which is checked against Warcraft Tavern, with gems, enchants, sigils, glyphs, consumables and talent builds. The best rune for each weapon, in place of an enchant. Fixed (every class): the Ashen Verdict's strength ring (Ashen Band of Endless Might) now counts as obtainable. |
+| 2.10.2-alpha (in development) | Death Knight's lists for levels 55 to 80 (Blood damage, Blood tank, Frost with a weapon in each hand, and Unholy): Classic, The Burning Crusade and Wrath, which is checked against Warcraft Tavern, with gems, enchants, sigils, glyphs, consumables and talent builds. The best rune for each weapon, in place of an enchant. Fixed (every class): the Ashen Verdict's strength ring (Ashen Band of Endless Might) now counts as obtainable. |
 | **2.9.0** (now) | Shaman's Wrath lists for levels 71 to 80 (Elemental, Enhancement with and without Dual Wield, and Restoration), checked against Warcraft Tavern for every phase, with gems, enchants, totems, weapon imbues and consumables. |
 | 2.8.0 | Warrior's Wrath lists for levels 71 to 80 (Arms, Fury with and without Titan's Grip, and Protection), checked against Warcraft Tavern for every phase, with gems, enchants, ranged weapons and consumables. |
 | 2.7.0 | Warlock's Wrath lists for levels 71 to 80, checked against Warcraft Tavern: Affliction and Demonology each get their own (they share one in Classic and The Burning Crusade), and Destruction, with gems, enchants and consumables. Fixed: Druid's Wrath lists judged items by The Burning Crusade's stat values instead of Wrath's. The weapon skills your class can still learn: an icon by the consumables with where each is taught, and, while dungeon advice hasn't started, which cities to visit in Where to go next. Wrath's Engineering icon lists the Saronite Bomb. |

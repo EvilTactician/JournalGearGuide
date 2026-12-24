@@ -473,8 +473,9 @@ local function build(panel)
 	titleTail:SetJustifyH("LEFT")
 	-- what each role's called on the title
 	local ROLE_LABEL = { ["Melee damage"] = "Melee DPS", ["Spell damage"] = "Ranged DPS", ["Ranged damage"] = "Ranged DPS" }
-	-- roles that share a tree (Feral cat and bear): their own names, not the tree's
+	-- roles that share a tree (Feral cat and bear), and a list whose name says more than the tree's: their own names
 	local function sharedRole(k)
+		if G.OWN_NAME[k] then return true end
 		for from, swap in pairs(G.ROLE_TALENT or {}) do
 			if k == from or k == swap[2] then return true end
 		end
@@ -496,7 +497,7 @@ local function build(panel)
 		for i, k in ipairs(G.Trees(class) or {}) do
 			local tabName = GetTalentTabInfo(i)
 			local swap = G.ROLE_TALENT[k]
-			table.insert(out, { label = swap and G.profiles[k].name or tabName, value = "tree:" .. i,
+			table.insert(out, { label = sharedRole(k) and G.profiles[k].name or tabName, value = "tree:" .. i,
 				mine = (i == mineTree and mine == k) })
 			if swap then
 				table.insert(out, { label = G.profiles[swap[2]].name, value = swap[2],
@@ -1055,7 +1056,7 @@ local function build(panel)
 		end
 		table.sort(prices)
 		for i, p in ipairs(prices) do
-			local who = (#seen[p] == 1) and seen[p][1] or (i == 1 and "Each" or table.concat(seen[p], ", "))
+			local who = (#seen[p] == 1) and seen[p][1] or (i == 1 and "Each weapon skill" or table.concat(seen[p], ", "))
 			GameTooltip:AddDoubleLine(who, GetCoinTextureString(p), 0.8, 0.8, 0.8, 1, 1, 1)
 		end
 		GameTooltip:Show()
