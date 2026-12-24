@@ -234,7 +234,8 @@ for _, class in ipairs(classes) do
 	table.sort(profs)
 	for _, faction in ipairs({ "Alliance", "Horde" }) do
 		for _, pk in ipairs(profs) do
-			for _, level in ipairs({ 30, 58, 60 }) do
+			-- (a death knight starts at 55)
+			for _, level in ipairs({ class == "DEATHKNIGHT" and 55 or 30, 58, 60 }) do
 				for _, stage in ipairs({ 0, 2, 3, 6 }) do
 					run(class, faction, pk, level, stage, 0)
 				end

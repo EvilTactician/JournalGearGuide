@@ -266,6 +266,19 @@ MAGE_COMMON = [
     (22589, None),  # Atiesh, Greatstaff of the Guardian: the mage one of the four sharing the name
 ]
 
+
+
+def _together(*lists):
+    """The lists one after the other, each name once (the first one's value)."""
+    out = {}
+    for e in (e for l in lists for e in l):
+        out.setdefault(e[0] if isinstance(e, tuple) else e, e)
+    return list(out.values())
+
+
+DEATHKNIGHT_DPS = [e for e in _together(WARRIOR_DPS, PALADIN_RET) if "Libram" not in str(e)]
+DEATHKNIGHT_TANK = [e for e in _together(WARRIOR_TANK, PALADIN_TANK) if "Libram" not in str(e)]
+
 CURATED = {
     "WARRIOR_ARMS": WARRIOR_DPS,
     "WARRIOR_FURY": WARRIOR_DPS,
@@ -286,6 +299,11 @@ CURATED = {
     "MAGE_FROST": MAGE_COMMON,
     "WARLOCK_SHADOW": WARLOCK_COMMON,
     "WARLOCK_FIRE": WARLOCK_COMMON,
+    # Death knights: the plate damage lists' and the plate tanks' (another class's own pieces and shields fall away)
+    "DEATHKNIGHT_BLOOD": DEATHKNIGHT_DPS,
+    "DEATHKNIGHT_FROST": DEATHKNIGHT_DPS,
+    "DEATHKNIGHT_UNHOLY": DEATHKNIGHT_DPS,
+    "DEATHKNIGHT_TANK": DEATHKNIGHT_TANK,
     "ROGUE_SWORDS": ROGUE_COMMON + [
         "Dal'Rend's Sacred Charge", "Dal'Rend's Tribal Guardian", "Brutality Blade", "Vis'kag the Bloodletter",
         "Chromatically Tempered Sword", "Maladath, Runed Blade of the Black Flight", "The Hungering Cold",
@@ -465,7 +483,25 @@ PALADIN_GLYPHS = {
                               "Glyph of Exorcism", "Glyph of Consecration", "Glyph of Seal of Command"],
                     "minor": ["Glyph of Sense Undead", "Glyph of Blessing of Might", "Glyph of Lay on Hands"]},
 }
+# Warcraft Tavern's: Blood (tank) end-game raids' first (Rune Tap for heavy damage, Death and Decay for groups)
+DEATHKNIGHT_MINOR = ["Glyph of Pestilence", "Glyph of Blood Tap", "Glyph of Raise Dead", "Glyph of Horn of Winter"]
+DEATHKNIGHT_GLYPHS = {
+    "DEATHKNIGHT_BLOOD": {"major": ["Glyph of Death Strike", "Glyph of Dark Death", "Glyph of Disease",
+                                    ("Glyph of Dancing Rune Weapon", "Dancing Rune Weapon"),
+                                    ("Glyph of Heart Strike", "Heart Strike"), "Glyph of Icy Touch"],
+                          "minor": DEATHKNIGHT_MINOR},
+    "DEATHKNIGHT_TANK": {"major": ["Glyph of Disease", "Glyph of Dark Command", ("Glyph of Vampiric Blood", "Vampiric Blood"),
+                                   ("Glyph of Rune Tap", "Rune Tap"), "Glyph of Death and Decay", "Glyph of Anti-Magic Shell"],
+                         "minor": DEATHKNIGHT_MINOR},
+    "DEATHKNIGHT_FROST": {"major": ["Glyph of Obliterate", "Glyph of Disease", ("Glyph of Frost Strike", "Frost Strike"),
+                                    ("Glyph of Howling Blast", "Howling Blast"), "Glyph of Icy Touch"],
+                          "minor": DEATHKNIGHT_MINOR},
+    "DEATHKNIGHT_UNHOLY": {"major": ["Glyph of Dark Death", "Glyph of Icy Touch", ("Glyph of the Ghoul", "Master of Ghouls"),
+                                     ("Glyph of Scourge Strike", "Scourge Strike"), "Glyph of Disease"],
+                           "minor": DEATHKNIGHT_MINOR},
+}
 GLYPHS = {
+    **DEATHKNIGHT_GLYPHS,
     **WARRIOR_GLYPHS,
     **PALADIN_GLYPHS,
     **HUNTER_GLYPHS,
@@ -667,6 +703,8 @@ HUNTER_CONSUMABLES = [
     # Grilled Squid: Clamlette Magnifique's attack power is melee only
     "Elixir of the Mongoose", "Grilled Squid", "Major Mana Potion",
 ]
+# a death knight's: a warrior's, without the rage potion
+DEATHKNIGHT_DPS_CONSUMABLES = [e for e in WARRIOR_DPS_CONSUMABLES if e != "Mighty Rage Potion"]
 SHAMAN_ENH_CONSUMABLES = [
     "Elixir of the Mongoose", ("Winterfall Firewater", "Drops from Winterfall furbolgs in Winterspring."),
     "Clamlette Magnifique", "Major Mana Potion", "Major Healing Potion",
@@ -698,6 +736,12 @@ CONSUMABLES = {
     "SHAMAN_ELE": ["Flask of Supreme Power", "Greater Arcane Elixir",
                    [("Brilliant Wizard Oil", "Put it on your weapon."), ("Wizard Oil", "Put it on your weapon.")],
                    "Runn Tum Tuber Surprise", "Major Mana Potion", ("Demonic Rune", "Costs some health.")],
+    "DEATHKNIGHT_BLOOD": DEATHKNIGHT_DPS_CONSUMABLES,
+    "DEATHKNIGHT_FROST": DEATHKNIGHT_DPS_CONSUMABLES,
+    "DEATHKNIGHT_UNHOLY": DEATHKNIGHT_DPS_CONSUMABLES,
+    "DEATHKNIGHT_TANK": ["Flask of the Titans", "Elixir of Superior Defense",
+                         ["Dirge's Kickin' Chimaerok Chops", "Spiced Chili Crab"], "Greater Stoneshield Potion",
+                         "Major Healing Potion"],
     "SHAMAN_ENH": SHAMAN_ENH_CONSUMABLES,
     "SHAMAN_ENH_DW": SHAMAN_ENH_CONSUMABLES,
     "SHAMAN_RESTO": ["Flask of Distilled Wisdom", [("Brilliant Mana Oil", "Put it on your weapon."), ("Lesser Mana Oil", "Put it on your weapon.")],
@@ -729,6 +773,36 @@ CONSUMABLES = {
 ENCHANT_PROCS = {
     "Crusader": {"ROGUE_SWORDS": 35, "ROGUE_DAGGERS": 35, "DRUID_CAT": 50, "DRUID_BEAR": 25},
     "Fiery Weapon": {"ROGUE_SWORDS": 12, "ROGUE_DAGGERS": 12},
+}
+
+# A death knight's runes: spell -> (level the trainer teaches it at, what it does)
+RUNES = {
+    53343: (55, "2% extra weapon damage as frost, and your target takes more from your frost attacks"),
+    53341: (55, "a chance of 20% more damage from your next 2 frost or shadow attacks"),
+    53342: (57, "for a two-hander: deflects 4% of all spell damage and halves silences"),
+    54447: (57, "for a one-hander: deflects 2% of all spell damage and halves silences"),
+    53331: (60, "2% extra weapon damage as fire, 4% against undead"),
+    53323: (63, "for a two-hander: 4% parry and half as long disarmed"),
+    54446: (63, "for a one-hander: 2% parry and half as long disarmed"),
+    53344: (70, "a chance of 15% more strength for 15 seconds, and some healing"),
+    62158: (72, "for a two-hander: 25 defense and 2% stamina"),
+    70164: (72, "for a one-hander: 13 defense and 1% stamina"),
+}
+# ... and their worth, by profile (PROFILE_OH: in the off hand): Rune of the Fallen Crusader from 70, Frost's Razorice in
+# the main hand beside it; Stoneskin Gargoyle for a tank, Swordshattering and Spellshattering before it. Above any
+# weapon enchant: a rune is free, and can be changed at any time.
+RUNE_PROCS = {
+    "Rune of the Fallen Crusader": {"DEATHKNIGHT_BLOOD": 300, "DEATHKNIGHT_UNHOLY": 300, "DEATHKNIGHT_FROST": 230,
+                                    "DEATHKNIGHT_FROST_OH": 230, "DEATHKNIGHT_TANK": 40},
+    "Rune of Razorice": {"DEATHKNIGHT_BLOOD": 130, "DEATHKNIGHT_UNHOLY": 110, "DEATHKNIGHT_FROST": 260,
+                         "DEATHKNIGHT_FROST_OH": 110, "DEATHKNIGHT_TANK": 60},
+    "Rune of Cinderglacier": {"DEATHKNIGHT_BLOOD": 80, "DEATHKNIGHT_UNHOLY": 130, "DEATHKNIGHT_FROST": 110,
+                              "DEATHKNIGHT_FROST_OH": 130, "DEATHKNIGHT_TANK": 20},
+    "Rune of Lichbane": {"DEATHKNIGHT_BLOOD": 110, "DEATHKNIGHT_UNHOLY": 100, "DEATHKNIGHT_FROST": 100,
+                         "DEATHKNIGHT_FROST_OH": 90, "DEATHKNIGHT_TANK": 40},
+    "Rune of Spellshattering": {"DEATHKNIGHT_TANK": 75}, "Rune of Spellbreaking": {"DEATHKNIGHT_TANK": 62},
+    "Rune of Swordshattering": {"DEATHKNIGHT_TANK": 95}, "Rune of Swordbreaking": {"DEATHKNIGHT_TANK": 70},
+    "Rune of the Stoneskin Gargoyle": {"DEATHKNIGHT_TANK": 160}, "Rune of the Nerubian Carapace": {"DEATHKNIGHT_TANK": 100},
 }
 
 # Consumables only a profession can use, by profession: shown as the profession's icon at the end of the

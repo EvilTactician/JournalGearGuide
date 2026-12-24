@@ -473,8 +473,9 @@ local function build(panel)
 	titleTail:SetJustifyH("LEFT")
 	-- what each role's called on the title
 	local ROLE_LABEL = { ["Melee damage"] = "Melee DPS", ["Spell damage"] = "Ranged DPS", ["Ranged damage"] = "Ranged DPS" }
-	-- roles that share a tree (Feral cat and bear): their own names, not the tree's
+	-- roles that share a tree (Feral cat and bear), and a list whose name says more than the tree's: their own names
 	local function sharedRole(k)
+		if G.OWN_NAME[k] then return true end
 		for from, swap in pairs(G.ROLE_TALENT or {}) do
 			if k == from or k == swap[2] then return true end
 		end
@@ -496,7 +497,7 @@ local function build(panel)
 		for i, k in ipairs(G.Trees(class) or {}) do
 			local tabName = GetTalentTabInfo(i)
 			local swap = G.ROLE_TALENT[k]
-			table.insert(out, { label = swap and G.profiles[k].name or tabName, value = "tree:" .. i,
+			table.insert(out, { label = sharedRole(k) and G.profiles[k].name or tabName, value = "tree:" .. i,
 				mine = (i == mineTree and mine == k) })
 			if swap then
 				table.insert(out, { label = G.profiles[swap[2]].name, value = swap[2],
@@ -1055,7 +1056,7 @@ local function build(panel)
 		end
 		table.sort(prices)
 		for i, p in ipairs(prices) do
-			local who = (#seen[p] == 1) and seen[p][1] or (i == 1 and "Each" or table.concat(seen[p], ", "))
+			local who = (#seen[p] == 1) and seen[p][1] or (i == 1 and "Each weapon skill" or table.concat(seen[p], ", "))
 			GameTooltip:AddDoubleLine(who, GetCoinTextureString(p), 0.8, 0.8, 0.8, 1, 1, 1)
 		end
 		GameTooltip:Show()
@@ -1157,7 +1158,7 @@ local function build(panel)
 		if not e then return end
 		GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
 		GameTooltip:AddLine("Enchant")
-		local function effect(o) return G.enchantNames[o.e] and ("  |cff9d9d9d(" .. G.enchantNames[o.e] .. ")|r") or "" end
+		local function effect(o) return G.enchantNames[o.e] and not o.rune and ("  |cff9d9d9d(" .. G.enchantNames[o.e] .. ")|r") or "" end
 		local now = e.current ~= 0 and (G.enchantNames[e.current] or "an enchant this list doesn't know") or "nothing"
 		GameTooltip:AddLine((e.rings and "On the ring that needs it most: " or "On it now: ") .. now, 1, 1, 1, true)
 		local function ways(o)
@@ -1169,6 +1170,9 @@ local function build(panel)
 				local w = o.ways[1]
 				GameTooltip:AddLine("You need " .. ((w and G.PROFESSIONS[w.skill]) or "the profession") .. " " .. (w and w.rank or "")
 					.. " to use this.", 0.8, 0.8, 0.8, true)
+			elseif o.rune then
+				GameTooltip:AddLine("It gives " .. o.rune .. ".", 0.8, 0.8, 0.8, true)
+				GameTooltip:AddLine("A rune takes a weapon enchant's place, costs nothing and can be changed whenever you like.", 0.8, 0.8, 0.8, true)
 			elseif o.spell then
 				GameTooltip:AddLine("An enchanter with the recipe can put it on for you.", 0.8, 0.8, 0.8, true)
 			end
@@ -1562,11 +1566,6 @@ local function build(panel)
 		local level = UnitLevel("player")
 		G.SetWindowTitle(true)
 		local _, class = UnitClass("player")
-		if class == "DEATHKNIGHT" then
-			showProblem("Death knights start in Wrath of the Lich King",
-				"Gear lists for Wrath of the Lich King come in a later version of Journal: Gear.")
-			return
-		end
 		-- The Burning Crusade's and Wrath's lists, for the classes that have one so far (G.tbcReady, G.wotlkReady)
 		if G.Phase(level) >= 1 and not G.HasList(class, level) then
 			local wrath = G.Phase(level) == 2
@@ -2177,7 +2176,7 @@ local function viewForTips()
 			G.LearnInstances()
 		end
 		local _, class = UnitClass("player")
-		if class == "DEATHKNIGHT" or not G.HasList(class, level) then
+		if not G.HasList(class, level) then
 			tipView = nil
 		else
 			tipView = G.Build(choice or "active", stage())

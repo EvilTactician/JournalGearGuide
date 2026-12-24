@@ -39,7 +39,7 @@ local SLOTS = {
 local ARMOR_TYPE = { [1] = true, [3] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true }
 
 -- Pawn's own scales for each talent tree ("Wowhead":PriestHoly, shown as "Priest: holy"); a feral druid's by
--- list, cat or bear. Death knights have two scales to a tree, so theirs aren't matched.
+-- list, cat or bear, a blood death knight's by damage or tank.
 local SPEC_SCALE = {
 	WARRIOR = { "WarriorArms", "WarriorFury", "WarriorTank" },
 	PALADIN = { "PaladinHoly", "PaladinTank", "PaladinRetribution" },
@@ -50,8 +50,9 @@ local SPEC_SCALE = {
 	MAGE = { "MageArcane", "MageFire", "MageFrost" },
 	WARLOCK = { "WarlockAffliction", "WarlockDemonology", "WarlockDestruction" },
 	DRUID = { "DruidBalance", "DruidFeralDps", "DruidRestoration" },
+	DEATHKNIGHT = { "DeathKnightBloodDps", "DeathKnightFrostDps", "DeathKnightUnholyDps" },
 }
-local LIST_SCALE = { DRUID_BEAR = "DruidFeralTank" }
+local LIST_SCALE = { DRUID_BEAR = "DruidFeralTank", DEATHKNIGHT_TANK = "DeathKnightBloodTank" }
 
 -- Your spec's Pawn scale, when you have talent points spent and that scale ticked; nil: use every ticked scale.
 -- Worked out once a frame: a bag update asks for many items at once.

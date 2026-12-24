@@ -200,9 +200,13 @@ end
 G.DEFAULT_TREE = { ROGUE = 2 }
 
 -- A talent that changes the list within a tree: a feral druid tanks with Natural Reaction, Fury with Titan's Grip
--- wields two-handers, Enhancement with Dual Wield wields a one-hander in each hand.
+-- wields two-handers, Enhancement with Dual Wield wields a one-hander in each hand, a blood death knight tanks with
+-- Spell Deflection.
 G.ROLE_TALENT = { DRUID_CAT = { "Natural Reaction", "DRUID_BEAR" }, WARRIOR_FURY = { "Titan's Grip", "WARRIOR_FURY_TG" },
-	SHAMAN_ENH = { "Dual Wield", "SHAMAN_ENH_DW" } }
+	SHAMAN_ENH = { "Dual Wield", "SHAMAN_ENH_DW" }, DEATHKNIGHT_BLOOD = { "Spell Deflection", "DEATHKNIGHT_TANK" } }
+
+-- Lists shown by their own name instead of their tree's: Frost can wield a two-hander too, and this list doesn't.
+G.OWN_NAME = { DEATHKNIGHT_FROST = true }
 
 -- A class's profile for each talent tree at a phase (your level's if none given): a phase may have its own (Wrath
 -- splits Discipline from Holy).

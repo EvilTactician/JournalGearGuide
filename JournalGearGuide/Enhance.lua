@@ -192,7 +192,9 @@ local function enchantValue(e, room, credit, part, speed)
 	if not st then return 0 end
 	local v = worth(st, room, credit, part, speed)
 	local procs = G.enchantProcs[e]
-	if procs and procs[P.profileKey] then v = v + procs[P.profileKey] end
+	-- (a rune can be worth more in one hand than the other: Frost's Razorice)
+	local worthIt = procs and ((part == "odps" and procs[P.profileKey .. "_OH"]) or procs[P.profileKey])
+	if worthIt then v = v + worthIt end
 	return v
 end
 
@@ -260,7 +262,7 @@ function enchantFor(r, room, wornSlot)
 						end
 					end
 					local entry = { e = o.e, spell = o.spell, item = o.item, level = o.level or 0, value = value, ways = ways, open = open,
-						self = o.self }
+						self = o.self, rune = o.rune }
 					if #ways > 0 then
 						if open and entry.level <= P.realLevel then
 							if not best or value > best.value then best = entry end

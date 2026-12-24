@@ -265,7 +265,7 @@ def wotlk_gear(e):
     return (it is not None and it["InventoryType"] in EQUIP and it["Quality"] >= 2
             and WOTLK_ILVL[0] <= it["ItemLevel"] <= WOTLK_ILVL[1]
             # (Northrend's quest rewards ask no level at all: their item level says they're Wrath's)
-            and (not it["RequiredLevel"] or WOTLK_LEVEL[0] <= it["RequiredLevel"] <= WOTLK_LEVEL[1]))
+            and (it["RequiredLevel"] <= 1 or WOTLK_LEVEL[0] <= it["RequiredLevel"] <= WOTLK_LEVEL[1]))
 
 
 def enchant_item(it):
