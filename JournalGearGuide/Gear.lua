@@ -124,7 +124,20 @@ local FAIRE_PLACES = { Elwynn = "Elwynn Forest", Mulgore = "Mulgore", Terokkar =
 local WEEKDAYS = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" }
 local MONTHS = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
 	"November", "December" }
-local calendarAsked
+-- the realm sends the Calendar's dates when it's asked for them (once): calendarHeard when they've come
+local calendarAsked, calendarHeard
+local function askCalendar()
+	if calendarAsked or not OpenCalendar then return end
+	calendarAsked = GetTime()
+	OpenCalendar()
+end
+-- today, or the date a game master is testing with (/gear test)
+local pretend
+local function today()
+	if pretend then return pretend[2], pretend[1], pretend[3] end
+	local _, month, day, year = CalendarGetDate()
+	return month, day, year
+end
 local function faireOn(day)
 	for i = 1, (CalendarGetNumDayEvents(0, day) or 0) do
 		local _, _, _, calendarType, _, _, texture = CalendarGetDayEvent(0, day, i)
@@ -166,12 +179,8 @@ function G.FaireText()
 		and CalendarGetDayEvent) then
 		return later
 	end
-	-- the realm sends the Calendar's dates when it's asked for them (once)
-	if not calendarAsked and OpenCalendar then
-		calendarAsked = true
-		OpenCalendar()
-	end
-	local _, month, day, year = CalendarGetDate()
+	askCalendar()
+	local month, day, year = today()
 	local shownMonth, shownYear = CalendarGetMonth(0)
 	if not (month and shownMonth) then return later end
 	local ok, where, fromNow, from, last = pcall(faireDates, month, day, year)
@@ -179,6 +188,133 @@ function G.FaireText()
 	if not (ok and where) then return later end
 	if fromNow then return text .. " It's in " .. where .. " now, until " .. last .. "." end
 	return text .. " It's next in " .. where .. ", from " .. from .. "."
+end
+
+-- The yearly events with gear to get (G.HOLIDAYS), from the same Calendar: the ones on now, or starting within
+-- SOON_DAYS: { [key] = { on, days (until it starts), from, last (its first day shown, its last) } }
+local SOON_DAYS = 14
+local function holidaysOn(day)
+	local on = {}
+	for i = 1, (CalendarGetNumDayEvents(0, day) or 0) do
+		local title, _, _, calendarType, _, _, texture = CalendarGetDayEvent(0, day, i)
+		if calendarType == "HOLIDAY" then
+			local text = (tostring(texture or "") .. " " .. tostring(title or "")):lower()
+			for key, h in pairs(G.HOLIDAYS) do
+				if text:find(h.match, 1, true) then on[key] = true end
+			end
+		end
+	end
+	return on
+end
+local function holidayDates(month, day, year)
+	local found, i = {}, 0
+	for n = 0, 2 do
+		local m, y = (month + n - 1) % 12 + 1, year + math.floor((month + n - 1) / 12)
+		CalendarSetAbsMonth(m, y)
+		local _, _, numDays, firstWeekday = CalendarGetMonth(0)
+		if not numDays then break end
+		for d = (n == 0) and day or 1, numDays do
+			local on, going = holidaysOn(d), false
+			for key in pairs(G.HOLIDAYS) do
+				local f = found[key]
+				if on[key] and not f and i <= SOON_DAYS then
+					f = { on = i == 0, days = i, from = dayName(firstWeekday, d, m) }
+					found[key] = f
+				end
+				if f and not f.over then
+					if on[key] then f.last, going = dayName(firstWeekday, d, m), true else f.over = true end
+				end
+			end
+			if i >= SOON_DAYS and not going then return found end
+			i = i + 1
+		end
+	end
+	return found
+end
+local holidays, holidaysOf, holidaysAt
+function G.Holidays()
+	if not (CalendarGetDate and CalendarGetMonth and CalendarSetAbsMonth and CalendarGetNumDayEvents
+		and CalendarGetDayEvent) then
+		return {}
+	end
+	askCalendar()
+	local now = GetTime()
+	-- (still on their way)
+	if not calendarHeard and now - (calendarAsked or 0) < 5 then return holidays or {} end
+	local month, day, year = today()
+	local shownMonth, shownYear = CalendarGetMonth(0)
+	if not (month and shownMonth) then return holidays or {} end
+	-- kept for a minute, and while the Calendar is open (reading it changes the month it shows for a moment)
+	local key = day .. "/" .. month .. "/" .. year
+	if holidays and holidaysOf == key and (now - holidaysAt < 60 or (CalendarFrame and CalendarFrame:IsShown())) then
+		return holidays
+	end
+	local ok, found = pcall(holidayDates, month, day, year)
+	CalendarSetAbsMonth(shownMonth, shownYear)
+	holidays, holidaysOf, holidaysAt = ok and found or {}, key, now
+	return holidays
+end
+-- everything that counts them, again
+local function holidaysAgain()
+	holidays = nil
+	G.MarkTipsDirty()
+	if G.RefreshTab then G.RefreshTab() end
+end
+local calendarEvents = CreateFrame("Frame")
+calendarEvents:RegisterEvent("CALENDAR_UPDATE_EVENT_LIST")
+calendarEvents:SetScript("OnEvent", function ()
+	if calendarAsked and not calendarHeard then
+		calendarHeard = true
+		holidaysAgain()
+	end
+end)
+-- An event's dates, for its items' tooltips.
+function G.HolidayText(src)
+	local name, d = G.HOLIDAYS[src.holiday].name, src.dates
+	if not d then return "Only during " .. name .. "." end
+	if d.on then return name .. " is on now, until " .. d.last .. "." end
+	return name .. " starts on " .. d.from .. (d.days == 1 and ", tomorrow," or (", in " .. d.days .. " days,"))
+		.. " and lasts until " .. d.last .. "."
+end
+
+-- /gear test 10/02/2027: a game master's look at the events: everything that asks the Calendar what's on takes
+-- that for today's date, until /gear test off or a reload. Whether you are one is the realm's answer to .account.
+local function say(text) DEFAULT_CHAT_FRAME:AddMessage("|cffffd200Gear Guide:|r " .. text) end
+local isGM, testDate, testAsked
+local function accountLevel(msg) return type(msg) == "string" and tonumber(msg:match(": (%d+)%s*$")) or nil end
+local function startTest(date)
+	pretend = date
+	holidaysAgain()
+	say(date and string.format("taking %02d/%02d/%d for today's date. /gear test off, or a reload, ends it.", date[1], date[2], date[3])
+		or "back to today's date.")
+end
+local gmCheck = CreateFrame("Frame")
+gmCheck:SetScript("OnEvent", function (self, _, msg)
+	local level = accountLevel(msg)
+	if not level or not testDate then return end
+	local date = testDate
+	testDate = nil
+	self:UnregisterEvent("CHAT_MSG_SYSTEM")
+	isGM = level > 0
+	if isGM then startTest(date) else say("/gear test is for game masters.") end
+end)
+-- (the realm's own lines aren't shown: the level, and a game master's e-mail address after it)
+if ChatFrame_AddMessageEventFilter then
+	ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", function (_, _, msg)
+		return testAsked and GetTime() - testAsked < 3 and (accountLevel(msg) ~= nil or (type(msg) == "string" and msg:find("@", 1, true) ~= nil))
+	end)
+end
+function G.TestDate(text)
+	if text == "off" then return startTest(nil) end
+	local d, m, y = text:match("^(%d%d?)/(%d%d?)/(%d%d%d%d)$")
+	d, m, y = tonumber(d), tonumber(m), tonumber(y)
+	if not d or d < 1 or d > 31 or m < 1 or m > 12 then
+		return say("/gear test 10/02/2027 shows the list as on that date (day/month/year); /gear test off ends it.")
+	end
+	if isGM then return startTest({ d, m, y }) end
+	testDate, testAsked = { d, m, y }, GetTime()
+	gmCheck:RegisterEvent("CHAT_MSG_SYSTEM")
+	SendChatMessage(".account", "SAY")
 end
 
 -- How to get it, in one line.
@@ -229,6 +365,15 @@ function G.SourceText(src, short)
 	elseif src.kind == "B" then
 		return src.who .. " in " .. (src.zone or "?") .. " |cff9d9d9d(world boss, " .. ((G.player and (G.player.phase or 0) >= 1) and 25 or 40) .. " players)|r"
 			.. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
+	elseif src.kind == "E" then
+		-- a yearly event's boss, or the bag for the day's first win over it
+		local h = G.HOLIDAYS[src.holiday]
+		local till = (src.dates and src.dates.on) and hint("until " .. src.dates.last) or ""
+		if src.bag then
+			return src.bag .. " |cff9d9d9d(" .. h.name .. ")|r" .. hint("the Dungeon Finder's reward for your first win over " .. src.who
+				.. " each day") .. hint(runs(src.chance):gsub(" runs$", "")) .. till
+		end
+		return src.who:gsub("^the ", "The ") .. " in " .. DUNGEON_COLOUR .. h.place .. "|r |cff9d9d9d(" .. h.name .. ")|r" .. hint(runs(src.chance)) .. till
 	elseif src.kind == "T" then
 		local t = "Trash in " .. place(g) .. hint("about 1 in " .. math.max(2, math.floor(1 / src.chance + 0.5)) .. " kills")
 		if src.boe then t = t .. hint("or buy it at the Auction House") end
@@ -1076,7 +1221,7 @@ local function build(panel)
 	local stageText = advice:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 	stageText:SetPoint("TOPRIGHT", advice, "TOPRIGHT", -10, -8)
 	-- Three lines (Best now, Also good, Raid), each a label and up to two places; a place's items show on
-	-- hover.
+	-- hover. A yearly event with an upgrade for you comes before them, on a line of its own.
 	local adviceLines = {}
 	local adviceNote = advice:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 	adviceNote:SetPoint("TOPLEFT", advice, "TOPLEFT", 10, -31)
@@ -1101,23 +1246,24 @@ local function build(panel)
 			local e = self.entry
 			if not e then return end
 			GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
-			GameTooltip:SetText(e.g.name, 1, 0.82, 0)
+			GameTooltip:SetText(e.g and e.g.name or (e.who:gsub("^the ", "The ") .. " in " .. e.place), 1, 0.82, 0)
 			GameTooltip:AddLine("Upgrades for you here:", 1, 1, 1)
 			for i, c in ipairs(e.items) do
 				if i > 10 then break end
 				local src
 				for _, s in ipairs(c.sources) do
-					if s.inst == e.inst then src = s break end
+					if e.holiday and s.holiday == e.holiday or (not e.holiday and s.inst == e.inst) then src = s break end
 				end
 				GameTooltip:AddDoubleLine(itemName(c.item), src and runs(src.chance) or "", 1, 1, 1, 0.6, 0.6, 0.6)
 			end
-			if e.g.journalId then GameTooltip:AddLine("Click to open it in the Journal.", 0.5, 0.85, 1) end
+			if e.holiday then GameTooltip:AddLine(G.HOLIDAYS[e.holiday].name .. " is on until " .. e.last .. ".", 1, 0.82, 0) end
+			if e.g and e.g.journalId then GameTooltip:AddLine("Click to open it in the Journal.", 0.5, 0.85, 1) end
 			GameTooltip:Show()
 		end)
 		b:SetScript("OnLeave", function () GameTooltip:Hide() end)
 		return b
 	end
-	for i = 1, 3 do
+	for i = 1, 4 do
 		local line = {}
 		line.lead = advice:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 		line.lead:SetPoint("LEFT", advice, "TOPLEFT", 10, -19 - i * 18)
@@ -1404,6 +1550,7 @@ local function build(panel)
 					.. e.src.who .. ".", 0.8, 0.8, 0.8, true)
 			end
 			if e.src.faire then GameTooltip:AddLine(G.FaireText(), 1, 0.82, 0, true) end
+			if e.src.holiday then GameTooltip:AddLine(G.HolidayText(e.src), 1, 0.82, 0, true) end
 			if e.src.kind == "Q" and e.src.trainer then
 				GameTooltip:AddLine("Your class trainer in any capital city gives you the first quest.", 0.8, 0.8, 0.8, true)
 			elseif e.src.kind == "Q" and (e.src.givers or 1) > 1 and not e.src.inst then
@@ -1692,12 +1839,15 @@ local function build(panel)
 		local function group(lead, a, b)
 			if a then table.insert(groups, { lead = lead, a, b }) end
 		end
+		-- (a yearly event first: it's gone soon)
+		local event = v.holidays and v.holidays[1]
+		if event then group("|cff40ff40" .. G.HOLIDAYS[event.holiday].name .. ":|r", event) end
 		-- (dungeons, then raids in the order you'd do them: G.Advice)
 		local advice = G.Advice(v.dungeons, v.raids)
 		group("|cff40ff40Best now:|r", advice[1][1], advice[1][2])
 		group("|cff40ff40Also good:|r", advice[2][1], advice[2][2])
 		group("|cff40ff40Raid:|r", advice[3][1], advice[3][2])
-		for i = 1, 3 do
+		for i = 1, 4 do
 			local line, g = adviceLines[i], groups[i]
 			setShown(line.lead, g ~= nil)
 			if g then line.lead:SetText(g.lead) end
@@ -1709,8 +1859,13 @@ local function build(panel)
 					local what = e.count .. (e.count == 1 and " upgrade" or " upgrades")
 						.. (e.steps > 0 and (" (" .. e.steps .. " on your list)") or "")
 					local gap = (k == 1 and g[2]) and "     |cff9d9d9d|||r" or ""
-					b.text:SetText((e.raid and RAID_COLOUR or DUNGEON_COLOUR) .. e.g.name .. "|r |cff9d9d9d(" .. kind
-						.. ")|r  -  " .. what .. gap)
+					if e.holiday then
+						b.text:SetText(DUNGEON_COLOUR .. e.who:gsub("^the ", "The ") .. "|r |cff9d9d9d(" .. e.place .. ")|r  -  " .. what
+							.. "  -  until " .. e.last)
+					else
+						b.text:SetText((e.raid and RAID_COLOUR or DUNGEON_COLOUR) .. e.g.name .. "|r |cff9d9d9d(" .. kind
+							.. ")|r  -  " .. what .. gap)
+					end
 					b:SetWidth(b.text:GetStringWidth() + (gap ~= "" and 16 or 0))
 					b:Show()
 				else
@@ -1731,7 +1886,7 @@ local function build(panel)
 			weaponLine:SetHeight(tall)
 			box:SetHeight(math.max(88, 31 + math.ceil(adviceNote:GetStringHeight()) + 6 + tall + 10))
 		else
-			box:SetHeight(88)
+			box:SetHeight(#groups > 3 and 106 or 88)
 		end
 
 		-- the slots
@@ -2071,6 +2226,7 @@ local function build(panel)
 		end
 		if shown() then later(event == "BAG_UPDATE" and 0.8 or 0.3) end
 	end)
+	G.RefreshTab = function () if shown() then later() end end
 	J.On("ITEM_INFO", function () if shown() then later(0.5) end end)
 	J.On("READY", function () noServer = false; if shown() then load() end end)
 	J.On("NO_SERVER", function () noServer = true; if shown() then load() end end)
@@ -2375,4 +2531,8 @@ end
 
 SLASH_JOURNALGEARGUIDE1 = "/gear"
 SLASH_JOURNALGEARGUIDE2 = "/bis"
-SlashCmdList.JOURNALGEARGUIDE = function () J.ToggleSection("gear") end
+SlashCmdList.JOURNALGEARGUIDE = function (msg)
+	local test = (msg or ""):lower():match("^%s*test%s*(.-)%s*$")
+	if test then return G.TestDate(test) end
+	J.ToggleSection("gear")
+end

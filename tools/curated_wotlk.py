@@ -3055,6 +3055,15 @@ for _s in ("SHAMAN_ENH", "SHAMAN_ENH_DW"):
 for _d in ("DEATHKNIGHT_BLOOD", "DEATHKNIGHT_FROST", "DEATHKNIGHT_UNHOLY"):
     ENCHANT_PROCS["Swordguard Embroidery"][_d] = 105
     ENCHANT_PROCS["Hyperspeed Accelerators"][_d] = 92
+# Brewfest's trinkets with the very stats and effect of one there all year (item: its twin, the least it's worth where
+# the list sets the twin no value: what the others give it, for the effect, which no healer sets off): on the lists that
+# hand-pick the twin
+HOLIDAY_TWINS = {
+    49074: (40684, 175),  # Coren's Chromium Coaster: Mirror of Truth
+    49076: (40682, 140),  # Mithril Pocketwatch: Sundial of the Exiled
+    49078: (40685, None),  # Ancient Pickled Egg: The Egg of Mortal Essence
+    49080: (40683, None),  # Brawler's Souvenir: Valor Medal of the First War
+}
 # Bosses a script brings in that simply turn up as the encounter goes (no note needed): the Trials' bosses, Halls
 # of Reflection's, Onyxia, Yogg-Saron, Sindragosa, Tyrannus and the Violet Hold's Cyanigosa
 EVENT_BOSSES = {

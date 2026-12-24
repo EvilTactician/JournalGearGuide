@@ -617,8 +617,18 @@ local function otherSide(rep)
 	return P.shattrath and (rep == G.ALDOR or rep == G.SCRYERS) and rep ~= P.shattrath
 end
 
+-- The yearly events whose bosses drop gear (level 80's), by the key the data uses: name, where the boss is, and the
+-- word that finds it among the in-game Calendar's holidays (in its picture's name, or its title).
+G.HOLIDAYS = {
+	LOVE = { name = "Love is in the Air", place = "Shadowfang Keep", match = "love" },
+	MIDSUMMER = { name = "Midsummer Fire Festival", place = "the Slave Pens", match = "midsummer" },
+	BREWFEST = { name = "Brewfest", place = "Blackrock Depths", match = "brewfest" },
+	HALLOWS = { name = "Hallow's End", place = "Scarlet Monastery", match = "hallow" },
+}
+
 -- One way to get an item: { kind, inst, chance, who, quest, stage, tier, order, open, why, ... }
-local function readSource(s)
+-- carried: you have the item in your bags (an event's then counts all year)
+local function readSource(s, carried)
 	local kind = s[1]
 	local src = { kind = kind }
 	if kind == "D" or kind == "C" then
@@ -720,10 +730,20 @@ local function readSource(s)
 			src.inst, src.raid = src.recipeInst, true
 			src.tier = TIER_RAID + (G.RAID_ORDER[src.inst] or 0)
 		end
+	elseif kind == "E" then
+		-- a yearly event's boss: { "E", event, boss, chance, the reward bag it comes in }: only while the event is on
+		-- (P.holidays: Gear.lua reads the Calendar), or, still locked, in the days before it
+		local dates = P.holidays and P.holidays[s[2]]
+		if not dates and not carried then return nil end
+		src.holiday, src.who, src.chance, src.bag = s[2], s[3], s[4], s[5]
+		src.dates, src.stage, src.tier = dates, P.stage, TIER_DUNGEON
+		-- (a reward bag's: a small chance once a day)
+		src.hard = src.bag and true or nil
+		if dates and not dates.on and not carried then src.opens = G.HOLIDAYS[s[2]].name .. " starts " .. dates.from end
 	else
 		return nil
 	end
-	src.open = src.stage <= P.stage
+	src.open = src.stage <= P.stage and not src.opens
 	-- usable now: open, and you're the level its quest needs
 	src.ok = src.open and (src.need or 0) <= P.level
 	return src
@@ -762,6 +782,8 @@ function G.Difficulty(src)
 	-- PvP: battlegrounds' worth of honor; Hard for rank 12 (General, Marshal) and up, or Revered and up
 	if src.kind == "P" then return ((src.prank or 0) >= 16 or (src.rank or 0) >= 6 or (src.arena or 0) > 0) and 3 or 2 end
 	if src.kind == "X" then return src.raid and 3 or 2 end
+	-- a yearly event's boss: one easy fight
+	if src.kind == "E" then return src.bag and 3 or 1 end
 	local c = src.chance or 0
 	-- a world drop: by how long it takes, at about two kills a minute (half an hour or less is easy)
 	-- raid trash: many runs' worth of trash for one drop; a world boss: days between kills
@@ -797,7 +819,7 @@ G.ReadSource = readSource
 local function sourcesOf(t)
 	local list = {}
 	for _, s in ipairs(t.sources) do
-		local src = readSource(s)
+		local src = readSource(s, P.bags and P.bags[t.id] ~= nil)
 		if src then table.insert(list, src) end
 	end
 	table.sort(list, function (a, b)
@@ -807,6 +829,13 @@ local function sourcesOf(t)
 		return (a.chance or 1) > (b.chance or 1)
 	end)
 	return list
+end
+
+-- A yearly event's item: a list can't have hand-picked it (it's only there two weeks a year), so it counts as if it
+-- were, or the hand-picked items' bonus would put it behind weaker ones.
+local function holidayItem(t)
+	local s = t and t.sources and t.sources[1]
+	return s and s[1] == "E" or nil
 end
 
 -----------------------------------------
@@ -1182,7 +1211,7 @@ local function candidate(t, prof, rowKey, curated)
 	local listWeights = (P.scaledWeights and not curated[t.id]) and P.scaledWeights or prof.weights
 	local value = (G.Score(t.stats, listWeights, weaponPart(rowKey)) + G.GemFill(t, listWeights)) * gripCost(prof, t.inv == 17)
 		* weaponFactor(prof, t, rowKey)
-	local pick = curated[t.id]
+	local pick = curated[t.id] or holidayItem(t)
 	if pick then
 		-- a hand-picked weapon's worth is for the main hand; in the off hand, as much less as off-hand damage is,
 		-- unless it has an off-hand value of its own
@@ -1200,7 +1229,7 @@ local function candidate(t, prof, rowKey, curated)
 	end
 	if value <= 0 then return nil end
 	local src = srcs[1]
-	local c = { item = t, value = value, sources = srcs, src = src, tier = src.tier, curated = pick and true or false }
+	local c = { item = t, value = value, sources = srcs, src = src, tier = src.tier, curated = curated[t.id] and true or false }
 	local need = math.max(t.req, src.need or 0)
 	c.stage, c.need = src.stage, need
 	c.open = src.open and need <= P.level and not craftLock
@@ -1213,6 +1242,8 @@ local function candidate(t, prof, rowKey, curated)
 		c.lock = craftLock
 	elseif need > P.level and src.open then
 		c.lock = "Requires level " .. need
+	elseif src.opens then
+		c.lock = src.opens
 	elseif not src.open then
 		local g = src.inst and G.instances[src.inst]
 		if g then
@@ -1271,7 +1302,7 @@ local function ownedFor(row, prof, curated)
 			local value = (G.Score(w.stats, weights, part) + (w.item and G.GemFill(w.item, weights) or 0))
 				* gripCost(prof, w.twoHand) * weaponFactor(prof, w.item, row.key)
 			-- valued as the same item would be in the list
-			local pick = curated[w.id]
+			local pick = curated[w.id] or holidayItem(w.item)
 			if pick then
 				if type(pick) == "number" then value = math.max(value, pick) end
 				value = value * CURATED_BONUS
@@ -1295,6 +1326,20 @@ local function ownedFor(row, prof, curated)
 	return o
 end
 
+
+-- A yearly event's item that starts within days (locked till then), as good news on its way: the best one that beats
+-- the easy way in you have now (floor), since once it's on it's the easy way in. It gets a row of its own, so what
+-- opens next at your stage still shows.
+local function soonItem(pool, floor, final)
+	local best
+	for _, c in ipairs(pool) do
+		if c.src.opens and not c.src.hard and not final[c] and c.value > floor * STEP_GAIN + 0.5
+			and (not best or c.value > best.value) then
+			best = c
+		end
+	end
+	return best
+end
 
 -- The steps for one row: { owned, steps = { candidate... } (each with .role "get", "next" or "bis"), best (true
 -- when what you have beats everything Classic has), upgrades (open candidates better than yours) }.
@@ -1338,7 +1383,7 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	-- What opens after that, soonest first: by progression stage, then level, then raid order.
 	local locked = {}
 	for _, c in ipairs(pool) do
-		if not c.open and not c.skillLocked then table.insert(locked, c) end
+		if not c.open and not c.skillLocked and not c.src.opens then table.insert(locked, c) end
 	end
 	table.sort(locked, function (a, b)
 		if a.stage ~= b.stage then return a.stage < b.stage end
@@ -1404,16 +1449,21 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 			end
 		end
 	end
-	local most = SHOWN + (extra and 1 or 0)
+	local easy = first or (second and G.Difficulty(second.src) == 1 and second) or nil
+	local soon = soonItem(pool, easy and easy.value or owned.value, { [final or 0] = true })
+	local most = SHOWN + (extra and 1 or 0) + (soon and 1 or 0)
 	local shown = {}
 	if first then table.insert(shown, first) end
 	if second then table.insert(shown, second) end
 	if extra then table.insert(shown, extra) end
+	local best = shown[#shown]
+	if soon then table.insert(shown, soon) end
 	for _, c in ipairs(chain) do
 		if #shown < most - 1 and c ~= final then table.insert(shown, c) end
 		break
 	end
 	local last = shown[#shown]
+	if last == soon then last = best end
 	if final then
 		local present = false
 		for _, c in ipairs(shown) do if c == final then present = true end end
@@ -1499,7 +1549,7 @@ function G.BuildPairRow(row, prof, profileKey)
 	local nextLocked
 	local locked = {}
 	for _, c in ipairs(pool) do
-		if not c.open and not isFinal[c] and c.value > floor * STEP_GAIN + 0.5 then table.insert(locked, c) end
+		if not c.open and not isFinal[c] and not c.src.opens and c.value > floor * STEP_GAIN + 0.5 then table.insert(locked, c) end
 	end
 	table.sort(locked, function (a, b)
 		if a.stage ~= b.stage then return a.stage < b.stage end
@@ -1517,6 +1567,13 @@ function G.BuildPairRow(row, prof, profileKey)
 	-- opens next, then the best in slot still to open
 	local shown, inShown = {}, {}
 	for _, c in ipairs(now) do table.insert(shown, c); inShown[c] = true end
+	-- (a yearly event's about to start: against the easy one, else an easy one among the two best)
+	local easy = first
+	for _, c in ipairs(top) do
+		if not first and G.Difficulty(c.src) == 1 then easy = c end
+	end
+	local soon = soonItem(pool, easy and easy.value or owned.value, isFinal)
+	if soon then table.insert(shown, soon) end
 	if nextLocked then table.insert(shown, nextLocked) end
 	for _, c in ipairs(finals) do
 		if not inShown[c] then table.insert(shown, c) end
@@ -1606,6 +1663,48 @@ function G.Recommend(rows)
 	return dungeons, raids
 end
 
+-- The yearly events on now with an upgrade for you: { { holiday, who, place, last, count, steps, items } }, the items
+-- your list shows first (Where to go next's first line: they're gone in two weeks).
+function G.HolidayAdvice(rows)
+	local by, out = {}, {}
+	for _, r in ipairs(rows) do
+		if not r.hidden then
+			local isStep = {}
+			for _, c in ipairs(r.steps) do isStep[c] = true end
+			for _, c in ipairs(r.upgrades) do
+				for _, src in ipairs(c.sources) do
+					if src.kind == "E" and src.dates and src.dates.on and not P.bags[c.item.id] then
+						local e = by[src.holiday]
+						if not e then
+							e = { holiday = src.holiday, who = src.who, place = G.HOLIDAYS[src.holiday].place,
+								last = src.dates.last, count = 0, steps = 0, items = {}, seen = {} }
+							by[src.holiday] = e
+							table.insert(out, e)
+						end
+						local was = e.seen[c.item.id]
+						if not was then
+							e.count = e.count + 1
+							table.insert(e.items, c)
+						end
+						if isStep[c] and was ~= "step" then e.steps = e.steps + 1 end
+						e.seen[c.item.id] = (isStep[c] or was == "step") and "step" or "other"
+					end
+				end
+			end
+		end
+	end
+	for _, e in ipairs(out) do
+		table.sort(e.items, function (a, b)
+			local x, y = e.seen[a.item.id] == "step", e.seen[b.item.id] == "step"
+			if x ~= y then return x end
+			if a.value ~= b.value then return a.value > b.value end
+			return a.item.id < b.item.id
+		end)
+	end
+	table.sort(out, function (a, b) return a.holiday < b.holiday end)
+	return out
+end
+
 -- The raids in the order you'd do them: Upper Blackrock Spire, then Classic's, then The Burning Crusade's (where
 -- Zul'Aman comes after Tempest Keep whatever stage the realm opens it at).
 G.RAID_SEQUENCE = { [2291] = 0, [409] = 1, [249] = 2, [469] = 3, [309] = 4, [509] = 5, [531] = 6, [533] = 7,
@@ -1665,6 +1764,8 @@ function G.Build(choice, stage)
 	-- A preview is the list as it will be at the level cap.
 	P.level = P.preview and G.CAP[phase] or P.realLevel
 	P.stage = stage or 18
+	-- the yearly events on or near (level 80's gear and quests)
+	P.holidays = P.realLevel >= 80 and G.Holidays and G.Holidays() or nil
 	if not G.byTree[class] then return nil, "class" end
 	scanOwned()
 
@@ -1927,7 +2028,7 @@ function G.Build(choice, stage)
 		profileKey = profileKey, profile = prof, treeName = treeName, treeIndex = treeIndex, group = which, active = active, groups = groups,
 		gems = P.gems, metaOff = P.metaOff, shattrath = P.shattrath,
 		bisGems = bisGems, bisMet = bisMet, wornGems = wornGems, wornMet = wornMet, hitScale = P.hitScale,
-		rows = rows, dungeons = dungeons, raids = raids, class = class, adviceNote = adviceNote,
+		rows = rows, dungeons = dungeons, raids = raids, holidays = P.holidays and G.HolidayAdvice(rows) or {}, class = class, adviceNote = adviceNote,
 		preview = P.preview, readyLevel = G.READY[phase], cap = G.CAP[phase], phase = phase,
 		worn = P.worn, bags = P.bags, skills = P.skills, level = P.realLevel,
 	}

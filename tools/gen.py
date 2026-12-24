@@ -201,6 +201,9 @@ def group_keys(srcs):
         elif s["k"] in ("P", "B"):
             # (an arena season's gear and the honor gear apart, in The Burning Crusade)
             keys.add(s["k"] + (s.get("n") if s["k"] == "B" else str(s.get("prank", 0) // 4) + ("S%d" % s.get("season", 0) if TBC else "")))
+        elif s["k"] == "E":
+            # (a yearly event's: apart, so they take no other item's place)
+            keys.add("H")
         elif s["k"] == "V" and s.get("badges"):
             keys.add("J")
         elif s["k"] == "V" and s.get("cur"):
@@ -249,6 +252,13 @@ for prof, lst in CURATED.items():
             # say so, rather than drop a hand-picked item quietly (one the class can't use, from a list it shares,
             # just falls away)
             print("curated item with no way to get it on the realm (%s): %s" % (prof, name), file=sys.stderr)
+    if WOTLK:
+        from curated_wotlk import HOLIDAY_TWINS
+        have = dict(out)
+        for i, (twin, least) in sorted(HOLIDAY_TWINS.items()):
+            if twin in have and i not in have:
+                out.append((i, have[twin] or (least if PROFILES[prof]["role"] != "Healer" else None)))
+                curated_ids.add(i)
     curated[prof] = out
 
 # ---------------------------------------------------------------- prefilter
@@ -443,6 +453,9 @@ def src_lua(i, crafted=True):
         elif s["k"] == "T":
             # raid trash: { "T", instance, best chance per kill, 1 when it binds on equip }
             out.append("{ \"T\", %d, %s, %d }" % (s["i"], lval(s["c"]), 1 if s["boe"] else 0))
+        elif s["k"] == "E":
+            # a yearly event's boss: { "E", event (Engine's HOLIDAYS), boss, chance[, the reward bag it comes in] }
+            out.append("{ \"E\", %s, %s, %s%s }" % (lstr(s["h"]), lstr(s["n"]), lval(s["c"]), (", " + lstr(s["bag"])) if s["bag"] else ""))
         elif s["k"] == "P":
             # a PvP vendor: { "P", who, honor, PvP rank needed (5 Private to 18 Grand Marshal, 0 none), reputation's
             #   faction, its standing, stage it's sold from, stage it's no longer sold at (0: never),
@@ -512,6 +525,7 @@ if WOTLK:
     L.append("--   items and sources as in DataTBC.lua, plus:")
     L.append("--     D/C ..., stage the boss opens at (0: the instance's), 1 for a hard mode or big ask[, { { emblem, count } }")
     L.append("--       a token's item costs too ]")
+    L.append("--     E, event, boss, chance[, the reward bag it comes in]: a yearly event's, shown while it's on or near")
     L.append("--     V ..., 0, vendor's side, { { currency, count } } (emblems, Champion's Seals, ...)")
     L.append("--     P ..., arena points, personal rating, arena season (0: honor gear)[, { { currency, count } } ]")
     L.append("--   instances: dungeons by map (heroic: 10000 + map, heroic = true); raids by size and mode: 20000 + map (10),")
