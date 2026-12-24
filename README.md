@@ -1,10 +1,10 @@
-# Journal: Gear Guide 2.10.2-alpha
+# Journal: Gear Guide 3.0.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-2.10.2--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-3.0.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -13,9 +13,14 @@ running [mod-individual-progression](https://github.com/Grimfeather/mod-individu
 </div>
 
 > [!NOTE]
-> **Classic** (levels 1 to 60) and **The Burning Crusade** (61 to 70) are complete for every class, though
-> both may still change as the rest of the addon grows. **Wrath of the Lich King** (71 to 80) is in beta: every
-> class has its lists, with Death Knight's (from level 55) the newest.
+> This addon is now complete for all classes and is split by **Classic** (levels 1 to 60), **The Burning Crusade** (61 to 70)
+> and **Wrath of the Lich King** (71 to 80). It accounts for all talent trees and includes suggested meta builds from
+> Warcraft Tavern.
+
+If you spot an issue, [please report it](https://github.com/EvilTactician/JournalGearGuide/issues) - but note that I'm not
+going into a debate about specific item choices. The addon includes files to change the weights and hand-picked items, so if
+you have personal preferences just change those yourself. The existing lists are cross-checked against multiple sources and
+will allow players to progress through all content without requiring an external wiki or guide.
 
 It tells you which gear to aim for, so you never have to look it up. For your spec, every slot shows the steps
 from what you're wearing to its best in slot:
@@ -219,7 +224,7 @@ Each list covers levelling through its expansion and that expansion's level cap.
 | --- | --- |
 | up to 60 | Classic |
 | 61 to 70 | The Burning Crusade |
-| 71 to 80 | Wrath of the Lich King (beta: every class, with Death Knight the newest) |
+| 71 to 80 | Wrath of the Lich King |
 
 Reaching 61 means you've moved on to Outland (mod-individual-progression keeps you at 60 until then), so
 Classic gear stops being the goal. Anyone still after Classic gear is at 60 and sees the Classic list.
@@ -283,8 +288,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| 2.10.2-alpha (in development) | Death Knight's lists for levels 55 to 80 (Blood damage, Blood tank, Frost with a weapon in each hand, and Unholy): Classic, The Burning Crusade and Wrath, which is checked against Warcraft Tavern, with gems, enchants, sigils, glyphs, consumables and talent builds. The best rune for each weapon, in place of an enchant. Fixed (every class): the Ashen Verdict's strength ring (Ashen Band of Endless Might) now counts as obtainable. |
-| **2.9.0** (now) | Shaman's Wrath lists for levels 71 to 80 (Elemental, Enhancement with and without Dual Wield, and Restoration), checked against Warcraft Tavern for every phase, with gems, enchants, totems, weapon imbues and consumables. |
+| **3.0.0** (now) | Wrath of the Lich King complete: every class has its lists for levels 71 to 80, with Death Knight's lists for levels 55 to 80 (Blood damage, Blood tank, Frost with a weapon in each hand, and Unholy): Classic, The Burning Crusade and Wrath, which is checked against Warcraft Tavern, with gems, enchants, sigils, glyphs, consumables and talent builds. The best rune for each weapon, in place of an enchant. Fixed (every class): the Ashen Verdict's strength ring (Ashen Band of Endless Might) now counts as obtainable. |
+| 2.9.0 | Shaman's Wrath lists for levels 71 to 80 (Elemental, Enhancement with and without Dual Wield, and Restoration), checked against Warcraft Tavern for every phase, with gems, enchants, totems, weapon imbues and consumables. |
 | 2.8.0 | Warrior's Wrath lists for levels 71 to 80 (Arms, Fury with and without Titan's Grip, and Protection), checked against Warcraft Tavern for every phase, with gems, enchants, ranged weapons and consumables. |
 | 2.7.0 | Warlock's Wrath lists for levels 71 to 80, checked against Warcraft Tavern: Affliction and Demonology each get their own (they share one in Classic and The Burning Crusade), and Destruction, with gems, enchants and consumables. Fixed: Druid's Wrath lists judged items by The Burning Crusade's stat values instead of Wrath's. The weapon skills your class can still learn: an icon by the consumables with where each is taught, and, while dungeon advice hasn't started, which cities to visit in Where to go next. Wrath's Engineering icon lists the Saronite Bomb. |
 | 2.6.0 | Druid's Wrath lists for levels 71 to 80 (Balance, Feral cat, Feral bear and Restoration), checked against Warcraft Tavern for every phase, with gems, enchants, idols and consumables. Idols count for what their effect adds. Fixed (every class in Wrath): the ring and trinket rows could suggest a normal and a heroic version of the same item as your two, which can't be worn together (Unidentifiable Organ, Deathbringer's Will, the Ashen Verdict's rings). Svala Sorrowgrave's loot (Utgarde Pinnacle), Eck the Ferocious's (Heroic Gundrak) and what the Venture Coin vendors sell now count as sources. Looting no longer rebuilds the whole list for the tooltips and arrows: only when gear it knows comes or goes, or what you wear, your level, talents, professions or stage change, and never below the level gearing starts at (55, 65 and 75). |
