@@ -2403,17 +2403,31 @@ adder:SetScript("OnUpdate", function (self)
 	end
 end)
 
+-- What a tooltip says about an item, kept while the list it was worked out from stands: the same item is asked about
+-- several times a second while you hover over it.
+local answers, answersFor = {}, nil
+local NOTHING = {}
+local function answerFor(id)
+	local view = viewForTips()
+	if view ~= answersFor then answers, answersFor = {}, view end
+	if not view then return NOTHING end
+	local a = answers[id]
+	if not a then
+		local row, becomes = G.Verdict(view, id)
+		local keep = G.Keep(view, id, haveCompleted and completed or nil)
+		a = (row or becomes or keep) and { need = row or becomes, becomes = becomes, keep = keep } or NOTHING
+		answers[id] = a
+	end
+	return a
+end
+
 local function onTooltipItem(tip)
 	local _, link = tip:GetItem()
 	local id = link and tonumber(link:match("item:(%d+)"))
 	if not id then return end
-	local ok, row, becomes, keep = pcall(function ()
-		local view = viewForTips()
-		local r, b = G.Verdict(view, id)
-		return r, b, G.Keep(view, id, haveCompleted and completed or nil)
-	end)
-	if not ok or not (row or becomes or keep) then return end
-	pending[tip] = { link = link, need = row or becomes, becomes = becomes, keep = keep }
+	local ok, a = pcall(answerFor, id)
+	if not ok or a == NOTHING then return end
+	pending[tip] = { link = link, need = a.need, becomes = a.becomes, keep = a.keep }
 	adder:Show()
 end
 local function onTooltipCleared(tip) pending[tip] = nil end

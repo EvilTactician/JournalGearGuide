@@ -12,7 +12,8 @@ local SLOT = { [1] = 1, [3] = 3, [5] = 5, [20] = 5, [6] = 6, [7] = 7, [8] = 8, [
 
 local frames, none = {}, setmetatable({}, { __index = function () return function () end end })
 function CreateFrame()
-	local f = { scripts = {} }
+	local f = { scripts = {}, events = {} }
+	function f:RegisterEvent(e) self.events[e] = true end
 	function f:SetScript(n, fn) self.scripts[n] = fn end
 	setmetatable(f, { __index = function () return function () end end })
 	frames[#frames + 1] = f
@@ -176,6 +177,22 @@ for i = 1, 3 do
 	for _, f in ipairs(frames) do if f.scripts.OnUpdate then pcall(f.scripts.OnUpdate, f, 0) end end
 	check(table.concat(tip.lines, " / ") == at, "and a frame later: " .. table.concat(tip.lines, " / "))
 end
+-- an answer is kept only while it's true: the upgrade arrives in the bags, and goes again
+local function fire(event, ...)
+	for _, f in ipairs(frames) do if f.events[event] and f.scripts.OnEvent then f.scripts.OnEvent(f, event, ...) end end
+end
+check(says(16713):find("Keep this", 1, true), "before the upgrade: " .. says(16713))
+ME.bags = { link(22002) }
+fire("BAG_UPDATE", 0)
+check(says(16713) == "On your gear list: Roll Need" or says(16713) == "", "the upgrade's in the bags: " .. says(16713))
+ME.bags = {}
+fire("BAG_UPDATE", 0)
+check(says(16713):find("Keep this", 1, true), "it's gone again: " .. says(16713))
+ME.links = { [6] = link(22002) }
+fire("PLAYER_EQUIPMENT_CHANGED", 6)
+check(not says(16713):find("Keep this", 1, true), "wearing the upgrade: " .. says(16713))
+ME.links = {}
+fire("PLAYER_EQUIPMENT_CHANGED", 6)
 SlashCmdList.JOURNALGEARGUIDE("set2 late")
 check(says(16713):find("Opens at Stage 3", 1, true), says(16713))
 check(JournalGearGuideDB.set2Late, "late isn't saved")
