@@ -1549,6 +1549,11 @@ local function build(panel)
 				GameTooltip:AddLine("It's a quest chain: start with " .. e.src.startName .. " and work through it to "
 					.. e.src.who .. ".", 0.8, 0.8, 0.8, true)
 			end
+			local blue = e.src.kind == "Q" and G.TradedFor(e.item.id)
+			if blue then
+				GameTooltip:AddLine("Its last quest takes your " .. table.concat(blue, ", "):gsub(", ([^,]*)$", " and %1") .. ".",
+					1, 0.82, 0, true)
+			end
 			if e.src.faire then GameTooltip:AddLine(G.FaireText(), 1, 0.82, 0, true) end
 			if e.src.holiday then GameTooltip:AddLine(G.HolidayText(e.src), 1, 0.82, 0, true) end
 			if e.src.kind == "Q" and e.src.trainer then
@@ -2239,7 +2244,7 @@ end
 
 -----------------------------------------
 -- item tooltips everywhere: "On your gear list: Roll Need" on an item that's an upgrade for you, and on a
--- token that becomes one. Worked out for your active talents (or the role you picked), and kept until your
+-- token that becomes one; "Keep this: upgrades to ..." on a dungeon set's blue piece worth trading in. Worked out for your active talents (or the role you picked), and kept until your
 -- gear, bags, level, talents, professions or stage change.
 
 local tipView, tipDirty = nil, true
@@ -2346,36 +2351,83 @@ local function viewForTips()
 	return tipView
 end
 
--- The line goes in on the next frame, so it comes after every other addon's lines (Pawn's included).
+-- The lines go in after every other addon's (Pawn's included). The game fills a bag slot's or a worn item's tooltip
+-- again several times a second while you hover over it, so they go in as part of each filling (hooks on what fills it,
+-- set once everything has loaded, so they run after the other addons'), or they'd blink; on the next frame for
+-- anything else.
 local pending = {}
+local function addLines(tip)
+	local e = pending[tip]
+	local _, link = tip:GetItem()
+	if not e or not tip:IsShown() then return end
+	pending[tip] = nil
+	if link ~= e.link then return end
+	if e.need then tip:AddLine("|cffffd200On your gear list:|r |cff00ff00Roll Need|r") end
+	if e.becomes then
+		local names = {}
+		for _, other in ipairs(e.becomes) do
+			table.insert(names, GetItemInfo(other) or (G.Item(other) and G.Item(other).name) or ("item " .. other))
+		end
+		tip:AddLine("Exchange it for: " .. table.concat(names, ", "), 1, 1, 1, true)
+	end
+	local k = e.keep
+	if k then
+		tip:AddLine("|cffffd200Keep this:|r |cff00ff00upgrades to " .. (GetItemInfo(k.up) or k.name) .. "|r")
+		local with = table.concat(k.with, " and ")
+		tip:AddLine((with ~= "" and ("Trade in with " .. with .. ": ") or "Trade in: ") .. k.title, 1, 1, 1, true)
+		if k.needed then tip:AddLine("Needed on the way to " .. k.needed, 1, 1, 1, true) end
+		if k.stage then tip:AddLine("Opens at Stage " .. k.stage, 1, 0.4, 0.4) end
+	end
+	tip:Show()
+end
+
+local FILLERS = { "SetBagItem", "SetInventoryItem", "SetHyperlink", "SetLootItem", "SetLootRollItem", "SetMerchantItem",
+	"SetBuybackItem", "SetQuestItem", "SetQuestLogItem", "SetAuctionItem", "SetAuctionSellItem", "SetGuildBankItem",
+	"SetInboxItem", "SetSendMailItem", "SetTradePlayerItem", "SetTradeTargetItem", "SetTradeSkillItem" }
+local hooked = false
 local adder = CreateFrame("Frame")
 adder:Hide()
 adder:SetScript("OnUpdate", function (self)
 	self:Hide()
-	for tip, e in pairs(pending) do
-		pending[tip] = nil
-		local _, link = tip:GetItem()
-		if tip:IsShown() and link == e.link then
-			tip:AddLine("|cffffd200On your gear list:|r |cff00ff00Roll Need|r")
-			if e.becomes then
-				local names = {}
-				for _, other in ipairs(e.becomes) do
-					table.insert(names, GetItemInfo(other) or (G.Item(other) and G.Item(other).name) or ("item " .. other))
-				end
-				tip:AddLine("Exchange it for: " .. table.concat(names, ", "), 1, 1, 1, true)
+	if not hooked then
+		hooked = true
+		for _, tip in ipairs({ GameTooltip, ItemRefTooltip }) do
+			for _, name in ipairs(FILLERS) do
+				if tip[name] then hooksecurefunc(tip, name, addLines) end
 			end
-			tip:Show()
 		end
 	end
+	for tip in pairs(pending) do
+		addLines(tip)
+		pending[tip] = nil
+	end
 end)
+
+-- What a tooltip says about an item, kept while the list it was worked out from stands: the same item is asked about
+-- several times a second while you hover over it.
+local answers, answersFor = {}, nil
+local NOTHING = {}
+local function answerFor(id)
+	local view = viewForTips()
+	if view ~= answersFor then answers, answersFor = {}, view end
+	if not view then return NOTHING end
+	local a = answers[id]
+	if not a then
+		local row, becomes = G.Verdict(view, id)
+		local keep = G.Keep(view, id, haveCompleted and completed or nil)
+		a = (row or becomes or keep) and { need = row or becomes, becomes = becomes, keep = keep } or NOTHING
+		answers[id] = a
+	end
+	return a
+end
 
 local function onTooltipItem(tip)
 	local _, link = tip:GetItem()
 	local id = link and tonumber(link:match("item:(%d+)"))
 	if not id then return end
-	local ok, row, becomes = pcall(function () return G.Verdict(viewForTips(), id) end)
-	if not ok or not (row or becomes) then return end
-	pending[tip] = { link = link, becomes = becomes }
+	local ok, a = pcall(answerFor, id)
+	if not ok or a == NOTHING then return end
+	pending[tip] = { link = link, need = a.need, becomes = a.becomes, keep = a.keep }
 	adder:Show()
 end
 local function onTooltipCleared(tip) pending[tip] = nil end
@@ -2534,5 +2586,16 @@ SLASH_JOURNALGEARGUIDE2 = "/bis"
 SlashCmdList.JOURNALGEARGUIDE = function (msg)
 	local test = (msg or ""):lower():match("^%s*test%s*(.-)%s*$")
 	if test then return G.TestDate(test) end
+	local set2 = (msg or ""):lower():match("^%s*set2%s*(.-)%s*$")
+	if set2 then
+		if set2 == "early" or set2 == "late" then
+			JournalGearGuideDB = JournalGearGuideDB or {}
+			JournalGearGuideDB.set2Late = set2 == "late" or nil
+			tipDirty = true
+			if G.RefreshTab then G.RefreshTab() end
+		end
+		return DEFAULT_CHAT_FRAME:AddMessage("|cffffd200Gear Guide:|r the dungeon set upgrades (Darkmantle and the like) open "
+			.. (G.Set2Stage() > 0 and "at stage 3. /gear set2 early: from the start." or "from the start. /gear set2 late: at stage 3."))
+	end
 	J.ToggleSection("gear")
 end

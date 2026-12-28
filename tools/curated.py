@@ -600,6 +600,10 @@ GLYPHS = {
 # Bosses with something to know before you go: a short tag for the item's source line and a sentence for its
 # tooltip. The Ring of Law is found from the data; these are the ones that need summoning or take turns.
 BOSS_NOTES = {
+    "Kirtonos the Herald": ("summoned", "Summoned on Scholomance's porch: use Blood of Innocents (Jandice Barov, Doctor Theolen "
+                                        "Krastinov and the Blood Stewards of Kirtonos carry it) on the Brazier of the Herald."),
+    "Death Knight Darkreaver": ("summoned", "Summoned in Scholomance by a class quest: the last one for the Alliance Paladin's "
+                                            "Charger, or a Horde Shaman's The Darkreaver Menace. The group needs one of them on it."),
     "Lord Hel'nurath": ("summoned", "Summoned in Dire Maul (West) by the ritual of the warlock's Dreadsteed quest, "
                                     "so the group needs a warlock on that quest."),
     "Lord Valthalak": ("summoned", "Summoned with a Brazier of Beckoning, from Bodley's quest chain in Blackrock "

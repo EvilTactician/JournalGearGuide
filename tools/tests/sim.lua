@@ -4,6 +4,7 @@
 --
 -- usage: texlua sim.lua <addon folder> [options] > out.txt     (any Lua 5.1+ works: lua sim.lua ...)
 --   options: za12   the Journal says Zul'Aman opens at stage 12 (a realm's RequiredZulAmanProgression)
+--            set2late  the dungeon set upgrades open at stage 3 (/gear set2 late), not from the start
 --            aldor  the player has chosen the Aldor (the Scryers' gear isn't theirs)
 --
 -- Runs: every spec profile of every class (role variants such as Feral bear included), both factions, levels
@@ -14,6 +15,7 @@
 local DIR = arg[1] or "JournalGearGuide"
 local OPT = {}
 for i = 2, #arg do OPT[arg[i]] = true end
+if OPT.set2late then JournalGearGuideDB = { set2Late = true } end
 unpack = unpack or table.unpack
 
 -- the player the stubs describe

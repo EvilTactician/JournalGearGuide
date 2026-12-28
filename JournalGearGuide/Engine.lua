@@ -628,6 +628,12 @@ G.HOLIDAYS = {
 
 -- One way to get an item: { kind, inst, chance, who, quest, stage, tier, order, open, why, ... }
 -- carried: you have the item in your bags (an event's then counts all year)
+-- The dungeon set upgrades (Dungeon Set 2) open at stage 3 by mod-individual-progression's default, or from the start
+-- with its AllowEarlyDungeonSet2, which an addon can't see: from the start, unless /gear set2 late said otherwise.
+function G.Set2Stage()
+	return JournalGearGuideDB and JournalGearGuideDB.set2Late and 3 or 0
+end
+
 local function readSource(s, carried)
 	local kind = s[1]
 	local src = { kind = kind }
@@ -649,6 +655,7 @@ local function readSource(s, carried)
 		src.quest, src.who, src.inst, src.stage, src.races, src.qlevel = s[2], s[3], s[4] ~= 0 and s[4] or nil, s[5], s[6], s[7]
 		-- the chain as your faction starts it: { first quest, title, quest givers, all trainers, quests in it }
 		local chain = (P.faction == "Horde" and s[10] or s[9]) or {}
+		if G.set2Quests[src.quest] then src.stage = G.Set2Stage() end
 		src.need = s[8] or 0
 		src.start, src.startName, src.givers, src.trainer, src.chain = chain[1] or s[2], chain[2] or s[3], chain[3] or 1,
 			chain[4] == 1, chain[5] or 1
@@ -764,6 +771,8 @@ G.Rung = rung
 
 -- How hard a source is: 1 easy, 2 medium, 3 hard.
 function G.Difficulty(src)
+	-- the dungeon set upgrades past the first (the bracers): a long chain through several dungeons, with materials
+	if src.kind == "Q" and G.set2Quests[src.quest] and (src.chain or 1) > 1 then return 2 end
 	if src.kind == "Q" and not src.rep then return src.hard and 3 or ((src.inst or src.bg) and 2 or 1) end
 	if src.kind == "V" or (src.kind == "Q" and src.rep) then
 		-- Wrath's: by the reputation (Revered Medium, Exalted Hard) and by what it costs (an emblem's, Champion's
@@ -2108,6 +2117,50 @@ local function upgradeRow(view, id, carried)
 					if value >= base * G.TOOLTIP_GAIN + 0.5 then return r end
 				end
 			end
+		end
+	end
+	return nil
+end
+
+-- A dungeon set's blue piece your class can trade for a better one: { up, name (the upgrade), title (the quest),
+-- with (the names of what's handed in with it), stage (when the chain opens, if it hasn't), needed (the upgrade it's
+-- on the way to, when its own is no better than what you wear) }; nil when it's no use to you: its trade-in's done,
+-- or neither it nor a later one of the chain (which needs this one done first) has an upgrade for you.
+-- done: the quests you've completed, when known.
+function G.Keep(view, id, done)
+	local p = G.set2[id]
+	if not p or not view or view.preview or view.phase ~= 0 then return nil end
+	if band(p[4], G.CLASS_BIT[P.class] or 0) == 0 or owns(view, p[2]) then return nil end
+	local function quest(e) return P.faction == "Horde" and e[7] or e[6] end
+	if done and done[quest(p)] then return nil end
+	local needed
+	if not upgradeRow(view, p[2]) then
+		local step
+		for other, e in pairs(G.set2) do
+			if e[4] == p[4] and e[5] >= p[5] and not (done and done[quest(e)]) and upgradeRow(view, e[2]) then
+				-- the soonest one, and of those the same one each time
+				if not step or e[5] < step or (e[5] == step and e[2] < needed) then step, needed = e[5], e[2] end
+			end
+		end
+		if not needed then return nil end
+		for _, e in pairs(G.set2) do
+			if e[2] == needed then needed = e[3]; break end
+		end
+	end
+	local with = {}
+	for _, other in ipairs(p[8]) do table.insert(with, G.set2[other][1]) end
+	local opens = G.Set2Stage()
+	return { up = p[2], name = p[3], title = G.set2Titles[p[5]], with = with, needed = needed,
+		stage = opens > P.stage and opens or nil }
+end
+
+-- What a dungeon set's better piece is traded for: the names of the blue pieces its quest takes, its own first.
+function G.TradedFor(id)
+	for _, e in pairs(G.set2) do
+		if e[2] == id then
+			local names = { e[1] }
+			for _, other in ipairs(e[8]) do table.insert(names, G.set2[other][1]) end
+			return names
 		end
 	end
 	return nil

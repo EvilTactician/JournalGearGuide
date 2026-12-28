@@ -1,10 +1,10 @@
-# Journal: Gear Guide 3.1.0
+# Journal: Gear Guide 3.2.0
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-3.1.0-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-3.2.0-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -100,6 +100,13 @@ includes items the list doesn't show as a step, so a good drop is never missed, 
 tokens, Head of Onyxia), which also say what to exchange them for. The line doesn't show for items you
 own (worn or in your bags), for anything no better than what you have, or before level 55.
 
+**Dungeon set upgrades:** a blue dungeon set piece your class can trade for a better one (Shadowcraft for
+Darkmantle, and so on) says **Keep this: upgrades to Darkmantle Belt**, with the quest and what's handed in with
+it. It shows for your own class's pieces, worn or not, while the upgrade, or a later one of the same quest chain,
+would beat what you wear; not once you have the upgrade, or past level 60. The list takes the chain as open from
+the start (mod-individual-progression's `AllowEarlyDungeonSet2 = 1`). On a realm with the module's default, where it
+opens at stage 3, type `/gear set2 late` once; `/gear set2 early` goes back.
+
 **Upgrade arrows:** the same items get a green arrow on their icon in the loot window, Need or Greed
 rolls, quest rewards and choices, and at vendors. In your bags and bank (DragonUI's Bagster too), an item
 gets the arrow when it beats what you're wearing. Where the list can't judge an item (before level 55, or
@@ -146,7 +153,7 @@ Open it with `/gear` (or `/bis`), or from the Journal's tabs (next to Progressio
 | In your bags: wear it | You already own it. |
 | Opens with *raid* (Stage *N*) / Opens at Stage *N* | Your progression stage keeps it locked until that stage. |
 | Requires level *N* | You, or its quest, need a higher level. |
-| Easy / Medium / Hard | How easy it is to get: quest rewards are Easy (Medium when they need a dungeon, raid or battleground); drops go by how often they drop; world bosses, raid trash drops and legendary quest chains are always Hard. In Wrath of the Lich King they follow the order you'd go through it: normal dungeons Easy, heroics (and Emblems of Heroism and Valor, Champion's Seals, Wintergrasp and honor gear) Medium, raids (and the later emblems, Exalted and arena gear) Hard. |
+| Easy / Medium / Hard | How easy it is to get: quest rewards are Easy (Medium when they need a dungeon, raid or battleground, or are a dungeon set upgrade past the bracers); drops go by how often they drop; world bosses, raid trash drops and legendary quest chains are always Hard. In Wrath of the Lich King they follow the order you'd go through it: normal dungeons Easy, heroics (and Emblems of Heroism and Valor, Champion's Seals, Wintergrasp and honor gear) Medium, raids (and the later emblems, Exalted and arena gear) Hard. |
 
 A slot's header shows what you wear there and how many upgrades you can get now, **Best you can get now**
 when the rest are locked, or **Best in Slot until The Burning Crusade** when nothing beats it.
@@ -250,8 +257,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 - **Where items come from** was worked out from the realm's world database: AzerothCore's tables with
   mod-individual-progression's Classic item and loot changes applied. That covers boss and chest loot
   (with drop chances, all of an instance's bosses counted together), quest rewards and vendors. Quest
-  rewards follow the module's stage gating (Dungeon Set 2 opens at stage 3, the Scourge Invasion at 6, and
-  so on). Rewards for raid tokens, such as the tier 2.5 and 3 sets and Head of Onyxia's rewards, count as
+  rewards follow the module's stage gating (the Scourge Invasion at 6, and so on), except Dungeon Set 2, which counts as
+  open from the start unless `/gear set2 late` says it opens at stage 3. Rewards for raid tokens, such as the tier 2.5 and 3 sets and Head of Onyxia's rewards, count as
   part of that raid. Classic's rewards behind the Darkmoon Faire are left out, and so is anything only a world
   event brings (the Darkmoon Faire's vendors, the Scourge Invasion's bosses). The Burning Crusade's Darkmoon
   cards (Crusade, Vengeance, Madness) are on the lists that hand-pick them, as Hard: their tooltip says when
@@ -294,7 +301,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **3.1.0** (now) | Gear from the yearly events' bosses at level 80 (Love is in the Air, Midsummer, Brewfest and Hallow's End), only while the event is on or starts within 14 days, with its dates from the in-game Calendar. While it's on with an upgrade for you, it comes first in Where to go next. |
+| **3.2.0** (now) | The dungeon set upgrades (Dungeon Set 2): a blue piece's tooltip says to keep it and what it upgrades to, and a step's tooltip says which pieces its quest takes. The chain counts as open from the start, or from stage 3 with `/gear set2 late`. Those past the bracers count as Medium. Fixed: Blood Elf Paladins and Draenei Shamans had none of the upgrades; the helm's and chest's chain started at the wrong quest; some blue pieces read as raid tokens ("Roll Need" while you wore them); Kirtonos the Herald's and Death Knight Darkreaver's loot was missing; Beads of Ogre Mojo and Beads of Ogre Might were only offered to Druids; the tooltip lines blinked while you hovered over a bag or worn item, and now take a fraction of the time to work out. |
+| 3.1.0 | Gear from the yearly events' bosses at level 80 (Love is in the Air, Midsummer, Brewfest and Hallow's End), only while the event is on or starts within 14 days, with its dates from the in-game Calendar. While it's on with an upgrade for you, it comes first in Where to go next. |
 | 3.0.0 | Wrath of the Lich King complete: every class has its lists for levels 71 to 80, with Death Knight's lists for levels 55 to 80 (Blood damage, Blood tank, Frost with a weapon in each hand, and Unholy): Classic, The Burning Crusade and Wrath, which is checked against Warcraft Tavern, with gems, enchants, sigils, glyphs, consumables and talent builds. The best rune for each weapon, in place of an enchant. Fixed (every class): the Ashen Verdict's strength ring (Ashen Band of Endless Might) now counts as obtainable. |
 | 2.9.0 | Shaman's Wrath lists for levels 71 to 80 (Elemental, Enhancement with and without Dual Wield, and Restoration), checked against Warcraft Tavern for every phase, with gems, enchants, totems, weapon imbues and consumables. |
 | 2.8.0 | Warrior's Wrath lists for levels 71 to 80 (Arms, Fury with and without Titan's Grip, and Protection), checked against Warcraft Tavern for every phase, with gems, enchants, ranged weapons and consumables. |
@@ -426,8 +434,8 @@ python3 tools/gen.py tbc     # writes DataTBC.lua
   only instance drops, quests, vendors and crafting are worked out.
 - **Random-enchant items** you wear ("of the Monkey") are read from their tooltip, in English.
 - **Bank items** aren't checked, only your bags.
-- **Realm settings** aren't visible to an addon, such as `AllowEarlyDungeonSet2` or the kills each PvP rank
-  needs. The lists assume mod-individual-progression's defaults, and rank gear only says the rank it needs
+- **Realm settings** aren't visible to an addon, such as `AllowEarlyDungeonSet2` (`/gear set2` sets it) or the kills
+  each PvP rank needs. The lists assume mod-individual-progression's defaults for the rest, and rank gear only says the rank it needs
   and the rank you have.
 - **Journal updates:** the tab uses the Journal's widgets and data functions, so a large Journal update
   may need a matching update here.

@@ -763,6 +763,22 @@ for tk in sorted(tokens):
         L.append("\t[%d] = { %s }, -- %s" % (tk, ", ".join(str(x) for x in sorted(tokens[tk])), items[tk]["name"] if tk in items else "?"))
 L.append(merge_close("tokens"))
 if not TBC:
+    L.append("")
+    L.append("-- The dungeon set upgrades (Dungeon Set 2): a blue piece and what it's traded for. set2[piece] = { its name, the")
+    L.append("-- upgrade, its name, class, which of the four trade-ins (set2Titles), the quest for Alliance, for Horde, { the")
+    L.append("-- pieces handed in with it } }; set2Quests: the chain's quests that give gear, which open together.")
+    L.append("G.set2Titles = { %s }" % ", ".join(lstr(t) for t in SRC["set2_titles"]))
+    L.append("G.set2 = {")
+    _quest = {r["ID"]: r for r in db["quest_template"].rows}
+    for i, e in sorted(SRC["set2"].items()):
+        side = [next(q for q in e["quests"] if _quest[q]["AllowableRaces"] & m) for m in (1101, 690)]
+        L.append("\t[%d] = { %s, %d, %s, %d, %d, %d, %d, { %s } }," % (i, lstr(items[i]["name"]), e["up"], lstr(items[e["up"]]["name"]),
+                 e["class"], e["step"], side[0], side[1], ", ".join(str(x) for x in e["with"])))
+    L.append("}")
+    L.append("G.set2Quests = {")
+    for k in range(0, len(SRC["set2_quests"]), 8):
+        L.append("\t" + " ".join("[%d] = true," % q for q in SRC["set2_quests"][k:k + 8]))
+    L.append("}")
     open(os.path.join(HERE, "..", "JournalGearGuide", "Data.lua"), "w").write("\n".join(L) + "\n")
 
 # ---------------------------------------------------------------- Profiles.lua

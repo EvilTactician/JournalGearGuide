@@ -51,7 +51,7 @@ for r in R("gameobject"):
 
 # Bosses the realm summons rather than spawns
 SUMMONED = {10584: 229, 10268: 229, 10264: 2291, 10339: 2291, 10813: 329, 10439: 329, 8443: 109, 7273: 209, 7796: 209, 7275: 209,
-            11583: 469, 11502: 409, 15517: 531, 15083: 309, 15114: 309, 14515: 309}
+            11583: 469, 11502: 409, 15517: 531, 15083: 309, 15114: 309, 14515: 309, 10506: 289, 14516: 289}
 SUMMONED.update({e: 533 for e in range(351000, 351040)})
 # The Ring of Law in Blackrock Depths picks one of six bosses each time: each one's loot counts a sixth.
 RING_OF_LAW = {9027, 9028, 9029, 9030, 9031, 9032}
@@ -317,7 +317,15 @@ def later_expansion(q):
     return bool(maps) and maps <= LATER_MAPS
 
 
+# The dungeon set upgrades (Dungeon Set 2): the four quests that take the blue pieces for the better ones, in order.
+SET2_TITLES = ("An Earnest Proposition", "Just Compensation", "Anthion's Parting Words", "Saving the Best for Last")
+# ... and Draenei Shamans' and Blood Elf Paladins' versions of them, numbered with The Burning Crusade's quests
+SET2_LATER = set(range(10492, 10500))
+
+
 def quest_ok(q):
+    if q["ID"] in SET2_LATER:
+        return True
     if not (q["ID"] < 9500 or q["ID"] >= 100000) or later_expansion(q):
         return False
     if (q.get("MinLevel") or 0) > 60 or (q.get("QuestLevel") or 0) > 63:
@@ -334,6 +342,13 @@ for a in qaddon.values():
         prev_of[a["ID"]].add(a["PrevQuestID"])
     if (a.get("NextQuestID") or 0) > 0:
         prev_of[a["NextQuestID"]].add(a["ID"])
+
+
+def in_set2(qid, depth=0):
+    """Whether a quest is one of the dungeon set upgrades' four trade-ins, or comes after one in its chain."""
+    if (quests.get(qid) or {}).get("LogTitle") in SET2_TITLES:
+        return True
+    return depth < 40 and any(in_set2(p, depth + 1) for p in prev_of.get(qid, ()) if p in quests)
 
 
 def quest_via(qid, depth=0, seen=None):
@@ -430,9 +445,12 @@ for r in R("gameobject_queststarter"):
 def chain_start(qid, races=0):
     """The first quest of a quest's chain for a faction (races: its race mask, 0 for either), and how many
     quests the chain has up to and including it."""
+    classes = qaddon.get(qid, {}).get("AllowableClasses") or 0
+
     def fits(p):
         m = quests[p].get("AllowableRaces") or 0
-        return not races or not m or (m & races)
+        c = qaddon.get(p, {}).get("AllowableClasses") or 0
+        return (not races or not m or (m & races)) and (not classes or not c or (c & classes))
     seen, cur, n = {qid}, qid, 1
     while True:
         prevs = [p for p in sorted(prev_of.get(cur, ())) if p in quests and p not in seen and fits(p)]
@@ -442,7 +460,7 @@ def chain_start(qid, races=0):
         cur = a.get("PrevQuestID") if a.get("PrevQuestID") in prevs else prevs[0]
         seen.add(cur)
         n += 1
-        if n > 25:
+        if n > 40:
             return cur, n
 
 
@@ -492,6 +510,8 @@ for q in quests.values():
     if re.search(r"\bUNUSED\b|\bNYI\b|\[PH\]|<TXT>|<TEST>|\bDEPRECATED\b|\bOLD\b", title, re.I) or not title:
         continue
     via, stage = quest_via(q["ID"])
+    if title not in SET2_TITLES and in_set2(q["ID"]):
+        via, stage = None, 0  # (every class's quest: only some classes' pieces, handed in before it, drop in a raid)
     if q["ID"] in RAID_CHAINS:
         via = RAID_CHAINS[q["ID"]]
         stage = max(stage, INSTANCES[via][3])
@@ -519,7 +539,7 @@ for q in quests.values():
         need = max(quest_min_level(q), min(quest_min_level(quests[chains["A"][0]]), quest_min_level(quests[chains["H"][0]])))
         # the classes that can do it: the quest's own, or its chain's first quest's (a class quest chain)
         classes = a.get("AllowableClasses", 0) or QUEST_CLASSES.get(q["ID"], 0)
-        for side in ("A", "H"):
+        for side in ("A", "H") if not in_set2(q["ID"]) else ():  # (every class has its own start of that one)
             classes = classes or (qaddon.get(chains[side][0], {}).get("AllowableClasses", 0) or 0)
         # a quest that needs something skinned: only for skinners
         prof = None
@@ -527,7 +547,8 @@ for q in quests.values():
             if ri in skin_need:
                 prof = [393, skin_need[ri]]
         sources[it].append({"k": "Q", "q": q["ID"], "n": (q.get("LogTitle") or ""), "lvl": (q.get("QuestLevel") or 0), "i": via, "st": stage, "prof": prof,
-                            "need": need, "chains": chains, "tokens": sorted(quest_tokens(q["ID"])) if via in RAIDS else [],
+                            "need": need, "chains": chains, # (a dungeon set's blue pieces aren't raid tokens: gen.py's set2)
+                            "tokens": sorted(quest_tokens(q["ID"])) if via in RAIDS and not in_set2(q["ID"]) else [],
                             "races": (q.get("AllowableRaces") or 0), "classes": classes, "end": end,
                             "hard": q["ID"] in RAID_CHAINS, "bg": (q.get("QuestSortID") or 0) == 2597})
 
@@ -672,7 +693,30 @@ for i in sorted(curated_ids):
         sources[i].append({"k": "T", "i": m, "c": round(best[m], 5), "st": INSTANCES[m][3],
                            "boe": items[i]["bonding"] == 2})
 
-pickle.dump({"sources": dict(sources), "instances": INSTANCES, "extra": sorted(EXTRA)}, open(os.path.join(BUILD, "sources.pkl"), "wb"))
+# ---------------------------------------------------------------- the dungeon set upgrades (Dungeon Set 2)
+# blue piece: { its upgrade, class, which of the four trade-ins, the quests (both factions'), what goes in with it },
+# and every quest of the chain that gives gear: they open together (AllowEarlyDungeonSet2, or stage 3)
+SET2, SET2_QUESTS = {}, set()
+for q in quests.values():
+    if q.get("LogTitle") not in SET2_TITLES or not q.get("RewardItem1") or not quest_ok(q):
+        continue
+    slot = lambda i: {20: 5}.get(items[i]["InventoryType"], items[i]["InventoryType"])
+    blue = {slot(i): i for i in (q.get("RequiredItemId%d" % k) for k in range(1, 7)) if i and items[i]["InventoryType"]}
+    better = {slot(i): i for i in (q.get("RewardItem%d" % k) for k in range(1, 5)) if i}
+    assert set(blue) == set(better), q["ID"]
+    for sl, i in blue.items():
+        e = SET2.setdefault(i, {"up": better[sl], "class": qaddon[q["ID"]]["AllowableClasses"],
+                                "step": SET2_TITLES.index(q["LogTitle"]) + 1, "quests": [],
+                                "with": sorted(x for x in blue.values() if x != i)})
+        assert e["up"] == better[sl]
+        e["quests"].append(q["ID"])
+
+
+for ss in sources.values():
+    SET2_QUESTS |= {s["q"] for s in ss if s["k"] == "Q" and in_set2(s["q"])}
+
+pickle.dump({"sources": dict(sources), "instances": INSTANCES, "extra": sorted(EXTRA), "set2": SET2,
+             "set2_quests": sorted(SET2_QUESTS), "set2_titles": SET2_TITLES}, open(os.path.join(BUILD, "sources.pkl"), "wb"))
 print("items with sources:", len(sources))
 cnt = collections.Counter(s["k"] for v in sources.values() for s in v)
 print(cnt)
