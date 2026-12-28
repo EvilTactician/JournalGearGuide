@@ -771,6 +771,8 @@ G.Rung = rung
 
 -- How hard a source is: 1 easy, 2 medium, 3 hard.
 function G.Difficulty(src)
+	-- the dungeon set upgrades past the first (the bracers): a long chain through several dungeons, with materials
+	if src.kind == "Q" and G.set2Quests[src.quest] and (src.chain or 1) > 1 then return 2 end
 	if src.kind == "Q" and not src.rep then return src.hard and 3 or ((src.inst or src.bg) and 2 or 1) end
 	if src.kind == "V" or (src.kind == "Q" and src.rep) then
 		-- Wrath's: by the reputation (Revered Medium, Exalted Hard) and by what it costs (an emblem's, Champion's

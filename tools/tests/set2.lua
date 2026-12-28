@@ -29,7 +29,17 @@ function tip:AddLine(t) self.lines[#self.lines + 1] = (t:gsub("|c%x%x%x%x%x%x%x%
 function tip:Show() end
 setmetatable(tip, { __index = function () return function () end end })
 GameTooltip, ItemRefTooltip, WorldFrame, UIParent = tip, none, none, none
-hooksecurefunc = function () end
+hooksecurefunc = function (t, name, fn)
+	if t ~= tip then return end
+	local old = rawget(tip, name)
+	tip[name] = function (...) old(...); fn(...) end
+end
+-- filling it as the game does: cleared, then the item's lines and its script
+function tip:SetBagItem(_, _, id)
+	self.lines, self.link = {}, "|cff0070dd|Hitem:" .. id .. ":0:0:0:0:0:0:0:60|h[x]|h|r"
+	self.hooks.OnTooltipCleared(self)
+	self.hooks.OnTooltipSetItem(self)
+end
 SlashCmdList = {}
 function GetTime() return 0 end
 function UnitClass() return "x", ME.class end
@@ -77,6 +87,7 @@ local function says(id)
 	for _, f in ipairs(frames) do if f.scripts.OnUpdate then pcall(f.scripts.OnUpdate, f, 0) end end
 	return table.concat(tip.lines, " / ")
 end
+hooksecurefunc(tip, "SetBagItem", function () tip:AddLine("Pawn") end)
 G.set2Says = says
 
 -- the data: 72 pieces, 8 a class, each upgrade in the data with a quest for each faction
@@ -156,6 +167,15 @@ for key, slot in pairs(KEYS) do ME.links[slot] = link(best[key].item.id) end
 SlashCmdList.JOURNALGEARGUIDE("set2 early")
 check(says(16710) == "", "nothing left: " .. says(16710))
 ME.links = {}
+SlashCmdList.JOURNALGEARGUIDE("set2 early")
+-- filled again and again while you hover: the lines are there at once, once, after another addon's
+for i = 1, 3 do
+	tip:SetBagItem(0, 1, 16713)
+	local at = table.concat(tip.lines, " / ")
+	check(at:find("^Pawn / .*Keep this: upgrades to Darkmantle Belt / Trade in with [^/]*$"), "filled again: " .. at)
+	for _, f in ipairs(frames) do if f.scripts.OnUpdate then pcall(f.scripts.OnUpdate, f, 0) end end
+	check(table.concat(tip.lines, " / ") == at, "and a frame later: " .. table.concat(tip.lines, " / "))
+end
 SlashCmdList.JOURNALGEARGUIDE("set2 late")
 check(says(16713):find("Opens at Stage 3", 1, true), says(16713))
 check(JournalGearGuideDB.set2Late, "late isn't saved")
@@ -177,5 +197,12 @@ if arg[2] == "show" then
 	for id, e in pairs(G.set2) do if e[4] == 4 then ME.links[SLOT[G.Item(id).inv] or 1] = link(id) end end
 	for id, e in pairs(G.set2) do if e[4] == 4 then print(e[1], says(id)) end end
 end
+local t0
+be("ROGUE", 2, 2)
+SlashCmdList.JOURNALGEARGUIDE("set2 early")
+says(16713)
+t0 = os.clock()
+for i = 1, 200 do says(16713) end
+if arg[2] == "show" then print(string.format("%.2f ms an item tooltip", (os.clock() - t0) * 5)) end
 print(checks .. " checks, " .. wrong .. " wrong")
 os.exit(wrong == 0 and 0 or 1)

@@ -2351,34 +2351,55 @@ local function viewForTips()
 	return tipView
 end
 
--- The line goes in on the next frame, so it comes after every other addon's lines (Pawn's included).
+-- The lines go in after every other addon's (Pawn's included). The game fills a bag slot's or a worn item's tooltip
+-- again several times a second while you hover over it, so they go in as part of each filling (hooks on what fills it,
+-- set once everything has loaded, so they run after the other addons'), or they'd blink; on the next frame for
+-- anything else.
 local pending = {}
+local function addLines(tip)
+	local e = pending[tip]
+	local _, link = tip:GetItem()
+	if not e or not tip:IsShown() then return end
+	pending[tip] = nil
+	if link ~= e.link then return end
+	if e.need then tip:AddLine("|cffffd200On your gear list:|r |cff00ff00Roll Need|r") end
+	if e.becomes then
+		local names = {}
+		for _, other in ipairs(e.becomes) do
+			table.insert(names, GetItemInfo(other) or (G.Item(other) and G.Item(other).name) or ("item " .. other))
+		end
+		tip:AddLine("Exchange it for: " .. table.concat(names, ", "), 1, 1, 1, true)
+	end
+	local k = e.keep
+	if k then
+		tip:AddLine("|cffffd200Keep this:|r |cff00ff00upgrades to " .. (GetItemInfo(k.up) or k.name) .. "|r")
+		local with = table.concat(k.with, " and ")
+		tip:AddLine((with ~= "" and ("Trade in with " .. with .. ": ") or "Trade in: ") .. k.title, 1, 1, 1, true)
+		if k.needed then tip:AddLine("Needed on the way to " .. k.needed, 1, 1, 1, true) end
+		if k.stage then tip:AddLine("Opens at Stage " .. k.stage, 1, 0.4, 0.4) end
+	end
+	tip:Show()
+end
+
+local FILLERS = { "SetBagItem", "SetInventoryItem", "SetHyperlink", "SetLootItem", "SetLootRollItem", "SetMerchantItem",
+	"SetBuybackItem", "SetQuestItem", "SetQuestLogItem", "SetAuctionItem", "SetAuctionSellItem", "SetGuildBankItem",
+	"SetInboxItem", "SetSendMailItem", "SetTradePlayerItem", "SetTradeTargetItem", "SetTradeSkillItem" }
+local hooked = false
 local adder = CreateFrame("Frame")
 adder:Hide()
 adder:SetScript("OnUpdate", function (self)
 	self:Hide()
-	for tip, e in pairs(pending) do
-		pending[tip] = nil
-		local _, link = tip:GetItem()
-		if tip:IsShown() and link == e.link then
-			if e.need then tip:AddLine("|cffffd200On your gear list:|r |cff00ff00Roll Need|r") end
-			if e.becomes then
-				local names = {}
-				for _, other in ipairs(e.becomes) do
-					table.insert(names, GetItemInfo(other) or (G.Item(other) and G.Item(other).name) or ("item " .. other))
-				end
-				tip:AddLine("Exchange it for: " .. table.concat(names, ", "), 1, 1, 1, true)
+	if not hooked then
+		hooked = true
+		for _, tip in ipairs({ GameTooltip, ItemRefTooltip }) do
+			for _, name in ipairs(FILLERS) do
+				if tip[name] then hooksecurefunc(tip, name, addLines) end
 			end
-			local k = e.keep
-			if k then
-				tip:AddLine("|cffffd200Keep this:|r |cff00ff00upgrades to " .. (GetItemInfo(k.up) or k.name) .. "|r")
-				local with = table.concat(k.with, " and ")
-				tip:AddLine((with ~= "" and ("Trade in with " .. with .. ": ") or "Trade in: ") .. k.title, 1, 1, 1, true)
-				if k.needed then tip:AddLine("Needed on the way to " .. k.needed, 1, 1, 1, true) end
-				if k.stage then tip:AddLine("Opens at Stage " .. k.stage, 1, 0.4, 0.4) end
-			end
-			tip:Show()
 		end
+	end
+	for tip in pairs(pending) do
+		addLines(tip)
+		pending[tip] = nil
 	end
 end)
 

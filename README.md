@@ -1,10 +1,10 @@
-# Journal: Gear Guide 3.1.1-alpha
+# Journal: Gear Guide 3.1.2
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-3.1.1--alpha-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-3.1.2-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -153,7 +153,7 @@ Open it with `/gear` (or `/bis`), or from the Journal's tabs (next to Progressio
 | In your bags: wear it | You already own it. |
 | Opens with *raid* (Stage *N*) / Opens at Stage *N* | Your progression stage keeps it locked until that stage. |
 | Requires level *N* | You, or its quest, need a higher level. |
-| Easy / Medium / Hard | How easy it is to get: quest rewards are Easy (Medium when they need a dungeon, raid or battleground); drops go by how often they drop; world bosses, raid trash drops and legendary quest chains are always Hard. In Wrath of the Lich King they follow the order you'd go through it: normal dungeons Easy, heroics (and Emblems of Heroism and Valor, Champion's Seals, Wintergrasp and honor gear) Medium, raids (and the later emblems, Exalted and arena gear) Hard. |
+| Easy / Medium / Hard | How easy it is to get: quest rewards are Easy (Medium when they need a dungeon, raid or battleground, or are a dungeon set upgrade past the bracers); drops go by how often they drop; world bosses, raid trash drops and legendary quest chains are always Hard. In Wrath of the Lich King they follow the order you'd go through it: normal dungeons Easy, heroics (and Emblems of Heroism and Valor, Champion's Seals, Wintergrasp and honor gear) Medium, raids (and the later emblems, Exalted and arena gear) Hard. |
 
 A slot's header shows what you wear there and how many upgrades you can get now, **Best you can get now**
 when the rest are locked, or **Best in Slot until The Burning Crusade** when nothing beats it.
@@ -301,7 +301,7 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| 3.1.1-alpha (in development) | The dungeon set upgrades (Dungeon Set 2): a blue piece's tooltip says to keep it and what it upgrades to, and a step's tooltip says which pieces its quest takes. The chain counts as open from the start, or from stage 3 with `/gear set2 late`. Fixed: Blood Elf Paladins and Draenei Shamans had none of the upgrades; the helm's and chest's chain started at the wrong quest; some blue pieces read as raid tokens ("Roll Need" while you wore them); Kirtonos the Herald's and Death Knight Darkreaver's loot was missing; Beads of Ogre Mojo and Beads of Ogre Might were only offered to Druids. |
+| 3.1.1 to 3.1.2 (in development) | The dungeon set upgrades (Dungeon Set 2): a blue piece's tooltip says to keep it and what it upgrades to, and a step's tooltip says which pieces its quest takes. The chain counts as open from the start, or from stage 3 with `/gear set2 late`. Those past the bracers count as Medium. Fixed: Blood Elf Paladins and Draenei Shamans had none of the upgrades; the helm's and chest's chain started at the wrong quest; some blue pieces read as raid tokens ("Roll Need" while you wore them); Kirtonos the Herald's and Death Knight Darkreaver's loot was missing; Beads of Ogre Mojo and Beads of Ogre Might were only offered to Druids. |
 | **3.1.0** (now) | Gear from the yearly events' bosses at level 80 (Love is in the Air, Midsummer, Brewfest and Hallow's End), only while the event is on or starts within 14 days, with its dates from the in-game Calendar. While it's on with an upgrade for you, it comes first in Where to go next. |
 | 3.0.0 | Wrath of the Lich King complete: every class has its lists for levels 71 to 80, with Death Knight's lists for levels 55 to 80 (Blood damage, Blood tank, Frost with a weapon in each hand, and Unholy): Classic, The Burning Crusade and Wrath, which is checked against Warcraft Tavern, with gems, enchants, sigils, glyphs, consumables and talent builds. The best rune for each weapon, in place of an enchant. Fixed (every class): the Ashen Verdict's strength ring (Ashen Band of Endless Might) now counts as obtainable. |
 | 2.9.0 | Shaman's Wrath lists for levels 71 to 80 (Elemental, Enhancement with and without Dual Wield, and Restoration), checked against Warcraft Tavern for every phase, with gems, enchants, totems, weapon imbues and consumables. |
