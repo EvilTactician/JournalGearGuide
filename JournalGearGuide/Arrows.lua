@@ -192,8 +192,8 @@ end
 -----------------------------------------
 -- drawing
 
--- anchor: the icon, when it isn't the button itself (quest rewards)
-local function setArrow(button, link, anchor, carried)
+-- anchor: the icon, when it isn't the button itself (quest rewards); size: 16 unless given
+local function setArrow(button, link, anchor, carried, size)
 	if not button then return end
 	local show = link and G.ShowsArrow(link, carried)
 	local arrow = button.gearGuideArrow
@@ -201,14 +201,31 @@ local function setArrow(button, link, anchor, carried)
 		arrow = button:CreateTexture(nil, "OVERLAY")
 		arrow:SetDrawLayer("OVERLAY", 7)
 		arrow:SetTexture(ARROW)
-		arrow:SetWidth(16)
-		arrow:SetHeight(16)
+		arrow:SetWidth(size or 16)
+		arrow:SetHeight(size or 16)
 		arrow:SetPoint("TOPLEFT", anchor or button, "TOPLEFT", 1, -1)
 		button.gearGuideArrow = arrow
 	end
 	if arrow then
 		if show then arrow:Show() else arrow:Hide() end
 	end
+end
+
+-- Public: the arrow on an icon in a window that can stay open for minutes (a loot roll), here and in other addons
+-- (DragonUI's and mod-playerbot-epgp's roll lists). frame: what the arrow is drawn on, one arrow a frame; icon: the
+-- texture it sits on (nil: the frame itself); link: the item, or nil for none; size: 16 unless given. Call it as
+-- often as you like: the answer is only worked out for another item, or once your gear, talents or level change,
+-- which updates the arrows on show by itself.
+local placed = setmetatable({}, { __mode = "k" })
+function G.IconArrow(frame, icon, link, size)
+	local p = placed[frame]
+	if p and p.link == link and not p.stale then return end
+	if not p then
+		p = {}
+		placed[frame] = p
+	end
+	p.icon, p.link, p.size, p.stale = icon, link, size, nil
+	setArrow(frame, link, icon, nil, size)
 end
 
 -- Bags and bank: every slot's icon goes through SetItemButtonTexture, Bagster's too (its slots are made from
@@ -237,6 +254,10 @@ refresh:SetScript("OnEvent", function ()
 		local frame = _G["ContainerFrame" .. i]
 		if frame and frame:IsShown() and ContainerFrame_Update then ContainerFrame_Update(frame) end
 	end
+	for frame, p in pairs(placed) do
+		p.stale = true
+		if frame:IsVisible() then G.IconArrow(frame, p.icon, p.link, p.size) end
+	end
 end)
 
 -- Loot window
@@ -247,11 +268,15 @@ hooksecurefunc("LootFrame_Update", function ()
 	end
 end)
 
--- Need or Greed
-if GroupLootFrame_OnShow then
-	hooksecurefunc("GroupLootFrame_OnShow", function (self)
-		setArrow(_G[self:GetName() .. "IconFrame"], self.rollID and GetLootRollItemLink(self.rollID))
-	end)
+-- Need or Greed. The windows keep their own reference to GroupLootFrame_OnShow, so a hook on it never runs: on each
+-- window's own script instead.
+for i = 1, NUM_GROUP_LOOT_FRAMES or 4 do
+	local frame, icon = _G["GroupLootFrame" .. i], _G["GroupLootFrame" .. i .. "IconFrame"]
+	if frame and icon then
+		frame:HookScript("OnShow", function (self)
+			G.IconArrow(icon, nil, self.rollID and GetLootRollItemLink(self.rollID))
+		end)
+	end
 end
 
 -- Quest rewards and choices, in the quest window and the quest log. The quest templates keep their own reference

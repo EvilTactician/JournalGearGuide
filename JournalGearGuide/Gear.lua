@@ -2356,12 +2356,9 @@ end
 -- set once everything has loaded, so they run after the other addons'), or they'd blink; on the next frame for
 -- anything else.
 local pending = {}
-local function addLines(tip)
-	local e = pending[tip]
-	local _, link = tip:GetItem()
-	if not e or not tip:IsShown() then return end
-	pending[tip] = nil
-	if link ~= e.link then return end
+local written = {}      -- the tooltips that have them since they were last cleared
+local function write(tip, e)
+	written[tip] = true
 	if e.need then tip:AddLine("|cffffd200On your gear list:|r |cff00ff00Roll Need|r") end
 	if e.becomes then
 		local names = {}
@@ -2384,6 +2381,21 @@ end
 local FILLERS = { "SetBagItem", "SetInventoryItem", "SetHyperlink", "SetLootItem", "SetLootRollItem", "SetMerchantItem",
 	"SetBuybackItem", "SetQuestItem", "SetQuestLogItem", "SetAuctionItem", "SetAuctionSellItem", "SetGuildBankItem",
 	"SetInboxItem", "SetSendMailItem", "SetTradePlayerItem", "SetTradeTargetItem", "SetTradeSkillItem" }
+-- These don't always let the tooltip say which item it is while they fill it: then the game is asked for the link.
+local LINKS = {
+	SetLootRollItem = function (roll) return GetLootRollItemLink(roll) end,
+	SetLootItem = function (slot) return GetLootSlotLink(slot) end,
+	SetQuestItem = function (kind, i) return GetQuestItemLink(kind, i) end,
+	SetQuestLogItem = function (kind, i) return GetQuestLogItemLink(kind, i) end,
+}
+local linesFor
+local function filled(tip, link)
+	if not tip:IsShown() then return end
+	local e = pending[tip]
+	pending[tip] = nil
+	if not e and link and not written[tip] then e = linesFor(link) end
+	if e then write(tip, e) end
+end
 local hooked = false
 local adder = CreateFrame("Frame")
 adder:Hide()
@@ -2393,13 +2405,17 @@ adder:SetScript("OnUpdate", function (self)
 		hooked = true
 		for _, tip in ipairs({ GameTooltip, ItemRefTooltip }) do
 			for _, name in ipairs(FILLERS) do
-				if tip[name] then hooksecurefunc(tip, name, addLines) end
+				local getLink = LINKS[name]
+				if tip[name] then
+					hooksecurefunc(tip, name, function (self, ...) filled(self, getLink and getLink(...)) end)
+				end
 			end
 		end
 	end
-	for tip in pairs(pending) do
-		addLines(tip)
+	for tip, e in pairs(pending) do
 		pending[tip] = nil
+		local _, link = tip:GetItem()
+		if tip:IsShown() and link == e.link then write(tip, e) end
 	end
 end)
 
@@ -2421,16 +2437,23 @@ local function answerFor(id)
 	return a
 end
 
+-- What to write for an item, or nil.
+linesFor = function (link)
+	local id = link and tonumber(link:match("item:(%d+)"))
+	if not id then return nil end
+	local ok, a = pcall(answerFor, id)
+	if not ok or a == NOTHING then return nil end
+	return { link = link, need = a.need, becomes = a.becomes, keep = a.keep }
+end
+
 local function onTooltipItem(tip)
 	local _, link = tip:GetItem()
-	local id = link and tonumber(link:match("item:(%d+)"))
-	if not id then return end
-	local ok, a = pcall(answerFor, id)
-	if not ok or a == NOTHING then return end
-	pending[tip] = { link = link, need = a.need, becomes = a.becomes, keep = a.keep }
+	local e = linesFor(link)
+	if not e then return end
+	pending[tip] = e
 	adder:Show()
 end
-local function onTooltipCleared(tip) pending[tip] = nil end
+local function onTooltipCleared(tip) pending[tip], written[tip] = nil, nil end
 
 for _, tip in ipairs({ GameTooltip, ItemRefTooltip }) do
 	if tip then
@@ -2447,6 +2470,8 @@ for _, e in ipairs({ "PLAYER_EQUIPMENT_CHANGED", "PLAYER_LEVEL_UP", "ACTIVE_TALE
 end
 local LOOKS = { BAG_UPDATE = "bags", UNIT_INVENTORY_CHANGED = "worn", SKILL_LINES_CHANGED = "skills", UPDATE_FACTION = "sides" }
 tipEvents:SetScript("OnEvent", function (self, event, arg)
+	-- (everything has loaded: the hooks above go in on the next frame)
+	if event == "PLAYER_ENTERING_WORLD" then adder:Show() end
 	if event == "UNIT_INVENTORY_CHANGED" and arg ~= "player" then return end
 	if LOOKS[event] then
 		look[LOOKS[event]] = true
