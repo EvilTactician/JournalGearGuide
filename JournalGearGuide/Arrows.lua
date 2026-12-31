@@ -35,8 +35,31 @@ local SLOTS = {
 	INVTYPE_WEAPONOFFHAND = { 17 }, INVTYPE_HOLDABLE = { 17 }, INVTYPE_RANGED = { 18 }, INVTYPE_THROWN = { 18 },
 	INVTYPE_RANGEDRIGHT = { 18 }, INVTYPE_RELIC = { 18 },
 }
--- slots where cloth, leather, mail and plate don't mix
+-- slots with cloth, leather, mail and plate
 local ARMOR_TYPE = { [1] = true, [3] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true }
+-- the heaviest each class wears: cloth 1, leather 2, mail 3, plate 4; those in LEARNS_AT_40 one less before level 40
+local HEAVIEST = { WARRIOR = 4, PALADIN = 4, DEATHKNIGHT = 4, HUNTER = 3, SHAMAN = 3, ROGUE = 2, DRUID = 2, PRIEST = 1, MAGE = 1, WARLOCK = 1 }
+local LEARNS_AT_40 = { WARRIOR = true, PALADIN = true, HUNTER = true, SHAMAN = true }
+-- From this level lighter armor than what you wear counts too, as the gear lists pick it; below it only heavier does.
+local LIGHTER_FROM = 55
+
+-- How heavy an armor type is, from its name in the game's language; 0 for one that's none of the four.
+local weights
+local function weight(subclass)
+	if not weights then
+		weights = {}
+		local names = { GetAuctionItemSubClasses(2) }
+		for i = 1, 4 do
+			if names[i + 1] then weights[names[i + 1]] = i end
+		end
+	end
+	return weights[subclass] or 0
+end
+local function heaviest()
+	local _, class = UnitClass("player")
+	local most = HEAVIEST[class] or 4
+	return (LEARNS_AT_40[class] and UnitLevel("player") < 40) and most - 1 or most
+end
 
 -- Pawn's own scales for each talent tree ("Wowhead":PriestHoly, shown as "Priest: holy"); a feral druid's by
 -- list, cat or bear, a blood death knight's by damage or tank.
@@ -150,7 +173,7 @@ local function pawnWeapon(link, equipLoc, new)
 end
 
 local function pawnUpgrade(link)
-	local _, _, _, _, _, class, subclass, _, equipLoc = GetItemInfo(link)
+	local _, _, _, _, _, _, subclass, _, equipLoc = GetItemInfo(link)
 	local slots = equipLoc and SLOTS[equipLoc]
 	local weapon = equipLoc == "INVTYPE_2HWEAPON" or MAIN_ONE[equipLoc] or OFF[equipLoc]
 	if weapon and type(PawnGetItemData) == "function" and type(PawnGetItemDataForInventorySlot) == "function" then
@@ -166,12 +189,13 @@ local function pawnUpgrade(link)
 	end
 	local new = pawnItem(link)
 	if not next(new) then return false end
+	local heavy = ARMOR_TYPE[slots[1]] and weight(subclass)
+	if heavy and heavy > heaviest() then return false end
 	for _, slot in ipairs(slots) do
 		local worn = GetInventoryItemLink("player", slot)
 		if worn then
-			local _, _, _, _, _, wornClass, wornSub = GetItemInfo(worn)
-			local otherArmor = ARMOR_TYPE[slot] and wornClass == class and wornSub ~= subclass
-			if not otherArmor and beats(new, pawnWorn(slot)) then return true end
+			local lighter = heavy and UnitLevel("player") < LIGHTER_FROM and heavy < weight(select(7, GetItemInfo(worn)))
+			if not lighter and beats(new, pawnWorn(slot)) then return true end
 		else
 			return true
 		end
