@@ -1,10 +1,10 @@
-# Journal: Gear Guide 3.2.2
+# Journal: Gear Guide 3.2.3
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-3.2.2-green)](https://github.com/EvilTactician/JournalGearGuide)
+[![Version](https://img.shields.io/badge/Version-3.2.3-green)](https://github.com/EvilTactician/JournalGearGuide)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **A World of Warcraft 3.3.5a addon that adds a Gear Guide tab to [mod-forever-journal](https://github.com/EvilTactician/wow-mod-forever-journal), for realms
@@ -303,7 +303,8 @@ different stage for a raid on your realm, the tab uses the realm's.
 
 | Version | What's in it |
 | --- | --- |
-| **3.2.2** (now) | Upgrade arrows that follow Pawn (where the list can't judge an item) also show on heavier armor than you're wearing, such as mail over leather, and from level 55 on lighter armor; never on armor your class can't wear yet. |
+| **3.2.3** (now) | When the best you can get now is from a raid, the best you can get without raiding is shown too, in a row of its own (Devilsaur Leggings before Bloodfang Pants, for example). |
+| 3.2.2 | Upgrade arrows that follow Pawn (where the list can't judge an item) also show on heavier armor than you're wearing, such as mail over leather, and from level 55 on lighter armor; never on armor your class can't wear yet. |
 | 3.2.1 | The upgrade arrow shows in the Need or Greed windows, where it never did, and keeps up when you change gear while a roll runs; other addons can have it drawn on their own loot roll lists (`JournalGearGuide.IconArrow`). The tooltip lines show there and in the loot window even when the game doesn't tell which item a tooltip is for. |
 | 3.2.0 | The dungeon set upgrades (Dungeon Set 2): a blue piece's tooltip says to keep it and what it upgrades to, and a step's tooltip says which pieces its quest takes. The chain counts as open from the start, or from stage 3 with `/gear set2 late`. Those past the bracers count as Medium. Fixed: Blood Elf Paladins and Draenei Shamans had none of the upgrades; the helm's and chest's chain started at the wrong quest; some blue pieces read as raid tokens ("Roll Need" while you wore them); Kirtonos the Herald's and Death Knight Darkreaver's loot was missing; Beads of Ogre Mojo and Beads of Ogre Might were only offered to Druids; the tooltip lines blinked while you hovered over a bag or worn item, and now take a fraction of the time to work out. |
 | 3.1.0 | Gear from the yearly events' bosses at level 80 (Love is in the Air, Midsummer, Brewfest and Hallow's End), only while the event is on or starts within 14 days, with its dates from the in-game Calendar. While it's on with an upgrade for you, it comes first in Where to go next. |

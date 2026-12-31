@@ -1350,6 +1350,32 @@ local function soonItem(pool, floor, final)
 	return best
 end
 
+-- Whether a source is a big ask: a legendary-class chain, a world boss or Hard PvP gear (a high rank, Revered), and a
+-- legendary item, whatever its way.
+local function bigAsk(c)
+	local src = c.src
+	return src.hard or src.kind == "B" or (src.kind == "P" and G.Difficulty(src) == 3) or c.item.quality == 5
+end
+
+-- When the best you can get now comes from a raid: the best you can get without one, so a crafted or dungeon item
+-- isn't hidden just because it's no easier on paper. A big ask only when there's nothing else. pool: the row's
+-- upgrades; top: the best you can get now (nil when one of them needs no raid: that's the one).
+local function withoutRaid(pool, top)
+	local least
+	for _, c in ipairs(top) do
+		if not c.src.raid then return nil end
+		if not least or c.value < least then least = c.value end
+	end
+	local best, bestBig
+	for _, c in ipairs(pool) do
+		if (c.open or c.skillLocked) and not c.src.raid and least and c.value < least then
+			local big = bigAsk(c) and true or false
+			if not best or (bestBig and not big) or (big == bestBig and c.value > best.value) then best, bestBig = c, big end
+		end
+	end
+	return best
+end
+
 -- The steps for one row: { owned, steps = { candidate... } (each with .role "get", "next" or "bis"), best (true
 -- when what you have beats everything Classic has), upgrades (open candidates better than yours) }.
 -- exclude: items another row already shows (the main hand's, for the off hand).
@@ -1425,12 +1451,8 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	-- decide the easy way in).
 	-- a legendary-class chain, a world boss or Hard PvP gear (a high rank, Revered): the best of the rest is
 	-- shown as what to aim for, and the big ask after it as a row of its own
-	-- (and a legendary item, whatever its way: always more effort than the rest, so the best of the rest shows
-	-- beside it, the Warglaives of Azzinoth say)
-	local function bigAsk(c)
-		local src = c.src
-		return src.hard or src.kind == "B" or (src.kind == "P" and G.Difficulty(src) == 3) or c.item.quality == 5
-	end
+	-- (and a legendary item: always more effort than the rest, so the best of the rest shows beside it, the
+	-- Warglaives of Azzinoth say)
 	local second, extra
 	for _, c in ipairs(pool) do
 		if c.open or c.skillLocked then
@@ -1460,9 +1482,13 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 	end
 	local easy = first or (second and G.Difficulty(second.src) == 1 and second) or nil
 	local soon = soonItem(pool, easy and easy.value or owned.value, { [final or 0] = true })
-	local most = SHOWN + (extra and 1 or 0) + (soon and 1 or 0)
+	-- (a row of its own too, so it doesn't push out what opens next)
+	local noRaid = second and withoutRaid(pool, { second }) or nil
+	if noRaid == first or noRaid == extra then noRaid = nil end
+	local most = SHOWN + (extra and 1 or 0) + (soon and 1 or 0) + (noRaid and 1 or 0)
 	local shown = {}
 	if first then table.insert(shown, first) end
+	if noRaid then table.insert(shown, (first and noRaid.value < first.value) and 1 or #shown + 1, noRaid) end
 	if second then table.insert(shown, second) end
 	if extra then table.insert(shown, extra) end
 	local best = shown[#shown]
@@ -1497,7 +1523,7 @@ function G.BuildRow(row, prof, profileKey, ohRef, exclude)
 
 	return {
 		row = row, owned = owned, steps = shown, upgrades = upgrades, final = final,
-		best = final == nil, openSteps = (first and 1 or 0) + (second and 1 or 0) + (extra and 1 or 0), candidates = cands, ohRef = row.key == "MH" and ohRef or nil,
+		best = final == nil, openSteps = (first and 1 or 0) + (second and 1 or 0) + (extra and 1 or 0) + (noRaid and 1 or 0), candidates = cands, ohRef = row.key == "MH" and ohRef or nil,
 	}
 end
 
@@ -1544,6 +1570,8 @@ function G.BuildPairRow(row, prof, profileKey)
 		end
 	end
 	if first then table.insert(now, first) end
+	local noRaid = withoutRaid(pool, top)
+	if noRaid and noRaid ~= first then table.insert(now, (first and noRaid.value < first.value) and 1 or #now + 1, noRaid) end
 	for _, c in ipairs(top) do table.insert(now, c) end
 	local isFinal = {}
 	for _, c in ipairs(finals) do isFinal[c] = true end
